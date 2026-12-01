@@ -81,8 +81,10 @@ tags:
 
 13、AI推荐（善用AI）
 
-- [Google Gemini](https://gemini.google.com/app?hl=zh-cn)
-- [腾讯元宝 Deep Seek模型](https://yuanbao.tencent.com/chat/naQivTmsDa)
+- 技术进步太快了，请选择你能找到的最先进的模型和AI工具。
+
+- ~~[Google Gemini](https://gemini.google.com/app?hl=zh-cn)~~
+- ~~[腾讯元宝 Deep Seek模型](https://yuanbao.tencent.com/chat/naQivTmsDa)~~
 
 14、往年录取情况
 
