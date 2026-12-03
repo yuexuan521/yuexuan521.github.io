@@ -1,6 +1,6 @@
 <p><sub><b>SECURITY · CTF · INFRA</b></sub></p>
 
-<h1><picture><source media="(prefers-color-scheme: dark)" srcset="https://yuexuan521.github.io/logo-mark-dark.svg"><img src="https://yuexuan521.github.io/logo-mark.svg" width="28" height="28" alt="YueXuan 终端标记"></picture> YueXuan</h1>
+<h1><a href="https://yuexuan521.github.io/zh/" title="访问 YueXuan 博客"><img src="https://yuexuan521.github.io/apple-touch-icon.png" width="30" height="30" alt="YueXuan 博客"></a> YueXuan</h1>
 
 > 知识带给我们自由。
 
