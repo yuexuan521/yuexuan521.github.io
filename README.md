@@ -1,7 +1,5 @@
-![夜色中的城市与站在山脊上的人影](https://cdn.jsdelivr.net/gh/yuexuan521/image/202512021211599.png)
-
 <p align="center">
-  <a href="https://yuexuan521.github.io/zh/"><img src="https://yuexuan521.github.io/apple-touch-icon.png" width="72" height="72" alt="YueXuan 站点 Logo"></a>
+  <a href="https://yuexuan521.github.io/zh/"><img src="https://yuexuan521.github.io/apple-touch-icon.png" width="88" height="88" alt="YueXuan 站点 Logo"></a>
 </p>
 
 <p align="center">
@@ -9,10 +7,6 @@
 </p>
 
 <h1 align="center">YueXuan</h1>
-
-<p align="center">
-  <sub>网络安全 · CTF Writeup · 渗透测试与编程技术笔记</sub>
-</p>
 
 <p align="center">
   <a href="https://yuexuan521.github.io/zh/"><img alt="站点状态" src="https://img.shields.io/website?url=https%3A%2F%2Fyuexuan521.github.io&up_message=online&down_message=offline&style=flat-square&label=site&color=2ea44f"></a>
