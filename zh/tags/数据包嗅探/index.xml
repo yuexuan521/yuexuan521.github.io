@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>数据包嗅探 on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/%E6%95%B0%E6%8D%AE%E5%8C%85%E5%97%85%E6%8E%A2/</link>
+    <description>Recent content in 数据包嗅探 on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Fri, 27 Nov 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/%E6%95%B0%E6%8D%AE%E5%8C%85%E5%97%85%E6%8E%A2/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>嗅探与数据包记录器</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%97%85%E6%8E%A2%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%8C%85%E8%AE%B0%E5%BD%95%E5%99%A8/</link>
+      <pubDate>Fri, 27 Nov 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%97%85%E6%8E%A2%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%8C%85%E8%AE%B0%E5%BD%95%E5%99%A8/</guid>
+      <description>使用 Snort 的嗅探模式与数据包记录器模式抓取、查看和保存网络流量，理解两种模式的区别。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>掌握snort嗅探模式和数据包记录器模式的使用方法。</p>
+<h2 id="知识点">【知识点】</h2><p>Snort嗅探，Snort数据包记录器。</p>
+<h2 id="实验原理">【实验原理】</h2><p>嗅探器模式是Snort工作的基本模式。只要运行Snort时不加载规则，它就可以从网络上读取数据包并连续不断地显示在屏幕上，直到用户按下Ctrl+C键终止。这时，Snort将显示统计信息。Snort使用Libpcap网络驱动库。在这种模式下，Snort将网卡设置为混在模式，读取并解析共享信道中的网络数据包。</p>
+<p>在嗅探模式下，Snort也可以将这些信息记录到日志文件中。这些文件随后可以用Snort或者tcpdump查看。这种模式的用户并非很大，因为现在有很多可以记录包的工具了。在这种模式下并不需要snort.conf配置文件。</p>
+<p>命令snort-？可以查看相关参数信息，这里只介绍基本的嗅探器模式命令参数：</p>
+<p>-i：设置网络接口。</p>
+<p>-v：把TCP/IP包头信息打印在屏幕上，使用这个命令将使snort只输出IP和TCP/UDP/ICMP的包头信息；</p>
+<p>-d：显示包的应用层数据；</p>
+<p>-e：显示数据链路层的信息；</p>
+<p>这些选项开关还可以分开写或者任意结合在一起。例如：snort-d-v-e这条命令就和命令snort-vde等价。</p>
+<p>数据包记录器模式把数据包记录到硬盘上，通过对文件的读取或者解析数据包发现需要的信息。数据表记录器模式将数据包记录在日志文件中，通过查看日志文件可获取信息。</p>
+<p>数据包记录器相关命令参数介绍：</p>
+<p>-l：设置数据包文件存放目录，默认目录是/var/log/snort。</p>
+<p>-r：从pcap格式的文件中读取数据包(读取tcpdump格式的文件)</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>操作系统：Windows7、Centos7</li>
+<li>其他：Snort</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-2937ab7b342b.webp">
+        <img src="/images/ids/ids-2937ab7b342b.webp"
+             alt="嗅探与数据包记录器：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="628" height="211"/>
+    </a>
+</div>
+</p>
+<h2 id="实验目标">【实验目标】</h2><p>通过使用snort嗅探模式来对网卡系统进行监测，使用snort数据包记录器完成嗅探实验。</p>
+<h2 id="实验步骤">【实验步骤】</h2><p>登录虚拟机后，输入命令snort-v，进行snort的启动。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-fc78b372df02.webp">
+        <img src="/images/ids/ids-fc78b372df02.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 2"
+             
+             loading="lazy" decoding="async" width="573" height="148"/>
+    </a>
+</div>
+</p>
+<p>启动snort会得到回显。红框部分为当前运行的模式。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-580193ff48ee.webp">
+        <img src="/images/ids/ids-580193ff48ee.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 3"
+             
+             loading="lazy" decoding="async" width="1131" height="543"/>
+    </a>
+</div>
+</p>
+<p>初始化输出插件部分。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-6c2313d36489.webp">
+        <img src="/images/ids/ids-6c2313d36489.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 4"
+             
+             loading="lazy" decoding="async" width="1131" height="543"/>
+    </a>
+</div>
+</p>
+<p>snort版本及版权信息。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-da7192da67ab.webp">
+        <img src="/images/ids/ids-da7192da67ab.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 5"
+             
+             loading="lazy" decoding="async" width="1131" height="543"/>
+    </a>
+</div>
+</p>
+<p>数据包控制台的部分，查看格式内容后，然后输入Ctrl+C终止snort程序。</p>
+<p>切换到centos7的主机，因为centos终端显示的内容较少，且snort获取的内容还没又保存到日志中，所以使用桌面程序的终端进行后面的操作，输入startx启动桌面，然后在桌面上打开终端并输入命令snort-ieth0-vde命令，对eth0网卡进行监测。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-1cff5aa726eb.webp">
+        <img src="/images/ids/ids-1cff5aa726eb.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 6"
+             
+             loading="lazy" decoding="async" width="1420" height="664"/>
+    </a>
+</div>
+</p>
+<p>然后切换到windows7客户机，点击开始输入cmd打开命令行终端，执行命令ping192.168.12.133-t。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-a6daf5166ef2.webp">
+        <img src="/images/ids/ids-a6daf5166ef2.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 7"
+             
+             loading="lazy" decoding="async" width="946" height="472"/>
+    </a>
+</div>
+</p>
+<p>切换回centos7机器，Ctrl+C结束snort监测。查看完整数据包并进行分析，获取的数据包内容可能会有不同，以实际环境为准。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-4918838507fc.webp">
+        <img src="/images/ids/ids-4918838507fc.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 8"
+             
+             loading="lazy" decoding="async" width="1440" height="861"/>
+    </a>
+</div>
+</p>
+<p>数据包中包含的信息有包捕获的时间。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-fecd73b9e22f.webp">
+        <img src="/images/ids/ids-fecd73b9e22f.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 9"
+             
+             loading="lazy" decoding="async" width="1440" height="620"/>
+    </a>
+</div>
+</p>
+<p>数据包中可以得知源MAC地址及目的MAC地址。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-378ff363fe17.webp">
+        <img src="/images/ids/ids-378ff363fe17.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 10"
+             
+             loading="lazy" decoding="async" width="1440" height="620"/>
+    </a>
+</div>
+</p>
+<p>可得知数据帧所负载的上层协议类型为IP（0x800），总长度为（0x4A）。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-300ebd99b337.webp">
+        <img src="/images/ids/ids-300ebd99b337.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 11"
+             
+             loading="lazy" decoding="async" width="1440" height="620"/>
+    </a>
+</div>
+</p>
+<p>可以得知源IP地址为192.168.12.133，目的地址为192.168.12.142。（以实际IP为准）</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-463a999285a7.webp">
+        <img src="/images/ids/ids-463a999285a7.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 12"
+             
+             loading="lazy" decoding="async" width="1440" height="620"/>
+    </a>
+</div>
+</p>
+<p>数据包中IP头的TTL值是64，TOS值为0。IP长度为20，IP载荷是60字节。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-6b8b017859ab.webp">
+        <img src="/images/ids/ids-6b8b017859ab.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 13"
+             
+             loading="lazy" decoding="async" width="1440" height="620"/>
+    </a>
+</div>
+</p>
+<p>得知数据包的传输协议为ICMP。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-5b268527e182.webp">
+        <img src="/images/ids/ids-5b268527e182.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 14"
+             
+             loading="lazy" decoding="async" width="1440" height="620"/>
+    </a>
+</div>
+</p>
+<p>输入命令cd/var/log/snort，ls查看当前目录下文件内容。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-bf5554fbe718.webp">
+        <img src="/images/ids/ids-bf5554fbe718.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 15"
+             
+             loading="lazy" decoding="async" width="799" height="109"/>
+    </a>
+</div>
+</p>
+<p>在终端中执行命令snort-de-l/var/log/snort命令，该命令含义为启动snort，记录详细信息保存到路径为
+7/var/log/snort目录。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-5787b1658b19.webp">
+        <img src="/images/ids/ids-5787b1658b19.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 16"
+             
+             loading="lazy" decoding="async" width="1440" height="874"/>
+    </a>
+</div>
+</p>
+<p>切换到地址为192.168.12.142的主机上，点击开始输入cmd打开命令行，在终端执行命令ping192.168.1.133-t。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-a6daf5166ef2.webp">
+        <img src="/images/ids/ids-a6daf5166ef2.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 17"
+             
+             loading="lazy" decoding="async" width="946" height="472"/>
+    </a>
+</div>
+</p>
+<p>切换回地址为centos7的主机上，看到终端中显示warning信息。因为没有了-v参数，所以数据包信息不会在终端中显示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-7812c7e5d210.webp">
+        <img src="/images/ids/ids-7812c7e5d210.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 18"
+             
+             loading="lazy" decoding="async" width="1440" height="745"/>
+    </a>
+</div>
+</p>
+<p>使用ctrl+c按键结束snort的进程。然后进入目录/var/log/snort，使用命令ls-l查看文件。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-150638f5d463.webp">
+        <img src="/images/ids/ids-150638f5d463.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 19"
+             
+             loading="lazy" decoding="async" width="778" height="148"/>
+    </a>
+</div>
+</p>
+<p>8成功将snort的记录保存到文件中，而且这是二进制文件。因为系统本身记录的格式就是二进制的，如果再转换成我们能识别的ASCII格式无疑会加重系统负荷，所以Snort在做IDS使用时采用的是二进制格式记录，使用cat命令无法查看。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-4cb85d55ad68.webp">
+        <img src="/images/ids/ids-4cb85d55ad68.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 20"
+             
+             loading="lazy" decoding="async" width="1440" height="605"/>
+    </a>
+</div>
+</p>
+<p>如果想查看所记录的日志就需要使用snort的-r参数。使用snort命令查看日志文件，执行命令snort-dvrsnort.log.1627106534，可以看到刚刚snort抓取的数据包信息，抓包信息可以会有差别，以实际环境为准。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-c90f28367659.webp">
+        <img src="/images/ids/ids-c90f28367659.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 21"
+             
+             loading="lazy" decoding="async" width="1420" height="835"/>
+    </a>
+</div>
+</p>
+<p>使用此命令还可以提取部分感兴趣的数据，例如只读取ICMP包，输入命令snort-dvrsnort.log.1627106534icmp即可，会发现提取的内容全部是ICMP数据包。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-62588c520b1f.webp">
+        <img src="/images/ids/ids-62588c520b1f.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 22"
+             
+             loading="lazy" decoding="async" width="1438" height="697"/>
+    </a>
+</div>
+</p>
+<p>只读取tcp包，输入命令snort-dvrsnort.log.1556524559tcp即可，因为本实验只进行了ping访问，只会有ICMP数据包，这里提取内容不会有数据包，可以将上面的ping操作改为访问192.168.12.133的80端口，然后再筛选tcp协议就会提取出tcp相关内容了。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/ids/ids-bc790b58f25a.webp">
+        <img src="/images/ids/ids-bc790b58f25a.webp"
+             alt="嗅探与数据包记录器：【实验步骤】 配图 23"
+             
+             loading="lazy" decoding="async" width="1440" height="722"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>
