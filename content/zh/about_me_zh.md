@@ -1,7 +1,7 @@
 +++
 title = "关于我"
 date = 2025-11-29
-lastmod = 2026-12-03
+lastmod = 2025-11-29
 draft = false
 toc = true
 
@@ -21,7 +21,7 @@ YueXuan，信息安全专业在读。喜欢阅读、电影、听音乐。似乎�
 
 ## <span class="section-num">0x2</span> Blog 
 
-这个博客主要记录网络安全与 CTF Writeup，也整理渗透测试、网络攻防、应急响应、数字取证、入侵检测，以及专升本和算法笔记。
+这个博客主要是网络安全方向的文章，有一些笔者的CTF题目 Write-ups，后续将专注于技术。也会发一些思考。
 
 
 ## <span class="section-num">0x3</span> 交流
