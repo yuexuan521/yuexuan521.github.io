@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 还原大师 1"
-date: 2024-09-25 20:41:34
+date: 2024-11-04 20:41:34
 category: "BUUCTF Crypto"
 categories: 
   - "CTF"

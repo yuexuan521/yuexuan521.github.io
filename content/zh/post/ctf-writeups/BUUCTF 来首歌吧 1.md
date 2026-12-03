@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 来首歌吧 1"
-date: 2024-09-23 22:56:49
+date: 2024-10-23 22:56:49
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

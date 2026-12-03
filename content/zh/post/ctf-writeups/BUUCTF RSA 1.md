@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF RSA 1"
-date: 2024-09-27 10:51:59
+date: 2024-11-21 10:51:59
 category: "BUUCTF Crypto"
 categories: 
   - "CTF"

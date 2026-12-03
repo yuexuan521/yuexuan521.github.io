@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [ACTF新生赛2020]outguess 1"
-date: 2024-09-22 20:30:39
+date: 2024-10-14 20:30:39
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

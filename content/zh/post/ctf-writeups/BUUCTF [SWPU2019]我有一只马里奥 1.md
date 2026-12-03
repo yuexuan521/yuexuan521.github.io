@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [SWPU2019]我有一只马里奥 1"
-date: 2024-09-22 20:32:01
+date: 2024-10-15 20:32:01
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

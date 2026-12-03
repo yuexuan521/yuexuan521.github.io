@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 被劫持的神秘礼物 1"
-date: 2024-09-23 22:49:54
+date: 2024-10-20 22:49:54
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

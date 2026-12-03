@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF old-fashion 1"
-date: 2024-09-25 20:43:44
+date: 2024-11-05 20:43:44
 category: "BUUCTF Crypto"
 categories: 
   - "CTF"

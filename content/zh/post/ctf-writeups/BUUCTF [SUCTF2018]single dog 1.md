@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [SUCTF2018]single dog 1"
-date: 2024-09-21 22:55:18
+date: 2024-10-07 22:55:18
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 间谍启示录 1"
-date: 2024-09-21 20:39:36
+date: 2024-10-05 20:39:36
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

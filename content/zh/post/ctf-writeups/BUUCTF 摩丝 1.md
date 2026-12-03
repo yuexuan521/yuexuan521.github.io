@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 摩丝 1"
-date: 2024-09-27 10:56:02
+date: 2024-11-23 10:56:02
 category: "BUUCTF Crypto"
 categories: 
   - "CTF"

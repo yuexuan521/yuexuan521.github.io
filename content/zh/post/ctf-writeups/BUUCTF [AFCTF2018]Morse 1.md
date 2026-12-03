@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [AFCTF2018]Morse 1"
-date: 2024-09-25 21:37:33
+date: 2024-11-09 21:37:33
 category: "BUUCTF Crypto"
 categories: 
   - "CTF"

@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF Alice与Bob 1"
-date: 2024-09-27 10:46:07
+date: 2024-11-19 10:46:07
 category: "BUUCTF Crypto"
 categories: 
   - "CTF"

@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [WUSTCTF2020]find_me 1"
-date: 2024-09-22 20:27:15
+date: 2024-10-11 20:27:15
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

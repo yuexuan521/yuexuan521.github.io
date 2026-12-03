@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 蜘蛛侠呀 1"
-date: 2025-01-27 09:17:18
+date: 2025-01-28 09:17:18
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

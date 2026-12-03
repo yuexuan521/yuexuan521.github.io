@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 被嗅探的流量 1"
-date: 2024-09-24 22:49:00
+date: 2024-10-31 22:49:00
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [UTCTF2020]zero 1"
-date: 2025-04-21 08:30:00
+date: 2025-04-22 08:30:00
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

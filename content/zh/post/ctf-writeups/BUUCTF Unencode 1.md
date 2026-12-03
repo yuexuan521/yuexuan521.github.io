@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF Unencode 1"
-date: 2024-09-25 21:41:03
+date: 2024-11-10 21:41:03
 category: "BUUCTF Crypto"
 categories: 
   - "CTF"

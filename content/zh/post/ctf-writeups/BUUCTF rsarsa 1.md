@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF rsarsa 1"
-date: 2024-09-27 10:41:59
+date: 2024-11-16 10:41:59
 category: "BUUCTF Crypto"
 categories: 
   - "CTF"

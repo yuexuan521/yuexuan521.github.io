@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 权限获得第一步 1"
-date: 2024-09-25 21:43:30
+date: 2024-11-11 21:43:30
 category: "BUUCTF Crypto"
 categories: 
   - "CTF"

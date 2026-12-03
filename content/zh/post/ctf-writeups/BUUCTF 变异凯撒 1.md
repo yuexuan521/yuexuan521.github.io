@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 变异凯撒 1"
-date: 2024-09-25 21:34:48
+date: 2024-11-08 21:34:48
 category: "BUUCTF Crypto"
 categories: 
   - "CTF"

@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 你竟然赶我走 1"
-date: 2024-09-24 22:37:55
+date: 2024-10-29 22:37:55
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

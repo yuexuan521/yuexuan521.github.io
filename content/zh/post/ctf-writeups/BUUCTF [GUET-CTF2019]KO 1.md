@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [GUET-CTF2019]KO 1"
-date: 2024-09-22 20:26:11
+date: 2024-10-10 20:26:11
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

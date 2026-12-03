@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF Windows系统密码 1"
-date: 2024-09-27 10:39:47
+date: 2024-11-15 10:39:47
 category: "BUUCTF Crypto"
 categories: 
   - "CTF"

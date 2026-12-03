@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 弱口令 1"
-date: 2024-09-21 20:16:14
+date: 2024-10-01 20:16:14
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

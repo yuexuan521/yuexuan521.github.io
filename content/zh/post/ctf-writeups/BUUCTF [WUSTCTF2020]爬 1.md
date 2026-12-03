@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [WUSTCTF2020]爬 1"
-date: 2024-11-01 11:40:18
+date: 2024-11-24 11:40:18
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

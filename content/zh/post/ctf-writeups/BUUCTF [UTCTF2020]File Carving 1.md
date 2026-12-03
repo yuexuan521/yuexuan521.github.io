@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [UTCTF2020]File Carving 1"
-date: 2025-06-23 08:30:00
+date: 2025-06-24 08:30:00
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

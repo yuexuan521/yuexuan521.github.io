@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF Cipher 1"
-date: 2024-09-25 20:40:06
+date: 2024-11-03 20:40:06
 category: "BUUCTF Crypto"
 categories: 
   - "CTF"

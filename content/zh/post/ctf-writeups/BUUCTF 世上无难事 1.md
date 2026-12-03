@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 世上无难事 1"
-date: 2024-09-25 20:45:44
+date: 2024-11-06 20:45:44
 category: "BUUCTF Crypto"
 categories: 
   - "CTF"

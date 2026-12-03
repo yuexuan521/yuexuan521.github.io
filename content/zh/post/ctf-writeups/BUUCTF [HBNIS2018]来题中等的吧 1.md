@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [HBNIS2018]来题中等的吧 1"
-date: 2024-09-22 20:34:22
+date: 2024-10-17 20:34:22
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

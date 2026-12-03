@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 荷兰宽带数据泄露 1"
-date: 2024-09-23 22:54:27
+date: 2024-10-22 22:54:27
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

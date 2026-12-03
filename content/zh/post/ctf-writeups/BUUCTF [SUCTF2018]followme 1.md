@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [SUCTF2018]followme 1"
-date: 2024-12-16 09:00:00
+date: 2024-12-17 09:00:00
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

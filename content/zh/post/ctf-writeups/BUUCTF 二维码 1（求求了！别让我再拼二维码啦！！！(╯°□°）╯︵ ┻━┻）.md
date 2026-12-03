@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 二维码 1（求求了！别让我再拼二维码啦！！！(╯°□°）╯︵ ┻━┻）"
-date: 2025-03-24 08:30:00
+date: 2025-03-25 08:30:00
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

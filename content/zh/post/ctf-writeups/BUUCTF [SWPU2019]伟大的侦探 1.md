@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [SWPU2019]伟大的侦探 1"
-date: 2024-09-21 23:00:05
+date: 2024-10-09 23:00:05
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

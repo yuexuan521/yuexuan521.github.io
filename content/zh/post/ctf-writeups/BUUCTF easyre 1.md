@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF easyre 1"
-date: 2024-09-23 22:53:22
+date: 2024-10-21 22:53:22
 category: "BUUCTF Reverse"
 categories: 
   - "CTF"

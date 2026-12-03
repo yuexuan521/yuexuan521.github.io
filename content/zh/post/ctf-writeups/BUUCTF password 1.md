@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF password 1"
-date: 2024-09-27 10:54:09
+date: 2024-11-22 10:54:09
 category: "BUUCTF Crypto"
 categories: 
   - "CTF"

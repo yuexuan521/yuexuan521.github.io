@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 穿越时空的思念 1"
-date: 2024-09-22 20:33:04
+date: 2024-10-16 20:33:04
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 从娃娃抓起 1"
-date: 2024-09-21 20:19:09
+date: 2024-10-03 20:19:09
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

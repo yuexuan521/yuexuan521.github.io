@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 传统知识+古典密码 1"
-date: 2024-09-25 21:45:45
+date: 2024-11-12 21:45:45
 category: "BUUCTF Crypto"
 categories: 
   - "CTF"

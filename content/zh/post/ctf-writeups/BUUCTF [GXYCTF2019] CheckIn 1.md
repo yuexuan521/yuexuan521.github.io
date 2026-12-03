@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [GXYCTF2019] CheckIn 1"
-date: 2024-09-25 20:38:12
+date: 2024-11-02 20:38:12
 category: "BUUCTF Crypto"
 categories: 
   - "CTF"

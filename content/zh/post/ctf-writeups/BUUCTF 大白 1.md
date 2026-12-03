@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 大白 1"
-date: 2024-09-24 22:40:30
+date: 2024-10-30 22:40:30
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

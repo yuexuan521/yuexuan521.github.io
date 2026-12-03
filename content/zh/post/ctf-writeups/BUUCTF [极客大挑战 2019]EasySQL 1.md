@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [极客大挑战 2019]EasySQL 1"
-date: 2024-09-21 20:16:44
+date: 2024-10-02 20:16:44
 category: "CTF Web"
 categories: 
   - "CTF"

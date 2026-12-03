@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 大帝的密码武器 1"
-date: 2024-09-27 10:44:17
+date: 2024-11-17 10:44:17
 category: "BUUCTF Crypto"
 categories: 
   - "CTF"

@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [WUSTCTF2020]spaceclub 1"
-date: 2025-07-07 08:15:00
+date: 2025-07-08 08:15:00
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

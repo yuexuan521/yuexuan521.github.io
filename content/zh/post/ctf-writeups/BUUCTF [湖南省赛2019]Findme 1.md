@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [湖南省赛2019]Findme 1"
-date: 2025-01-13 09:30:00
+date: 2025-01-14 09:30:00
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

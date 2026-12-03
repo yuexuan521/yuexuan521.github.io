@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 假如给我三天光明 1"
-date: 2024-09-23 22:59:32
+date: 2024-10-25 22:59:32
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 被偷走的文件 1"
-date: 2024-09-23 11:10:08
+date: 2024-10-19 11:10:08
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

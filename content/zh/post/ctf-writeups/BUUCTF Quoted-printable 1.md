@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF Quoted-printable 1"
-date: 2024-09-25 21:32:24
+date: 2024-11-07 21:32:24
 category: "BUUCTF Crypto"
 categories: 
   - "CTF"

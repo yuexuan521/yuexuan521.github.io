@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 镜子里面的世界 1"
-date: 2024-09-24 16:41:38
+date: 2024-10-27 16:41:38
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

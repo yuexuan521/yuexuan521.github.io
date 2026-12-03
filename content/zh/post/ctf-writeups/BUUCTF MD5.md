@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF MD5"
-date: 2023-06-05 14:06:56
+date: 2023-06-06 14:06:56
 category: "BUUCTF Crypto"
 categories: 
   - "CTF"

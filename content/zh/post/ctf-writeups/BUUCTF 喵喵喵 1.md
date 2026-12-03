@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 喵喵喵 1"
-date: 2024-09-21 20:23:28
+date: 2024-10-04 20:23:28
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

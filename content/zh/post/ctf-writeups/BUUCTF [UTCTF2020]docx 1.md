@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [UTCTF2020]docx 1"
-date: 2024-09-21 20:41:56
+date: 2024-10-06 20:41:56
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

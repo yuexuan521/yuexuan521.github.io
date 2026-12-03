@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 金三 1"
-date: 2024-09-24 22:36:19
+date: 2024-10-28 22:36:19
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

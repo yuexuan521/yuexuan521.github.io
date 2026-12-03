@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [MRCTF2020]pyFlag 1"
-date: 2025-06-30 08:30:00
+date: 2025-07-01 08:30:00
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

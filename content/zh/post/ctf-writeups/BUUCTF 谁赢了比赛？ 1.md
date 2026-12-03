@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 谁赢了比赛？ 1"
-date: 2024-09-22 20:28:22
+date: 2024-10-12 20:28:22
 category: "BUUCTF MISC"
 categories: 
   - "CTF"

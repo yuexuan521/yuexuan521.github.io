@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 爱因斯坦 1"
-date: 2024-09-23 23:00:50
+date: 2024-10-26 23:00:50
 category: "BUUCTF Crypto"
 categories: 
   - "CTF"
