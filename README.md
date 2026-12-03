@@ -4,19 +4,20 @@
 
 > 知识带给我们自由。
 
-这里是我的个人博客源码。目前有 230+ 篇文章，写 CTF Writeup、渗透测试、专升本，也写一些算法与编程的碎念。站点用 Hugo 与 PaperMod 构建，推送到 `master` 后自动发布到 GitHub Pages。
+这里是我的个人博客源码，目前有 330 余篇文章。内容覆盖 CTF、渗透测试、网络攻防、应急响应、数字取证、入侵检测，以及专升本与算法笔记。站点用 Hugo 与 PaperMod 构建，推送到 `master` 后自动发布到 GitHub Pages。
 
 ### 写作
 
 - **[CTF Writeup](https://yuexuan521.github.io/zh/categories/ctf/)** — BUUCTF、DVWA 与赛事题解。
-- **[渗透测试](https://yuexuan521.github.io/zh/categories/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95/)** — 内网、蜜罐、威胁情报与工具。
-- **[专升本](https://yuexuan521.github.io/zh/categories/%E4%B8%93%E5%8D%87%E6%9C%AC/)** — 上海电力大学真题、讲义与复盘。
-- **[算法与编程](https://yuexuan521.github.io/zh/categories/yuexuan%E7%AE%97%E6%B3%95/)** — 码蹄杯、牛客、C / Java / Python。
+- **[渗透测试](https://yuexuan521.github.io/zh/categories/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95/) / [网络攻防](https://yuexuan521.github.io/zh/categories/%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2/)** — 漏洞利用、权限维持与内网渗透。
+- **[应急响应](https://yuexuan521.github.io/zh/categories/%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94/) / [入侵检测技术](https://yuexuan521.github.io/zh/categories/%E5%85%A5%E4%BE%B5%E6%A3%80%E6%B5%8B%E6%8A%80%E6%9C%AF/)** — 主机排查、日志分析与 Snort 流量检测。
+- **[数字取证](https://yuexuan521.github.io/zh/categories/%E6%95%B0%E5%AD%97%E5%8F%96%E8%AF%81/)** — 易失性数据、注册表与浏览器取证。
+- **[专升本](https://yuexuan521.github.io/zh/categories/%E4%B8%93%E5%8D%87%E6%9C%AC/) / [算法与编程](https://yuexuan521.github.io/zh/categories/yuexuan%E7%AE%97%E6%B3%95/)** — 上海电力大学真题、码蹄杯与牛客。
 
 <sub><a href="https://yuexuan521.github.io/zh/archives/">全部文章</a> · <a href="https://yuexuan521.github.io/zh/tags/">标签</a> · <a href="https://yuexuan521.github.io/zh/search/">搜索</a> · <a href="https://yuexuan521.github.io/zh/index.xml">RSS</a></sub>
 
 <details>
-<summary>构建与本地运行</summary>
+<summary>构建与维护</summary>
 
 Hugo 0.160.1 extended，主题 [PaperMod](https://github.com/adityatelange/hugo-PaperMod)，GitHub Actions 部署到 GitHub Pages；评论用 [Giscus](https://giscus.app/)，站内搜索用 Fuse.js。
 
@@ -28,7 +29,7 @@ cd yuexuan521.github.io
 hugo server
 ```
 
-打开 <http://localhost:1313/zh/>。图片放在 `static/images/blog/`，正文用 `/images/blog/文件名` 引用；新增图片后更新 `data/images_meta.json`。推送到 `master` 即自动发布。
+打开 <http://localhost:1313/zh/>。图片放在 `static/images/`（按系列分子目录），正文用 `/images/...` 根路径引用；新增图片后更新 `data/images_meta.json`。推送到 `master` 即自动发布。
 
 </details>
 
