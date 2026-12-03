@@ -1,0 +1,1431 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>信息收集 on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86/</link>
+    <description>Recent content in 信息收集 on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Fri, 09 Oct 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>基于不同方式对目标网站进行 CMS 信息收集</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%9F%BA%E4%BA%8E%E4%B8%8D%E5%90%8C%E6%96%B9%E5%BC%8F%E5%AF%B9%E7%9B%AE%E6%A0%87%E7%BD%91%E7%AB%99%E8%BF%9B%E8%A1%8Ccms%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86/</link>
+      <pubDate>Fri, 09 Oct 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%9F%BA%E4%BA%8E%E4%B8%8D%E5%90%8C%E6%96%B9%E5%BC%8F%E5%AF%B9%E7%9B%AE%E6%A0%87%E7%BD%91%E7%AB%99%E8%BF%9B%E8%A1%8Ccms%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86/</guid>
+      <description>理解和掌握如何基于主动方式和被动方式对目标网站进行CMS信息收集。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>理解和掌握如何基于主动方式和被动方式对目标网站进行CMS信息收集。</p>
+<h2 id="知识点">【知识点】</h2><p>whatweb、主动信息收集方式、被动信息收集方式</p>
+<h2 id="实验原理">【实验原理】</h2><p>WhatWeb工具支持插件和脚本扩展。支持插件扩展，用于检测特定类型的应用程序，可以在命令行中使用–plugins参数查看所有可用的插件；支持脚本自定义，允许渗透测试人员自行添加识别规则，提高工具的适用性和准确性。
+WhatWeb工具的使用可以通过在Kali Linux终端中输入whatweb [目标URL]命令进行运行，其中目标URL指代想要进行检测的网络地址。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows Server 2008 1台；防火墙 1台；Kali Linux 1台；Centoes7 2台；Windows Server 2016 1台；</li>
+<li>交换机/路由：交换机 2台；路由器 1台；</li>
+<li>软件：Whatweb</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ceb9f4bde493.webp">
+        <img src="/images/security/sec-ceb9f4bde493.webp"
+             alt="基于不同方式对目标网站进行 CMS 信息收集：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：为展现拓扑完整性，拓扑中为实验的拓扑启动的是子任务实验（中灰色部分表示为未启动状态，蓝色部分表示为启动状态）。</p>
+</blockquote>
+<h2 id="实验预期">【实验预期】</h2><p>能够分别基于主动和被动方式收集目标系统各网站所使用的CMS版本信息。</p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>基于主动方式使用WhatWeb工具收集门户网站1服务器8080端口和门户网站2服务器80端口站点的CMS版本信息；</li>
+<li>基于被动方式收集门户网站1服务器80端口和门户网站3服务器8080端口站点的CMS版本信息。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1基于主动收集方式使用whatweb工具收集目标系统网站cms版本信息">1.基于主动收集方式使用WhatWeb工具收集目标系统网站CMS版本信息</h3><p>登录拓扑左上方的【攻击机1-kali Linux】，用户名/密码：root/com.1234。右键单击虚拟机桌面空白处，选择【Open Terminal Here】选项，在【攻击机1-kali Linux】中打开终端窗口，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d420f30c07f2.webp">
+        <img src="/images/security/sec-d420f30c07f2.webp"
+             alt="基于不同方式对目标网站进行 CMS 信息收集：1.基于主动收集方式使用WhatWeb工具收集目标系统网站CMS版本信息…"
+             
+             loading="lazy" decoding="async" width="346" height="602"/>
+    </a>
+</div>
+</p>
+<p>在攻击机1-kali Linux终端中输入以下命令并按下回车键，对<code>http://202.1.10.34:8080</code>的网站进行探测，当前网站所使用的开源CMS版本为Drupal 7。除此之外，使用该工具，还可以探测出其他和目标网站服务器相关的指纹信息，例如Apache的版本号为2.4.39，PHP版本号为5.5.9。如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">whatweb http://202.1.10.34:8080
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-9e399b5b8f16.webp">
+        <img src="/images/security/sec-9e399b5b8f16.webp"
+             alt="基于不同方式对目标网站进行 CMS 信息收集：1.基于主动收集方式使用WhatWeb工具收集目标系统网站CMS版本信息…"
+             
+             loading="lazy" decoding="async" width="1413" height="205"/>
+    </a>
+</div>
+</p>
+<p>在攻击机1-kali Linux终端中输入以下命令并按下回车键，对<code>http://202.1.10.57</code>的网站进行探测，当前网站所=网站开发使用的CMS为WordPress，版本为3.8.1。如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">whatweb http://202.1.10.57
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b3040a3655fe.webp">
+        <img src="/images/security/sec-b3040a3655fe.webp"
+             alt="基于不同方式对目标网站进行 CMS 信息收集：1.基于主动收集方式使用WhatWeb工具收集目标系统网站CMS版本信息…"
+             
+             loading="lazy" decoding="async" width="1430" height="199"/>
+    </a>
+</div>
+</p>
+<h3 id="2基于被动收集方式获取目标系统网站cms版本信息">2.基于被动收集方式获取目标系统网站CMS版本信息</h3><p>当利用whatweb工具对门户网站1服务80端口所搭建网站的CMS信息进行识别时，发现在最终结果显示中不包含详细的CMS版本信息，如图下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-9f1543f92a4e.webp">
+        <img src="/images/security/sec-9f1543f92a4e.webp"
+             alt="基于不同方式对目标网站进行 CMS 信息收集：2.基于被动收集方式获取目标系统网站CMS版本信息 配图 5"
+             
+             loading="lazy" decoding="async" width="1425" height="219"/>
+    </a>
+</div>
+</p>
+<p>此时可以采用被动收集方式对目标网站CMS版本信息进行收集。单击【攻击机1-kali Linux】左上角的菜单栏图标，在右侧找到【Web Browser】，单击【Web Browser】打开浏览器，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-890b2ea7ca04.webp">
+        <img src="/images/security/sec-890b2ea7ca04.webp"
+             alt="基于不同方式对目标网站进行 CMS 信息收集：2.基于被动收集方式获取目标系统网站CMS版本信息 配图 6"
+             
+             loading="lazy" decoding="async" width="735" height="430"/>
+    </a>
+</div>
+</p>
+<p>在浏览器的地址栏中，输入<code>http://www.zhidaf.com/robots.txt</code>并按回车键，页面显示文件内容中存在以“dede”为关键字命名的文件夹，因此可以基本判断当前网站使用DedeCMS进行部署，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-1784a7f5febf.webp">
+        <img src="/images/security/sec-1784a7f5febf.webp"
+             alt="基于不同方式对目标网站进行 CMS 信息收集：2.基于被动收集方式获取目标系统网站CMS版本信息 配图 7"
+             
+             loading="lazy" decoding="async" width="858" height="696"/>
+    </a>
+</div>
+</p>
+<p>除查看网站robots.txt文件信息外，还可通过查看网站源代码的方式获取目标网站CMS详细版本信息。在浏览器的地址栏中，输入<code>http://www.zhidaf.com/</code>并按回车键，显示网站主页内容，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b48d555727a0.webp">
+        <img src="/images/security/sec-b48d555727a0.webp"
+             alt="基于不同方式对目标网站进行 CMS 信息收集：2.基于被动收集方式获取目标系统网站CMS版本信息 配图 8"
+             
+             loading="lazy" decoding="async" width="1297" height="1228"/>
+    </a>
+</div>
+</p>
+<p>按F12查看网页源代码，依次点击HTML标签【<code>&lt;body class=&quot;index&quot;&gt;</code>】→【<code>&lt;div class=&quot;footer w960 center mtl clear&quot;&gt;</code>】→【<code>&lt;div class =&quot;footer_body&quot;&gt;</code>】→【<code>&lt;p class=&quot;powered&quot;&gt;</code>】→【<code>&lt;a href =&quot;http://www.dedecms.com&quot;&gt;...</code>】可以发现【DedeCMS_V57_UTF-8】字样，因此可以判断当前网站使用DedeCMS进行部署，并且版本为V57_UTF-8，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b98190f2a727.webp">
+        <img src="/images/security/sec-b98190f2a727.webp"
+             alt="基于不同方式对目标网站进行 CMS 信息收集：2.基于被动收集方式获取目标系统网站CMS版本信息 配图 9"
+             
+             loading="lazy" decoding="async" width="1129" height="909"/>
+    </a>
+</div>
+</p>
+<p>并且在访问目标网站首页底部的网站版权信息时其中也会包含相对应的CMS类别和版本信息，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2a3c2defdfaa.webp">
+        <img src="/images/security/sec-2a3c2defdfaa.webp"
+             alt="基于不同方式对目标网站进行 CMS 信息收集：2.基于被动收集方式获取目标系统网站CMS版本信息 配图 10"
+             
+             loading="lazy" decoding="async" width="1440" height="232"/>
+    </a>
+</div>
+</p>
+<p>利用同样方式对门户网站3服务器中的网站进行CMS信息判断。在已打开浏览器中访问URL地址：http://202.1.10.97:8080，然后查看网页源代码，发现源代码中包含网站搭建所使用的框架版本信息，其版本信息为“Strust 2.0.1”，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-408a8fb4cf37.webp">
+        <img src="/images/security/sec-408a8fb4cf37.webp"
+             alt="基于不同方式对目标网站进行 CMS 信息收集：2.基于被动收集方式获取目标系统网站CMS版本信息 配图 11"
+             
+             loading="lazy" decoding="async" width="528" height="446"/>
+    </a>
+</div>
+</p>
+<h2 id="实验结论">【实验结论】</h2><p>通过上述实验操作，能够基于主动和被动方式对门户网站1、门户网站2和门后网站3服务器中所搭建站点进行CMS信息收集，满足实验预期要求。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>域信息收集</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%9F%9F%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86/</link>
+      <pubDate>Wed, 16 Sep 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%9F%9F%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86/</guid>
+      <description>通过利用PsExec命令远程连接内网主机，分别收集查询域用户信息和域控制器相关信息，了解并掌握如何收集域内的信息命令。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过利用PsExec命令远程连接内网主机，分别收集查询域用户信息和域控制器相关信息，了解并掌握如何收集域内的信息命令。</p>
+<h2 id="知识点">【知识点】</h2><p>域信息收集</p>
+<h2 id="实验原理">【实验原理】</h2><p>NET命令是功能强大的以命令行方式执行的工具。它包含了管理网络环境、服务、用户、登陆等Windows 98/NT/2000 中大部分重要的管理功能。使用它可以轻松的管理本地或者远程计算机的网络环境，以及各种服务程序的运行和配置。或者进行用户管理和登陆管理等。</p>
+<p>NSLOOKUP是NT、2000中连接DNS服务器，查询域名信息的一个非常有用的命令，可以指定查询的类型，可以查到DNS记录的生存时间还可以指定使用哪个DNS服务器进行解释。在已安装TCP/IP协议的电脑上面均可以使用这个命令。主要用来诊断域名系统 (DNS) 基础结构的信息。</p>
+<p>简称WMI，WMIC提供了简单的Windows Management Instrumentation（WMI）命令行界面，这样用户可利用WMI来管理运行Microsoft Windows的计算机，WMIC与现有命令行程序和实用程序命令相互操作，且很容易通过脚本或其他面向管理的应用程序来扩展WMIC。</p>
+<p>SYSVOL是所有经过身份验证的用户具有读访问权限的Active Directory中的域范围共享。SYSVOL是指存储域公共文件服务器副本的共享文件夹，它们在域中所有的域控制器之间复制。 Sysvol文件夹是安装AD时创建的，它用来存放GPO、Script等信息。同时，存放在Sysvol文件夹中的信息，会复制到域中所有DC上。SYSVOL包含登录脚本，组策略数据以及需要在任何有域控制器的任何地方可用的其他域范围数据(因为SYSVOL在所有域控制器之间自动同步并共享)。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows Server 2008 1台；防火墙 1台；Windows 10 2台；Windows 2016 1台；</li>
+<li>交换机/路由：交换机 4台；路由器 1台；</li>
+<li>软件：PsExec；</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><h2 id="实验预期">【实验预期】</h2><p>1.域内基础信息收集。
+2.域控制器信息收集。
+3.利用域内默认共享文件夹查询相关配置列表。</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-前期准备">1. 前期准备</h3><p>单击上方菜单栏中的【环境申请】按钮启动实验拓扑，选择拓扑图中左下方的【攻击机2-Windows】，按右键，在弹出的菜单中选择【控制台】，登录【攻击机2-Windows】界面。</p>
+<p>双击打开桌面上的远程桌面，单击【连接】按钮，连接目标202.1.10.34服务器。</p>
+<p>进入远程桌面窗口，关闭服务器管理器窗口，复制攻击机2-windows桌面【工具】→【pstools】的【PsExec.exe】文件至网站门户1【202.1.10.37】的桌面。</p>
+<p>在桌面shift+右键弹出菜单，选择【在此处打开命令提示符】。</p>
+<p>弹出命令提示符窗口后，输入以下命令并按回车，使用net use命令使门户网站1【202.1.10.34】与内网域主机【10.0.18.22】之间建立ipc$连接。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">net use \\10.0.18.22\ipc$ &#34;Xw@A0107.&#34; /user:&#34;xiaowang@zhida.com&#34;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>注：创建ipc格式为：【net use \IP\ipc “密码” /user:“账户名” 】。
+在第八单元的8.1子任务EarthWorm一级隧道代理得知10.0.18.22内网主机用户名为【xiaowang】，密码为【Xw@A0107.】。</p>
+</blockquote>
+<h3 id="2域内基础信息收集">2.域内基础信息收集</h3><p>输入【net use】命令并按回车，查看ipc是否建立成功，结果显示已成功建立ipc。</p>
+<p>输入以下命令并按回车，利用PsExec.exe远程连接10.0.18.54的ipc$，并成功进入【10.0.18.54】的cmd窗口。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">PsExec.exe -accepteula \\10.0.18.22 -s cmd.exe
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>注：以下为参数解释：
+-accepteula参数=指定是否自动接受Microsoft软件许可条款。
+-s=指定在远程主机上以system账户来运行程序。</p>
+</blockquote>
+<p>输入以下命令并按回车，使用net命令查看当前存在几个域，结果显示【ZHIDA】一个域。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">net view /domain
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按回车，使用net命令查看域时间及域服务器的名字，服务器名为【WINDOWS2016】。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">net time /domain
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按回车，使用net命令查询域内的所以工作组。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">net group /domain
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按回车，使用net命令查询所有域成员的计算机名。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">net group &#34;domain computers&#34; /domain
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按回车，使用net命令获取域内密码策略。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">net accounts /domain
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="3域控制器信息收集">3.域控制器信息收集</h3><p>输入以下命令并按回车，使用nslookup查询域控制器的SRV记录。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">nslookup -type=SRV _ldap._tcp
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>注：SRV记录（服务器资源记录）是DNS服务器数据库中的一种资源记录类型，它的作用是说明一个服务器能够提供什么样的服务，在SRV记录当中存在四个分组，其中包含_tcp分组，在这个分组中，搜集了DNS区域中所有DC。</p>
+</blockquote>
+<p>输入以下命令并按回车，使用net命令查询DC控制器的主机名和主机，结果显示未【WINDOWS2016$】。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"> net group &#34;Domain Controllers&#34; /domain
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按回车，使用wmic命令查询域内所有用户的详细信息。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">wmic useraccount get /all 
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按回车，使用net命令查询域管理员组，结果显示查询域管理员用户组未【Administrator】用户。</p>
+<h3 id="4利用域内默认共享文件夹查询配置策略">4.利用域内默认共享文件夹查询配置策略</h3><p>输入以下命令并按回车，使用net use将域内的SYSVOL共享文件夹映射到该域用户的z盘。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">net use z: \\zhida.com\SYSVOL\zhida.com &#34;Xw@A0107.&#34; /user:&#34;xiaowang@zhida.com&#34;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>注： 在域中，存在一个默认的共享路径：<code>\\&lt;DOMAIN&gt;\SYSVOL\&lt;DOMAIN&gt;\</code>，所有域内主机都能访问。
+SYSVOL是所有经过身份验证的用户具有读访问权限的Active Directory中的域范围共享。SYSVOL是指存储域公共文件服务器副本的共享文件夹，它们在域中所有的域控制器之间复制。 Sysvol文件夹是安装AD时创建的，它用来存放GPO、Script等信息。同时，存放在Sysvol文件夹中的信息，会复制到域中所有DC上。SYSVOL包含登录脚本，组策略数据以及需要在任何有域控制器的任何地方可用的其他域范围数据(因为SYSVOL在所有域控制器之间自动同步并共享)。所有域组策略都存储在如<code>\\zhida.com\SYSVOL\\zhida.com\\Policies</code>。</p>
+</blockquote>
+<p>输入【net use】命令并按回车，查看是否建立成功，结果显示已成功映射在Z盘。</p>
+<p>输入【z:】切换进入z盘目录。</p>
+<p>输入dir命令并按回车，列出当前目录保存组策略相关数据，包含登录脚本配置文件等。</p>
+<h2 id="实验结论">【实验结论】</h2><p>通过上述操作，利用PsExec命令远程连接内网主机，分别收集查询域用户信息和域控制器相关信息，了解并掌握如何收集域内的信息命令，符合实验预期。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>使用不同工具对目标系统进行域名探测</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8%E4%B8%8D%E5%90%8C%E5%B7%A5%E5%85%B7%E5%AF%B9%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F%E8%BF%9B%E8%A1%8C%E5%9F%9F%E5%90%8D%E6%8E%A2%E6%B5%8B/</link>
+      <pubDate>Sat, 25 Jul 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8%E4%B8%8D%E5%90%8C%E5%B7%A5%E5%85%B7%E5%AF%B9%E7%9B%AE%E6%A0%87%E7%B3%BB%E7%BB%9F%E8%BF%9B%E8%A1%8C%E5%9F%9F%E5%90%8D%E6%8E%A2%E6%B5%8B/</guid>
+      <description>通过使用Gobuster、Layer工具的使用对域名的探测以及crunch工具的自定义字典生成，了解如何使用工具对域名探测的信息收集。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过使用Gobuster、Layer工具的使用对域名的探测以及crunch工具的自定义字典生成，了解如何使用工具对域名探测的信息收集。</p>
+<h2 id="知识点">【知识点】</h2><p>Gobuster、Layer子域名挖掘机、crunch</p>
+<h2 id="实验原理">【实验原理】</h2><p><strong>（1）Gobuster</strong>
+Gobuster是Kali Linux中一个常用的开源目录和子域名爆破工具，用于发现目标网站上隐藏的文件、目录和子域名。它使用字典攻击的方式，通过尝试常见的文件、目录和子域名来寻找隐藏的资源，探测目标网站上可能存在的漏洞或敏感信息。它能够帮助渗透测试人员评估网站的安全性，并提供有关目标的重要线索。</p>
+<p>Gobuster是一个命令行工具，可以使用多种参数来配置和控制其扫描行为。如下表所示是一些常用的Gobuster命令参数。使用Gobuster时，用户需要设置目标的URL或域名，并选择要使用的字典文件。然后，工具将根据字典中的内容发送请求，并根据响应来确定哪些文件、目录或子域名是存在的。</p>
+<table>
+  <thead>
+      <tr>
+          <th><strong>序号</strong></th>
+          <th><strong>参数</strong></th>
+          <th><strong>说明</strong></th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>1</td>
+          <td>-u，–url</td>
+          <td>指定目标URL。例如：-u <code>http://example.com</code></td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>-w，–wordlist</td>
+          <td>指定字典文件的路径。例如：-w /path/to/wordlist.txt</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>-t，–threads</td>
+          <td>指定线程数（并发请求数）。默认值为10。例如：-t 20</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>-s，–statuscodes</td>
+          <td>指定要忽略的HTTP状态码，以逗号分隔。例如：-s 404,403</td>
+      </tr>
+      <tr>
+          <td>5</td>
+          <td>-e，–extensions</td>
+          <td>指定要扫描的文件扩展名，以逗号分隔。例如：-e php,html,txt</td>
+      </tr>
+      <tr>
+          <td>6</td>
+          <td>-c，–cookies</td>
+          <td>指定要发送的HTTP cookie。例如：-c “PHPSESSID=123456789”</td>
+      </tr>
+      <tr>
+          <td>7</td>
+          <td>-f，–followredirect</td>
+          <td>启用跟随重定向功能。默认情况下禁用。</td>
+      </tr>
+      <tr>
+          <td>8</td>
+          <td>–timeout</td>
+          <td>指定请求超时时间（以毫秒为单位）。默认值为10秒。例如：–timeout 5000</td>
+      </tr>
+      <tr>
+          <td>9</td>
+          <td>-v，–verbose</td>
+          <td>输出详细信息。默认情况下只输出可识别的结果。</td>
+      </tr>
+      <tr>
+          <td>10</td>
+          <td>–random-agent</td>
+          <td>随机选择用户代理字符串。</td>
+      </tr>
+      <tr>
+          <td>11</td>
+          <td>-r，–noproxy</td>
+          <td>禁用代理。</td>
+      </tr>
+      <tr>
+          <td>12</td>
+          <td>–wildcard</td>
+          <td>打开通配符模式。当响应页面不是404时，采用通配符匹配。</td>
+      </tr>
+  </tbody>
+</table>
+<p><strong>（2）Layer子域名挖掘机</strong>
+Layer子域名挖掘机是图形化的工具，内置了很多常见的子域名字典，支持多线程，可以识别域名的真实IP，是子域名枚举常用的工具之一。</p>
+<p><strong>（3）crunch</strong>
+crunch是linux系统下一种创建密码字典的工具，按照指定的规则生成密码字典，可以灵活地制定自己的字典文件，使用crunch工具生成的密码可以输出到屏幕，保存到文件或另一个程序。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows Server 2008 4台；Windows 10 1台；防火墙 1台；Kali Linux 1台；</li>
+<li>交换机/路由：交换机 2台；路由器 1台；</li>
+<li>软件：Gobuster、Layer子域名挖掘机、crunch；</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-81a041c632ef.webp">
+        <img src="/images/security/sec-81a041c632ef.webp"
+             alt="使用不同工具对目标系统进行域名探测：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：为展现拓扑完整性，拓扑中为实验的拓扑启动的是子任务实验（中灰色部分表示为未启动状态，蓝色部分表示为启动状态）。</p>
+</blockquote>
+<h2 id="实验预期">【实验预期】</h2><ol>
+<li>能够基于指定字典文件使用Gobuster和Layer子域名挖掘机工具获取目标系统域名信息；</li>
+<li>能够基于自定义生成的字典文件使用Gobuster工具获取目标系统域名信息。</li>
+</ol>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>使用Gobuster工具进行域名探测；</li>
+<li>使用Layer子域名挖掘机工具进行域名探测；</li>
+<li>使用crunch工具自定义生成字典，并再次进行域名信息探测。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1使用gobuster工具进行域名探测">1.使用Gobuster工具进行域名探测</h3><p>登录拓扑图左上方的【攻击机1-kali Linux】，用户名/密码：root/com.1234。右键单击虚拟机桌面空白处，选择【Open Terminal Here】选项，在【攻击机1-kali Linux】中打开终端窗口，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="使用不同工具对目标系统进行域名探测：1.使用Gobuster工具进行域名探测 配图 2"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<p>在攻击机1-kali Linux终端中输入<code>gobuster -h</code>命令并按下回车键，可查帮助参数，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-153302197d4f.webp">
+        <img src="/images/security/sec-153302197d4f.webp"
+             alt="使用不同工具对目标系统进行域名探测：1.使用Gobuster工具进行域名探测 配图 3"
+             
+             loading="lazy" decoding="async" width="1119" height="676"/>
+    </a>
+</div>
+</p>
+<p>在攻击机1-kali Linux终端中输入以下命令并按下回车键，使用Gobuster工具进行域名探测，查询出三个子域名分别是<code>www.zhidaf.com</code>、<code>www.zd2.zhidaf.com</code>、<code>www.zd1.zhidaf.com</code>，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">gobuster</span> <span class="n">dns</span> <span class="o">-</span><span class="n">d</span> <span class="n">zhidaf</span><span class="o">.</span><span class="n">com</span> <span class="o">-</span><span class="n">w</span>  <span class="o">/</span><span class="n">tools</span><span class="o">/</span><span class="n">zidian</span><span class="o">/</span><span class="n">dns</span><span class="o">.</span><span class="n">txt</span> <span class="o">-</span><span class="n">i</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8c3fb344baab.webp">
+        <img src="/images/security/sec-8c3fb344baab.webp"
+             alt="使用不同工具对目标系统进行域名探测：1.使用Gobuster工具进行域名探测 配图 4"
+             
+             loading="lazy" decoding="async" width="1440" height="578"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：-w，–wordlist 指定字典文件的路径。</p>
+<p>dns -d zhidaf.com 指dns 模式。</p>
+<p>-i 显示ip地址。</p>
+</blockquote>
+<h3 id="2使用layer子域名挖掘机工具进行域名探测">2.使用Layer子域名挖掘机工具进行域名探测</h3><p>登录拓扑图左下方的【攻击机2-Windows】，依次双击桌面上的文件夹【工具】→【Layer子域名挖掘机4.2纪念版】，进入Layer子域名挖掘机4.2纪念版文件夹内，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-74e96f08d523.webp">
+        <img src="/images/security/sec-74e96f08d523.webp"
+             alt="使用不同工具对目标系统进行域名探测：2.使用Layer子域名挖掘机工具进行域名探测 配图 5"
+             
+             loading="lazy" decoding="async" width="1440" height="646"/>
+    </a>
+</div>
+</p>
+<p>打开文件夹后，双击【Layer.exe】子域名挖掘机程序，弹出窗口后，进入Layer子域名挖掘机工具窗口界面，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-121a7d64a0e1.webp">
+        <img src="/images/security/sec-121a7d64a0e1.webp"
+             alt="使用不同工具对目标系统进行域名探测：2.使用Layer子域名挖掘机工具进行域名探测 配图 6"
+             
+             loading="lazy" decoding="async" width="1182" height="331"/>
+    </a>
+</div>
+</p>
+<p>窗口中【域名】表示需填写域名URL，【端口】表示域名URL所开放的端口，【DNS】表示为域名所指向的DNS地址，【线程】表示所开启的并发数量，本实验需配置的是窗口中【域名】的域名地址为<code>zhidaf.com</code>，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ce36e810cd49.webp">
+        <img src="/images/security/sec-ce36e810cd49.webp"
+             alt="使用不同工具对目标系统进行域名探测：2.使用Layer子域名挖掘机工具进行域名探测 配图 7"
+             
+             loading="lazy" decoding="async" width="1440" height="175"/>
+    </a>
+</div>
+</p>
+<p>配置【DNS】下拉菜单选项【直接输入DNS服务器地址】，并填写地址为<code>69.162.81.155</code>，单击【启动】按钮发起域名探测，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c26ca4f8a4c2.webp">
+        <img src="/images/security/sec-c26ca4f8a4c2.webp"
+             alt="使用不同工具对目标系统进行域名探测：2.使用Layer子域名挖掘机工具进行域名探测 配图 8"
+             
+             loading="lazy" decoding="async" width="1440" height="154"/>
+    </a>
+</div>
+</p>
+<p>等待几分钟后探测结束，可以发现结果与本实验步骤1Gobuster域名探测信息相同，分别是<code>www.zhidaf.com</code>、<code>www.zd1.zhidaf.com</code>和<code>www.zd2.zhidaf.com</code>，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e68fe2c51e10.webp">
+        <img src="/images/security/sec-e68fe2c51e10.webp"
+             alt="使用不同工具对目标系统进行域名探测：2.使用Layer子域名挖掘机工具进行域名探测 配图 9"
+             
+             loading="lazy" decoding="async" width="1440" height="175"/>
+    </a>
+</div>
+</p>
+<h3 id="3基于自定义生成字典文件进行域名信息探测">3.基于自定义生成字典文件进行域名信息探测</h3><h4 id="1使用crunch工具自定义生成字典">（1）使用crunch工具自定义生成字典</h4><p>返回已登录的【攻击机1-Kali Linux】虚拟机，在虚拟机终端窗口中输入以下命令进行字典生成<code>7 7</code>表示最小最大字符长度为7个字符， <code>-t</code>指定密码输出格式，此处<code>www.@@%</code>表示<code>www.</code>后面第1~2字符为小写字母，<code>%</code>为数字，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">crunch 7 7 -t www.@@% -o zidian.txt
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-db44eeda8a12.webp">
+        <img src="/images/security/sec-db44eeda8a12.webp"
+             alt="使用不同工具对目标系统进行域名探测：（1）使用crunch工具自定义生成字典 配图 10"
+             
+             loading="lazy" decoding="async" width="945" height="301"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>Crunch常用选项参数：
+-b：指定文件输出的大小，避免字典文件过大
+-c：指定文件输出的行数，即包含密码的个数
+-d：限制相同元素出现的次数
+-e：定义停止字符，即到该字符串就停止生成
+-i：改变输出格式，即aaa,aab -&gt; aaa,baa
+-o：将密码保存到指定文件
+-q：读取密码文件，即读取pass.txt
+-p：指定元素以组合的方式进行
+-s：指定起始字符串
+-t：指定密码输出的格式
+% / / 代表数字
+^ / / 代表特殊符号
+@ / / 代表小写字母
+, / / 代表大写字母
+-f：调用库文件
+/usr/share/crunch/charset.lst</p>
+</blockquote>
+<p>使用cat命令查zidian.txt的内容，已生成自定义的字典部分内容如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-20d8059678bf.webp">
+        <img src="/images/security/sec-20d8059678bf.webp"
+             alt="使用不同工具对目标系统进行域名探测：（1）使用crunch工具自定义生成字典 配图 11"
+             
+             loading="lazy" decoding="async" width="589" height="355"/>
+    </a>
+</div>
+</p>
+<h4 id="2验证自定义字典可用性">（2）验证自定义字典可用性</h4><p>继续在终端窗口中输入以下命令并按下回车键，使用Gobuster工具进行域名探测，并指定使用crunch自定义生成的字典，查询出两个子域名分别是<code>www.zd2.zhidaf.com</code>、<code>www.zd1.zhidaf.com</code>，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">gobuster dns -d zhidaf.com -w   zidian.txt -i
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a7b4c18d00a6.webp">
+        <img src="/images/security/sec-a7b4c18d00a6.webp"
+             alt="使用不同工具对目标系统进行域名探测：（2）验证自定义字典可用性 配图 12"
+             
+             loading="lazy" decoding="async" width="1311" height="585"/>
+    </a>
+</div>
+</p>
+<h2 id="实验结论">【实验结论】</h2><p>通过实验步骤操作，可以基于指定字典文件或自定义生成字典文件使用Gobuster或Layer子域名挖掘机工具对目标系统域名信息进行探测，满足实验预期要求。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>使用 Nmap 工具探测目标服务器旁站和 C 段信息</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8nmap%E5%B7%A5%E5%85%B7%E6%8E%A2%E6%B5%8B%E7%9B%AE%E6%A0%87%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%97%81%E7%AB%99%E5%92%8Cc%E6%AE%B5%E4%BF%A1%E6%81%AF/</link>
+      <pubDate>Mon, 06 Jul 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8nmap%E5%B7%A5%E5%85%B7%E6%8E%A2%E6%B5%8B%E7%9B%AE%E6%A0%87%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%97%81%E7%AB%99%E5%92%8Cc%E6%AE%B5%E4%BF%A1%E6%81%AF/</guid>
+      <description>通过NMAP对目标服务器的旁站信息、C段信息扫描，了解并掌握对攻击目标信息收集包括扫描旁站、C段重要步骤。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过NMAP对目标服务器的旁站信息、C段信息扫描，了解并掌握对攻击目标信息收集包括扫描旁站、C段重要步骤。</p>
+<h2 id="知识点">【知识点】</h2><p>旁站、C段</p>
+<h2 id="实验原理">【实验原理】</h2><p><strong>（1）nmap</strong>
+nmap是一个网络连接端扫描软件，用来扫描网上电脑开放的网络连接端。（最早是Linux下的网络扫描和嗅探工具包）确定哪些服务运行在哪些连接端，并且推断计算机运行哪个操作系统（这是亦称 fingerprinting）。</p>
+<p><strong>（2）旁站</strong>
+旁站指的是同一服务器上的其他网站，很多时候，有些网站可能不是那么容易入侵。那么，可以查看该网站所在的服务器上是否还有其他网站。如果有其他网站的话，可以先获取同服务器中其他网站的Webshell，然后再提权拿到服务器的权限，最后间接攻取目标网站。</p>
+<p><strong>（3）C段</strong>
+C段主机是指与目标服务器在同一C段网络的服务器。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows Server 2008 1台；防火墙 1台；Kali Linux 1台；Windows Server 20016 1台；Centos 7 2台；</li>
+<li>交换机/路由：交换机 2台；路由器 1台；</li>
+<li>软件：NMap。</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e4c86da1c2f9.webp">
+        <img src="/images/security/sec-e4c86da1c2f9.webp"
+             alt="使用 Nmap 工具探测目标服务器旁站和 C 段信息：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+    </a>
+</div>
+</p>
+<h2 id="实验预期">【实验预期】</h2><p>能够通过Nmap工具探测得知目标服务器旁站和C段信息。</p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>使用Nmap工具探测目标服务器旁站信息；</li>
+<li>使用Nmap工具探测目标服务器C段信息。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1使用nmap工具探测目标服务器旁站信息">1.使用Nmap工具探测目标服务器旁站信息</h3><p>登录拓扑图左上角的【攻击机1-kali Linux】，用户名/密码：root/com.1234。右键单击虚拟机桌面空白处，选择【Open Terminal Here】选项，在【攻击机1-kali Linux】中打开终端窗口，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="使用 Nmap 工具探测目标服务器旁站和 C 段信息：1.使用Nmap工具探测目标服务器旁站信息 配图 2"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<p>输入命令<code>nmap 202.1.10.34</code>并按回车，使用NMAP工具对<code>www.zhidaf.com</code>解析后的IP地址进行端口扫描，根据扫描结果显示，该目标服务器上还开启了8080端口，作为Web服务器的代理端口，因此，可以判定该服务器上可能存在旁站，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ec2e72cd072e.webp">
+        <img src="/images/security/sec-ec2e72cd072e.webp"
+             alt="使用 Nmap 工具探测目标服务器旁站和 C 段信息：1.使用Nmap工具探测目标服务器旁站信息 配图 3"
+             
+             loading="lazy" decoding="async" width="916" height="631"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：若NMAP扫描不到8080端口，需等待1~2分钟左右，再进行扫描。</p>
+</blockquote>
+<p>在【攻击机1-kali Linux】界面中，单击【攻击机1-kali Linux】左上角的菜单栏图标，在右侧找到【Web Browser】，单击【Web Browser】打开浏览器，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-38429d4c009e.webp">
+        <img src="/images/security/sec-38429d4c009e.webp"
+             alt="使用 Nmap 工具探测目标服务器旁站和 C 段信息：1.使用Nmap工具探测目标服务器旁站信息 配图 4"
+             
+             loading="lazy" decoding="async" width="1047" height="736"/>
+    </a>
+</div>
+</p>
+<p>在浏览器的网址输入框中，输入<code>http://202.1.10.34:8080</code>并按回车键，访问显示【智达电器科技有限公司】网页内容，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-025c037e7ebc.webp">
+        <img src="/images/security/sec-025c037e7ebc.webp"
+             alt="使用 Nmap 工具探测目标服务器旁站和 C 段信息：1.使用Nmap工具探测目标服务器旁站信息 配图 5"
+             
+             loading="lazy" decoding="async" width="1440" height="733"/>
+    </a>
+</div>
+</p>
+<h3 id="2使用nmap工具探测目标服务器c段信息">2.使用Nmap工具探测目标服务器C段信息</h3><h4 id="1利用nmap工具探测目标服务器c段服务器">（1）利用Nmap工具探测目标服务器C段服务器</h4><p>回到终端，输入以下命令并按下回车，对目标 IP 的 C 段主机进行存活扫描，根据扫描的结果可以判断目标 IP 的 C 段还有哪些主机存活，可以发现当前目标网段中所存活的主机有5台，分别是<code>202.1.10.34</code>、<code>202.1.10.50</code>和<code>202.1.10.57</code>、<code>202.1.10 .97</code>、<code>202.1.10.100</code>。初步可以判定当前信息系统中可能存在其他C段服务器。如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">nmap -sN 202.1.10.0/24
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">-sN: 这是一个扫描类型的选项，指定了使用“TCP Null 扫描”（TCP NULL Scan）。在这一模式下，nmap 不设置任何标志位（ACK、SYN、FIN等）发送TCP数据包到目标端口。这种扫描可以用来探测不响应SYN/ACK扫描的防火墙或系统，因为它看起来像是无意义的通信，某些系统或防火墙可能不会生成ICMP错误消息或RST包来响应，从而可以绕过某些过滤机制。但要注意，这种扫描的准确性可能不如其他类型（如SYN扫描），因为它依赖于目标系统的特定行为。
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-f3bcb008ae42.webp">
+        <img src="/images/security/sec-f3bcb008ae42.webp"
+             alt="使用 Nmap 工具探测目标服务器旁站和 C 段信息：（1）利用Nmap工具探测目标服务器C段服务器 配图 6"
+             
+             loading="lazy" decoding="async" width="1112" height="710"/>
+    </a>
+</div>
+</p>
+<h4 id="2利用nmap工具探测c段服务器网站信息">（2）利用Nmap工具探测C段服务器网站信息</h4><p>对<code>202.1.10.57</code>主机扫描端口信息，输入命令<code>nmap 202.1.10.57</code>并按回车，根据扫描结果显示，该目标服务器上还开启了80端口，作为Web服务器的代理端口，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c5fb70584397.webp">
+        <img src="/images/security/sec-c5fb70584397.webp"
+             alt="使用 Nmap 工具探测目标服务器旁站和 C 段信息：（2）利用Nmap工具探测C段服务器网站信息 配图 7"
+             
+             loading="lazy" decoding="async" width="909" height="444"/>
+    </a>
+</div>
+</p>
+<p>在浏览器的网址输入框中，输入<code>http://202.1.10.57</code>并按回车键，可以发现存在一个名为“智达电器科技有限公司”的内参网站，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b8b899fa1295.webp">
+        <img src="/images/security/sec-b8b899fa1295.webp"
+             alt="使用 Nmap 工具探测目标服务器旁站和 C 段信息：（2）利用Nmap工具探测C段服务器网站信息 配图 8"
+             
+             loading="lazy" decoding="async" width="1440" height="867"/>
+    </a>
+</div>
+</p>
+<p>对<code>202.1.10.97</code>主机扫描端口信息，输入命令<code>nmap 202.1.10.97</code>并按回车，根据扫描结果显示，该目标服务器上还开启了8080端口，作为Web服务器的代理端口，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7c00506ded46.webp">
+        <img src="/images/security/sec-7c00506ded46.webp"
+             alt="使用 Nmap 工具探测目标服务器旁站和 C 段信息：（2）利用Nmap工具探测C段服务器网站信息 配图 9"
+             
+             loading="lazy" decoding="async" width="915" height="335"/>
+    </a>
+</div>
+</p>
+<p>在浏览器的网址输入框中，输入<code>http://202.1.10.97:8080</code>并按回车键，可以发现一个标题名为“site build demo”的测试网站，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-67b167173153.webp">
+        <img src="/images/security/sec-67b167173153.webp"
+             alt="使用 Nmap 工具探测目标服务器旁站和 C 段信息：（2）利用Nmap工具探测C段服务器网站信息 配图 10"
+             
+             loading="lazy" decoding="async" width="898" height="291"/>
+    </a>
+</div>
+</p>
+<p>对<code>202.1.10.100</code>主机扫描端口信息，输入命令<code>nmap 202.1.10.100</code>并按回车，根据扫描结果显示，该目标服务器上还开启了80端口，作为Web服务器的代理端口，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-48c85859d750.webp">
+        <img src="/images/security/sec-48c85859d750.webp"
+             alt="使用 Nmap 工具探测目标服务器旁站和 C 段信息：（2）利用Nmap工具探测C段服务器网站信息 配图 11"
+             
+             loading="lazy" decoding="async" width="909" height="336"/>
+    </a>
+</div>
+</p>
+<p>在浏览器的网址输入框中，输入<code>http://202.1.10.100</code>并按回车键，可以发现该地址为防火墙Web管理的登录页面，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-37a0a0a60079.webp">
+        <img src="/images/security/sec-37a0a0a60079.webp"
+             alt="使用 Nmap 工具探测目标服务器旁站和 C 段信息：（2）利用Nmap工具探测C段服务器网站信息 配图 12"
+             
+             loading="lazy" decoding="async" width="1440" height="855"/>
+    </a>
+</div>
+</p>
+<h2 id="实验结论">【实验结论】</h2><p>通过上述实验操作，可以通过NMAP工具探测获得目标服务器旁站和C段服务器信息，满足实验预期要求。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>服务器信息收集</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86/</link>
+      <pubDate>Fri, 03 Apr 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86/</guid>
+      <description>使用 Nmap 等工具收集服务器信息，了解主机发现、端口与服务识别的基本方法。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过学习如何使用NMAP实现对服务器信息的收集。</p>
+<h2 id="知识点">【知识点】</h2><p>NMAP工具。</p>
+<h2 id="实验原理">【实验原理】</h2><p>NMAP是一款开源免费的网络发现和安全审计工具。软件名字NMAP是Network Mapper的简称。一般情况下NMAP用于列举网络主机清单、管理服务升级调度、监控主机或服务运行状况。NMAP可以检测目标主机是否在线、端口开放情况、侦测运行的服务类型及版本信息、侦测操作系统与设备类型等信息。
+nmap使用：</p>
+<blockquote>
+<p>-P：指定要扫描的端口，可以是一个单独的端口，用逗号隔开多个端口，使用“-”表示端口范围；
+-O：启动操作系统检测；
+-A：启动操作系统版本检测；
+-PE/PP/PM：使用ICMP echo、ICMP timestamp、ICMP netmask请求包发现主机；
+-PS/PA/PU/PY：使用TCP SYN/TCP ACK或SCTP INIT/ECHO方式进行发现；
+-sV：指定NMAP进行服务版本扫描。</p>
+</blockquote>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>主机终端：kali2020主机<em>1台、windows7主机</em>1台。</li>
+</ul>
+<h2 id="软件工具">【软件工具】</h2><p>NMAP 7.80</p>
+<h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ecbdbdf90b7b.webp">
+        <img src="/images/security/sec-ecbdbdf90b7b.webp"
+             alt="服务器信息收集：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="487" height="194"/>
+    </a>
+</div>
+</p>
+<h2 id="实验目标">【实验目标】</h2><ol>
+<li>使用NMAP进行端口扫描，获取开放端口信息。</li>
+<li>使用NMAP进行服务器版本识别。</li>
+<li>使用NMAP对操作系统进行识别。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-nmap端口扫描">1. NMAP端口扫描</h3><h4 id="1登录拓扑图左侧攻击端主机用户名密码rootcom1234右击桌面空白处单击open-terminal-here选项打开终端如图所示">（1）登录拓扑图左侧攻击端主机，用户名/密码：root/com.1234。右击桌面空白处，单击Open Terminal Here选项，打开终端，如图所示。</h4><h4 id="服务器信息收集-配图-2"><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="服务器信息收集 配图 2"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</h4><h4 id="2执行命令nmap--p-1-65535-192168100202对目标主机192168100202进行全端口扫描如图所示从扫描结果中能发现主机192168100202开放了8013513944533063389等多个不同的端口">（2)执行命令nmap -p 1-65535 192.168.100.202，对目标主机192.168.100.202进行全端口扫描，如图所示。从扫描结果中能发现，主机192.168.100.202开放了80、135、139、445、3306、3389等多个不同的端口。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-bba276407ecc.webp">
+        <img src="/images/security/sec-bba276407ecc.webp"
+             alt="服务器信息收集：（2)执行命令nmap -p 1-65535 192.168.100.202，对目标主机192.168…"
+             
+             loading="lazy" decoding="async" width="894" height="606"/>
+    </a>
+</div>
+</p>
+<h4 id="3-或者执行命令nmap-192168100202查看主机上打开的所有端口如图所示因为nmap不输入参数时会显示目标主机开放的所有端口">（3） 或者执行命令nmap 192.168.100.202，查看主机上打开的所有端口，如图所示，因为NMAP不输入参数时会显示目标主机开放的所有端口。</h4><p>使用默认的主机扫描，NMAP会发送一个ICMP ECHO请求，一个TCP SYN包给443端口，一个TCP ACK包给80端口和一个ICMP时间戳请求，这就等价于使用命令nmap –PE –PS443 –PA80 –PP 192.168.100.202。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-fc97eeb93074.webp">
+        <img src="/images/security/sec-fc97eeb93074.webp"
+             alt="服务器信息收集：（3） 或者执行命令nmap 192.168.100.202，查看主机上打开的所有端口，如图所示，因为…"
+             
+             loading="lazy" decoding="async" width="943" height="604"/>
+    </a>
+</div>
+</p>
+<h4 id="4-若想扫描指定的端口范围-p后的端口数可根据情况改变比如指定扫描1-1000范围内的端口执行命令nmap-p-1-1000-192168100202如图所示">（4） 若想扫描指定的端口范围，-p后的端口数可根据情况改变，比如，指定扫描1-1000范围内的端口，执行命令nmap –p 1-1000 192.168.100.202，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7b18633e6272.webp">
+        <img src="/images/security/sec-7b18633e6272.webp"
+             alt="服务器信息收集：（4） 若想扫描指定的端口范围，-p后的端口数可根据情况改变，比如，指定扫描1-1000范围内的端口…"
+             
+             loading="lazy" decoding="async" width="904" height="411"/>
+    </a>
+</div>
+</p>
+<h4 id="5-若指向扫描主机的某几个特定的端口可以使用逗号将端口隔开执行命令nmap-p-8080803306-192168100202可扫描目标主机的8080803306端口的状态如图所示803306端口是开启状态8080端口是关闭状态">（5） 若指向扫描主机的某几个特定的端口，可以使用逗号将端口隔开。执行命令nmap –p 80,8080,3306 192.168.100.202，可扫描目标主机的80、8080、3306端口的状态，如图所示，80、3306端口是开启状态，8080端口是关闭状态。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-cff4f5bd687f.webp">
+        <img src="/images/security/sec-cff4f5bd687f.webp"
+             alt="服务器信息收集：（5） 若指向扫描主机的某几个特定的端口，可以使用逗号将端口隔开。执行命令nmap –p 80,808…"
+             
+             loading="lazy" decoding="async" width="901" height="403"/>
+    </a>
+</div>
+</p>
+<h3 id="2-nmap识别服务器版本">2. NMAP识别服务器版本</h3><h4 id="1-根据端口扫描结果能得知目标主机可能开放了3306数据库服务3389远程桌面服务但是结果中端口对应的协议不一定是准确的很多管理员可能修改了服务器的默认端口所以需要进一步进行服务器版本的识别">（1） 根据端口扫描结果，能得知目标主机可能开放了3306数据库服务、3389远程桌面服务，但是结果中端口对应的协议不一定是准确的，很多管理员可能修改了服务器的默认端口，所以需要进一步进行服务器版本的识别。</h4><h4 id="2-执行命令nmap--sv--p-1-65535-192168100202对目标主机进行全端口扫描并且使用-sv参数进行服务版本识别如图所示根据扫描结果发现80端口运行的是2418版本的apache服务3306端口运行的是mysql服务3389运行的tcpwrapped服务主机访问控制程序说明tcp三次握手已经完成但是没有和目标主机建立连接即虽然目标主机可提供服务但攻击端不在允许访问目标主机的名单列表中">（2） 执行命令nmap -sV -p 1-65535 192.168.100.202，对目标主机进行全端口扫描并且使用-sV参数进行服务版本识别，如图所示。根据扫描结果发现，80端口运行的是2.4.18版本的Apache服务；3306端口运行的是MySQL服务；3389运行的TCPwrapped服务（主机访问控制程序），说明TCP三次握手已经完成，但是没有和目标主机建立连接。即虽然目标主机可提供服务，但攻击端不在允许访问目标主机的名单列表中。</h4><h4 id="3-根据扫描结果得知服务器除了开放web服务外还开启了数据库和远程桌面等相关服务后续攻击端就可尝试对数据库和远程桌面存在的漏洞进行攻击拿到服务器权限">（3） 根据扫描结果得知，服务器除了开放web服务外，还开启了数据库和远程桌面等相关服务，后续攻击端就可尝试对数据库和远程桌面存在的漏洞进行攻击，拿到服务器权限。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8dad73d56f79.webp">
+        <img src="/images/security/sec-8dad73d56f79.webp"
+             alt="服务器信息收集：（3） 根据扫描结果得知，服务器除了开放web服务外，还开启了数据库和远程桌面等相关服务，后续攻击端就…"
+             
+             loading="lazy" decoding="async" width="1351" height="666"/>
+    </a>
+</div>
+</p>
+<h3 id="3-nmap识别操作系统信息">3. NMAP识别操作系统信息</h3><h4 id="1-执行命令nmap--o-192168100202识别目标主机的操作系统如图所示执行命令nmap-o-a-192168100202识别目标主机的操作系统以及版本如图所示根据扫描结果目标主机操作系统为windows7">（1） 执行命令nmap -O 192.168.100.202，识别目标主机的操作系统，如图所示。执行命令nmap –O –A 192.168.100.202，识别目标主机的操作系统以及版本，如图所示。根据扫描结果，目标主机操作系统为Windows7。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c42d40af3852.webp">
+        <img src="/images/security/sec-c42d40af3852.webp"
+             alt="服务器信息收集：（1） 执行命令nmap -O 192.168.100.202，识别目标主机的操作系统，如图所示。执行…"
+             
+             loading="lazy" decoding="async" width="1407" height="769"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-bca12cc7a630.webp">
+        <img src="/images/security/sec-bca12cc7a630.webp"
+             alt="服务器信息收集：（1） 执行命令nmap -O 192.168.100.202，识别目标主机的操作系统，如图所示。执行…"
+             
+             loading="lazy" decoding="async" width="1440" height="828"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6062d26ad211.webp">
+        <img src="/images/security/sec-6062d26ad211.webp"
+             alt="服务器信息收集：（1） 执行命令nmap -O 192.168.100.202，识别目标主机的操作系统，如图所示。执行…"
+             
+             loading="lazy" decoding="async" width="1440" height="800"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>信息收集：获取真实 IP</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86-%E8%8E%B7%E5%8F%96%E7%9C%9F%E5%AE%9Eip/</link>
+      <pubDate>Sat, 21 Mar 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86-%E8%8E%B7%E5%8F%96%E7%9C%9F%E5%AE%9Eip/</guid>
+      <description>利用ping、nslookup等命令以及工具判断是否使用了CDN技术，获取真实IP。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>利用ping、nslookup等命令以及工具判断是否使用了CDN技术，获取真实IP。</p>
+<h2 id="知识点">【知识点】</h2><ul>
+<li>站长工具：http://ping.chinaz.com/</li>
+<li>爱站网：https://ping.aizhan.com/</li>
+<li>国外ping探测：https://asm.ca.com/en/ping.php</li>
+</ul>
+<h2 id="实验原理">【实验原理】</h2><p>很多情况下，通过cmd命令可以快速查找到域名对应的IP，最常见的命令ping、nslookup，很多站点处于用户体验和安全的角度，使用CDN加速，将域名解析到CDN。CDN（内容分发网络），一些站点开启了CDN后就会隐藏掉自己真实IP，但在某些需要获取站点真实IP的工作中，这将是一个障碍。
+可通过ping目标主域，观察域名的解析情况，查到站点的IP地址，如果ping的返回结果中IP地址不是相同的，基本上可以判定存在CDN。
+也可通过nslookup命令，查看不同DNS域名解析情况进行对比，不同DNS解析结果若不一致，则很有可能存在CDN。
+可使用工具利用全国多地区的ping服务操作，对比每个地区ping出的IP结果，查看这些IP是否一致，若一致，则极有可能不存在CDN。若IP大多不太一样或者规律性很强，可尝试查询这些IP的归属地，判断是否存在CDN。常用工具：Ping检测-站长工具(<a href="http://ping.chinaz.com/"target="_blank" rel="noopener noreferrer">http://ping.chinaz.com/</a>）、17CE（https://www.17ce.com/）、ipip（https://tools.ipip.net/newping.php），由于步骤类似，本实验只介绍Ping检测-站长工具。</p>
+<blockquote>
+<p>注：由于本实验环境无法连接外部互联网，因此此实验文档只作学员参考使用。</p>
+</blockquote>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>主机终端： windows7主机*1台</li>
+</ul>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>通过ping命令判断是否存在CDN。</li>
+<li>通过nslookup命令判断是否存在CDN。</li>
+<li>通过Ping检测-站长工具判断是否存在CDN。</li>
+<li>获取真实IP。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-通过ping命令判断是否存在cdn">1. 通过ping命令判断是否存在CDN</h3><h4 id="1-登录操作机用户名密码administratorcom1234单击桌面左下角开始菜单在搜索框中输入cmd输入完成后按下回车键打开命令窗口如图1示命令窗口初始界面如图所示">（1） 登录操作机，用户名/密码：administrator/com.1234。单击桌面左下角【开始】菜单，在搜索框中输入cmd，输入完成后按下回车键，打开命令窗口，如图1示。命令窗口初始界面如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-018d9528cb41.webp">
+        <img src="/images/security/sec-018d9528cb41.webp"
+             alt="信息收集：获取真实 IP：（1） 登录操作机，用户名/密码：administrator/com.1234。单击桌面左下…"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="748" height="903"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6d74c9016916.webp">
+        <img src="/images/security/sec-6d74c9016916.webp"
+             alt="信息收集：获取真实 IP：（1） 登录操作机，用户名/密码：administrator/com.1234。单击桌面左下…"
+             
+             loading="lazy" decoding="async" width="1228" height="789"/>
+    </a>
+</div>
+</p>
+<h4 id="2-由于本实训环境网络限制以下操作可直接在物理机上进行执行命令ping-ping-ping-dflecomcn判断京东阿里某站点是否存在cdn结果如图所示观察域名解析情况可看见京东与阿里都采用了cdn而某站点未采用cdn">（2） 由于本实训环境网络限制，以下操作可直接在物理机上进行。执行命令ping <a href="https://www.jd.com"target="_blank" rel="noopener noreferrer">www.jd.com</a>、ping <a href="https://www.alibaba.com"target="_blank" rel="noopener noreferrer">www.alibaba.com</a>、ping dfle.com.cn，判断京东、阿里、某站点是否存在CDN。结果如图所示，观察域名解析情况，可看见京东与阿里都采用了CDN，而某站点未采用CDN。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c3fe4fade569.webp">
+        <img src="/images/security/sec-c3fe4fade569.webp"
+             alt="信息收集：获取真实 IP：（2） 由于本实训环境网络限制，以下操作可直接在物理机上进行。执行命令ping www.jd…"
+             
+             loading="lazy" decoding="async" width="988" height="709"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8d286b67b8f4.webp">
+        <img src="/images/security/sec-8d286b67b8f4.webp"
+             alt="信息收集：获取真实 IP：（2） 由于本实训环境网络限制，以下操作可直接在物理机上进行。执行命令ping www.jd…"
+             
+             loading="lazy" decoding="async" width="868" height="310"/>
+    </a>
+</div>
+</p>
+<h3 id="2-通过nslookup命令判断是否存在cdn">2. 通过nslookup命令判断是否存在CDN</h3><h4 id="1-使用nslookup查看不同dns域名解析情况判断是否存在cdn执行命令nslookup--8888nslookup--114114114114结果如图所示不同的dns解析baiduaddresses的结果都不一致所以可以判定baidu存在dns">（1） 使用nslookup查看不同DNS域名解析情况判断是否存在CDN。执行命令nslookup <a href="https://www.baidu.com"target="_blank" rel="noopener noreferrer">www.baidu.com</a> 8.8.8.8、nslookup <a href="https://www.baidu.com"target="_blank" rel="noopener noreferrer">www.baidu.com</a> 114.114.114.114，结果如图所示，不同的DNS解析baidu，Addresses的结果都不一致，所以可以判定baidu存在DNS。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7f707500798b.webp">
+        <img src="/images/security/sec-7f707500798b.webp"
+             alt="信息收集：获取真实 IP：（1） 使用nslookup查看不同DNS域名解析情况判断是否存在CDN。执行命令nsloo…"
+             
+             loading="lazy" decoding="async" width="805" height="676"/>
+    </a>
+</div>
+</p>
+<h4 id="2-再执行命令nslookup--8888nslookup--114114114114结果如图所示不同的dns解析某站点addresses的结果都一致所以可以判定某站点不存在dns">（2） 再执行命令nslookup <a href="https://www.dfle.com.cn"target="_blank" rel="noopener noreferrer">www.dfle.com.cn</a> 8.8.8.8、nslookup <a href="https://www.dfle.com.cn"target="_blank" rel="noopener noreferrer">www.dfle.com.cn</a> 114.114.114.114，结果如图所示，不同的DNS解析某站点，Addresses的结果都一致，所以可以判定某站点不存在DNS。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-eea548247198.webp">
+        <img src="/images/security/sec-eea548247198.webp"
+             alt="信息收集：获取真实 IP：（2） 再执行命令nslookup www.dfle.com.cn 8.8.8.8、nslo…"
+             
+             loading="lazy" decoding="async" width="778" height="532"/>
+    </a>
+</div>
+</p>
+<h3 id="3-通过ping检测-站长工具判断是否存在cdn">3. 通过Ping检测-站长工具判断是否存在CDN</h3><h4 id="1-除了命令方式也可借助互联网中公开的服务进行多地ping以此判断是否使用cdn常见的有站长工具爱站网国外ping探索等工具在物理机浏览器地址栏中输入httppingchinazcom访问站长工具在站长工具页面搜索栏中输入想要检测的域名比如wwwbaiducom检测结果显示有独立ip17个且ip大多不一致所以判定该网站存在cdn如图所示除了站长工具外还有其他常用的工具都能进行查询但工具只能作为辅助有一定误报的概率只能作为参考">（1） 除了命令方式，也可借助互联网中公开的服务进行多地ping，以此判断是否使用CDN。常见的有站长工具、爱站网、国外ping探索等工具。在物理机浏览器地址栏中输入http://ping.chinaz.com/，访问站长工具。在站长工具页面搜索栏中输入想要检测的域名，比如www.baidu.com，检测结果显示有独立IP17个且IP大多不一致，所以判定该网站存在CDN，如图所示。除了站长工具外，还有其他常用的工具都能进行查询，但工具只能作为辅助，有一定误报的概率，只能作为参考。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-0424d2979434.webp">
+        <img src="/images/security/sec-0424d2979434.webp"
+             alt="信息收集：获取真实 IP：（1） 除了命令方式，也可借助互联网中公开的服务进行多地ping，以此判断是否使用CDN。常…"
+             
+             loading="lazy" decoding="async" width="1440" height="1048"/>
+    </a>
+</div>
+</p>
+<h3 id="4-获取真实ip">4. 获取真实IP</h3><h4 id="1-非大陆访问很多时候国内的cdn对国外覆盖的并不是很广或者加cdn仅仅是为了加速故此可以利用此特点进行探测通过国外代理访问就能查看真实ip了或者通过国外的dns解析也有可能获得真实的ip">（1） 非大陆访问。很多时候国内的CDN对国外覆盖的并不是很广或者加CDN仅仅是为了加速，故此可以利用此特点进行探测。通过国外代理访问就能查看真实IP了，或者通过国外的DNS解析，也有可能获得真实的IP。</h4><h4 id="2-查看是否有邮件系统一般的邮件系统很多都是在内部没有经过cdn的解析通过利用目标网站的邮箱注册找回密码或者rss订阅等功能查看邮件寻找邮件头中的邮件服务器域名ipping这个邮件服务器的域名就可能获取目标的真实ip但需要注意这里的邮件服务器必须是目标自己的邮件服务器第三方或公共邮件服务器是没有用的">（2） 查看是否有邮件系统。一般的邮件系统很多都是在内部，没有经过CDN的解析，通过利用目标网站的邮箱注册、找回密码或者RSS订阅等功能，查看邮件、寻找邮件头中的邮件服务器域名IP，ping这个邮件服务器的域名，就可能获取目标的真实IP。但需要注意，这里的邮件服务器必须是目标自己的邮件服务器，第三方或公共邮件服务器是没有用的。</h4><h4 id="3-通过查询域名历史信息一般网站从部署到开始使用cdn都有一个过程周期如果较长的话可以通过这类历史解析记录查询等方式获取源站ip查看ip与域名绑定的历史记录可能会存在使用cdn前的记录可以使用在线网站查询httpssecuritytrailscomhttpsxthreatbookcn如图所示">（3） 通过查询域名历史信息。一般网站从部署到开始使用CDN都有一个过程，周期如果较长的话可以通过这类历史解析记录查询等方式获取源站IP，查看IP与域名绑定的历史记录，可能会存在使用CDN前的记录。可以使用在线网站查询（https://securitytrails.com/、https://x.threatbook.cn/），如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-918b6fe3f823.webp">
+        <img src="/images/security/sec-918b6fe3f823.webp"
+             alt="信息收集：获取真实 IP：（3） 通过查询域名历史信息。一般网站从部署到开始使用CDN都有一个过程，周期如果较长的话可…"
+             
+             loading="lazy" decoding="async" width="1440" height="1152"/>
+    </a>
+</div>
+</p>
+<h4 id="4-目标网站app应用如果目标网站有自己的app可以尝试使用fiddler或burp-suite抓取app的请求找寻目标的真实ip">（4） 目标网站APP应用。如果目标网站有自己的APP，可以尝试使用Fiddler或Burp Suite抓取APP的请求，找寻目标的真实IP。</h4>]]></content:encoded>
+    </item>
+    <item>
+      <title>信息收集：旁站与 C 段</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86-%E6%97%81%E7%AB%99c%E6%AE%B5%E4%BF%A1%E6%81%AF/</link>
+      <pubDate>Mon, 16 Mar 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86-%E6%97%81%E7%AB%99c%E6%AE%B5%E4%BF%A1%E6%81%AF/</guid>
+      <description>介绍旁站与 C 段信息的收集思路，通过旁站漏洞迂回获取目标服务器权限。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过Nmap工具扫描服务端存在的旁站和C段等信息。</p>
+<h2 id="知识点">【知识点】</h2><p>旁站、C段</p>
+<h2 id="实验原理">【实验原理】</h2><p>旁站是与目标主机在同一服务器上的不同网站，当目标主机难以攻陷的情况下，可通过查找旁站的漏洞，攻击旁站，然后再提权拿到服务器的最高权限，随之目标主机也被攻破。
+旁站信息收集主要有以下方式：</p>
+<ol>
+<li>通过NMAP扫描获取旁站信息；</li>
+<li>第三方服务获取旁站信息，比较常用的有“站长之家”“Bing搜索”“ZoomEye”，“Shodan”等。</li>
+</ol>
+<p>C段主机是指与目标主机在同一C段的主机。获取目标主机的C段存活主机是信息收集的主要目的，很多单位企业内部服务器可能都会在同一个C段中。在很难找到目标主机互联网漏洞的情况下，可通过攻击C段主机，获取到C段主机的控制权进入到企业内网。如果企业的内网安全隔离及安全防护并无不健全的情况下，可通过C段的主机进行内网渗透，这样就可绕过互联网的防护，对目标进行攻击。
+C段主机信息收集主要有以下方式：</p>
+<ol>
+<li>Nmap扫描获取C段信息；</li>
+<li>搜索引擎收集C段信息；</li>
+</ol>
+<p>本实验通过Nmap工具执行nmap -sV -p 1-65535 192.168.1.10命令，扫描目标主机获取旁站信息，发现对方部署了两个站点。再执行nmap -sn 192.168.1.10/24命令，扫描目标主机获取C段信息，扫描出3个IP存活在192.168.1段中（包含攻击端IP）。</p>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>网络设备：交换机*1台</li>
+<li>目标主机：windows2008主机<em>2台、kali2020主机</em>1台。</li>
+</ul>
+<h2 id="软件工具">【软件工具】</h2><p>NMAP</p>
+<h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c9d2786deecf.webp">
+        <img src="/images/security/sec-c9d2786deecf.webp"
+             alt="信息收集：旁站与 C 段：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="784" height="348"/>
+    </a>
+</div>
+</p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>使用NMAP扫描旁站信息。</li>
+<li>使用NMAP扫描C段信息。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-使用nmap扫描旁站信息">1. 使用NMAP扫描旁站信息</h3><h4 id="1-登录拓扑图右侧上方的目标主机1用户名密码administratorcom1234双击桌面左侧phpstudy图标单击启动按钮启动apache和mysql服务如图所示">（1） 登录拓扑图右侧上方的目标主机1，用户名/密码：administrator/com.1234。双击桌面左侧phpStudy图标，单击【启动】按钮，启动Apache和MySQL服务，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d50c3f29e27b.webp">
+        <img src="/images/security/sec-d50c3f29e27b.webp"
+             alt="信息收集：旁站与 C 段：（1） 登录拓扑图右侧上方的目标主机1，用户名/密码：administrator/com.1…"
+             
+             loading="lazy" decoding="async" width="811" height="568"/>
+    </a>
+</div>
+</p>
+<h4 id="2-登录拓扑图左侧的攻击端主机用户名密码rootcom1234右击桌面空白处单击快捷菜单中open-terminal-here选项打开终端如图所示">（2） 登录拓扑图左侧的攻击端主机，用户名/密码：root/com.1234，右击桌面空白处，单击快捷菜单中Open Terminal Here选项，打开终端，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="信息收集：旁站与 C 段：（2） 登录拓扑图左侧的攻击端主机，用户名/密码：root/com.1234，右击桌面空白处…"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<h4 id="3-执行命令nmap--sv--p-1-65535-192168110对目标主机1进行全端口扫描确保每个可能开放的端口服务都能识别到可以看到开启http服务的有三个端口分别是808182如图所示">（3） 执行命令nmap -sV -p 1-65535 192.168.1.10，对目标主机1进行全端口扫描，确保每个可能开放的端口服务都能识别到，可以看到开启http服务的有三个端口，分别是80、81、82，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-fc0dabf05dbc.webp">
+        <img src="/images/security/sec-fc0dabf05dbc.webp"
+             alt="信息收集：旁站与 C 段：（3） 执行命令nmap -sV -p 1-65535 192.168.1.10，对目标主机…"
+             
+             loading="lazy" decoding="async" width="1318" height="793"/>
+    </a>
+</div>
+</p>
+<h4 id="4-为了进一步确认结果通过浏览器挨个访问扫描结果的http服务地址单击左上角菜单图标在搜索框中输入fire单击第一个程序firefoxesr打开火狐浏览器如图所示">（4） 为了进一步确认结果，通过浏览器挨个访问扫描结果的http服务地址。单击左上角菜单图标，在搜索框中输入fire，单击第一个程序FirefoxESR，打开火狐浏览器，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-485e5efa90cf.webp">
+        <img src="/images/security/sec-485e5efa90cf.webp"
+             alt="信息收集：旁站与 C 段：（4） 为了进一步确认结果，通过浏览器挨个访问扫描结果的http服务地址。单击左上角菜单图标…"
+             
+             loading="lazy" decoding="async" width="1029" height="633"/>
+    </a>
+</div>
+</p>
+<h4 id="5-通过浏览器分别访问http192168110的808182端口可以看到81和82端口也为同一服务器搭建的网站如图所示">（5） 通过浏览器，分别访问http://192.168.1.10的80，81，82端口，可以看到81和82端口也为同一服务器搭建的网站，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b22f68bce358.webp">
+        <img src="/images/security/sec-b22f68bce358.webp"
+             alt="信息收集：旁站与 C 段：（5） 通过浏览器，分别访问http://192.168.1.10的80，81，82端口，可…"
+             
+             loading="lazy" decoding="async" width="1440" height="1055"/>
+    </a>
+</div>
+</p>
+<h3 id="2-使用nmap扫描c段信息">2. 使用NMAP扫描C段信息</h3><h4 id="1-在攻击端终端执行命令nmap--sn-19216811024对目标主机的c段进行扫描根据扫描的结果可以判断目标主机的c段还有哪些主机存活收集信息方便内网渗透攻击根据扫描结果可以看到除了攻击端本身之外还存活其他两个主机192168110和192168120如图所示ps-sn只进行主机发现不扫描端口24代表子网掩码2552552550">（1） 在攻击端终端执行命令nmap -sn 192.168.1.10/24，对目标主机的C段进行扫描，根据扫描的结果可以判断目标主机的C段还有哪些主机存活，收集信息方便内网渗透攻击。根据扫描结果可以看到除了攻击端本身之外，还存活其他两个主机192.168.1.10和192.168.1.20，如图所示。（PS:-sn只进行主机发现，不扫描端口，24代表子网掩码255.255.255.0）</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-142a06d78ed5.webp">
+        <img src="/images/security/sec-142a06d78ed5.webp"
+             alt="信息收集：旁站与 C 段：（1） 在攻击端终端执行命令nmap -sn 192.168.1.10/24，对目标主机的C…"
+             
+             loading="lazy" decoding="async" width="949" height="358"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>信息收集：域名发现</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86-%E5%9F%9F%E5%90%8D%E5%8F%91%E7%8E%B0/</link>
+      <pubDate>Thu, 12 Mar 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86-%E5%9F%9F%E5%90%8D%E5%8F%91%E7%8E%B0/</guid>
+      <description>通过枚举、搜索引擎发现、第三方聚合服务发现、证书透明性信息发现、DNS域传送发现搜集子域名信息。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过枚举、搜索引擎发现、第三方聚合服务发现、证书透明性信息发现、DNS域传送发现搜集子域名信息。</p>
+<h2 id="知识点">【知识点】</h2><ul>
+<li>Layer子域名挖掘机：是一个图形化的工具，内置了很多常见的子域名字典，支持多线程，可以识别域名的真实IP，是子域名枚举常用的工具之一。</li>
+<li>subDomainsBrute：用于渗透测试目标域名收集，高并发DNS暴力枚举，发现其他工具无法探测到的域名，高频扫描每秒DNS请求数可超过1000次。
+很多公开的第三方聚合服务网站都可以进行信息收集，子域名信息是其包含的内容之一，常用的第三方聚合服务网站有DNSdumpster、VirusTotal和Sublist3r。</li>
+<li>证书透明性（Certificate Transparency，CT）:是Google的公开项目，旨在通过让域所有者、CA和域用户对SSL证书的发行和存储进行审查，来纠正这些基于证书的威胁。</li>
+</ul>
+<h2 id="实验原理">【实验原理】</h2><p>本实验通过枚举、搜索引擎发现、第三方聚合服务发现、证书透明性信息发现、DNS域传送发现等手段搜集子域名信息，进行下一步的利用。</p>
+<blockquote>
+<p>注：由于本实验环境无法连接外部互联网，因此此实验文档只作学员参考使用。</p>
+</blockquote>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>主机终端：windows2008主机<em>1台、kali2020主机</em>1台。</li>
+</ul>
+<h2 id="软件工具">【软件工具】</h2><p>subDomainsBrute、Sublist3r</p>
+<h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-5745122177a8.webp">
+        <img src="/images/security/sec-5745122177a8.webp"
+             alt="信息收集：域名发现：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="662" height="274"/>
+    </a>
+</div>
+</p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>通过子域名枚举发现子域名。</li>
+<li>通过搜索引擎发现子域名。</li>
+<li>通过第三方聚合服务发现子域名。</li>
+<li>通过证书透明性信息发现子域名。</li>
+<li>通过DNS域传送发现子域名。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-通过子域名枚举发现子域名">1. 通过子域名枚举发现子域名</h3><h4 id="1-登录拓扑图左侧的操作机1用户名密码root-com1234右击桌面空白处单击快捷菜单中open-terminal-here选项打开终端如图所示">（1） 登录拓扑图左侧的操作机1，用户名/密码:root /com.1234。右击桌面空白处，单击快捷菜单中Open Terminal Here选项，打开终端，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="信息收集：域名发现：（1） 登录拓扑图左侧的操作机1，用户名/密码:root /com.1234。右击桌面空白处，单击…"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<h4 id="2-执行命令ls查看当前目录的文件可以看见subdomainsbrute工具subdomainsbrute工具用于渗透测试目标域名收集高并发dns暴力枚举能发现其他工具无法探测到的域名高频扫描每秒dns请求数可超过1000次执行命令cd-subdomainsbrute-master进入该目录下如图所示">（2） 执行命令ls，查看当前目录的文件，可以看见subDomainsBrute工具（subDomainsBrute工具用于渗透测试目标域名收集，高并发DNS暴力枚举，能发现其他工具无法探测到的域名，高频扫描每秒DNS请求数可超过1000次）。执行命令cd subDomainsBrute-master，进入该目录下，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-73dcbd706574.webp">
+        <img src="/images/security/sec-73dcbd706574.webp"
+             alt="信息收集：域名发现：（2） 执行命令ls，查看当前目录的文件，可以看见subDomainsBrute工具（subDom…"
+             
+             loading="lazy" decoding="async" width="741" height="273"/>
+    </a>
+</div>
+</p>
+<h4 id="3-执行命令python3-subdomainsbrutepy-对该域名wwwjdcom进行子域名收集再执行命令ls可发现扫描到的子域名都在对应域名的txt文件里如图所示">（3） 执行命令python3 subDomainsBrute.py <a href="https://www.jd.com"target="_blank" rel="noopener noreferrer">www.jd.com</a>，对该域名（www.jd.com）进行子域名收集。再执行命令ls，可发现扫描到的子域名都在对应域名的txt文件里，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c6e389235678.webp">
+        <img src="/images/security/sec-c6e389235678.webp"
+             alt="信息收集：域名发现：（3） 执行命令python3 subDomainsBrute.py www.jd.com，对该域…"
+             
+             loading="lazy" decoding="async" width="1440" height="510"/>
+    </a>
+</div>
+</p>
+<h4 id="4-为了进一步确认结果用命令打开生成的txt文件执行命令cat-发现存在大量子域名结果如图所示">（4） 为了进一步确认结果，用命令打开生成的txt文件，执行命令cat <a href="https://www.jd.com.txt"target="_blank" rel="noopener noreferrer">www.jd.com.txt</a>，发现存在大量子域名，结果如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c9ec9a8beb06.webp">
+        <img src="/images/security/sec-c9ec9a8beb06.webp"
+             alt="信息收集：域名发现：（4） 为了进一步确认结果，用命令打开生成的txt文件，执行命令cat www.jd.com.tx…"
+             
+             loading="lazy" decoding="async" width="880" height="1063"/>
+    </a>
+</div>
+</p>
+<h3 id="2-通过搜索引擎发现子域名">2. 通过搜索引擎发现子域名</h3><h4 id="1-登录拓扑图右侧的操作机2用户名密码administratorcom1234打开桌面的火狐浏览器访问百度搜索引擎在搜索框中输入siteqianxincom查看其子域名信息如图所示由于实训环境网络限制本步骤可在物理机的浏览器中执行">（1） 登录拓扑图右侧的操作机2，用户名/密码:administrator/com.1234。打开桌面的火狐浏览器，访问百度搜索引擎，在搜索框中输入site:qianxin.com，查看其子域名信息，如图所示（由于实训环境网络限制，本步骤可在物理机的浏览器中执行）。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2e9860a2727b.webp">
+        <img src="/images/security/sec-2e9860a2727b.webp"
+             alt="信息收集：域名发现：（1） 登录拓扑图右侧的操作机2，用户名/密码:administrator/com.1234。打开…"
+             
+             loading="lazy" decoding="async" width="1096" height="1306"/>
+    </a>
+</div>
+</p>
+<h3 id="3-第三方聚合服务发现子域名">3. 第三方聚合服务发现子域名</h3><h4 id="1-在操作机1中重新打开一个终端执行命令ls可以看见名为sublist3r-master的工具sublist3r-master是一个使用python编写的工具它可以帮助渗透测试人员对目标域名收集以及获取其子域名如图所示">（1） 在操作机1中重新打开一个终端，执行命令ls，可以看见名为Sublist3r-master的工具，（Sublist3r-master是一个使用Python编写的工具，它可以帮助渗透测试人员对目标域名收集以及获取其子域名），如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-3c11c2532434.webp">
+        <img src="/images/security/sec-3c11c2532434.webp"
+             alt="信息收集：域名发现：（1） 在操作机1中重新打开一个终端，执行命令ls，可以看见名为Sublist3r-master的…"
+             
+             loading="lazy" decoding="async" width="402" height="73"/>
+    </a>
+</div>
+</p>
+<h4 id="2-执行命令cd-sublist3r-master进入该目录下执行命令python-sublist3rpy--d-qianxincom--o-qianxintxt-d枚举指定域名的子域名-o将结果保存为文本文件枚举qianxincom的子域名并将结果保存至qianxintxt文件中如图所示">（2） 执行命令cd Sublist3r-master，进入该目录下，执行命令python sublist3r.py -d qianxin.com -o qianxin.txt（-d，枚举指定域名的子域名；-o，将结果保存为文本文件），枚举qianxin.com的子域名，并将结果保存至qianxin.txt文件中，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-67cd4f286a64.webp">
+        <img src="/images/security/sec-67cd4f286a64.webp"
+             alt="信息收集：域名发现：（2） 执行命令cd Sublist3r-master，进入该目录下，执行命令python sub…"
+             
+             loading="lazy" decoding="async" width="1042" height="931"/>
+    </a>
+</div>
+</p>
+<h4 id="3-执行命令cat-qianxintxt查看保存的子域名如图所示">（3） 执行命令cat qianxin.txt，查看保存的子域名，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d7db2b2f92f6.webp">
+        <img src="/images/security/sec-d7db2b2f92f6.webp"
+             alt="信息收集：域名发现：（3） 执行命令cat qianxin.txt，查看保存的子域名，如图所示。 配图 9"
+             
+             loading="lazy" decoding="async" width="649" height="963"/>
+    </a>
+</div>
+</p>
+<h3 id="4-通过证书透明性信息发现子域名">4. 通过证书透明性信息发现子域名</h3><h4 id="1-证书透明性进行域名信息收集一般使用ct日志搜索引擎进行域名信息收集常用的有httpscrtsh由于实训环境网络限制我们可以在本地访问">（1） 证书透明性进行域名信息收集，一般使用CT日志搜索引擎进行域名信息收集，常用的有https://crt.sh/，由于实训环境网络限制，我们可以在本地访问。</h4><h4 id="2-在浏览器地址栏中输入httpscrtsh在页面的搜索框中输入你想要查询的域名比如qianxincom在单击search按钮即可如图所示搜索结果如图所示">（2） 在浏览器地址栏中输入https://crt.sh/，在页面的搜索框中输入你想要查询的域名，比如qianxin.com，在单击Search按钮即可，如图所示。搜索结果如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-f25f4a96064f.webp">
+        <img src="/images/security/sec-f25f4a96064f.webp"
+             alt="信息收集：域名发现：（2） 在浏览器地址栏中输入https://crt.sh/，在页面的搜索框中输入你想要查询的域名…"
+             
+             loading="lazy" decoding="async" width="1440" height="363"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b698e62a3036.webp">
+        <img src="/images/security/sec-b698e62a3036.webp"
+             alt="信息收集：域名发现：（2） 在浏览器地址栏中输入https://crt.sh/，在页面的搜索框中输入你想要查询的域名…"
+             
+             loading="lazy" decoding="async" width="1440" height="860"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Burp Suite 探测敏感信息路径</title>
+      <link>https://yuexuan521.github.io/zh/posts/burp-suite%E6%8E%A2%E6%B5%8B%E6%95%8F%E6%84%9F%E4%BF%A1%E6%81%AF%E8%B7%AF%E5%BE%84/</link>
+      <pubDate>Fri, 02 Jan 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/burp-suite%E6%8E%A2%E6%B5%8B%E6%95%8F%E6%84%9F%E4%BF%A1%E6%81%AF%E8%B7%AF%E5%BE%84/</guid>
+      <description>通过学习如何使用Burp Suite实现对服务器敏感信息路径的探测。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过学习如何使用Burp Suite实现对服务器敏感信息路径的探测。</p>
+<h2 id="知识点">【知识点】</h2><p>Burp Suite工具。</p>
+<h2 id="实验原理">【实验原理】</h2><p>Burp Suite是用于攻击web应用程序的集成平台，它包含了许多工具，并为这些工具设计了许多接口，以促进加快攻击应用程序的过程。当Burp Suite运行后，burp proxy开启默认的8080端口作为本地接口。通过设置一个web浏览器使用其代理服务器，所有的网站流量可以被拦截、查看和修改。默认情况下，对非媒体资源的请求将被拦截并显示（可以通过burp proxy选项里的options选项修改默认值）。对所有通过Burp Suite网站流量使用预设的方案进行分析，然后纳入到目标站点地图中，来勾勒出一张包含访问的应用程序的内容和功能的画面。</p>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>主机终端：windows7主机*2台。</li>
+</ul>
+<h2 id="软件工具">【软件工具】</h2><p>Burp Suite_community</p>
+<h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑如图所示。
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ecbdbdf90b7b.webp">
+        <img src="/images/security/sec-ecbdbdf90b7b.webp"
+             alt="Burp Suite 探测敏感信息路径：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="487" height="194"/>
+    </a>
+</div>
+</p>
+<h2 id="实验思路">【实验思路】</h2><p>使用Burp Suite进行爆破敏感信息路径。</p>
+<h2 id="实验步骤">【实验步骤】</h2><h4 id="1-登录拓扑图右侧的web服务器用户名密码administratorcom1234双击桌面左侧phpstudy图标单击启动按钮启动apache和mysql服务如图所示">1. 登录拓扑图右侧的web服务器，用户名/密码：administrator/com.1234。双击桌面左侧phpStudy图标，单击【启动】按钮，启动Apache和MySQL服务，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-065b1a3f1edf.webp">
+        <img src="/images/security/sec-065b1a3f1edf.webp"
+             alt="Burp Suite 探测敏感信息路径：1. 登录拓扑图右侧的web服务器，用户名/密码：administrator/…"
+             
+             loading="lazy" decoding="async" width="987" height="655"/>
+    </a>
+</div>
+</p>
+<h4 id="2-登录拓扑图左侧的攻击端主机用户名密码administratorcom1234双击桌面burp-suite图标打开burp-suite工具如图所示单击对话框中的leave按钮如图所示再单击对话框中的next按钮如图所示最后单击start-burp按钮打开burp-suite工具如图所示">2. 登录拓扑图左侧的攻击端主机，用户名/密码：administrator/com.1234。双击桌面Burp Suite图标，打开Burp Suite工具，如图所示。单击对话框中的Leave按钮，如图所示。再单击对话框中的Next按钮，如图所示。最后单击Start Burp按钮，打开Burp Suite工具，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c06896546f69.webp">
+        <img src="/images/security/sec-c06896546f69.webp"
+             alt="Burp Suite 探测敏感信息路径：2. 登录拓扑图左侧的攻击端主机，用户名/密码：administrator/c…"
+             
+             loading="lazy" decoding="async" width="240" height="537"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-0190caf85b74.webp">
+        <img src="/images/security/sec-0190caf85b74.webp"
+             alt="Burp Suite 探测敏感信息路径：2. 登录拓扑图左侧的攻击端主机，用户名/密码：administrator/c…"
+             
+             loading="lazy" decoding="async" width="1440" height="333"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-3e80cedc3d2c.webp">
+        <img src="/images/security/sec-3e80cedc3d2c.webp"
+             alt="Burp Suite 探测敏感信息路径：2. 登录拓扑图左侧的攻击端主机，用户名/密码：administrator/c…"
+             
+             loading="lazy" decoding="async" width="1440" height="947"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b0a6164e8bbd.webp">
+        <img src="/images/security/sec-b0a6164e8bbd.webp"
+             alt="Burp Suite 探测敏感信息路径：2. 登录拓扑图左侧的攻击端主机，用户名/密码：administrator/c…"
+             
+             loading="lazy" decoding="async" width="1440" height="947"/>
+    </a>
+</div>
+</p>
+<h4 id="3-打开火狐浏览器在地址栏中输入192168100202访问目标主机搭建的web站点用户名密码为adminpassword不用点击login登入如图所示">3. 打开火狐浏览器，在地址栏中输入192.168.100.202，访问目标主机搭建的web站点，用户名密码为admin/password，不用点击Login登入，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-260bd45b8bbe.webp">
+        <img src="/images/security/sec-260bd45b8bbe.webp"
+             alt="Burp Suite 探测敏感信息路径：3. 打开火狐浏览器，在地址栏中输入192.168.100.202，访问目标主…"
+             
+             loading="lazy" decoding="async" width="1440" height="824"/>
+    </a>
+</div>
+</p>
+<h4 id="4-单击浏览器菜单栏右侧打开菜单图标选中选项进入浏览器设置如图所示">4. 单击浏览器菜单栏右侧打开菜单图标，选中【选项】，进入浏览器设置，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a48c18273a66.webp">
+        <img src="/images/security/sec-a48c18273a66.webp"
+             alt="Burp Suite 探测敏感信息路径：4. 单击浏览器菜单栏右侧打开菜单图标，选中【选项】，进入浏览器设置，如图所示…"
+             
+             loading="lazy" decoding="async" width="462" height="1099"/>
+    </a>
+</div>
+</p>
+<h4 id="5-进入浏览器设置界面滑到最底在网络设置模块中单击右侧设置e按钮进入代理设置如图所示">5. 进入浏览器设置界面，滑到最底，在【网络设置】模块中，单击右侧【设置…(E)】按钮，进入代理设置，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-214557d016d5.webp">
+        <img src="/images/security/sec-214557d016d5.webp"
+             alt="Burp Suite 探测敏感信息路径：5. 进入浏览器设置界面，滑到最底，在【网络设置】模块中，单击右侧【设置…(E…"
+             
+             loading="lazy" decoding="async" width="1440" height="921"/>
+    </a>
+</div>
+</p>
+<h4 id="6-选中手动代理配置前的单选按钮http代理设置为环回地址127001将端口设置为与burp-suite工具一致的8080端口将不使用代理下方文本框中的内容删除全部设置好后单击确定按钮完成代理设置如图所示">6. 选中手动代理配置前的单选按钮，HTTP代理设置为环回地址127.0.0.1，将端口设置为与Burp Suite工具一致的8080端口，将不使用代理下方文本框中的内容删除，全部设置好后单击【确定】按钮，完成代理设置，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-380b0b3455bb.webp">
+        <img src="/images/security/sec-380b0b3455bb.webp"
+             alt="Burp Suite 探测敏感信息路径：6. 选中手动代理配置前的单选按钮，HTTP代理设置为环回地址127.0.0.…"
+             
+             loading="lazy" decoding="async" width="1393" height="865"/>
+    </a>
+</div>
+</p>
+<h4 id="7-打开burp-suite工具单击intercept-is-off按钮会变为intercept-is-on说明burp-suite已经开启拦截如图所示">7. 打开Burp Suite工具，单击Intercept is off按钮，会变为intercept is on，说明Burp Suite已经开启拦截，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-88465eb03628.webp">
+        <img src="/images/security/sec-88465eb03628.webp"
+             alt="Burp Suite 探测敏感信息路径：7. 打开Burp Suite工具，单击Intercept is off按钮…"
+             
+             loading="lazy" decoding="async" width="954" height="382"/>
+    </a>
+</div>
+</p>
+<h4 id="8-返回浏览器刷新页面burp-suite工具就会抓取到数据包如图所示">8. 返回浏览器，刷新页面，Burp Suite工具就会抓取到数据包，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8934bdf6be31.webp">
+        <img src="/images/security/sec-8934bdf6be31.webp"
+             alt="Burp Suite 探测敏感信息路径：8. 返回浏览器，刷新页面，Burp Suite工具就会抓取到数据包，如图所示…"
+             
+             loading="lazy" decoding="async" width="895" height="457"/>
+    </a>
+</div>
+</p>
+<h4 id="9-单击proxy模块中的http-history模块查看历史数据包再右击http192168100202单击快捷菜单中的send-to-intruder将数据包发送至intruder模块如图所示">9. 单击Proxy模块中的HTTP history模块，查看历史数据包。再右击http://192.168.100.202，单击快捷菜单中的Send to Intruder，将数据包发送至Intruder模块，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e19cccc5ff7f.webp">
+        <img src="/images/security/sec-e19cccc5ff7f.webp"
+             alt="Burp Suite 探测敏感信息路径：9. 单击Proxy模块中的HTTP history模块，查看历史数据包。再右…"
+             
+             loading="lazy" decoding="async" width="1440" height="724"/>
+    </a>
+</div>
+</p>
+<h4 id="10-选择intruderpositions选项切换到intruder栏目下的position选项如图所示">10. 选择Intruder→Positions选项，切换到Intruder栏目下的Position选项，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a758bda59fd4.webp">
+        <img src="/images/security/sec-a758bda59fd4.webp"
+             alt="Burp Suite 探测敏感信息路径：10. 选择Intruder→Positions选项，切换到Intruder栏…"
+             
+             loading="lazy" decoding="async" width="838" height="267"/>
+    </a>
+</div>
+</p>
+<h4 id="11-会看到很多被符号包裹着的字段并且它们都是高亮显示的这些字段是intruder在每次请求中都会更改的字段单击右侧clear按钮清空所有被包裹着的字段如图所示">11. 会看到很多被§符号包裹着的字段，并且它们都是高亮显示的，这些字段是Intruder在每次请求中都会更改的字段，单击右侧Clear§按钮，清空所有被§包裹着的字段，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-29717afa7650.webp">
+        <img src="/images/security/sec-29717afa7650.webp"
+             alt="Burp Suite 探测敏感信息路径：11. 会看到很多被§符号包裹着的字段，并且它们都是高亮显示的，这些字段是In…"
+             
+             loading="lazy" decoding="async" width="1440" height="434"/>
+    </a>
+</div>
+</p>
+<h4 id="12-鼠标选中loginphp单击右侧add按钮这样就会让这个被选中的字符成为一个修改点如图所示不要包括空格">12. 鼠标选中/login.php，单击右侧Add§按钮，这样就会让这个被选中的字符成为一个修改点，如图所示。（不要包括空格）</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-91fc86539ec3.webp">
+        <img src="/images/security/sec-91fc86539ec3.webp"
+             alt="Burp Suite 探测敏感信息路径：12. 鼠标选中/login.php，单击右侧Add§按钮，这样就会让这个被选…"
+             
+             loading="lazy" decoding="async" width="1440" height="397"/>
+    </a>
+</div>
+</p>
+<h4 id="13-单击intruder模块中的payloads模块切换到payloads选项下由于在上一步只设置了一个修改点所以只需要根据默认配置生成一个攻击载荷列表即可将payload-type设置为simple-list如图所示">13. 单击Intruder模块中的payloads模块，切换到payloads选项下，由于在上一步只设置了一个修改点，所以只需要根据默认配置生成一个攻击载荷列表即可，将payload type设置为Simple list，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-cb718997579f.webp">
+        <img src="/images/security/sec-cb718997579f.webp"
+             alt="Burp Suite 探测敏感信息路径：13. 单击Intruder模块中的payloads模块，切换到payload…"
+             
+             loading="lazy" decoding="async" width="859" height="1045"/>
+    </a>
+</div>
+</p>
+<h4 id="14-然后单击load按钮加载字典在对话框中选中桌面的phptxt字典再单击打开按钮如图所示成功加载字典如图所示下滑至payload-encoding模块单击url-encode-these-characters前的单选框将单选框中的对勾取消代表不转义特殊字符如图所示">14. 然后单击Load…按钮，加载字典。在对话框中，选中桌面的PHP.txt字典，再单击【打开】按钮，如图所示。成功加载字典，如图所示。下滑至Payload Encoding模块，单击URL-encode these characters前的单选框，将单选框中的对勾取消，代表不转义特殊字符，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-98221a4f4521.webp">
+        <img src="/images/security/sec-98221a4f4521.webp"
+             alt="Burp Suite 探测敏感信息路径：14. 然后单击Load…按钮，加载字典。在对话框中，选中桌面的PHP.txt…"
+             
+             loading="lazy" decoding="async" width="1422" height="654"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-93558786e4e2.webp">
+        <img src="/images/security/sec-93558786e4e2.webp"
+             alt="Burp Suite 探测敏感信息路径：14. 然后单击Load…按钮，加载字典。在对话框中，选中桌面的PHP.txt…"
+             
+             loading="lazy" decoding="async" width="760" height="529"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-4323d3dcd5e1.webp">
+        <img src="/images/security/sec-4323d3dcd5e1.webp"
+             alt="Burp Suite 探测敏感信息路径：14. 然后单击Load…按钮，加载字典。在对话框中，选中桌面的PHP.txt…"
+             
+             loading="lazy" decoding="async" width="1264" height="243"/>
+    </a>
+</div>
+</p>
+<h4 id="15-单击右上角的start-atttack按钮开始向服务器发送请求如图所示程序开始爆破如图所示">15. 单击右上角的Start atttack按钮，开始向服务器发送请求，如图所示。程序开始爆破，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-873a0385b64e.webp">
+        <img src="/images/security/sec-873a0385b64e.webp"
+             alt="Burp Suite 探测敏感信息路径：15. 单击右上角的Start atttack按钮，开始向服务器发送请求，如图…"
+             
+             loading="lazy" decoding="async" width="1440" height="690"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ea05713e2293.webp">
+        <img src="/images/security/sec-ea05713e2293.webp"
+             alt="Burp Suite 探测敏感信息路径：15. 单击右上角的Start atttack按钮，开始向服务器发送请求，如图…"
+             
+             loading="lazy" decoding="async" width="1422" height="255"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ee8a560ea39b.webp">
+        <img src="/images/security/sec-ee8a560ea39b.webp"
+             alt="Burp Suite 探测敏感信息路径：15. 单击右上角的Start atttack按钮，开始向服务器发送请求，如图…"
+             
+             loading="lazy" decoding="async" width="1282" height="561"/>
+    </a>
+</div>
+</p>
+<h4 id="16-爆破结束单击status按钮状态码就会按照从小到大的顺序展示其中200是存在且能够成功访问的文件或者目录的响应代码如图所示成功爆破出敏感路径">16. 爆破结束，单击Status按钮，状态码就会按照从小到大的顺序展示，其中200是存在且能够成功访问的文件或者目录的响应代码，如图所示。成功爆破出敏感路径。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a3d2f47ca72e.webp">
+        <img src="/images/security/sec-a3d2f47ca72e.webp"
+             alt="Burp Suite 探测敏感信息路径：16. 爆破结束，单击Status按钮，状态码就会按照从小到大的顺序展示，其中…"
+             
+             loading="lazy" decoding="async" width="1440" height="647"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

