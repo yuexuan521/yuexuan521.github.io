@@ -1,7 +1,7 @@
 baseURL: https://yuexuan521.github.io  # 【关键】网站的网址。必须完全匹配，结尾不要带斜杠
-title: "less but better"  # 浏览器标签页显示的标题
+title: "知识带给我们自由"  # 站点根标题；中文站由 languages.zh.title 覆盖
 pagination:
-  pagerSize: 8 # 每页显示几篇文章。230+ 篇文章，5 篇/页要翻 46 页，8 篇更合适
+  pagerSize: 8 # 每页 8 篇；当前 330+ 篇约 42 页，列表不至于过长
 theme: PaperMod # 指定使用的主题。对应 themes/PaperMod 文件夹
 
 # 首页额外输出 JSON 索引，站内搜索（fastsearch.js 请求 ../index.json）依赖它
@@ -32,8 +32,8 @@ minify:
 params:
   env: production # to enable google analytics, opengraph, twitter-cards and schema. # 环境标识。Production (生产环境) 会开启统计、压缩等；
   title: "YueXuan's Blog" # 首页显示的网站标题
-  description: "关注网络安全、CTF Writeup、渗透测试与编程技术分享。" # 网站描述（用于 SEO 搜索结果摘要）用于 HTML meta description，对 SEO 极其重要。
-  keywords: [博客, Life, Enginering, CTF, 网络安全, Writeup, Web安全, Hugo, 渗透测试] # 网站关键词。用于 SEO。
+  description: "记录网络安全、CTF Writeup、渗透测试、网络攻防、应急响应、数字取证与入侵检测的技术笔记。" # 网站描述（用于 SEO 搜索结果摘要）用于 HTML meta description，对 SEO 极其重要。
+  keywords: [博客, 网络安全, CTF, Writeup, Web安全, 渗透测试, 网络攻防, 应急响应, 数字取证, 入侵检测, Hugo] # 网站关键词。用于 SEO。
   author: Yue Xuan # 显示在页面底部的作者名。
   # author: ["Me", "You"] # multiple authors
   images: ["/og-default.png"] # 默认的社交分享预览图 (OpenGraph Image)。当文章没有封面图时，分享到微信/推特显示这张图。
@@ -219,29 +219,29 @@ languages: # 定义具体语言板块。
           url: "/zh/index.xml"
           weight: 50
         - identifier: series  # 父菜单的唯一标识 ID
-          name: "系列 "         # 显示的名字
+          name: "系列"         # 显示的名字
           url: /zh/categories/
           post: ' ▾'
           weight: 2
         - identifier: CTF_Writeup                        # 子菜单的唯一标识（不能相同）
           parent: series                                 # 【关键】指定父菜单是谁 (series)
           name: "CTF"                                    # 子菜单名字
-          url: /zh/categories/CTF/                       # 分类页面（所有打 CTF 标签的文章，不能与post/下文件名相同）
+          url: /zh/categories/ctf/                       # 分类页面（所有打 CTF 标签的文章，不能与post/下文件名相同）
           weight: 1
         - identifier: YueXuan_Algorithm
           parent: series
           name: "YueXuan算法"
-          url: /zh/categories/YueXuan算法/
+          url: /zh/categories/yuexuan算法/
           weight: 2
         - identifier: DVWA
           parent: series
           name: "DVWA靶场"
-          url: /zh/categories/DVWA靶场/
+          url: /zh/categories/dvwa靶场/
           weight: 3
         - identifier: CCNA_Lab
           parent: series
           name: "CCNA"
-          url: /zh/categories/CCNA/
+          url: /zh/categories/ccna/
           weight: 4
         - identifier: C_Algorithm
           parent: series
@@ -251,7 +251,7 @@ languages: # 定义具体语言板块。
         - identifier: Python_Algorithm
           parent: series
           name: "牛客网Python"
-          url: /zh/categories/牛客网Python/
+          url: /zh/categories/牛客网python/
           weight: 6
         - identifier: SUEP_Exam 
           parent: series
