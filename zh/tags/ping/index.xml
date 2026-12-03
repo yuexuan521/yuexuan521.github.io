@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Ping on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/ping/</link>
+    <description>Recent content in Ping on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Sat, 07 Mar 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/ping/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>单点故障实验</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%8D%95%E7%82%B9%E6%95%85%E9%9A%9C%E5%AE%9E%E9%AA%8C/</link>
+      <pubDate>Sat, 07 Mar 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%8D%95%E7%82%B9%E6%95%85%E9%9A%9C%E5%AE%9E%E9%AA%8C/</guid>
+      <description>利用 ping、traceroute 等工具定位网络单点故障，理解链路冗余与故障切换的基本思路。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过本实验，使学生掌握对单点故障排查的方法。</p>
+<h2 id="知识点">【知识点】</h2><ul>
+<li>知识点1：ping命令</li>
+</ul>
+<ol>
+<li>ping （Packet Internet Groper）是一种因特网包探索器，用于测试网络连接量的程序 。Ping是工作在 TCP/IP网络体系结构中应用层的一个服务命令， 主要是向特定的目的主机发送 ICMP（Internet Control Message Protocol 因特网报文控制协议）Echo 请求报文，测试目的站是否可达及了解其有关状态。</li>
+<li>ping用于确定本地主机是否能与另一台主机成功交换(发送与接收)数据包，再根据返回的信息，就可以推断TCP/IP参数是否设置正确，以及运行是否正常、网络是否通畅等。</li>
+</ol>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">Ping命令可以进行以下操作 :
+</span></span><span class="line"><span class="cl">(1).通过将ICMP(Internet控制消息协议)回显数据包发送到计算机并侦听回显回复数据包来验证与一台或多台远程计算机的连接。
+</span></span><span class="line"><span class="cl">(2).每个发送的数据包最多等待一秒。
+</span></span><span class="line"><span class="cl">(3).打印已传输和接收的数据包数
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>需要注意的是，Ping成功并不一定就代表TCP/IP配置正确，有可能还要执行大量的本地主机与远程主机的数据包交换，才能确信TCP/IP配置的正确性。如果执行ping成功而网络仍无法使用，那么问题很可能出在网络系统的软件配置方面，ping成功只保证当前主机与目的主机间存在一条连通的物理路径。</p>
+<h2 id="实验原理">【实验原理】</h2><p>通过对网络中的单点故障进行排查，找出网络中存在的问题将其修复。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>操作系统：win7、ubuntu14</li>
+<li>网络设备：路由器</li>
+<li>中间件：apache</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-0ab20f620b31.webp">
+        <img src="/images/emergency/em-0ab20f620b31.webp"
+             alt="实验拓扑"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1183" height="652"/>
+    </a>
+</div>
+</p>
+<h2 id="实验目标">【实验目标】</h2><p>排查出网络中的单点故障并解决。</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1场景复现">1.场景复现</h3><p>登陆win7_A主机 密码：123456</p>
+<p>打开谷歌浏览器访问web站点192.168.3.2，发现无法访问</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-2d462262480f.webp">
+        <img src="/images/emergency/em-2d462262480f.webp"
+             alt="访问web站点"
+             
+             loading="lazy" decoding="async" width="1440" height="722"/>
+    </a>
+</div>
+</p>
+<h3 id="2排查本地网络问题">2.排查本地网络问题</h3><p>首先排查本地网络，看静态ip是否配置错误，网关和子网掩码是否配置错误。</p>
+<p>【控制面板】→【网络和intent】→【网络和共享中心】→【更改适配器设置】</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-2e5a9b8c7e36.webp">
+        <img src="/images/emergency/em-2e5a9b8c7e36.webp"
+             alt="打开网络连接"
+             
+             loading="lazy" decoding="async" width="1374" height="1002"/>
+    </a>
+</div>
+</p>
+<p>右键【本地连接2】，单击【属性】，双击【Internet协议版本4】查看网络配置</p>
+<p>发现ip：192.168.1.2</p>
+<p>子网掩码：255.255.255.0</p>
+<p>网关：192.168.1.1</p>
+<p>没有配置没有错误</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-b21c90f311ce.webp">
+        <img src="/images/emergency/em-b21c90f311ce.webp"
+             alt="查看IP"
+             
+             loading="lazy" decoding="async" width="1440" height="1031"/>
+    </a>
+</div>
+</p>
+<p>通过ping命令检查是否能ping通网关</p>
+<p>打开cmd 输入ping 192.168.1.1发现能够正常通信。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-9d012cc79714.webp">
+        <img src="/images/emergency/em-9d012cc79714.webp"
+             alt="Ping网关"
+             
+             loading="lazy" decoding="async" width="787" height="358"/>
+    </a>
+</div>
+</p>
+<p>然后ping一下同一网段的另外一台win7主机</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-2d320d72efb3.webp">
+        <img src="/images/emergency/em-2d320d72efb3.webp"
+             alt="Ping主机"
+             
+             loading="lazy" decoding="async" width="789" height="360"/>
+    </a>
+</div>
+</p>
+<p>能够正常ping通说明故障不存在本地主机中。</p>
+<h3 id="3找到故障点">3.找到故障点</h3><p>通过tracert命令追踪出路由中没有跳的ip地址</p>
+<p>tracert 192.168.3.2</p>
+<p>追踪路由</p>
+<p>发现到192.168.2.2还是通的，往后就ping不通了，问题出在192.168.2.2这个设备以及往后的设备上，通过查看网络拓扑图找到192.168.2.2ip存在的设备</p>
+<p>查看设备</p>
+<p>通过拓扑图可以发现此路由器左端口是通的，测试一下右端口，通过ping命令，ping一下192.168.3.1</p>
+<p>测试连通性</p>
+<p>路由器的右端口也是通的</p>
+<p>那么问题一定出在web服务器上或者web服务与路由器的线上</p>
+<p>查看设备</p>
+<p>因为这是虚拟环境，不存在线路出现问题，那么问题一定出现在web服务器上。</p>
+<h3 id="4找出原因并修复">4.找出原因并修复</h3><p>打开web服务器</p>
+<p>输入密码123456登录</p>
+<p>首先检查一下web网站是否正常运行</p>
+<p>打开网站</p>
+<p>访问web站点正常，说明不是web站点出现的问题。</p>
+<p>然后用web服务器ping一下网关</p>
+<p>ping 192.168.3.1</p>
+<p>Ping网关</p>
+<p>web服务网关是通的再ping一下网关路由器的另一个接口ip192.168.2.2</p>
+<p>Ping连通性</p>
+<p>发现到192.168.2.2是不通的</p>
+<p>可能是网关没起作用，加一条静态路由</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo route add -net 192.168.2.0/24 gw 192.168.3.1
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>添加静态路由</p>
+<p>发现添加一条静态路由就可以正常ping通，已经确定是web服务的网关没起作用，重新给web服务添加网关192.168.3.1</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo route add default gw 192.168.3.1
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>再次启动win7_A主机ping一下web服务ip192.168.3.2</p>
+<p>测试连通性</p>
+<p>启动浏览器访问web服务，成功访问，问题排查结束。</p>
+<p>访问网站</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

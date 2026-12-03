@@ -1,0 +1,2210 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>日志分析 on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90/</link>
+    <description>Recent content in 日志分析 on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Mon, 20 Jul 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>利用 Notepad-- 分析 Tomcat 日志</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%88%A9%E7%94%A8notepad--%E5%88%86%E6%9E%90tomcat%E6%97%A5%E5%BF%97/</link>
+      <pubDate>Mon, 20 Jul 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%88%A9%E7%94%A8notepad--%E5%88%86%E6%9E%90tomcat%E6%97%A5%E5%BF%97/</guid>
+      <description>借助 Notepad-- 提取 Tomcat 日志中的关键字符串，还原 SQL 注入等攻击过程。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过Notepad&ndash;工具对日志信息关键字符串的提取，查找黑客攻击行为。</p>
+<h2 id="知识点">【知识点】</h2><h3 id="1常见的web攻击特征">1.常见的web攻击特征</h3><h4 id="1常见的web攻击">（1）常见的web攻击：</h4><ul>
+<li>SQL 注入攻击：利用输入的字符串绕过用户验证，获取未经授权的访问权限，或破坏数据库。</li>
+<li>XSS 攻击：通过修改页面代码，将恶意脚本注入到页面中，从而窃取用户信息，篡改页面内容，甚至盗用用户的身份信息等。</li>
+<li>CSRF 攻击：利用用户登录状态下发出伪造请求，完成非法操作，篡改数据，甚至进行付款等。</li>
+<li>文件上传漏洞攻击：上传含有恶意代码的文件，执行系统命令并获取权限，或者在服务器上生成危险的后门。</li>
+<li>命令注入攻击：以攻击者身份执行远程命令，并获取服务器权限，读取敏感文件或者破坏数据库等。</li>
+</ul>
+<h4 id="2常见的web攻击特征">（2）常见的Web攻击特征</h4><p>SQL攻击
+a. 查看SQL查询字符串：
+在日志中包含sql查询的日志条目，查看查询字符串。例如：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">SELECT * FROM customers WHERE last_name = &#39;Smith&#39;;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>如果有可疑字符串注入（例如单引缺失、语句被重组等），则可能是SQL注入攻击的迹象。</p>
+</blockquote>
+<p>b. 检查URL请求参数：
+对于Web应用程序，URL请求是常见的攻击路径。因此，查看请求URL以检查请求参数是很有效的。例如：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">http://www.example.com/displayprofile.jsp?userid=5&#39;+OR+&#39;1&#39;=&#39;1&amp;age=18
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>请求参数中的“5’+OR+‘1’=&lsquo;1”是可疑的，它是常见的SQL注入语句。</p>
+</blockquote>
+<p>c. 检查异常日志：
+异常日志文件中包含运行时错误和其他未捕获的异常。当Tomcat服务器遇到异常时，会将错误信息记录到日志文件中。例如：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">java.sql.SQLException: Incorrect syntax near &#39;,&#39;.
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>在以上例子中，可以看到由于SQL查询的错误语法导致的异常错误消息。这可能是由于SQL注入攻击导致的。</p>
+</blockquote>
+<p>XSS注入攻击
+a. 检查请求URL和请求字段：
+XSS攻击通常涉及在请求URL或请求字段中注入恶意JavaScript代码。查看请求URL和请求字段，例如：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">在Tomcat日志文件中搜索请求URL：GET /search?q=&lt;&gt;alert(1)&lt;/script&gt; HTTP/1.1
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>此请求中的查询参数“q”包含可疑的JavaScript代码，攻击者可能在其中注入了恶意脚本。</p>
+</blockquote>
+<p>b. 检查异常日志：
+类似于鉴别SQL注入攻击的方法，可以检查异常日志来鉴别XSS攻击。如果看到异常日志记录了从客户端提交的恶意JavaScript代码，就可能是XSS攻击的迹象。</p>
+<p>CSRF攻击
+a. 查看HTTP Referer：
+HTTP Referer表明了客户端是从哪个URL访问当前页面的。如果页面被恶意网站欺骗并提交了一个跨站请求，HTTP Referer通常会发送至服务器，这可以用来鉴别CSRF攻击。</p>
+<blockquote>
+<p>如果服务器收到了以下请求，HTTP Referer的值为攻击者的站点，并且请求包含合法的用户会话Cookie。这可能是CSRF攻击，因为攻击者可能诱使用户进入其中一个链接，欺骗用户提交了一个请求，向受害者的账户中进行转账。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-e19e37ade7e4.webp">
+        <img src="/images/emergency/em-e19e37ade7e4.webp"
+             alt="649e9d8a1c3f6"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="503" height="355"/>
+    </a>
+</div>
+</p>
+</blockquote>
+<p>b. 检查日志中的重复请求：
+CSRF攻击常常涉及到攻击者在用户不知情的情况下重复发送请求，为了鉴别此类攻击，可以检查日志中具有相同参数和URL的重复请求。</p>
+<blockquote>
+<p>如果服务器收到了以下请求，日志文件中出现了与上面请求相同内容的请求（url和参数都相同），则需要进一步确认该请求是否是由受害者用户发起的。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-7e08ba30edf2.webp">
+        <img src="/images/emergency/em-7e08ba30edf2.webp"
+             alt="649e9e4105844"
+             
+             loading="lazy" decoding="async" width="491" height="319"/>
+    </a>
+</div>
+</p>
+</blockquote>
+<p>c. 检查目标URL和参数列表：
+攻击者可能会利用CSRF攻击发送包含恶意参数的请求，为此可以检查攻击目标的URL和参数数组是否与正常情况下用户提交的数据相符。</p>
+<blockquote>
+<p>如果用户通常使用http://www.example.com/transfer_money.jsp?from=Alice&amp;to=Bob&amp;amount=100URL来访问应用程序，当看到以下请求时，攻击者修改了“to”的参数，将其修改为“MaliciousServer”。这可能是CSRF攻击的表现，因为正常情况下，to参数应该是Bob而不是MaliciousServer。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-33f970658184.webp">
+        <img src="/images/emergency/em-33f970658184.webp"
+             alt="649e9e89d5011"
+             
+             loading="lazy" decoding="async" width="591" height="281"/>
+    </a>
+</div>
+</p>
+</blockquote>
+<p>文件上传漏洞攻击
+a. 检查请求中的Content-Type：
+文件上传通常需要使用multipart/form-data形式的POST请求，通过检查Content-Type是否包含&quot;multipart/form-data&quot;来判断该请求是否具有文件上传的特征。</p>
+<blockquote>
+<p>如果服务器接收到以下请求，可以看到Content-Type中包含了&quot;multipart/form-data&quot;，并且请求中包含文件上传的特征，通过检查Content-Type可以快速判断请求是否包含文件上传漏洞攻击。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-b34540bc6cc5.webp">
+        <img src="/images/emergency/em-b34540bc6cc5.webp"
+             alt="649e9f19a7e24"
+             
+             loading="lazy" decoding="async" width="619" height="507"/>
+    </a>
+</div>
+</p>
+</blockquote>
+<p>b. 检查文件上传的文件类型：
+检查文件上传请求中上传的文件类型，例如检查文件扩展名、MIME类型等，以判断上传的文件是否为恶意文件。</p>
+<blockquote>
+<p>假设黑客试图上传一个PHP文件到服务器，如果服务器接收到以下请求，通过检查上传的文件名和内容，可以快速判断出该请求包含恶意文件上传的特征。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-99a009d6be24.webp">
+        <img src="/images/emergency/em-99a009d6be24.webp"
+             alt="649e9f673ffb3"
+             
+             loading="lazy" decoding="async" width="677" height="548"/>
+    </a>
+</div>
+</p>
+</blockquote>
+<p>c. 检查上传文件大小：
+文件上传漏洞攻击可能会上传很大的文件，耗费服务器的带宽和存储资源，通过检查上传的文件大小，可以快速判断该请求是否包含恶意文件上传。</p>
+<blockquote>
+<p>如果限制上传文件的大小不超过10MB，当服务器接收到以下上传请求，由于该上传请求包含524MB的二进制数据，远远超过了限制的大小，可以快速判断出该请求包含恶意文件上传的特征。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-33c06d94a21f.webp">
+        <img src="/images/emergency/em-33c06d94a21f.webp"
+             alt="649e9f9ade154"
+             
+             loading="lazy" decoding="async" width="680" height="538"/>
+    </a>
+</div>
+</p>
+</blockquote>
+<p>命令注入攻击
+a. 检查请求中是否包含特殊字符：
+命令注入漏洞攻击通常会在请求中注入特殊字符，例如单引号、双引号、分号、反斜杠等，通过检查请求中是否包含这些字符来判断该请求是否具有命令注入的特征。</p>
+<blockquote>
+<p>如果服务器接收到以下请求，可以看到请求中包含了一段SQL注入语句 “1 and 1=2 union select 1,(select load_file(concat(’/etc/passwd’))),3 from vulnerable_table” ，其中包含了concat()函数和load_file()函数，可以执行操作系统命令，并尝试读取 /etc/passwd 文件，如果服务器正确执行该请求，则存在命令注入漏洞攻击。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-4a50f343bc66.webp">
+        <img src="/images/emergency/em-4a50f343bc66.webp"
+             alt="649e9fd1a33e1 (1)"
+             
+             loading="lazy" decoding="async" width="720" height="137"/>
+    </a>
+</div>
+</p>
+</blockquote>
+<p>b. 检查请求中是否包含系统命令：
+比起在请求中注入特殊字符，黑客可能会将完整的系统命令或者可疑的命令行参数直接传递到服务器上。通过检查请求中是否包含这些命令来判断该请求是否具有命令注入的特征。</p>
+<blockquote>
+<p>如果服务器接收到以下请求，可以看到请求中包含了系统命令 “cat /etc/passwd” ，如果服务器直接执行该命令，则可能存在命令注入漏洞攻击。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-aed0d18d765b.webp">
+        <img src="/images/emergency/em-aed0d18d765b.webp"
+             alt="649ea003ef5c0"
+             
+             loading="lazy" decoding="async" width="742" height="91"/>
+    </a>
+</div>
+</p>
+</blockquote>
+<p>c. 检查响应中是否包含异常信息：
+命令注入漏洞攻击可能导致服务器产生异常信息或者非正常响应，通过检查响应是否包含这些异常信息来判断该请求是否存在命令注入漏洞攻击。</p>
+<blockquote>
+<p>如果服务器接收到以下请求，可以看到请求中执行了一个非法命令 “uname -a” ，如果服务器执行该命令，可能会产生异常信息或非正常响应，在分析响应时需要特别注意是否存在异常信息。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-b090b481f7e5.webp">
+        <img src="/images/emergency/em-b090b481f7e5.webp"
+             alt="649ea02b76525"
+             
+             loading="lazy" decoding="async" width="761" height="300"/>
+    </a>
+</div>
+</p>
+</blockquote>
+<h3 id="2tomcat日志">2.Tomcat日志</h3><p>Tomcat日志文件包含了Tomcat服务器运行过程中的所有事件和错误信息。通过分析Tomcat日志，可以了解Web应用程序是否正常工作，发现损坏或错误的应用程序和识别潜在的安全问题。</p>
+<h4 id="1一般的web-server-有两部分日志">(1)一般的web server 有两部分日志：</h4><p>一是运行中的日志，它主要记录运行的一些信息，尤其是一些异常错误的日志信息。
+二是访问日志信息，它记录访问的时间，IP，访问的资料等相关信息。</p>
+<h4 id="2tomcat日志类型">(2)Tomcat日志类型：</h4><blockquote>
+<p>catalina.YYYY-MM-DD.log
+catalina.{YYYY-MM-DD}.log其中 “YYYY-MM-DD” 部分代表具体日期，每天Tomcat会创建一个新的日志文件，以区分不同日期的日志记录。该日志文件主要包含Tomcat服务器的启动、关闭、异常信息和相关操作的详细日志信息。</p>
+</blockquote>
+<blockquote>
+<p>localhost.YYYY-MM-DD.log
+主要是应用初始化(listener, filter, servlet)未处理的异常最后被tomcat捕获而输出的日志,该日志也是包含tomcat的启动和暂停时的运行日志，但没有catalina.YYYY-MM-DD.log日志全。它只是记录了部分日志。</p>
+</blockquote>
+<blockquote>
+<p>localhost_access_log.YYYY-MM-DD.txt
+这个是访问tomcat的日志，请求时间和资源，状态码都有记录。</p>
+</blockquote>
+<blockquote>
+<p>host-manager.YYYY-MM-DD.log和manager.YYYY-MM-DD.log
+这两个是放tomcat的自带的manager项目的日志信息的，没有重要的日志信息。</p>
+</blockquote>
+<h4 id="3常见的网站状态码">(3)常见的网站状态码：</h4><ul>
+<li>1XX（信息响应）：表示请求已被接收并继续处理。</li>
+<li>2XX（成功响应）：表示请求已被成功接收、理解并接受。最常见的是 200 OK，说明请求已经成功处理。</li>
+<li>3XX（重定向）：表示需要进行附加操作以完成请求目标。最常见的是 301 Moved Permanently 和 302 Found，分别表示请求的 URI 已被永久重定向或者临时重定向到另一个 URI。</li>
+<li>4XX（客户端错误）：表示服务器无法处理请求，可能是因为请求包含错误的语法或其他客户端问题引起的。最常见的是 404 Not Found，表示服务器找不到对应的资源。</li>
+<li>5XX（服务器错误）：表示服务器在尝试处理请求时遇到了错误，通常是服务器内部出现问题所致。最常见的是 500 Internal Server Error，表示服务器发生了无法处理的异常状况。</li>
+</ul>
+<h4 id="4tomcat的目录结构">(4)tomcat的目录结构</h4><ul>
+<li>-/bin：Linux及windows平台上启动和关闭Tomcat的脚本文件;</li>
+<li>-/conf：存放Tomcat服务器的各种配置文件;</li>
+<li>-/server /server/lib：存放Tomcat服务器所需的各JAR文件(只能被Tomcat服务器访问);</li>
+<li>-/server/webapps：存放Tomcat自带的两个Web应用(admin和manager应用);</li>
+<li>-/common/lib：存放Tomcat服务器以及所有web应用都可以访问的JAR文件;</li>
+<li>-/shared/lib：存放着可以被所有Web应用访问的JAR文件。(但是不能被Tomcat服务器访问);</li>
+<li>-/logs：存放Tomcat的日志文件;</li>
+<li>/webapps：默认情况下，当你发布一个Web应用时，相关的Web引用文件（如WAR文件）会被存放在这个目录下。Tomcat服务器会将这些应用部署并启动运行;</li>
+<li>/work：由JSP生成的Servlet放在此目录下。</li>
+</ul>
+<h4 id="5配置tomcat访问日志数据">(5)配置tomcat访问日志数据</h4><p>默认情况下访问日志没有打开，配置的方式如下：
+编辑{catalina}/conf/server.xml文件（{catalina}是Tomcat的安装目录）
+把以下的注释（<!-- -->）去掉即可。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&lt;!--
+</span></span><span class="line"><span class="cl">&lt;Valve className=&#34;org.apache.catalina.valves.AccessLogValve”directory=&#34;logs&#34;prefix=&#34;localhost_access log.&#34; suffix=&#34;.txt”pattern=&#34;common&#34;resolveHosts=&#34;false&#34;/&gt;
+</span></span><span class="line"><span class="cl">--&gt;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>directory是产生的目录Tomcat安装${catalina}作为当前的目录
+pattern 表示日志输出的格式，common 是tomcat提供的一个标准设置格式。其具体的表达式为 %h（访问的用户IP地址） %1（访问逻辑用户名，通常返回’-’） %u（访问验证用户名，通常返回’-’） %t（在处理请求时生成响应的时间和日期。） “%r”（访问的方式(post或者是get)，访问的资源和使用的http协议版本） %s（访问返回的http状态） %b（访问资源返回的流量）。例如：pattern=”%h %l %u %t “%r” %s %b&quot;</p>
+</blockquote>
+<h3 id="3-notepad">3. Notepad&ndash;</h3><p>Notepad&ndash;是一个国产跨平台、简单的文本编辑器，是替换notepad++的一种选择。其内置强大的代码对比功能，代替掉付费的beyond compare。
+Notepad&ndash;是一个支持windows/linux/mac的文本编辑器。
+对比其它竞品Notepad类软件而言，优势是可以跨平台，支持linux mac操作系统。
+Notepad&ndash;主要功能特性：
+支持国产 UOS和苹果 macOS 系统
+文件夹对比同步
+文件对比同步
+二进制文件对比
+文件编码批量转换</p>
+<h2 id="实验原理">【实验原理】</h2><p>以搭建在Tomcat中的bodgeit（jsp）网站为例，由于web日志会记录用户对web页面的访问操作行为，每天都会产生大量的日志。在这些日志中有很多有用的信息供分析使用，比如在什么时间、有哪些IP地址访问了网站中的什么资源，访问是否成功等，这里面同时也记录了攻击者的一些信息，比如攻击者IP、攻击语句等。通过大量的日志分析，可以做到攻击的追踪溯源。
+需要注意的是，由于POST提交的数据过于庞大，为避免存储浪费，几乎所有的中间件默认都不记录POST详细数据，如果有需要，则需额外的开启配置。本次实验通过Notepad&ndash;对Tomcat产生的日志进行分析、清洗，提取出能够利用的日志。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows server 2016一台;</li>
+<li>软件：Notepad&ndash;工具。</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><p>通过查找日志信息的关键字符串分析攻击者的攻击行为。</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1打开tomcat日志">1.打开Tomcat日志</h3><p>（1）打开Windows2016，用户名administrator，密码为com.1234登录到系统。用notepad&ndash;对tomcat日志进行分析。桌面上双击【logs】文件夹，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-ac00d7ca7d3e.webp">
+        <img src="/images/emergency/em-ac00d7ca7d3e.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：1.打开Tomcat日志 配图 10"
+             
+             loading="lazy" decoding="async" width="1405" height="1210"/>
+    </a>
+</div>
+</p>
+<p>（2）找到【localhost_access_log.2020-04-17.txt】这一日志文件，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-f55dd0799858.webp">
+        <img src="/images/emergency/em-f55dd0799858.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：1.打开Tomcat日志 配图 11"
+             
+             loading="lazy" decoding="async" width="1012" height="591"/>
+    </a>
+</div>
+</p>
+<h3 id="2提取状态码为200的日志">2.提取状态码为“200”的日志</h3><p>（1）状态码200代表服务器已成功处理了请求。通常表示web服务器提供了请求的网页，需要提取出得到成功请求的日志。右键【localhost_access_log.2020-04-17.txt】单击【打开方式】→【notepad&ndash;】，用notepad&ndash;打开日志文件，如图所示。日志文件内容如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-73c0d71c9644.webp">
+        <img src="/images/emergency/em-73c0d71c9644.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：2.提取状态码为“200”的日志 配图 12"
+             
+             loading="lazy" decoding="async" width="1440" height="933"/>
+    </a>
+</div>
+</p>
+<p>（2）notepad&ndash;打开日志文件后，按Ctrl+F键打开【查找与替换】对话框，单击【标记】，在【标记目标】栏中输入200，单击【标记加书签】提取出状态码是200的日志文件，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-b8ad679f4267.webp">
+        <img src="/images/emergency/em-b8ad679f4267.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：2.提取状态码为“200”的日志 配图 13"
+             
+             loading="lazy" decoding="async" width="1186" height="720"/>
+    </a>
+</div>
+</p>
+<p>（3）单击【标记加书签】后，会在用notepad&ndash;程序打开的日志文件的行首会出现小蓝点，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-5d6970ee5225.webp">
+        <img src="/images/emergency/em-5d6970ee5225.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：2.提取状态码为“200”的日志 配图 14"
+             
+             loading="lazy" decoding="async" width="976" height="1258"/>
+    </a>
+</div>
+</p>
+<p>（4）在notepad&ndash;程序菜单栏依次单击【查找】→【书签】→【复制书签行】，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-f3d860d1c847.webp">
+        <img src="/images/emergency/em-f3d860d1c847.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：2.提取状态码为“200”的日志 配图 15"
+             
+             loading="lazy" decoding="async" width="954" height="738"/>
+    </a>
+</div>
+</p>
+<p>（5）在notepad&ndash;程序新建一个空文档【new 0】，菜单栏依次单击 按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-93bac5fa0edb.webp">
+        <img src="/images/emergency/em-93bac5fa0edb.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：2.提取状态码为“200”的日志 配图 16"
+             
+             loading="lazy" decoding="async" width="1131" height="199"/>
+    </a>
+</div>
+</p>
+<p>（6）将上述步骤复制书签行的内容按Ctrl+v粘贴new0文档中，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-ba4d2cf5100c.webp">
+        <img src="/images/emergency/em-ba4d2cf5100c.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：2.提取状态码为“200”的日志 配图 17"
+             
+             loading="lazy" decoding="async" width="1345" height="1261"/>
+    </a>
+</div>
+</p>
+<h3 id="3-排查工具扫描服务器的记录">3. 排查工具扫描服务器的记录</h3><p>（1）若排查工具扫描服务器的记录，可以再次在【localhost_access_log.2020-04-17.txt】日志中查找状态码是404的日志，首先清除原本标记200的所有书签：在notepad&ndash;程序菜单栏依次单击【查找】→【书签】→【清除所有书签】。如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-404be06f5a27.webp">
+        <img src="/images/emergency/em-404be06f5a27.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：3. 排查工具扫描服务器的记录 配图 18"
+             
+             loading="lazy" decoding="async" width="916" height="728"/>
+    </a>
+</div>
+</p>
+<p>（2）其次按Ctrl+F键打开【查找与替换】对话框，单击【标记】，找到【清除所有标记】清除状态码是200的标记行，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-0c1593c47fbc.webp">
+        <img src="/images/emergency/em-0c1593c47fbc.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：3. 排查工具扫描服务器的记录 配图 19"
+             
+             loading="lazy" decoding="async" width="1186" height="712"/>
+    </a>
+</div>
+</p>
+<p>（3）然后在【标记目标】中输入404状态码，并单击【标记加书签】，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-f67031453e1c.webp">
+        <img src="/images/emergency/em-f67031453e1c.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：3. 排查工具扫描服务器的记录 配图 20"
+             
+             loading="lazy" decoding="async" width="1440" height="752"/>
+    </a>
+</div>
+</p>
+<p>（4）创建新文档【new1】，将产生大量404的日志信息粘贴进去（步骤同上）。如果同一IP在“同一时间段”产生大量的404日志，极有可能存在工具扫描，此日志明显没有这样的情况，即无攻击者使用工具扫描服务器，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-a4032b90a348.webp">
+        <img src="/images/emergency/em-a4032b90a348.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：3. 排查工具扫描服务器的记录 配图 21"
+             
+             loading="lazy" decoding="async" width="1294" height="1030"/>
+    </a>
+</div>
+</p>
+<h3 id="4-提取访问页面后缀为jsp的日志">4. 提取访问页面后缀为“jsp”的日志</h3><p>（1）使用同样的方法，提取出原日志中后缀名为.jsp的日志到【new2】文档中，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-7dac12425bbc.webp">
+        <img src="/images/emergency/em-7dac12425bbc.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：4. 提取访问页面后缀为“jsp”的日志 配图 22"
+             
+             loading="lazy" decoding="async" width="1440" height="633"/>
+    </a>
+</div>
+</p>
+<p>（2）粘贴.jsp书签行</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-ce8b02601f17.webp">
+        <img src="/images/emergency/em-ce8b02601f17.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：4. 提取访问页面后缀为“jsp”的日志 配图 23"
+             
+             loading="lazy" decoding="async" width="1377" height="1062"/>
+    </a>
+</div>
+</p>
+<h3 id="5-提取访问登录页面日志">5. 提取访问登录页面日志</h3><p>（1）在上面提取的日志中，发现在同一时间段内有大量访问/bodgeit/login.jsp的日志，猜测攻击者在对后台用户名及密码进行暴力破解。按上述步骤通过notepad&ndash;程序在日志文件【localhost_access_log.2020-04-17.txt】中搜索POST /bodgeit/login.jsp字符串，并将此类日志提取出来保存到【new 3】文档，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-61c2feaba445.webp">
+        <img src="/images/emergency/em-61c2feaba445.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：5. 提取访问登录页面日志 配图 24"
+             
+             loading="lazy" decoding="async" width="1440" height="791"/>
+    </a>
+</div>
+</p>
+<p>（2）粘贴POST /bodgeit/login.jsp书签行。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-b9366399e65e.webp">
+        <img src="/images/emergency/em-b9366399e65e.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：5. 提取访问登录页面日志 配图 25"
+             
+             loading="lazy" decoding="async" width="1342" height="1062"/>
+    </a>
+</div>
+</p>
+<p>（3）在【new 3】文档中将最后发送字节数为2553和2538的日志全部标记出来，并删除。如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-e466b399b8d8.webp">
+        <img src="/images/emergency/em-e466b399b8d8.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：5. 提取访问登录页面日志 配图 26"
+             
+             loading="lazy" decoding="async" width="1440" height="923"/>
+    </a>
+</div>
+</p>
+<p>（4）删除书签行</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-d3779b6306a9.webp">
+        <img src="/images/emergency/em-d3779b6306a9.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：5. 提取访问登录页面日志 配图 27"
+             
+             loading="lazy" decoding="async" width="918" height="720"/>
+    </a>
+</div>
+</p>
+<p>（5）经过删除，发现仅剩下1行，该行登录成功和登录失败返回的字节数不一样，表明攻击者暴力破解成功，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-2b31d12e561e.webp">
+        <img src="/images/emergency/em-2b31d12e561e.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：5. 提取访问登录页面日志 配图 28"
+             
+             loading="lazy" decoding="async" width="1350" height="289"/>
+    </a>
+</div>
+</p>
+<h3 id="6-暴破日志信息">6. 暴破日志信息</h3><p>（1）URL解码，辨认攻击手段：在notepad&ndash;程序新建的【new 2】文档中查找POST /bodgeit/login.jsp字符串的日志并删除，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-78f1c31e56e6.webp">
+        <img src="/images/emergency/em-78f1c31e56e6.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 29"
+             
+             loading="lazy" decoding="async" width="1440" height="931"/>
+    </a>
+</div>
+</p>
+<p>（2）删除书签行</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-a7bc6df0c1a7.webp">
+        <img src="/images/emergency/em-a7bc6df0c1a7.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 30"
+             
+             loading="lazy" decoding="async" width="1102" height="841"/>
+    </a>
+</div>
+</p>
+<p>（3）删除书签行内容后，进一步查看发现，当前的日志中很多内容是URL编码，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-7bad066e3ba9.webp">
+        <img src="/images/emergency/em-7bad066e3ba9.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 31"
+             
+             loading="lazy" decoding="async" width="1440" height="690"/>
+    </a>
+</div>
+</p>
+<p>（4）使用URL解码脚本，让日志清晰可见。对文档【new2】鼠标右键，选择【当前文件另存为】如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-a109759af0ce.webp">
+        <img src="/images/emergency/em-a109759af0ce.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 32"
+             
+             loading="lazy" decoding="async" width="1125" height="601"/>
+    </a>
+</div>
+</p>
+<p>（5）在另存为窗口中选择桌面，并命名文件名为new2，然后点击【保存】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-8f25d0ef362f.webp">
+        <img src="/images/emergency/em-8f25d0ef362f.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 33"
+             
+             loading="lazy" decoding="async" width="1141" height="814"/>
+    </a>
+</div>
+</p>
+<p>（6）在桌面可以发现new2文件已经保存，然后找到C盘下的Notepad&ndash;目录，在该目录打开cmd命令窗口，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-9eafaff6bcd2.webp">
+        <img src="/images/emergency/em-9eafaff6bcd2.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 34"
+             
+             loading="lazy" decoding="async" width="1440" height="973"/>
+    </a>
+</div>
+</p>
+<p>（7）执行python3 2.py进行解码。如图所示，桌面出现了new2-url.txt文件，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-6cd69b05aece.webp">
+        <img src="/images/emergency/em-6cd69b05aece.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 35"
+             
+             loading="lazy" decoding="async" width="858" height="574"/>
+    </a>
+</div>
+（8）解码后，查看日志信息发现攻击者输入了&lt;script&gt;alert(‘H@cker+A3S’)&lt;/script&gt;字符串，代表页面出现弹窗，攻击者进行了XSS攻击。如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-bf57c39dbf35.webp">
+        <img src="/images/emergency/em-bf57c39dbf35.webp"
+             alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 36"
+             
+             loading="lazy" decoding="async" width="1440" height="854"/>
+    </a>
+</div>
+</p>
+<p>以上只是使用notepad&ndash;分析的一个简单案例。
+做Web日志分析，除了要具备识别常见攻击特征的能力外（如SQL注入、XSS等特征），还需具备对日志信息进行合理提取的能力，否则日志内容太多，会干扰对日志信息的分析。同时，在进行日志信息提取时，结合正则表达式，可以更快、更高效的对日志信息进行分析。</p>
+<h2 id="实验结果">【实验结果】</h2><p>通过Notepad&ndash;工具对日志信息关键字符串的提取，查找黑客攻击行为。</p>
+<h2 id="实验思考">【实验思考】</h2><p>在分析日志文件时遇到了一些无用的信息时，将如何处理？</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>使用 Log Parser Lizard 进行 Windows 日志分析</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8log-parser-lizard%E8%BF%9B%E8%A1%8Cwindows%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90/</link>
+      <pubDate>Tue, 07 Jul 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8log-parser-lizard%E8%BF%9B%E8%A1%8Cwindows%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90/</guid>
+      <description>使用 Log Parser Lizard 对 Windows 日志进行查询、统计与归档，快速定位攻击行为。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过借助Log Parser Lizard工具对Windows服务器产生的大量系统日志进行分析、事件统计及事件归档。</p>
+<h2 id="知识点">【知识点】</h2><h3 id="1-windows日志分析思路">1. Windows日志分析思路</h3><h4 id="1黑客攻击思路">（1）黑客攻击思路</h4><p>在应急响应过程中，需要熟悉攻击者的一些攻击行为，比如有的攻击者首先会在操作系统爆破系统账号密码，然后进行远程登录该服务并在系统上添加恶意用户，并远程安装一些木马远控。</p>
+<h4 id="2日志分析思路">（2）日志分析思路</h4><p>当服务出现异常或故障的时候，这就需要对系统进行排查，当对Windows日志进行排查时，首先查看是否在短时间内有大量的登录事件，若短时间出现大量的登录事件有可能该系统被爆破攻击了，然后根据日志事件ID查看是否创建了不明用户的事件并进一步查看该不明用户是否进行登录和注销过，并记录两者时间，在该时间内进行排查该不明用户的行为，最后清除恶意行为和不明用户。</p>
+<h3 id="2-log-parser-lizard工具">2. Log Parser Lizard工具。</h3><p>Log Parser Lizard是一款强大好用的GUI图形界面版的日志分析工具，除了能分析Windows事件日志外，也能分析IIS的W3C日志，同时也支撑TSV/CSV/TEXT文件、Active Directory、注册表、Google BigQuery、MySQL、SQL Server等。这是一款用VC++.net写的日志分析增强工具。主要有以下特点：</p>
+<ul>
+<li>（1）封装了Log Parser命令（是微软出品的命令行形式的日志分析工具），带图形界面，大大降低了Log Parser的使用难度。</li>
+<li>（2）集成了几个开源工具，如log4net等。</li>
+<li>（3）集成了Infragistics.UltraChart.Core.v4.3、Infragistics.Excel.v4.3.dll等，使查询结果可以方便的以图表或Excel格式展示。</li>
+<li>（4）集成了常见的查询命令。</li>
+<li>（5）可以将查询过的命令保存下来，方便再次使用。
+Log Parser Lizard目前共有三个版本：免费版、标准版和专业版。免费版不支持升级、报表导出（Excel、Html、PDF等）等功能。可以在30天内试用所有的高级功能。</li>
+</ul>
+<h3 id="3-log-parser组成">3. Log Parser组成</h3><p>Log Parser由三个组件组成：输入格式，类似SQL的核心查询引擎，输出格式。</p>
+<h4 id="1输入格式">（1）输入格式：</h4><p>是通用日志或记录提供者；日志等同于SQL表中的行，并且输入格式可以认为是包含要处理的数据的SQL表。
+Log Parser的内置输入格式文件可以从以下数据中检索或处理指定数据：</p>
+<ul>
+<li>IIS日志文件（W3C，IIS，NCSA，集中式二进制日志，HTTP错误日志，URLScan日志，ODBC日志）</li>
+<li>Windows事件日志</li>
+<li>通用XML，CSV，TSV和W3C格式的文本文件（例如，Exchange跟踪日志文件，个人防火墙日志文件，WindowsMedia Services日志文件，FTP日志文件，SMTP日志文件等）</li>
+<li>Windows注册表</li>
+<li>活动目录对象</li>
+<li>文件和目录信息</li>
+<li>NetMon .cap捕获文件</li>
+<li>扩展/合并的NCSA日志文件</li>
+<li>ETW痕迹</li>
+<li>自定义插件（通过公共COM界面）</li>
+</ul>
+<h4 id="2常用输入格式">（2）常用输入格式</h4><ul>
+<li>Windows事件日志</li>
+<li>IIS日志文件</li>
+<li>Windows注册表</li>
+<li>XML，CSV等数据文件格式</li>
+<li>Windows事件日志EVT 文件格式生成的输入记录包含以下15列：</li>
+</ul>
+<table>
+  <thead>
+      <tr>
+          <th>序号</th>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>1</td>
+          <td>EventLog</td>
+          <td>STRING</td>
+          <td>Name of the Event Log or Event Log backup file containing this event</td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>RecordNumber</td>
+          <td>INTEGER</td>
+          <td>Index of this event in the Event Log or Event Log backup file containing this event</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>TimeGenerated</td>
+          <td>TIMESTAMP</td>
+          <td>The date and time at which the event was generated (local time) （日志产生事件）</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>TimeWritten</td>
+          <td>TIMESTAMP</td>
+          <td>The date and time at which the event was logged (local time)（日志记录事件）</td>
+      </tr>
+      <tr>
+          <td>5</td>
+          <td>EventID</td>
+          <td>INTEGER</td>
+          <td>The ID of the event（事件ID）</td>
+      </tr>
+      <tr>
+          <td>6</td>
+          <td>EventType</td>
+          <td>INTEGER</td>
+          <td>The numeric type of the event（事件类型号）</td>
+      </tr>
+      <tr>
+          <td>7</td>
+          <td>EventTypeName</td>
+          <td>STRING</td>
+          <td>The descriptive type of the event（事件类型名）</td>
+      </tr>
+      <tr>
+          <td>8</td>
+          <td>EventCategory</td>
+          <td>INTEGER</td>
+          <td>The numeric category of the event</td>
+      </tr>
+      <tr>
+          <td>9</td>
+          <td>EventCategoryName</td>
+          <td>STRING</td>
+          <td>The descriptive category of the event</td>
+      </tr>
+      <tr>
+          <td>10</td>
+          <td>SourceName</td>
+          <td>STRING</td>
+          <td>The source that generated the event（源名称）</td>
+      </tr>
+      <tr>
+          <td>11</td>
+          <td>Strings</td>
+          <td>STRING</td>
+          <td>The textual data associated with the event（文本数据集）</td>
+      </tr>
+      <tr>
+          <td>12</td>
+          <td>ComputerName</td>
+          <td>STRING</td>
+          <td>The name of the computer on which the event was generated（生成日志的计算机名称）</td>
+      </tr>
+      <tr>
+          <td>13</td>
+          <td>SID</td>
+          <td>STRING</td>
+          <td>The Security Identifier associated with the eventSID(安全ID)</td>
+      </tr>
+      <tr>
+          <td>14</td>
+          <td>Message</td>
+          <td>STRING</td>
+          <td>The full event message（全文消息）</td>
+      </tr>
+      <tr>
+          <td>15</td>
+          <td>Data</td>
+          <td>STRING</td>
+          <td>The binary data associated with the event</td>
+      </tr>
+  </tbody>
+</table>
+<ul>
+<li>IIS生成的日志文件记录包含以下列：</li>
+</ul>
+<table>
+  <thead>
+      <tr>
+          <th>序号</th>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>1</td>
+          <td>LogFilename</td>
+          <td>STRING</td>
+          <td>Full path of the log file containing this entry</td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>LogRow</td>
+          <td>INTEGER</td>
+          <td>Line in the log file containing this entry</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>UserIP</td>
+          <td>STRING</td>
+          <td>The IP address of the client that made the request</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>UserName</td>
+          <td>STRING</td>
+          <td>The name of the authenticated user that made the request, or NULL if the request was from an anonymous user</td>
+      </tr>
+      <tr>
+          <td>5</td>
+          <td>Date</td>
+          <td>TIMESTAMP</td>
+          <td>The date on which the request was served (local time)</td>
+      </tr>
+      <tr>
+          <td>6</td>
+          <td>Time</td>
+          <td>TIMESTAMP</td>
+          <td>The time at which the request was served (local time)</td>
+      </tr>
+      <tr>
+          <td>7</td>
+          <td>ServiceInstance</td>
+          <td>STRING</td>
+          <td>The IIS service name and site instance number that served the request</td>
+      </tr>
+      <tr>
+          <td>8</td>
+          <td>HostName</td>
+          <td>STRING</td>
+          <td>The name of the server that served the request</td>
+      </tr>
+      <tr>
+          <td>9</td>
+          <td>ServerIP</td>
+          <td>STRING</td>
+          <td>The IP address of the server that served the request</td>
+      </tr>
+      <tr>
+          <td>10</td>
+          <td>TimeTaken</td>
+          <td>INTEGER</td>
+          <td>The number of milliseconds elapsed since the moment the server received the request to the moment the server sent the last response chunk to the client</td>
+      </tr>
+      <tr>
+          <td>11</td>
+          <td>BytesSent</td>
+          <td>INTEGER</td>
+          <td>The number of bytes in the request sent by the client</td>
+      </tr>
+      <tr>
+          <td>12</td>
+          <td>BytesReceived</td>
+          <td>INTEGER</td>
+          <td>The number of bytes in the response sent by the server</td>
+      </tr>
+      <tr>
+          <td>13</td>
+          <td>StatusCode</td>
+          <td>INTEGER</td>
+          <td>The response HTTP or FTP status code</td>
+      </tr>
+      <tr>
+          <td>14</td>
+          <td>Win32StatusCode</td>
+          <td>INTEGER</td>
+          <td>The Windows status code associated with the response HTTP or FTP status code</td>
+      </tr>
+      <tr>
+          <td>15</td>
+          <td>RequestType</td>
+          <td>STRING</td>
+          <td>The HTTP request verb or FTP operation</td>
+      </tr>
+      <tr>
+          <td>16</td>
+          <td>Target</td>
+          <td>STRING</td>
+          <td>The HTTP request uri-stem or FTP operation target</td>
+      </tr>
+      <tr>
+          <td>17</td>
+          <td>Parameters</td>
+          <td>STRING</td>
+          <td>The HTTP request uri-query, or NULL if the requested URI did not include a uri-query</td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="3类似sql的核心引擎">（3）类似SQL的核心引擎：</h4><p>使用包含通用SQL语句（SELECT，WHERE，GROUP BY，HAVING，ORDER BY），聚合函数（SUM，COUNT，AVG， MAX，MIN）和丰富的功能集（例如SUBSTR，CASE，COALESCE，REVERSEDNS等）</p>
+<h4 id="4输出格式">（4）输出格式：</h4><p>它们可以被视为接收数据处理结果的SQL表。
+Log Parser的内置输出格式可以：
+将数据以不同格式（CSV，TSV，XML，W3C，用户定义的等）写入文本文件
+将数据显示到控制台或屏幕
+创建图表并将其保存为GIF或JPG图像文件
+将数据发送到SYSLOG服务器
+将数据发送到SQL数据库</p>
+<h3 id="4-evt-日志格式中重要的列strings文本数据集">4. EVT 日志格式中重要的列Strings文本数据集</h3><table>
+  <thead>
+      <tr>
+          <th>字段号</th>
+          <th>字段名称</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>0</td>
+          <td>安全IP（SID）</td>
+      </tr>
+      <tr>
+          <td>1</td>
+          <td>账号名称</td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>账户域</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>登录ID</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>安全ID</td>
+      </tr>
+      <tr>
+          <td>5</td>
+          <td>账户名</td>
+      </tr>
+      <tr>
+          <td>6</td>
+          <td>账户域</td>
+      </tr>
+      <tr>
+          <td>7</td>
+          <td>登录ID</td>
+      </tr>
+      <tr>
+          <td>8</td>
+          <td>登录类型</td>
+      </tr>
+      <tr>
+          <td>9</td>
+          <td>登录进程</td>
+      </tr>
+      <tr>
+          <td>10</td>
+          <td>身份验证数据包</td>
+      </tr>
+      <tr>
+          <td>11</td>
+          <td>网络账户名称</td>
+      </tr>
+      <tr>
+          <td>12</td>
+          <td>账号GUID</td>
+      </tr>
+      <tr>
+          <td>13</td>
+          <td>网络账户域</td>
+      </tr>
+      <tr>
+          <td>14</td>
+          <td>数据包名</td>
+      </tr>
+      <tr>
+          <td>15</td>
+          <td>密钥长度</td>
+      </tr>
+      <tr>
+          <td>16</td>
+          <td>进程ID</td>
+      </tr>
+      <tr>
+          <td>17</td>
+          <td>进程路径</td>
+      </tr>
+      <tr>
+          <td>18</td>
+          <td>源网络地址</td>
+      </tr>
+      <tr>
+          <td>19</td>
+          <td>源端口</td>
+      </tr>
+      <tr>
+          <td>20</td>
+          <td>模拟级别</td>
+      </tr>
+      <tr>
+          <td>21</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>22</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>23</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>24</td>
+          <td>虚拟账户</td>
+      </tr>
+      <tr>
+          <td>25</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>26</td>
+          <td>提升的令牌</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="5-log-parser-中常用的sql查询命令和关键字">5. Log parser 中常用的SQL查询命令和关键字</h3><table>
+  <thead>
+      <tr>
+          <th>Sql关键字</th>
+          <th>功能</th>
+          <th>语句</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>SELECT</td>
+          <td>查询表中指定列的数据。</td>
+          <td>SELECT column1, column2, … FROM table_name;</td>
+      </tr>
+      <tr>
+          <td>AS</td>
+          <td>用于为查询、子查询和表达式创建别名</td>
+          <td>SELECT column1 AS ‘Alias1’, column2 AS ‘Alias2’ FROM table_name;</td>
+      </tr>
+      <tr>
+          <td>WHERE</td>
+          <td>从表中选择满足特定条件的行</td>
+          <td>SELECT column1, column2, … FROM table_name WHERE condition;</td>
+      </tr>
+      <tr>
+          <td>ORDER BY</td>
+          <td>按照指定列对结果进行排序</td>
+          <td>SELECT column1, column2, … FROM table_name ORDER BY column_name [ASC|DESC];</td>
+      </tr>
+      <tr>
+          <td>GROUP BY</td>
+          <td>将结果按照指定列进行分组，通常与聚合函数（AGGREGATE（））一起使用。</td>
+          <td>SELECT column1, AGGREGATE(column2) FROM table_name GROUP BY column1;</td>
+      </tr>
+      <tr>
+          <td>JOIN</td>
+          <td>用于从两个或多个表中获取数据并根据关系联接它们</td>
+          <td>SELECT table1.column1, table2.column2 FROM table1 JOIN table2 ON join_condition;</td>
+      </tr>
+      <tr>
+          <td>LIKE</td>
+          <td>查询符合给定模式的数据。</td>
+          <td>SELECT column1, column2, … FROM table_name WHERE column_name LIKE pattern;</td>
+      </tr>
+      <tr>
+          <td>IN</td>
+          <td>查询列中有指定值的所有行</td>
+          <td>SELECT column1, column2, … FROM table_name WHERE column_name IN (value1, value2, …);</td>
+      </tr>
+      <tr>
+          <td>NOT IN</td>
+          <td>查询列中没有指定值的所有行</td>
+          <td>SELECT column1, column2, … FROM table_name WHERE column_name NOT IN (value1, value2, …);</td>
+      </tr>
+      <tr>
+          <td>BETWEEN</td>
+          <td>查询在指定范围内的数据。</td>
+          <td>SELECT column1, column2, … FROM table_name WHERE column_name BETWEEN value1 AND value2;</td>
+      </tr>
+      <tr>
+          <td>EXISTS</td>
+          <td>测试子查询是否返回任何结果集</td>
+          <td>SELECT column1, column2, … FROM table_name WHERE EXISTS (SELECT * FROM table_name WHERE condition);</td>
+      </tr>
+      <tr>
+          <td>DISTINCT</td>
+          <td>查询表中唯一不同的值</td>
+          <td>SELECT DISTINCT column1, column2, … FROM table_name;</td>
+      </tr>
+      <tr>
+          <td>COUNT</td>
+          <td>用于计算表中行数或指定列非空值的数量。</td>
+          <td>SELECT COUNT(column_name) FROM table_name;</td>
+      </tr>
+      <tr>
+          <td>SUM</td>
+          <td>用于计算指定列的数值之和</td>
+          <td>SELECT SUM(column_name) FROM table_name;</td>
+      </tr>
+      <tr>
+          <td>AVG</td>
+          <td>用于计算指定列的平均值</td>
+          <td>SELECT AVG(column_name) FROM table_name;</td>
+      </tr>
+      <tr>
+          <td>MAX</td>
+          <td>用于获取指定列的最大值</td>
+          <td>SELECT MAX(column_name) FROM table_name;</td>
+      </tr>
+      <tr>
+          <td>MIN</td>
+          <td>用于获取指定列的最小值</td>
+          <td>SELECT MIN(column_name) FROM table_name;</td>
+      </tr>
+      <tr>
+          <td>AND</td>
+          <td>表示与运算，多个条件之间都必须满足才能返回结果。</td>
+          <td>SELECT * FROM mytable WHERE column1=‘value1’ AND column2=‘value2’;</td>
+      </tr>
+      <tr>
+          <td>OR</td>
+          <td>表示或运算，只要满足其中一个条件即可返回结果</td>
+          <td>SELECT * FROM mytable WHERE column1=‘value1’ OR column2=‘value2’;</td>
+      </tr>
+      <tr>
+          <td>NOT</td>
+          <td>表示非运算，用于取反，对一个条件取反后返回不符合该条件的所有结果。</td>
+          <td>SELECT * FROM mytable WHERE NOT column1=‘value1’;</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="6-log-parser的常用函数">6. Log Parser的常用函数</h3><table>
+  <thead>
+      <tr>
+          <th>函数</th>
+          <th>功能</th>
+          <th>示例</th>
+          <th>结果</th>
+          <th>解释</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>EXTRACT_TOKEN</td>
+          <td>从字符串中提取指定位置的标记（token）。</td>
+          <td>SELECT EXTRACT_TOKEN(‘Hello,World,OpenAI’, ‘,’, 2)</td>
+          <td>World</td>
+          <td>从字符串’Hello,World,OpenAI’中使用逗号作为分隔符提取第2个标记。</td>
+      </tr>
+      <tr>
+          <td>SUBSTR</td>
+          <td>返回字符串的子串</td>
+          <td>SELECT SUBSTR(‘Log Parser Lizard’, 5, 5)</td>
+          <td>Parser</td>
+          <td>从字符串’Log Parser Lizard’中提取从第5个字符开始长度为5的子串。</td>
+      </tr>
+      <tr>
+          <td>TO_UPPER</td>
+          <td>将字符串转换为大写</td>
+          <td>SELECT TO_UPPER(‘hello world’)</td>
+          <td>HELLO WORLD</td>
+          <td>将字符串’hello world’转换为大写形式。</td>
+      </tr>
+      <tr>
+          <td>TO_LOWER</td>
+          <td>将字符串转换为小写</td>
+          <td>SELECT TO_LOWER(‘HELLO WORLD’)</td>
+          <td>hello world</td>
+          <td>将字符串’HELLO WORLD’转换为小写形式。</td>
+      </tr>
+      <tr>
+          <td>CONCAT</td>
+          <td>将多个字符串连接成一个字符串</td>
+          <td>SELECT CONCAT(‘Hello’, ’ &lsquo;, ‘World’)</td>
+          <td>Hello World</td>
+          <td>将字符串’Hello’、空格字符和字符串’World’连接成一个字符串。</td>
+      </tr>
+      <tr>
+          <td>CAST</td>
+          <td>将字段转换为指定的数据类型</td>
+          <td>SELECT CAST(‘123’ AS INT)</td>
+          <td>123</td>
+          <td>将字符串’123’转换为整数类型。</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="实验原理">【实验原理】</h2><p>Log Parser Lizard是一款用于Windows服务器系统日志分析的工具，它能帮助管理员更好地了解系统运行状态、快速定位故障并进行性能优化。它支持多种数据源，包括文件、数据库、事件记录和IIS日志等，并提供丰富的分析和查询功能。
+Log Parser Lizard使用SQL语言作为查询语言，管理员利用Log Parser Lizard工具使用SQL语言对Windows服务器中产生的大量系统日志进行分析、事件统计及事件归档，最终判断出Windows服务器是否被攻击并排查分析出攻击者的行为，来进一步对系统事件及故障事件展开处理。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：windows server 2016一台；</li>
+<li>软件：Log Parser Lizard v7.8.0版本工具。</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><p>通过对Windows服务器日志的事件进行分析，掌握异常登录事件、系统事件及故障事件处理方法。</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1使用log-parser-lizard工具分析登录事件">1.使用Log Parser Lizard工具分析登录事件</h3><blockquote>
+<p>以下查询出来的日志条数以实际为准</p>
+</blockquote>
+<p>（1）打开Windows2016，用户名administrator，密码为com.1234登录到系统，桌面双击【Log Parser Lizard】程序，打开日志分析工具，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-9d2d04844ae1.webp">
+        <img src="/images/emergency/em-9d2d04844ae1.webp"
+             alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1440" height="900"/>
+    </a>
+</div>
+</p>
+<p>（2）在【Home】菜单栏下单击【New Query】创建新的查询，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-fbb29c73d7f1.webp">
+        <img src="/images/emergency/em-fbb29c73d7f1.webp"
+             alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 2"
+             
+             loading="lazy" decoding="async" width="1440" height="495"/>
+    </a>
+</div>
+</p>
+<p>（3）输入select top 100 * from system语句，表示从系统日志中列出前100条日志信息，然后单击<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-12165ef79c27.webp">
+        <img src="/images/emergency/em-12165ef79c27.webp"
+             alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 3"
+             
+             loading="lazy" decoding="async" width="42" height="51"/>
+    </a>
+</div>
+按钮或单击F5按钮进行查询，然后就得到系统top 100日志信息，如图所示。</p>
+<blockquote>
+<p>在 SELECT 语句中，星号 * 表示选择所有列，而不需要将每个列名写出来</p>
+</blockquote>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-bd47de708374.webp">
+        <img src="/images/emergency/em-bd47de708374.webp"
+             alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 4"
+             
+             loading="lazy" decoding="async" width="1440" height="989"/>
+    </a>
+</div>
+</p>
+<p>（4）输入select * from security语句，按F5查询所有安全日志，共查询出1017条记录，耗时11s，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-8a662eaaab8f.webp">
+        <img src="/images/emergency/em-8a662eaaab8f.webp"
+             alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 5"
+             
+             loading="lazy" decoding="async" width="1392" height="834"/>
+    </a>
+</div>
+</p>
+<p>（5）使用sql字段where过滤出事件ID为4624的事件来查询安全事件中的所有登录成功的事件，命令为：select * from security where eventid = 4624语句，然后单击<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-12165ef79c27.webp">
+        <img src="/images/emergency/em-12165ef79c27.webp"
+             alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 6"
+             
+             loading="lazy" decoding="async" width="42" height="51"/>
+    </a>
+</div>
+ 按钮或单击F5按钮进行查询登录成功事件，共查询出136条登录成功事件，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-c022bc7b3042.webp">
+        <img src="/images/emergency/em-c022bc7b3042.webp"
+             alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 7"
+             
+             loading="lazy" decoding="async" width="1387" height="820"/>
+    </a>
+</div>
+</p>
+<p>（6）输入select * from security where eventid = 4672语句，然后单击<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-12165ef79c27.webp">
+        <img src="/images/emergency/em-12165ef79c27.webp"
+             alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 8"
+             
+             loading="lazy" decoding="async" width="42" height="51"/>
+    </a>
+</div>
+ 按钮或单击F5按钮进行查询使用超级管理员进行操作的记录，共查询出120条记录事件，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-f8713d7ba70a.webp">
+        <img src="/images/emergency/em-f8713d7ba70a.webp"
+             alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 9"
+             
+             loading="lazy" decoding="async" width="1390" height="822"/>
+    </a>
+</div>
+</p>
+<p>（7）输入select * from security where eventid = 4720语句，然后单击<div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-12165ef79c27.webp">
+        <img src="/images/emergency/em-12165ef79c27.webp"
+             alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 10"
+             
+             loading="lazy" decoding="async" width="42" height="51"/>
+    </a>
+</div>
+按钮或单击F5按钮进行查询是否有创建用户事件，如图所示，筛查出一个创建用户的事件。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-946697643867.webp">
+        <img src="/images/emergency/em-946697643867.webp"
+             alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 11"
+             
+             loading="lazy" decoding="async" width="1387" height="817"/>
+    </a>
+</div>
+</p>
+<h3 id="2-分析用户行为">2. 分析用户行为</h3><p>（1）在上步骤中发现有一个创建用户的事件，接下来分析创建用户事件，在筛选出的事件中发现系统创建了administrator$账号，创建时间为2023-06-01 10:45:00，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-0eece876ff5b.webp">
+        <img src="/images/emergency/em-0eece876ff5b.webp"
+             alt="使用 Log Parser Lizard 进行 Windows 日志分析：2. 分析用户行为 配图 12"
+             
+             loading="lazy" decoding="async" width="1384" height="822"/>
+    </a>
+</div>
+</p>
+<p>（2）接下来需要查询在创建时间之后是否有该用户登录的操作，输入以下查询语句：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">select extract_token(Strings,5,&#39;|&#39;) AS username,EXTRACT_TOKEN(Strings,18,&#39;|&#39;) AS IP,timegenerated FROM security WHERE TimeGenerated &gt; &#39;2023-06-01 00:00:01&#39; and TimeGenerated &lt; &#39;2023-06-01 23:59:59&#39; and EventID=4624
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>TimeGenerated字段的值大于 ‘2023-06-01 00:00:01’，且小于 ‘2023-06-01 23:59:59’
+EventID字段的值等于 4624
+并且该查询语句会对每个查询结果进行如下操作：
+使用EXTRACT_TOKEN(Strings,5,’|’)函数从Strings字段中提取第5个以管道符号分隔的字段，并将其命名为username
+使用EXTRACT_TOKEN(Strings,18,’|’)函数从Strings字段中提取第18个以管道符号分隔的字段，并将其命名为IP
+该查询语句的目的是获取 2023 年 6 月 01 日在计算机上成功登录的用户的用户名、IP 地址和事件生成时间等信息。其中，EXTRACT_TOKEN() 函数用于处理 Strings 字段中以管道符号分隔的字段，以提取出所需信息。</p>
+</blockquote>
+<p>（3）查询结果，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-5322d2d3d0b0.webp">
+        <img src="/images/emergency/em-5322d2d3d0b0.webp"
+             alt="使用 Log Parser Lizard 进行 Windows 日志分析：2. 分析用户行为 配图 13"
+             
+             loading="lazy" decoding="async" width="1402" height="822"/>
+    </a>
+</div>
+</p>
+<p>（4）通过分析发现administrator$账户分别在2023-06-01 11:12:28和2023-06-01 11:11:27进行了登录操作，然后继续查询账户是否进行了注销操作，输入select extract_token(Strings,1,’|’) AS username ,timegenerated FROM security WHERE TimeGenerated &gt; ‘2023-06-01 00:00:01’ and TimeGenerated &lt; ‘2023-06-01 23:59:59’ and EventID=4634查询注销事件，发现分别在2023-06-01 11:12:29和2023-06-01 11:11:28进行了注销，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-8df9da2d047c.webp">
+        <img src="/images/emergency/em-8df9da2d047c.webp"
+             alt="使用 Log Parser Lizard 进行 Windows 日志分析：2. 分析用户行为 配图 14"
+             
+             loading="lazy" decoding="async" width="1375" height="823"/>
+    </a>
+</div>
+</p>
+<p>（5）这时就需要对系统进行全面分析，查看该用户在登录时间内，进行的操作，输入select * from application where timegenerated &gt; ‘2023-06-01 00:00:01’ and timegenerated &lt; ‘2023-06-01 23:59:59’查询语句，通过分析，发现在登录时间内有142条记录，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-bd1ed14f744d.webp">
+        <img src="/images/emergency/em-bd1ed14f744d.webp"
+             alt="使用 Log Parser Lizard 进行 Windows 日志分析：2. 分析用户行为 配图 15"
+             
+             loading="lazy" decoding="async" width="1386" height="819"/>
+    </a>
+</div>
+</p>
+<p>（6）输入select * from application where eventid = 1033 and timegenerated &gt; ‘2023-06-01 00:00:01’ and timegenerated &lt; ‘2023-06-01 23:59:59’语句，查询登录时间内的程序安装成功事件，分析出在登录期间，安装了LogParserLizard7.8.0和LogParser2.2两个程序；未发现黑客工具，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-8645a5df49f8.webp">
+        <img src="/images/emergency/em-8645a5df49f8.webp"
+             alt="使用 Log Parser Lizard 进行 Windows 日志分析：2. 分析用户行为 配图 16"
+             
+             loading="lazy" decoding="async" width="1368" height="757"/>
+    </a>
+</div>
+</p>
+<h3 id="3-处理恶意账户">3. 处理恶意账户</h3><p>（1）依次单击【开始菜单】→【Windows管理工具】找到【计算机管理】并单击，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-98a98cd4acba.webp">
+        <img src="/images/emergency/em-98a98cd4acba.webp"
+             alt="使用 Log Parser Lizard 进行 Windows 日志分析：3. 处理恶意账户 配图 17"
+             
+             loading="lazy" decoding="async" width="1078" height="1141"/>
+    </a>
+</div>
+</p>
+<p>（2）在【计算机管理】界面中找到【系统工具】→【本地用户和组】→【用户】查看是否存在administrator$账户，发现该用户存在，鼠标右键单击【删除】用户，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-c606db8f675d.webp">
+        <img src="/images/emergency/em-c606db8f675d.webp"
+             alt="使用 Log Parser Lizard 进行 Windows 日志分析：3. 处理恶意账户 配图 18"
+             
+             loading="lazy" decoding="async" width="1440" height="570"/>
+    </a>
+</div>
+</p>
+<h2 id="实验结果">【实验结果】</h2><p>通过借助Log Parser Lizard工具对Windows服务器产生的大量系统日志进行分析、事件统计及事件归档。</p>
+<h2 id="实验思考">【实验思考】</h2><p>如何利用 Log Parser Lizard 分析一段时间内某个用户的登录历史？</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>使用 Windows 事件查看器进行日志分析</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8windows%E4%BA%8B%E4%BB%B6%E6%9F%A5%E7%9C%8B%E5%99%A8%E8%BF%9B%E8%A1%8C%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90/</link>
+      <pubDate>Thu, 25 Jun 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8windows%E4%BA%8B%E4%BB%B6%E6%9F%A5%E7%9C%8B%E5%99%A8%E8%BF%9B%E8%A1%8C%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90/</guid>
+      <description>通过 Windows 事件查看器分析登录、账户管理与系统日志，掌握常见事件 ID 的含义。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>掌握能够利用Windows事件查看器进行安全日志分析，掌握Windows 服务器事件ID含义，熟练运用常见的DOS命令，掌握隐藏账户的查找与删除。</p>
+<h2 id="知识点">【知识点】</h2><h3 id="1-windows事件日志">1. Windows事件日志</h3><p>Windows日志是记录系统事件和操作的工具，可以帮助用户了解操作系统、应用程序和设备的运行情况，提供安全问题排查、错误调试和性能分析的依据。</p>
+<h4 id="1-windows事件级别">（1） windows事件级别</h4><p>Windows事件日志共有五种事件级别，所有的事件必须只能拥有其中的一种事件级别。</p>
+<table>
+  <thead>
+      <tr>
+          <th>事件级别</th>
+          <th>级别代码</th>
+          <th>描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Error（错误事件）</td>
+          <td>1</td>
+          <td>错误事件指用户应该知道的重要的问题。错误事件通常指功能和数据的丢失。例如，如果一个服务不能作为系统引导被加载，那么它会产生一个错误事件。</td>
+      </tr>
+      <tr>
+          <td>Warning（警告事件）</td>
+          <td>2</td>
+          <td>警告事件指不是直接的、主要的，但是会导致将来问题的发生。例如，当磁盘空间不足或末找到打印机时，都会记录一个“警告”事件。</td>
+      </tr>
+      <tr>
+          <td>Information（信息事件）</td>
+          <td>4</td>
+          <td>信息事件指应用程序、驱动程序或服务的成功操作的事件。</td>
+      </tr>
+      <tr>
+          <td>SuccessAudit（成功审核事件）</td>
+          <td>8</td>
+          <td>成功的审核安全访问尝试，主要是指安全性日志，这里记录着用户登录/注销、对象访问、特权使用、账户管理、策略更改、详细跟踪、目录服务访问、账户登录等事件，例如所有的成功登录系统都会被记录为“成功审核”事件。</td>
+      </tr>
+      <tr>
+          <td>FailureAudit（失败审核事件）</td>
+          <td>16</td>
+          <td>失败的审核安全登录尝试，例如用户试图访问网络驱动器失败，则该尝试会被作为失败审核事件记录下来。</td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="2-windows日志的作用">（2） Windows日志的作用</h4><ul>
+<li>提高效率
+经过分析Windows日志，管理员可以确定哪些服务和进程正在消耗计算机处理器时间、内存和网络带宽，并优化计算机的性能。</li>
+<li>安全审计
+可以记录所有敏感操作事件，如登录、关机、打开文件等，以便审计员分析和调查安全事件，并重新构建原始状态。</li>
+<li>监测健康状态。
+可以监控固定时间段内的系统资源利用率、应用程序性能状况等指标，评估系统的稳定性和健康状态。</li>
+<li>跟踪活动
+可记录用户访问文件、修改配置设置和安装更新等事件信息，追踪用户活动和计算机使用情况。</li>
+<li>诊断问题
+可收集各种警告或错误消息，如程序崩溃、无法启动等，帮助用户确定和修复问题。</li>
+</ul>
+<h4 id="3-windows日志的分类">（3） Windows日志的分类</h4><p>Windows主要有以下三类日志记录系统事件：应用程序日志、系统日志和安全日志。</p>
+<ul>
+<li>应用程序日志：记录与在 Windows 操作系统上运行、安装或系统默认的应用程序相关的信息。比如主机安装的站点服务，mysql 、PHP、IIS 等相关的应用程序的事件记录；</li>
+<li>系统日志：一般记录系统异常引起的事件。比如系统更新，内存资源不足等，在系统日志中都可以查看到。带有 “！“ 标示的是警告，一般不会严重影响使用，但比如”内存资源不足“ 等事件，多次警告，可能会导致主机卡慢或假死的现象；</li>
+<li>安全日志：一般记录服务器的登录信息，或一些策略的审核事件；比如远程登录，如果是正常的登录，会显示审核成功，如果是异常的，比如密码错误等，就会提示”审核失败“ ；</li>
+</ul>
+<h4 id="4-windows日志位置">（4） windows日志位置</h4><p>在Windows NT/win2000/XP/Server2003中，日志文件的扩展名一直是evt，存储位置为“% systemroot% \System32 config”。从Windows Vista和 Server2008开始，日志文件的文件名、结构和存储位置发生了巨大改变，文件扩展名改为evx(XML格式)，存储位置改为“% systemroot% \System32\ WinEvt\logs”。
+应用程序日志、安全日志、系统日志默认位置：%SystemRoot%\System32\Winevt\Logs</p>
+<ul>
+<li>安全日志文件：%SystemRoot%\System32\Winevt\Logs\Security.evtx；</li>
+<li>系统日志文件：%SystemRoot%\System32\Winevt\Logs\System.evtx；</li>
+<li>应用程序日志文件：%SystemRoot%\System32\Winevt\Logs\Application.evtx；</li>
+</ul>
+<p>在事件查看器中右键日志类型，查看属性可以得到日志存放文件的路径，并可修改日志文件的大小，清除日志。</p>
+<h3 id="2-事件查看器">2. 事件查看器</h3><p>事件查看器是一种系统工具，用于跟踪、监测和记录操作系统中发生的各种事件和错误。使用此工具可以了解系统的运行状况，定位和解决故障问题。
+要打开事件查看器，依次单击【开始】【windows 管理工具】【事件查看器】或运行cmd，执行eventvwr.msc命令打开【事件查看器】。
+在事件查看器中，可以查看系统日志、应用程序日志、安全性日志、设置自定义记录等。</p>
+<h3 id="3-事件日志分析">3. 事件日志分析</h3><h4 id="1-事件id">（1） 事件ID</h4><table>
+  <thead>
+      <tr>
+          <th>事件ID</th>
+          <th>说明</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>4624</td>
+          <td>登录成功</td>
+      </tr>
+      <tr>
+          <td>4625</td>
+          <td>登录失败</td>
+      </tr>
+      <tr>
+          <td>4634</td>
+          <td>注销成功</td>
+      </tr>
+      <tr>
+          <td>4647</td>
+          <td>用户启动的注销</td>
+      </tr>
+      <tr>
+          <td>4672</td>
+          <td>使用超级用户（如管理员）进行登录</td>
+      </tr>
+      <tr>
+          <td>4720</td>
+          <td>创建用户</td>
+      </tr>
+      <tr>
+          <td>4726</td>
+          <td>删除用户</td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="2-登录类型id">（2） 登录类型ID</h4><table>
+  <thead>
+      <tr>
+          <th>登录类型</th>
+          <th>描述</th>
+          <th>说明</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>2</td>
+          <td>交互式登录（Interactive）</td>
+          <td>用户在本地进行登录</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>网络（Network）</td>
+          <td>最常见的情况就是连接到共享文件夹或共享打印机时</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>批处理（Batch）</td>
+          <td>通常表明某计划任务启动</td>
+      </tr>
+      <tr>
+          <td>5</td>
+          <td>服务（Service）</td>
+          <td>每种服务都被配置在某个特定的用户账号下运行</td>
+      </tr>
+      <tr>
+          <td>7</td>
+          <td>解锁（Unlock）</td>
+          <td>屏保解锁</td>
+      </tr>
+      <tr>
+          <td>8</td>
+          <td>网络明文（Network Cleartext）</td>
+          <td>登录的密码在网络上是通过明文传输的，如FTP</td>
+      </tr>
+      <tr>
+          <td>9</td>
+          <td>新凭证（New Credentials）</td>
+          <td>使用带/Netonly参数的RUNAS命令运行一个程序</td>
+      </tr>
+      <tr>
+          <td>10</td>
+          <td>远程交互（Remote Interactive）</td>
+          <td>通过终端服务、远程桌面或远程协助访问计算机</td>
+      </tr>
+      <tr>
+          <td>11</td>
+          <td>缓存交互（Cached Interactive）</td>
+          <td>以一个域用户登录而又没有域控制器可用</td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="3-日志筛选器">（3） 日志筛选器</h4><p>日志筛选器可以用于在事件日志中查找或过滤特定记录或事件。它允许根据规则来筛选和搜索大量的日志数据，并只显示与设置规则相匹配的数据。
+如果想要查看账户登录事件，在右边点击筛选当前日志，根据事件ID在弹窗中填入4624和4625，4624 登录成功，4625 登录失败。</p>
+<h3 id="4-windows常用dos命令">4. Windows常用DOS命令</h3><ul>
+<li>cls命令：可以清除屏幕上的所有文本；</li>
+<li>notepad命令：可以在命令行界面中打开记事本程序，编辑文本文件；</li>
+<li>calc命令：可以在命令行界面中打开计算器程序，进行各种数学运算；</li>
+<li>mstsc命令：可以在命令行界面中打开远程桌面连接程序，连接到其他计算机的桌面；</li>
+<li>regedit命令：可以在命令行界面中打开注册表编辑器程序，查看和修改Windows系统的注册表；</li>
+<li>control命令：可以在命令行界面中打开控制面板程序，管理和调整Windows系统的各种设置；</li>
+<li>ncpa.cpl命令：可以在命令行界面中打开网络连接窗口，查看和管理网上邻居；</li>
+<li>appwiz.cpl：添加和删除程序</li>
+<li>firewall.cpl：快速开启防火墙</li>
+<li>compmgmt.msc：计算机管理</li>
+<li>gpedit.msc：组策略</li>
+<li>taskmgr：任务管理器</li>
+<li>mspaint：画图板</li>
+<li>write：写字板</li>
+<li>net user命令：是Windows操作系统提供的一个命令行工具，用于创建、修改和删除本地用户账户，并显示有关用户账户的信息。该命令也可以写为 net users。</li>
+</ul>
+<blockquote>
+<p>创建新用户：
+net user &lt;用户名&gt; &lt;密码&gt; /add
+创建隐藏用户：
+net user &lt;用户名$&gt; &lt;密码&gt; /add
+显示所有用户列表：
+net user
+修改现有用户的密码：
+net user &lt;用户名&gt; &lt;新密码&gt;
+禁用用户：
+net user &lt;用户名&gt; /active:no （禁用用户）
+显示指定用户的详细信息：
+net user &lt;用户名&gt;
+启用用户：
+net user &lt;用户名&gt; /active:yes （启用用户）
+删除用户：
+net user &lt;用户名&gt; /delete</p>
+</blockquote>
+<h3 id="5-九头蛇hydra">5. 九头蛇（Hydra）</h3><p>九头蛇（Hydra）是一个密码破解工具，可以用于暴力破解各种网络服务和应用程序的登录密码，例如FTP、SSH、SMTP、POP3等。它是一款支持多协议、多平台的开源软件，可在Linux、Windows和macOS等系统上使用。
+当使用九头蛇（Hydra）进行密码破解时，通过命令行来指定目标、协议、端口和字典文件等参数。以下是一个使用九头蛇进行SSH密码破解的示例命令：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">hydra -l username -P path_to_dictionary file -t &lt;number_of_threads&gt; &lt;target_IP&gt; -s &lt;port_number&gt; ssh
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>解释每个参数的含义：
+-l username: 指定要破解的目标的用户名。替换 username 为目标系统上的用户名。
+-P path_to_dictionary file: 指定字典文件的路径。 path_to_dictionary file 为字典文件的实际路径。
+-t &lt;number_of_threads&gt;: 指定使用的线程数。替换 &lt;number_of_threads&gt; 为一个整数，表示同时运行的破解尝试的数量。
+&lt;target_IP&gt;: 指定目标系统的 IP 地址或主机名。
+-s &lt;port_number&gt;: 指定目标系统的端口号。 &lt;port_number&gt; 为实际的端口号。
+ssh: 指定使用 SSH 协议进行破解。</p>
+</blockquote>
+<p>使用九头蛇进行密码破解的命令会尝试使用指定的字典文件中的每一个密码进行身份验证，直到找到正确的密码或遍历完整个字典文件。成功找到密码后，九头蛇将输出认证成功的信息。</p>
+<h2 id="实验原理">【实验原理】</h2><p>九头蛇（Hydra）是一个密码破解工具，可以用于暴力破解各种网络服务和应用程序的登录密码，例如FTP、SSH、SMTP、POP3等。它是一款支持多协议、多平台的开源软件，可在Linux、Windows和macOS等系统上使用。
+事件查看器是一种系统工具，用于跟踪、监测和记录操作系统中发生的各种事件和错误。使用此工具可以了解系统的运行状况，定位和解决故障问题。在事件查看器中，可以查看系统日志、应用程序日志、安全性日志、设置自定义记录等。
+攻击者在利用九头蛇（Hydra）进行爆破服务的账号密码时，系统会把该事件记录到日志中，运维人员可以使用事件查看器，对Windows日志进行分析，并利用事件查看器中的筛选器筛选查看登录成功和登录失败的事件ID是否有异常，比如是否有被暴力破解攻击的异常，以及是否有创建账户和删除账户的事件日志，并筛查出恶意账户名进行删除。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows server 2016一台、kali2020一台。</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><p>掌握对Windows系统日志分析的方法和事件ID含义，以及隐藏账户的查找与删除。</p>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-9f4980c49059.webp">
+        <img src="/images/emergency/em-9f4980c49059.webp"
+             alt="64ba55eea1072"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="865" height="279"/>
+    </a>
+</div>
+</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1使用九头蛇hydra进行爆破服务的账号密码">1.使用九头蛇（Hydra）进行爆破服务的账号密码。</h3><p>（1）打开攻击机，在kali里面打开终端仿真器，并输入命令hydra -L user.txt -P passwd.txt -V -t 1 -e ns rdp://192.168.1.25，如图所示。</p>
+<blockquote>
+<p>这条命令是使用Hydra工具进行暴力破解的命令.
+-L参数指定用户名字典文件为user.txt;
+-P参数指定密码字典文件为passwd.txt;
+-t参数指定线程数为1;
+-V参数启用详细输出;
+-e参数指定使用“ns”模式进行破解;
+rdp://192.168.1.25表示要破解的目标是一台使用RDP协议的IP地址为192.168.1.25的远程服务器。</p>
+</blockquote>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-2882a4373f4d.webp">
+        <img src="/images/emergency/em-2882a4373f4d.webp"
+             alt="使用 Windows 事件查看器进行日志分析：1.使用九头蛇（Hydra）进行爆破服务的账号密码。 配图 2"
+             
+             loading="lazy" decoding="async" width="1380" height="790"/>
+    </a>
+</div>
+</p>
+<p>（2）命令执行之后，该服务的账户密码会被爆破出来，如图所示。爆破的账号为：administrator，密码为：com.1234。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-754138d8c274.webp">
+        <img src="/images/emergency/em-754138d8c274.webp"
+             alt="使用 Windows 事件查看器进行日志分析：1.使用九头蛇（Hydra）进行爆破服务的账号密码。 配图 3"
+             
+             loading="lazy" decoding="async" width="1395" height="532"/>
+    </a>
+</div>
+</p>
+<p>（3）Windows 远程桌面的账号密码被破解之后，接下来攻击者便可以远程控制该服务器。在kali命令行输入rdesktop 192.168.1.25，如图所示。</p>
+<blockquote>
+<p>rdesktop命令用于在Linux机器上通过RDP (Remote Desktop Protocol)协议远程连接和访问Windows桌面或服务器。</p>
+</blockquote>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-7193f3c29109.webp">
+        <img src="/images/emergency/em-7193f3c29109.webp"
+             alt="使用 Windows 事件查看器进行日志分析：1.使用九头蛇（Hydra）进行爆破服务的账号密码。 配图 4"
+             
+             loading="lazy" decoding="async" width="1440" height="820"/>
+    </a>
+</div>
+</p>
+<p>（4）如果该服务器受到了该爆破攻击，那么作为运维人员，该如何进行排查呢。</p>
+<h3 id="2-使用事件查看器查看日志">2. 使用事件查看器查看日志</h3><p>（1） 打开Windows2016。依次单击【开始】→【windows 管理工具】→【事件查看器】或运行cmd，执行eventvwr.msc命令打开【事件查看器】，如图所示。</p>
+<blockquote>
+<p>“eventvwr.msc” 是 Windows 操作系统中的一个可执行文件，用于打开事件查看器。</p>
+</blockquote>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-7be0f86d127b.webp">
+        <img src="/images/emergency/em-7be0f86d127b.webp"
+             alt="使用 Windows 事件查看器进行日志分析：2. 使用事件查看器查看日志 配图 5"
+             
+             loading="lazy" decoding="async" width="1087" height="1057"/>
+    </a>
+</div>
+</p>
+<p>（2） 在【事件查看器】中左侧导航栏中找到【windows日志】→【安全】日志并单击，发现系统已记录安全事件数为1269条（事件数以实际查看为准），如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-1d24ef18ef63.webp">
+        <img src="/images/emergency/em-1d24ef18ef63.webp"
+             alt="使用 Windows 事件查看器进行日志分析：2. 使用事件查看器查看日志 配图 6"
+             
+             loading="lazy" decoding="async" width="1440" height="729"/>
+    </a>
+</div>
+</p>
+<h3 id="3-搜索事件id">3. 搜索事件ID</h3><p>（1） 在进行日志分析过程中，需要对每一个事件进行分析，随着Windows系统不间断的运行，日志数量也在不断地增加，所以会对日志分析工作造成阻碍；如果能够根据windows事件查看器中的筛选器，再结合操作系统的事件ID就可以快速的定位出是否有新的入侵行为。</p>
+<blockquote>
+<table>
+  <thead>
+      <tr>
+          <th>事件ID</th>
+          <th>说明</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>4624</td>
+          <td>登录成功</td>
+      </tr>
+      <tr>
+          <td>4625</td>
+          <td>登录失败</td>
+      </tr>
+      <tr>
+          <td>4634</td>
+          <td>注销成功</td>
+      </tr>
+      <tr>
+          <td>4647</td>
+          <td>用户启动的注销</td>
+      </tr>
+      <tr>
+          <td>4672</td>
+          <td>使用超级用户（如管理员）进行登录</td>
+      </tr>
+      <tr>
+          <td>4720</td>
+          <td>创建用户</td>
+      </tr>
+      <tr>
+          <td>4726</td>
+          <td>删除用户</td>
+      </tr>
+  </tbody>
+</table>
+</blockquote>
+<p>（2） 首先查看登录成功事件（事件ID 4624），单击【筛选当前日志…】输入事件ID4624，检查是否有不明用户进行登录，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-5c1795ec06e0.webp">
+        <img src="/images/emergency/em-5c1795ec06e0.webp"
+             alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 7"
+             
+             loading="lazy" decoding="async" width="1440" height="986"/>
+    </a>
+</div>
+</p>
+<p>（3） 单击【确定】可以筛选出当前记录中所有的登录成功事件，发现在登录成功事件中有一个不明用户名为administrator$登录过，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-b6954b9502ed.webp">
+        <img src="/images/emergency/em-b6954b9502ed.webp"
+             alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 8"
+             
+             loading="lazy" decoding="async" width="1105" height="1087"/>
+    </a>
+</div>
+</p>
+<p>（4） 接下来进一步分析，当入侵者通过网络扫描识别出目标主机之后，入侵者通常会尝试采用暴力破解方法登录，即一个接一个地尝试一组用户名和密码组合，会导致短时间内大量的登录失败事件的产生，所以需要查看登录失败事件（登录失败事件ID：4625），单击【筛选当前日志…】输入事件ID4625，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-b2704346483a.webp">
+        <img src="/images/emergency/em-b2704346483a.webp"
+             alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 9"
+             
+             loading="lazy" decoding="async" width="1440" height="993"/>
+    </a>
+</div>
+</p>
+<p>（5） 单击【确定】可以筛选出当前记录中所有的登录失败事件，发现日志中在短时间内出现大量的登录失败的事件，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-4a15d7fd7abb.webp">
+        <img src="/images/emergency/em-4a15d7fd7abb.webp"
+             alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 10"
+             
+             loading="lazy" decoding="async" width="1087" height="1081"/>
+    </a>
+</div>
+</p>
+<p>（6） 通过事件得知登录错误事件的类型为3，且在网络信息中的工作站点和地址与本机不符，可以判断出在工作站点在进行尝试远程连接登录且大量输错账号密码导致的登录失败，系统受到暴破攻击。如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-a17e12023ed8.webp">
+        <img src="/images/emergency/em-a17e12023ed8.webp"
+             alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 11"
+             
+             loading="lazy" decoding="async" width="1080" height="729"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-7b7adc7ba862.webp">
+        <img src="/images/emergency/em-7b7adc7ba862.webp"
+             alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 12"
+             
+             loading="lazy" decoding="async" width="1057" height="454"/>
+    </a>
+</div>
+</p>
+<blockquote>
+<p>登录类型ID说明</p>
+<table>
+  <thead>
+      <tr>
+          <th>登录类型</th>
+          <th>描述</th>
+          <th>说明</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>2</td>
+          <td>交互式登录（Interactive）</td>
+          <td>用户在本地进行登录</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>网络（Network）</td>
+          <td>最常见的情况就是连接到共享文件夹或共享打印机时</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>批处理（Batch）</td>
+          <td>通常表明某计划任务启动</td>
+      </tr>
+      <tr>
+          <td>5</td>
+          <td>服务（Service）</td>
+          <td>每种服务都被配置在某个特定的用户账号下运行</td>
+      </tr>
+      <tr>
+          <td>7</td>
+          <td>解锁（Unlock）</td>
+          <td>屏保解锁</td>
+      </tr>
+      <tr>
+          <td>8</td>
+          <td>网络明文（Network Cleartext）</td>
+          <td>登录的密码在网络上是通过明文传输的，如FTP</td>
+      </tr>
+      <tr>
+          <td>9</td>
+          <td>新凭证（New Credentials）</td>
+          <td>使用带/Netonly参数的RUNAS命令运行一个程序</td>
+      </tr>
+      <tr>
+          <td>10</td>
+          <td>远程交互（Remote Interactive）</td>
+          <td>通过终端服务、远程桌面或远程协助访问计算机</td>
+      </tr>
+      <tr>
+          <td>11</td>
+          <td>缓存交互（Cached Interactive）</td>
+          <td>以一个域用户登录而又没有域控制器可用</td>
+      </tr>
+  </tbody>
+</table>
+</blockquote>
+<p>（7） 当攻击者爆破获取远程登录密码后，攻击者可能会进行远程登录操作，所以再次筛选登录成功事件ID:4624，并查找是否有登录类型为3的事件，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-1d78f2daf257.webp">
+        <img src="/images/emergency/em-1d78f2daf257.webp"
+             alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 13"
+             
+             loading="lazy" decoding="async" width="1384" height="699"/>
+    </a>
+</div>
+</p>
+<p>（8） 发现登录类型为3，且在下方的网络信息工作站中，发现工作站和工作地址并非是本地服务，更加证明本事件是由于远程登录成功所导致的事件。所以该服务被远程登录过。如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-bce18e5d2fed.webp">
+        <img src="/images/emergency/em-bce18e5d2fed.webp"
+             alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 14"
+             
+             loading="lazy" decoding="async" width="1093" height="1041"/>
+    </a>
+</div>
+</p>
+<h3 id="4-判断用户行为">4. 判断用户行为</h3><p>（1） 由于该服务被爆破攻击后进行了远程登录，需要分析用户的特殊行为，单击【筛选当前日志…】输入事件ID：4720来查看创建用户事件，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-169993a11426.webp">
+        <img src="/images/emergency/em-169993a11426.webp"
+             alt="使用 Windows 事件查看器进行日志分析：4. 判断用户行为 配图 15"
+             
+             loading="lazy" decoding="async" width="1440" height="1012"/>
+    </a>
+</div>
+</p>
+<p>（2） 单击【确定】可以筛选出当前记录中所有创建用户事件，在查看创建用户事件时，查询出一条创建用户的操作，其中不明用户的用户名为administrator$，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-832f7e7c89d8.webp">
+        <img src="/images/emergency/em-832f7e7c89d8.webp"
+             alt="使用 Windows 事件查看器进行日志分析：4. 判断用户行为 配图 16"
+             
+             loading="lazy" decoding="async" width="1075" height="1051"/>
+    </a>
+</div>
+</p>
+<h3 id="5-查找恶意用户">5. 查找恶意用户</h3><p>（1） 在上述步骤中已经查看出该被创建的恶意用户（administrator$）已经被登录成功过，为了服务器不被进一步攻击，所以需要删除该恶意用户。首先使用net user查看账户是否存在。
+单击【开始】搜索【cmd】打开命令提示符如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-ed73477b3c73.webp">
+        <img src="/images/emergency/em-ed73477b3c73.webp"
+             alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 17"
+             
+             loading="lazy" decoding="async" width="639" height="1041"/>
+    </a>
+</div>
+</p>
+<p>（2） 使用net user命令查看是否存在恶意账户，发现在命令行看到账户不存在，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-57dbf5f5e35a.webp">
+        <img src="/images/emergency/em-57dbf5f5e35a.webp"
+             alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 18"
+             
+             loading="lazy" decoding="async" width="1123" height="238"/>
+    </a>
+</div>
+</p>
+<p>（3） 但在通过上述步骤中可知账户administrator$已经登录过。通过事件查看器查看是否有删除账户的操作，单击【筛选当前日志…】，输入事件ID：4726，然后单击【确定】按钮。如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-ee102b5eb785.webp">
+        <img src="/images/emergency/em-ee102b5eb785.webp"
+             alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 19"
+             
+             loading="lazy" decoding="async" width="1440" height="968"/>
+    </a>
+</div>
+</p>
+<p>（4） 单击【确定】按钮后，发现没有看到账户被删除的操作。如图所示</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-8d3ddfa94a77.webp">
+        <img src="/images/emergency/em-8d3ddfa94a77.webp"
+             alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 20"
+             
+             loading="lazy" decoding="async" width="1081" height="550"/>
+    </a>
+</div>
+</p>
+<p>（5） 说明账户在创建时加$被隐藏了，需要找到该账户并删除，依次单击【开始】→【windows 管理工具】→【计算机管理】，再一次单击【本地用户和组】→【用户】中查看是否存在administrator$账户，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-8b1c0d053d11.webp">
+        <img src="/images/emergency/em-8b1c0d053d11.webp"
+             alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 21"
+             
+             loading="lazy" decoding="async" width="1366" height="648"/>
+    </a>
+</div>
+</p>
+<p>（6） 发现在用户中存在administrator$检测出恶意账户administrator$之后，在所选账户上右键单击【删除】，在弹出的界面中单击【确定】删除即可，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-c47d8b802614.webp">
+        <img src="/images/emergency/em-c47d8b802614.webp"
+             alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 22"
+             
+             loading="lazy" decoding="async" width="1285" height="504"/>
+    </a>
+</div>
+</p>
+<h2 id="实验结果">【实验结果】</h2><p>根据入侵者的常规思路结合对日志事件ID的分析，筛选出系统中存在的恶意账户并进行删除。</p>
+<h2 id="实验思考">【实验思考】</h2><p>对安全事件进行分析并筛选出系统中存在的恶意账户然后进行删除后，如何避免重新创建恶意账户？</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>使用 Shell 命令进行 Linux 日志分析</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8shell%E5%91%BD%E4%BB%A4%E8%BF%9B%E8%A1%8Clinux%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90/</link>
+      <pubDate>Sat, 13 Jun 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8shell%E5%91%BD%E4%BB%A4%E8%BF%9B%E8%A1%8Clinux%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90/</guid>
+      <description>使用 tail、grep、awk 等 Shell 命令分析 Linux 系统日志，定位非法用户与异常登录。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过对linux服务器系统日志的分析，找到在系统非法创建的用户并进行删除。</p>
+<h2 id="知识点">【知识点】</h2><h3 id="1-shell命令使用">1. shell命令使用。</h3><ul>
+<li>tail：默认情况下会显示且自动更新文件末尾几行的内容。例如，“tail -f /var/log/messages”将持续显示消息日志的末尾内容，并且每次新记录被添加时都会实时更新。</li>
+</ul>
+<blockquote>
+<p>-f：实时跟踪一个文件的增长（tail -f filename），当有新数据写入时，会自动刷新并输出到屏幕上，常用来处理日志文件等。
+-n：指定输出几行数据，例如tail -n 10 filename将只输出filename文件的最后10行。
+-c：指定输出几个字节的数据，例如tail -c 20 filename将输出filename文件的最后20个字节。</p>
+</blockquote>
+<ul>
+<li>cat：将整个日志文件输出到屏幕上。例如，“cat /var/log/messages”将在屏幕上打印完整的消息日志。
+-n，显示文件时同时显示行号。
+-b，对非空行显示行号。
+-s，把连续的空行压缩成一个空行并显示。
+-E，在每行末尾显示符号$。
+-T，把制表符用^I表示出来。</li>
+<li>grep：用于搜索包含指定字符串的行。例如，“grep “error” /var/log/messages”将在消息日志中找到并输出所有包含“error”的行。</li>
+</ul>
+<blockquote>
+<p>-i，忽略大小写进行匹配。
+-v，只显示不匹配模式的行。
+-c，统计匹配到的行数。
+-n，显示匹配到的行号。
+-l，只列出匹配到模式的文件名。
+-w，匹配整个单词，而非包含该字符串的行。</p>
+</blockquote>
+<ul>
+<li>awk：提供广泛的文本处理工具来运行复杂的数据挖掘操作。例如，“awk ‘{print $1,$3}’ /etc/passwd”将选择/etc/passwd文件中的第一列和第三列，用空格分隔，并将其格式化输出。（{}是用来定义一个代码块。可以将相关的命令或操作放入一个{}中，形成一段逻辑上相互依存的代码区域。当awk读取输入文件时，它会将每一行作为输入，并对每一行执行与{}相关的命令或操作。）</li>
+</ul>
+<blockquote>
+<p>-F：指定字段分隔符，例如awk -F: ‘{print $1}’ /etc/passwd将以冒号为分隔符，输出/etc/passwd文件中每行的第一个字段（用户账户）。
+-NR：输出记录号（从1开始），例如awk ‘{print NR,$0}’ input.txt将会每行输出一条记录，并在每行前加上该行所在的行号。
+-NF：输出字段数目，例如awk ‘{print NF}’ input.txt将会输出input.txt文件中每行的字段数量。
+-BEGIN和-END：在开始和结束时执行某个操作，例如awk ‘BEGIN{print “start”} {print} END{print “end”}’ input.txt将会在开始处理时输出start，在每行后输出当前行内容，最后输出end。</p>
+</blockquote>
+<ul>
+<li>Uniq：用于去重的Linux命令，它可以从输入数据中删除连续的、重复出现的行，并将结果输出到标准输出流中，其中不会输出连续重复出现的行。</li>
+</ul>
+<blockquote>
+<p>-c：在每行开头加上该行出现的次数，例如uniq -c input.txt将会输出input.txt文件中每个行出现的次数。
+-d：仅显示重复的行，例如uniq -d input.txt将只会输出input.txt文件中重复出现的行。
+-i：忽略大小写，例如uniq -i input.txt将会忽略input.txt文件中行中的大小写区别进行去重。
+-u：只显示唯一的行，即去掉所有重复的行，例如uniq -u input.txt将只会输出在input.txt文件中出现了一次的行。</p>
+</blockquote>
+<ul>
+<li>sort：对行进行排序标记。例如，“sort /var/log/messages”将按字母顺序对消息日志进行排序。</li>
+</ul>
+<blockquote>
+<p>-n：数字排序，将每行看做一个整数，并按从小到大的顺序排序。
+-r：将结果倒序输出，即从大到小排序。
+-u：对结果去重，去除重复的行。
+-t：指定字段分隔符，默认情况下是制表符（Tab），使用-t选项可以指定其他字符作为字段分隔符。
+-k：用于指定按照哪个字段进行排序。
+-o：后面跟上一个文件名，表示排序后的结果将被写入该文件中。如果没有指定-o选项，则排序结果会被输出到标准输出流中。</p>
+</blockquote>
+<ul>
+<li>history：将最近在当前终端会话中执行过的命令列表显示在屏幕上，每个命令都带有一个唯一的编号</li>
+</ul>
+<blockquote>
+<p>history n：显示最近的n个命令记录，例如“history 10”将会列出最近执行过的10个命令。
+history -c：清除所有已经存储的历史命令记录。
+history | grep “keyword”：搜索包含指定关键词的历史命令，例如，“history | grep ‘ls’”将会查找所有历史记录里面包含有“ls”的命令。</p>
+</blockquote>
+<ul>
+<li>“|” 是Linux中常用的管道符号，它可以将一个命令的输出结果作为另一个命令的输入数据。这种机制使得用户可以通过简单的组合多个命令来完成更为复杂的任务，从而提高了工作效率。</li>
+<li>!n：执行历史命令列表中的第n个命令，其中n是历史命令编号。例如，输入“!5”将再次执行历史命令列表中的第五个命令。</li>
+<li>userdel 命令用于在 Linux 系统中删除用户账号。它可以使用以下参数进行操作：</li>
+</ul>
+<blockquote>
+<p>-r：在删除用户时，同时删除该用户的主目录以及与该用户相关的所有文件和目录。
+-f：在删除用户时，强制删除该用户账号并忽略对该用户的其它限制条件。请注意，这可能会导致数据丢失或系统不稳定。</p>
+</blockquote>
+<h3 id="2-常见的日志文件">2. 常见的日志文件。</h3><table>
+  <thead>
+      <tr>
+          <th>日志文件</th>
+          <th>说明</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>/var/log/cron</td>
+          <td>记录了系统定时任务相关的日志</td>
+      </tr>
+      <tr>
+          <td>/var/log/dmesg</td>
+          <td>记录了系统在开机时内核自检的信息，也可以使用dmesg命令直接查看内核自检信息</td>
+      </tr>
+      <tr>
+          <td>/var/log/message</td>
+          <td>记录系统重要信息的日志。这个日志文件中会记录Linux系统的绝大多数重要信息，如果系统出现问题时，首先要检查的就应该是这个日志文件</td>
+      </tr>
+      <tr>
+          <td>/var/log/btmp</td>
+          <td>记录错误登录日志，这个文件是二进制文件，不能直接vi查看，而要使用lastb命令查看</td>
+      </tr>
+      <tr>
+          <td>/var/log/lastlog</td>
+          <td>记录系统中所有用户最后一次登录时间的日志，这个文件是二进制文件，不能直接vi查看，而要使用lastlog命令查看</td>
+      </tr>
+      <tr>
+          <td>/var/log/wtmp</td>
+          <td>永久记录所有用户的登录、注销信息，同时记录系统的启动、重启、关机事件。同样这个文件也是一个二进制文件，不能直接vi查看，而需要使用last命令来查看</td>
+      </tr>
+      <tr>
+          <td>/var/log/secure</td>
+          <td>记录验证和授权方面的信息，只要涉及账号和密码的程序都会记录，比如SSH登录、su切换用户、sudo授权，甚至添加用户和修改用户密码都会记录在这个日志文件中</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="实验原理">【实验原理】</h2><p>Linux系统拥有非常灵活和强大的日志功能，可以保存几乎所有的操作记录，若受到攻击者的入侵，运维人员可以从中检索出需要的信息，比如使用cat /var/log/secure命令查看验证和授权方面的信息、使用lastlog命令查看所有用户最后一次登录的信息、使用lastb命令查看错误登录信息。运维人员根据检索出的信息，综合判断事件是否发生，并从发生的情况推断出其他行为。
+因此学习shell命令对分析日志起到了重要作用，主要使用命令有grep、awk（awk：处理文本文件的语言，是一个强大的文本分析工具）、history等。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Centos 7一台。</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><p>掌握查找linux服务器中非法创建的账户的方法</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-对系统日志进行分析">1. 对系统日志进行分析</h3><p>（1）打开centos7，找到桌面的终端并点击打开，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-4fc1217f85d9.webp">
+        <img src="/images/emergency/em-4fc1217f85d9.webp"
+             alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1440" height="1046"/>
+    </a>
+</div>
+</p>
+<p>（2）由于/var/log/secure文件中能够记录用户登录行为和身份验证过程，以及所有远程SSH连接过该服务器的用户IP地址和时间，所以首先在终端中执行cat /var/log/secure命令查看该日志文件，判断是否有用户登录行为和身份验证。发现在短时间内出现大量的主机：192.168.1.54进行了远程ssh登录失败事件，说明有人破解账户密码，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-c373a802d494.webp">
+        <img src="/images/emergency/em-c373a802d494.webp"
+             alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 2"
+             
+             loading="lazy" decoding="async" width="1440" height="774"/>
+    </a>
+</div>
+</p>
+<p>（3）使用grep命令，过滤一下该日志文件中是否存在su操作，执行cat /var/log/secure | grep su命令后，发现该日志中记录了root和hacker两个用户进行了用户切换操作。如图所示。</p>
+<blockquote>
+<p>su是“切换用户”的缩写，是Linux系统中的一个非常重要和常用的命令。其主要作用是让当前用户在不注销当前会话的情况下切换到另一个用户，并继承该用户的环境变量和权限。
+在使用su命令时，需要将目标用户的用户名作为su命令的参数执行，例如 su hacker。通过正确输入目标用户的密码或者已获取管理员（root）用户权限后，当前用户就可以切换到目标用户，获得该用户的访问权限并使用其资源。</p>
+</blockquote>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-5b5080a18da3.webp">
+        <img src="/images/emergency/em-5b5080a18da3.webp"
+             alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 3"
+             
+             loading="lazy" decoding="async" width="1440" height="469"/>
+    </a>
+</div>
+</p>
+<p>（4）再进一步查看/var/log/cron文件排查在系统中计划执行的所有脚本或命令何时启动、何时停止以及执行结果情况。这有助于管理者及时发现计划任务是否正常执行并且及时排查计划任务中可能出现的异常。执行cat /var/log/cron |grep ‘(/’ |more命令查看系统定时任务启动记录，并无发现有异常记录。如图所示。</p>
+<blockquote>
+<p>cat /var/log/cron：这部分命令用于显示位于 /var/log 目录下的 cron 日志文件内容。
+grep ‘(/’：这部分命令用于过滤日志内容。这里使用 grep 来过滤出包含 ‘(’ 和 ‘/’ 字符的行。这些字符通常表示这一行是一个计划任务，比如：/path/to/script.sh。
+|more：这部分命令会逐页显示</p>
+</blockquote>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-97bc8845caa5.webp">
+        <img src="/images/emergency/em-97bc8845caa5.webp"
+             alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 4"
+             
+             loading="lazy" decoding="async" width="1440" height="1118"/>
+    </a>
+</div>
+</p>
+<p>（5）执行lastb命令查询登录错误日志，如图所示。</p>
+<blockquote>
+<p>执行lastb命令可以列出系统上的所有失败的登录尝试记录，包括时间戳、IP地址、用户名和终端等信息。</p>
+</blockquote>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-6724180a95b6.webp">
+        <img src="/images/emergency/em-6724180a95b6.webp"
+             alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 5"
+             
+             loading="lazy" decoding="async" width="1368" height="1252"/>
+    </a>
+</div>
+</p>
+<p>（6）此时看到root账户在短时间内出现了大量的错误日志，可能遭到了暴力破解，接下来来统计下账户被探测了多少次。执行命令lastb |awk ‘{print $1}’ | sort | uniq –c | sort –nr命令可以看到root账户被猜解了1181次，同时还有其他的账户被暴力破解，如图所示。</p>
+<blockquote>
+<p>使用lastb命令列出系统上所有的登录失败记录；
+使用awk提取出每条记录中的第1个字段（即用户名）；
+使用sort命令按照字母顺序排序；
+使用uniq -c命令统计每个用户名出现的次数；
+使用sort -nr命令按照出现次数倒序排列并输出结果。</p>
+</blockquote>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-e699b979dbbf.webp">
+        <img src="/images/emergency/em-e699b979dbbf.webp"
+             alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 6"
+             
+             loading="lazy" decoding="async" width="1363" height="501"/>
+    </a>
+</div>
+查看账户最后登录信息，如图所示。</p>
+<blockquote>
+<p>使用lastlog命令查看记录系统中所有用户最后一次登录时间的日志（/var/log/lastlog），这个文件是二进制文件，不能直接vi查看，而要使用lastlog命令查看。</p>
+</blockquote>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-c5be3fa9bd0f.webp">
+        <img src="/images/emergency/em-c5be3fa9bd0f.webp"
+             alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 7"
+             
+             loading="lazy" decoding="async" width="1386" height="1071"/>
+    </a>
+</div>
+</p>
+<p>（8）可以看出test账户在2023年5月23日登录过，IP是192.168.1.129，运行grep “Accepted” /var/log/secure | awk ‘{print $9,$11}’ | sort | uniq -c | sort –nr命令查看所有登录成功事件，如图所示。</p>
+<blockquote>
+<p>从/var/log/secure文件中获取所有包含&quot;Accepted&quot;的行，并通过管道 | 将其输出到下一个命令awk进行处理。
+在awk命令中，对每一行按空格进行分隔，然后将第9个和第11个字段（通常为IP地址和时间戳）提取出来，并通过管道将其输出到下一个命令sort进行排序。
+在sort命令中，将输入的记录行按照字典顺序排序。由于IP地址相同的行往往会被认为是同一个来源，因此最后再通过管道将所有重复的行合并成一行，并在前面加上该行出现的次数。
+最后，使用sort命令的-nr参数按行出现次数倒序排列整个输出结果。</p>
+</blockquote>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-603e6c269029.webp">
+        <img src="/images/emergency/em-603e6c269029.webp"
+             alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 8"
+             
+             loading="lazy" decoding="async" width="1440" height="251"/>
+    </a>
+</div>
+</p>
+<p>（9）可以看出多个IP地址对root，test账户进行了登录，说明密码已经不安全，因此需要修改账户密码。执行passwd root 命令修改密码，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-eaad7d4c2c92.webp">
+        <img src="/images/emergency/em-eaad7d4c2c92.webp"
+             alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 9"
+             
+             loading="lazy" decoding="async" width="1440" height="168"/>
+    </a>
+</div>
+</p>
+<p>（10）执行grep “Failed password for invalid” /var/log/secure | awk ‘{print $13}’ | sort | uniq -c | sort –nr命令检查登录错误的用户记录，如图所示。可以看到192.168.1.222有1357次登录错误记录，192.168.1.54有2008次，192.168.1.19有834次，这时可以确定确认该服务被暴力破解了。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-2d74d14ac742.webp">
+        <img src="/images/emergency/em-2d74d14ac742.webp"
+             alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 10"
+             
+             loading="lazy" decoding="async" width="1440" height="97"/>
+    </a>
+</div>
+</p>
+<h3 id="2-查找账户并删除">2. 查找账户并删除</h3><p>（1）执行grep “useradd” /var/log/secure命令过滤出来/var/log/secure中的含有“useradd”操作的事件，可以发现新增了一个账户hacker，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-4db840792f80.webp">
+        <img src="/images/emergency/em-4db840792f80.webp"
+             alt="使用 Shell 命令进行 Linux 日志分析：2. 查找账户并删除 配图 11"
+             
+             loading="lazy" decoding="async" width="1440" height="79"/>
+    </a>
+</div>
+</p>
+<p>（2）执行cat /etc/passwd | grep hacker命令查看passwd文件中hacker账户，并执行userdel -r hacker命令删除该账户，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-09fad4e9ee65.webp">
+        <img src="/images/emergency/em-09fad4e9ee65.webp"
+             alt="使用 Shell 命令进行 Linux 日志分析：2. 查找账户并删除 配图 12"
+             
+             loading="lazy" decoding="async" width="970" height="193"/>
+    </a>
+</div>
+</p>
+<h3 id="3-对系统进行排查">3. 对系统进行排查</h3><p>（1）输入history命令检查操作系统命令执行记录，执行history |grep ‘install’ 命令发现存在安装程序的记录，需要排查安装了什么文件，如图所示。</p>
+<blockquote>
+<p>将历史记录通过管道传递给grep命令，并在其中使用正则表达式查找所有包含字符串“install”的行，最后打印出来。
+“history”用于显示当前用户已输入过的命令列表（命令历史记录）。
+“|”表示管道，允许将一个命令的输出作为另一个命令的输入。
+“grep”用于在输入中搜索指定模式的文本，并把符合条件的行打印出来。</p>
+</blockquote>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-06a7b1230020.webp">
+        <img src="/images/emergency/em-06a7b1230020.webp"
+             alt="使用 Shell 命令进行 Linux 日志分析：3. 对系统进行排查 配图 13"
+             
+             loading="lazy" decoding="async" width="999" height="445"/>
+    </a>
+</div>
+</p>
+<p>（2）因安装的记录在39行，执行history | more命令查看39行上下其他命令；发现安装了rkhunter程序，如图所示。</p>
+<blockquote>
+<p>命令“history”用于显示当前用户已输入过的命令列表（命令历史记录）。
+竖杠符号“|”表示管道，允许将一个命令的输出作为另一个命令的输入。
+命令“more”用于按页查看长篇文本，并可以使用空格键向下翻页、使用“q”键退出。
+将历史记录通过管道传递给more命令，以方便地查看所有之前输入的命令。当历史记录过长时，可以使用这个命令逐页查看，避免信息过载和滚动屏幕不方便的问题。</p>
+</blockquote>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-560490345c5d.webp">
+        <img src="/images/emergency/em-560490345c5d.webp"
+             alt="使用 Shell 命令进行 Linux 日志分析：3. 对系统进行排查 配图 14"
+             
+             loading="lazy" decoding="async" width="1113" height="1173"/>
+    </a>
+</div>
+</p>
+<p>（3）经排查，rkhunter程序对linux服务器系统没有危害。</p>
+<blockquote>
+<p>RKHunter工具
+RKHunter是专业检测系统是否感染rootkit的工具，通过执行一系列脚本来确定服务器是否感染rootkit。RKHunter可以做到：
+MD5校验，检测文件是否有改动；
+检测rootkit使用的二进制和系统工具文件；
+检测特洛伊木马程序特征码；
+检测常用程序的文件属性是否正常；
+检测系统相关测试；
+检测隐藏文件；
+检测可以的核心模块LKM；
+检测系统已启动的监听端口。</p>
+</blockquote>
+<h2 id="实验结果">【实验结果】</h2><p>通过对linux服务器系统日志的分析，找到在系统非法创建的用户并进行删除。</p>
+<h2 id="实验思考">【实验思考】</h2><p>如何查看Linux系统中某个用户的登录记录？</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

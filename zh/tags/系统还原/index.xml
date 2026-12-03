@@ -1,0 +1,558 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>系统还原 on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/%E7%B3%BB%E7%BB%9F%E8%BF%98%E5%8E%9F/</link>
+    <description>Recent content in 系统还原 on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Thu, 29 Jan 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/%E7%B3%BB%E7%BB%9F%E8%BF%98%E5%8E%9F/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Windows 系统备份</title>
+      <link>https://yuexuan521.github.io/zh/posts/windows%E7%B3%BB%E7%BB%9F%E5%A4%87%E4%BB%BD/</link>
+      <pubDate>Thu, 29 Jan 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/windows%E7%B3%BB%E7%BB%9F%E5%A4%87%E4%BB%BD/</guid>
+      <description>通过 Windows 自带备份功能完成系统镜像、文件备份与恢复，理解全量备份与增量备份的差异。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过学习本实验，可以掌握Windows备份功能的安装与使用；熟练对操作系统进行备份与恢复操作。</p>
+<h2 id="知识点">【知识点】</h2><h3 id="1-全量备份">1. 全量备份：</h3><p>全量备份就是指对某一个时间点上的所有数据或应用进行一个完全拷贝。实际应用中就是用存储介质（如磁盘或其他方式）对整个系统进行全量备份，包括其中的系统和所有数据。
+这种备份方式最大的好处就是只要将存储介质保存好，就可以恢复丢失的数据。因此大大加快了系统或数据的恢复时间。然而它的不足之处在于，各个全备份磁带中的备份数据存在大量的重复信息；另外，由于每次需要备份的数据量相当大，因此备份所需时间较长。</p>
+<h3 id="2-增量备份">2. 增量备份：</h3><p>增量备份是指在一次全备份或上一次增量备份后，以后每次的备份只需备份与前一次相比增加或者修改的文件。
+这就意味着，第一次增量备份的对象是进行全备后所产生的增加和修改的文件；第二次增量备份的对象是进行第一次增量备份后所产生的增加和修改的文件，以此类推。
+这种备份方式最显著的优点就是：没有重复的备份数据，因此备份的数据量不大，备份所需的时间很短。但增量备份的数据恢复是比较麻烦的。必须具有上一次全备份和所有增量备份数据（一旦丢失或损坏其中的一部分数据，就会造成失败，无法恢复），并且它们必须沿着从全备份到依次增量备份的时间顺序逐个反推恢复，因此这就延长了恢复时间。
+举例来说：
+如果系统在星期四的早晨发生故障，丢失大批数据，那么现在就需要将系统恢复到星期三晚上的状态：
+这时管理员需要首先找出星期一的完全备份磁带进行系统恢复，
+然后再找出星期二的磁带来恢复星期二的数据，
+然后再找出星期三的磁带来恢复星期三的数据。
+很明显这比第一种策略要麻烦得多。另外这种备份可靠性也差。在这种备份下，各磁带间的关系就像链子一样，一环套一环，其中任何一盘磁带出了问题都会导致整条链子脱节。</p>
+<h3 id="3-差异备份">3. 差异备份：</h3><p>差异备份是指在一次全备份后到进行差异备份的这段时间内，对那些增加或者修改文件的备份。
+在进行恢复时，我们只需对第一次全量备份和最后一次差异备份进行恢复。差异备份在避免了另外两种备份策略缺陷的同时，又具备了它们各自的优点。
+首先，它具有增量备份需要时间短、节省磁盘空间的优势；其次，它又具备全备份恢复所需磁带少、恢复时间短的特点。
+系统管理员只需要两盘磁带，即全备份磁带与灾难发生前一天的差异备份磁带，就可以将系统恢复。
+举例来说：
+在星期一，网络管理员按惯例进行系统全量备份；
+在星期二，假设系统内只多了一个资产清单，于是管理员只需将这份资产清单一并备份下来即可；
+在星期三，系统内又多了一份产品目录，于是管理员不仅要将这份目录备份，还要连同星期二的那份资产清单一并备份下来。
+如果在星期四系统内又多了一张工资表，那么星期四需要备份的内容就是：工资表+产品目录+资产清单。</p>
+<h3 id="4-完整备份">4. 完整备份：</h3><p>备份所有卷内的数据，即所有磁盘内的所有文件，包含应用程序和系统状态。可以使用此备份来将整台计算机还原。</p>
+<h3 id="5-自定义备份">5. 自定义备份：</h3><p>可以选择备份系统保留卷和一般卷（例如C：、D：和E：），也可以选择备份磁盘分区内指定的文件和备份系统状态等。</p>
+<h3 id="6-计划备份">6. 计划备份：</h3><p>可以制订计划，以便在指定的日期和时间自动执行备份工作，备份数据可以存储在本地磁盘、USB或外接式磁盘和网络共享文件夹等。</p>
+<h3 id="7-一次性备份">7. 一次性备份：</h3><p>手动立即执行单次备份工作，备份数据可以存储在本地磁盘、USB或外接式磁盘和网络共享文件夹中，如果计算机安装了DVD刻录机，还可以备份到DVD光盘内。</p>
+<h2 id="实验原理">【实验原理】</h2><p>首先安装备份程序，然后根据一次性备份向导执行一次备份，接着创建备份计划，备份计划中包括配置的类型、要备份的项目、备份时间以及指定目标类型，创建好备份计划之后就可以开始恢复备份，恢复之前，先删除一个文件，然后根据恢复向导依次设置备份日期、恢复类型、恢复项目以及恢复选项，这些都设置好之后就可以开始恢复了。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows server 2016一台；</li>
+<li>软件：Windows Server Backup。</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><ol>
+<li>安装备份服务</li>
+<li>执行一次备份</li>
+<li>创建备份计划</li>
+<li>恢复备份</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-安装备份服务">1. 安装备份服务</h3><p>（1） 单击【开始】菜单，选择【服务器管理】，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-a59136b1ec43.webp">
+        <img src="/images/emergency/em-a59136b1ec43.webp"
+             alt="Windows 系统备份：1. 安装备份服务 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1094" height="1157"/>
+    </a>
+</div>
+</p>
+<p>（2） 在弹出的页面中，单击【管理】→【添加角色和功能】菜单，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-d9f5a7e25afd.webp">
+        <img src="/images/emergency/em-d9f5a7e25afd.webp"
+             alt="Windows 系统备份：1. 安装备份服务 配图 2"
+             
+             loading="lazy" decoding="async" width="1440" height="410"/>
+    </a>
+</div>
+</p>
+<p>（3） 在【添加角色和功能向导】对话框中，单击【下一步】按钮。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-0fddef302c13.webp">
+        <img src="/images/emergency/em-0fddef302c13.webp"
+             alt="Windows 系统备份：1. 安装备份服务 配图 3"
+             
+             loading="lazy" decoding="async" width="1345" height="958"/>
+    </a>
+</div>
+</p>
+<p>（4）选择【基于角色或基于功能的安装】，单击【下一步】。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-fd35b04f7632.webp">
+        <img src="/images/emergency/em-fd35b04f7632.webp"
+             alt="Windows 系统备份：1. 安装备份服务 配图 4"
+             
+             loading="lazy" decoding="async" width="1350" height="959"/>
+    </a>
+</div>
+</p>
+<p>（5） 在【服务器选择】配置页面中，选择【从服务器池中选择服务器】，然后单击【下一步】，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-be857865da0f.webp">
+        <img src="/images/emergency/em-be857865da0f.webp"
+             alt="Windows 系统备份：1. 安装备份服务 配图 5"
+             
+             loading="lazy" decoding="async" width="1342" height="953"/>
+    </a>
+</div>
+</p>
+<p>（6） 进入【服务器角色】选择界面，此处可以安装多种角色，在第一页中没有想要安装角色，单击【下一步】。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-7eca5e860382.webp">
+        <img src="/images/emergency/em-7eca5e860382.webp"
+             alt="Windows 系统备份：1. 安装备份服务 配图 6"
+             
+             loading="lazy" decoding="async" width="1348" height="955"/>
+    </a>
+</div>
+</p>
+<p>（7） 进入【功能】选择界面，此处要安装的功能是【Windows Server Backup】勾选，然后单击【下一步】。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-f7f431a663e5.webp">
+        <img src="/images/emergency/em-f7f431a663e5.webp"
+             alt="Windows 系统备份：1. 安装备份服务 配图 7"
+             
+             loading="lazy" decoding="async" width="1345" height="955"/>
+    </a>
+</div>
+</p>
+<p>（8） 进入【确认】安装界面，单击【安装】按钮。开始安装Windows server backup功能。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-51c21ec3eb1b.webp">
+        <img src="/images/emergency/em-51c21ec3eb1b.webp"
+             alt="Windows 系统备份：1. 安装备份服务 配图 8"
+             
+             loading="lazy" decoding="async" width="1345" height="958"/>
+    </a>
+</div>
+</p>
+<p>（9） 安装需要2分钟左右，安装成功后，提示【安装成功】，然后，单击【关闭】按钮。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-e1bb2b9f40e3.webp">
+        <img src="/images/emergency/em-e1bb2b9f40e3.webp"
+             alt="Windows 系统备份：1. 安装备份服务 配图 9"
+             
+             loading="lazy" decoding="async" width="1345" height="954"/>
+    </a>
+</div>
+</p>
+<h3 id="2-执行一次备份">2. 执行一次备份</h3><p>（1） 单击【开始】→【Windows 附件】→【Windows Server Backup】菜单，进入Windows Server Backup配置页面。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-9a5f8bf94fa6.webp">
+        <img src="/images/emergency/em-9a5f8bf94fa6.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 10"
+             
+             loading="lazy" decoding="async" width="1101" height="1156"/>
+    </a>
+</div>
+</p>
+<p>（2） 在【Windows Server Backup】配置页面中，单击【操作】配置模块中的【一次性备份】选项，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-900d06bb26f5.webp">
+        <img src="/images/emergency/em-900d06bb26f5.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 11"
+             
+             loading="lazy" decoding="async" width="1440" height="1051"/>
+    </a>
+</div>
+</p>
+<p>（3） 在【一次性备份向导】对话框中，【备份选项】步骤中选择【其他选项】，单击【下一步】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-7af3c17b8a9c.webp">
+        <img src="/images/emergency/em-7af3c17b8a9c.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 12"
+             
+             loading="lazy" decoding="async" width="1154" height="1075"/>
+    </a>
+</div>
+</p>
+<p>（4） 在【选择备份配置】步骤中选择【自定义】选项，单击【下一步】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-8f8b7c3f9444.webp">
+        <img src="/images/emergency/em-8f8b7c3f9444.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 13"
+             
+             loading="lazy" decoding="async" width="1155" height="1077"/>
+    </a>
+</div>
+</p>
+<p>（5） 在【选择要备份的项】步骤中单击【添加项目】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-b0e86274c0da.webp">
+        <img src="/images/emergency/em-b0e86274c0da.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 14"
+             
+             loading="lazy" decoding="async" width="1154" height="1079"/>
+    </a>
+</div>
+</p>
+<p>（6） 在【选择项】对话框中勾选【本地磁盘（C：）】，然后单击【确定】按钮，进入下一步，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-f56a35df6a32.webp">
+        <img src="/images/emergency/em-f56a35df6a32.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 15"
+             
+             loading="lazy" decoding="async" width="945" height="659"/>
+    </a>
+</div>
+</p>
+<p>（7） 在【选择要备份的项】步骤中，配置完成之后，单击【下一步】按钮。如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-a68b092fff4a.webp">
+        <img src="/images/emergency/em-a68b092fff4a.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 16"
+             
+             loading="lazy" decoding="async" width="1155" height="1072"/>
+    </a>
+</div>
+</p>
+<p>（8） 在【指定目标类型】步骤中选择【本地驱动器】选项，单击【下一步】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-026a9cea00dd.webp">
+        <img src="/images/emergency/em-026a9cea00dd.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 17"
+             
+             loading="lazy" decoding="async" width="1157" height="1082"/>
+    </a>
+</div>
+</p>
+<p>（9） 在【选择备份目标】步骤中，将【备份目标】设置为【新加卷F】选项，单击【下一步】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-4986e516f680.webp">
+        <img src="/images/emergency/em-4986e516f680.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 18"
+             
+             loading="lazy" decoding="async" width="1153" height="1079"/>
+    </a>
+</div>
+</p>
+<p>（10） 在【确认】所有配置信息无误后，单击【备份】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-36aaf36dfedb.webp">
+        <img src="/images/emergency/em-36aaf36dfedb.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 19"
+             
+             loading="lazy" decoding="async" width="1153" height="1084"/>
+    </a>
+</div>
+</p>
+<p>（11）开始备份</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-cb6524539331.webp">
+        <img src="/images/emergency/em-cb6524539331.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 20"
+             
+             loading="lazy" decoding="async" width="1149" height="1072"/>
+    </a>
+</div>
+</p>
+<p>（12） 可以在【备份进度】选项卡中观看实时备份进度，如图所示，也可以单击【关闭】按钮，备份操作会继续在后台进行。如图所示。</p>
+<p>（13） 在【备份进度】选项卡中看到状态为【已完成】时，说明备份已完成，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-8d1204d897ab.webp">
+        <img src="/images/emergency/em-8d1204d897ab.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 21"
+             
+             loading="lazy" decoding="async" width="1149" height="1074"/>
+    </a>
+</div>
+</p>
+<h3 id="3-创建备份计划">3. 创建备份计划</h3><p>（1） 创建备份计划，每天00:30备份C盘；在【Windows Server Backup】配置页面中单击右侧【操作】配置模块下的【备份计划…】选项，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-941e9aa46126.webp">
+        <img src="/images/emergency/em-941e9aa46126.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 22"
+             
+             loading="lazy" decoding="async" width="1440" height="1054"/>
+    </a>
+</div>
+</p>
+<p>（2） 在【备份计划向导】对话框的【开始】步骤中阅读介绍后，单击【下一步】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-ea59ab2339b7.webp">
+        <img src="/images/emergency/em-ea59ab2339b7.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 23"
+             
+             loading="lazy" decoding="async" width="1150" height="1122"/>
+    </a>
+</div>
+</p>
+<p>（3） 在【选择备份配置】步骤中分为整个服务器备份和自定义备份，这里选择【自定义】选项，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-909fe3dc8639.webp">
+        <img src="/images/emergency/em-909fe3dc8639.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 24"
+             
+             loading="lazy" decoding="async" width="1149" height="1123"/>
+    </a>
+</div>
+</p>
+<p>（4） 在【选择要备份的项】配置步骤中单击【添加项目】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-b0e86274c0da.webp">
+        <img src="/images/emergency/em-b0e86274c0da.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 25"
+             
+             loading="lazy" decoding="async" width="1154" height="1079"/>
+    </a>
+</div>
+</p>
+<p>（5） 在【选择项】对话框中选择【本地磁盘（C：）】，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-f56a35df6a32.webp">
+        <img src="/images/emergency/em-f56a35df6a32.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 26"
+             
+             loading="lazy" decoding="async" width="945" height="659"/>
+    </a>
+</div>
+</p>
+<p>（6） 在【选择要备份的项】中，添加完成需要备份的磁盘之后，单击【下一步】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-a68b092fff4a.webp">
+        <img src="/images/emergency/em-a68b092fff4a.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 27"
+             
+             loading="lazy" decoding="async" width="1155" height="1072"/>
+    </a>
+</div>
+</p>
+<p>（7） 在【指定备份时间】步骤中，将频率设置为每天0:30进行备份，然后单击【下一步】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-7a58f00b1c07.webp">
+        <img src="/images/emergency/em-7a58f00b1c07.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 28"
+             
+             loading="lazy" decoding="async" width="1151" height="1121"/>
+    </a>
+</div>
+</p>
+<p>（8） 在【指定目标类型】步骤中选择【备份到卷】，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-549580cab06c.webp">
+        <img src="/images/emergency/em-549580cab06c.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 29"
+             
+             loading="lazy" decoding="async" width="1147" height="1116"/>
+    </a>
+</div>
+</p>
+<p>（9） 在【选择目标卷】步骤中单击【添加】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-24894c66687c.webp">
+        <img src="/images/emergency/em-24894c66687c.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 30"
+             
+             loading="lazy" decoding="async" width="1151" height="1114"/>
+    </a>
+</div>
+</p>
+<p>（10） 在【添加卷】中选择【新加卷F】后，单击【确定】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-0e42e5d9c50b.webp">
+        <img src="/images/emergency/em-0e42e5d9c50b.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 31"
+             
+             loading="lazy" decoding="async" width="808" height="454"/>
+    </a>
+</div>
+</p>
+<p>（11） 在【选择目标卷】步骤中单击【下一步】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-7ac966d28c04.webp">
+        <img src="/images/emergency/em-7ac966d28c04.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 32"
+             
+             loading="lazy" decoding="async" width="1150" height="1120"/>
+    </a>
+</div>
+</p>
+<p>（12） 在【备份计划向导】步骤中确认配置项，单击【完成】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-16c083eefd5b.webp">
+        <img src="/images/emergency/em-16c083eefd5b.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 33"
+             
+             loading="lazy" decoding="async" width="1144" height="1114"/>
+    </a>
+</div>
+</p>
+<p>（13）摘要界面</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-a88e3c6768c7.webp">
+        <img src="/images/emergency/em-a88e3c6768c7.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 34"
+             
+             loading="lazy" decoding="async" width="1158" height="1117"/>
+    </a>
+</div>
+</p>
+<p>（14）完成备份计划配置</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-99a2214ae355.webp">
+        <img src="/images/emergency/em-99a2214ae355.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 35"
+             
+             loading="lazy" decoding="async" width="1153" height="1120"/>
+    </a>
+</div>
+</p>
+<p>（15） 在【Windows Server Backup】的【状态】配置模块中可以看到下次执行备份的时间，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-06f9d259d689.webp">
+        <img src="/images/emergency/em-06f9d259d689.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 36"
+             
+             loading="lazy" decoding="async" width="1440" height="911"/>
+    </a>
+</div>
+</p>
+<h3 id="4-恢复备份">4. 恢复备份</h3><p>（1） 先删除C盘的一个文件，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-18027acbc1ed.webp">
+        <img src="/images/emergency/em-18027acbc1ed.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 37"
+             
+             loading="lazy" decoding="async" width="1399" height="745"/>
+    </a>
+</div>
+</p>
+<p>（2）删除成功</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-ad87644f3915.webp">
+        <img src="/images/emergency/em-ad87644f3915.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 38"
+             
+             loading="lazy" decoding="async" width="1330" height="541"/>
+    </a>
+</div>
+</p>
+<p>（3） 在【Windows Server Backup】配置页中单击右侧【操作】配置模块中的【恢复】选项，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-c24f9b3574f4.webp">
+        <img src="/images/emergency/em-c24f9b3574f4.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 39"
+             
+             loading="lazy" decoding="async" width="1440" height="573"/>
+    </a>
+</div>
+</p>
+<p>（4） 在【恢复向导】对话框中单击【下一步】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-0a1ae41d9b4e.webp">
+        <img src="/images/emergency/em-0a1ae41d9b4e.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 40"
+             
+             loading="lazy" decoding="async" width="1277" height="1123"/>
+    </a>
+</div>
+</p>
+<p>（5） 在【选择备份日期】步骤中可以根据备份时间进行选择，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-197c018e7fa3.webp">
+        <img src="/images/emergency/em-197c018e7fa3.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 41"
+             
+             loading="lazy" decoding="async" width="1272" height="1122"/>
+    </a>
+</div>
+</p>
+<p>（6） 在【选择恢复类型】步骤中选择需要恢复的内容，可以选择【文件和文件夹】和【卷】两个恢复方式，本次选择【文件和文件夹】方式，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-160466cc5f5a.webp">
+        <img src="/images/emergency/em-160466cc5f5a.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 42"
+             
+             loading="lazy" decoding="async" width="1271" height="1118"/>
+    </a>
+</div>
+</p>
+<p>（7） 根据需要恢复的信息，在【选择要恢复的项目】步骤中进行配置，此处只选择到【本地磁盘（C：）】如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-28d5f2ba49a7.webp">
+        <img src="/images/emergency/em-28d5f2ba49a7.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 43"
+             
+             loading="lazy" decoding="async" width="1273" height="1114"/>
+    </a>
+</div>
+</p>
+<p>（8） 在【指定恢复选项】步骤中选择【不恢复已存在于恢复目标上的项目】如图所示配置。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-c4d13cb875ea.webp">
+        <img src="/images/emergency/em-c4d13cb875ea.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 44"
+             
+             loading="lazy" decoding="async" width="1284" height="1120"/>
+    </a>
+</div>
+</p>
+<p>（9） 在【确认】步骤中单击【恢复】按钮进行恢复操作，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-113cd902bb7c.webp">
+        <img src="/images/emergency/em-113cd902bb7c.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 45"
+             
+             loading="lazy" decoding="async" width="1271" height="1132"/>
+    </a>
+</div>
+</p>
+<p>（10）初始化进度</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-1aba395a75e9.webp">
+        <img src="/images/emergency/em-1aba395a75e9.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 46"
+             
+             loading="lazy" decoding="async" width="1275" height="1114"/>
+    </a>
+</div>
+</p>
+<p>（11） 在【恢复进度】中查看文件恢复进度，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-6dce098177f5.webp">
+        <img src="/images/emergency/em-6dce098177f5.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 47"
+             
+             loading="lazy" decoding="async" width="1271" height="1112"/>
+    </a>
+</div>
+</p>
+<p>（12） 回到删除文件的位置，查看文件是否恢复，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-d3408c9c6095.webp">
+        <img src="/images/emergency/em-d3408c9c6095.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 48"
+             
+             loading="lazy" decoding="async" width="1324" height="512"/>
+    </a>
+</div>
+</p>
+<p>本次任务主要完成在本地存储备份的相关操作，但是为了能更好的利用备份功能，往往需要使用专门的备份设备，然后进行多种备份方式。
+全量备份、差异备份和增量备份按照备份的数据量进行比较可以总结出，全量备份大于差异备份，差异备份大于增量备份；按照数据恢复速度进行比较可以总结出全量备份恢复速度大于差异备份恢复速度，差异备份恢复速度大于增量备份恢复速度。
+不同备份类型组合起来使用的效率也不一样，将全量备份和增量备份相结。以每周数据备份为例，在星期一进行全量备份，在星期二至星期五进行增量备份。如果在星期五数据被破坏了，则你需要还原星期一的完全备份和从星期二至星期五的所有增量备份。
+这种策略备份数据需要较少的时间，但还原数据使用较多的时间。
+还原数据的步骤为：先还原周一的完全备份，然后依次还原周二至周四的增量备份。总共4次还原过程。
+当全量备份和差异备份相结合时，以每周数据备份计划为例，在星期一进行全量备份，在星期二至星期五进行差异备份。如果在星期五数据被破坏了，则你只需要还原星期一完全的备份和星期四的差异备份。
+这种策略备份数据需要较多的时间，但还原数据使用较少的时间。
+还原的步骤：先还原周一的完全备份，然后直接用周四的差异备份导入。共2次还原步骤。</p>
+<h2 id="实验结果">【实验结果】</h2><ol>
+<li>完成安装备份服务</li>
+<li>完成执行一次备份</li>
+<li>完成创建备份计划</li>
+<li>完成恢复备份</li>
+</ol>
+<h2 id="实验思考">【实验思考】</h2><p>假设公司有一个文件共享系统，请为这个系统设计一套合理的备份方案。</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

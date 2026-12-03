@@ -1,0 +1,1772 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>备份恢复 on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/%E5%A4%87%E4%BB%BD%E6%81%A2%E5%A4%8D/</link>
+    <description>Recent content in 备份恢复 on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Mon, 23 Feb 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/%E5%A4%87%E4%BB%BD%E6%81%A2%E5%A4%8D/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>思科路由器交换机备份实验</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E6%80%9D%E7%A7%91%E8%B7%AF%E7%94%B1%E5%99%A8%E4%BA%A4%E6%8D%A2%E6%9C%BA%E5%A4%87%E4%BB%BD%E5%AE%9E%E9%AA%8C/</link>
+      <pubDate>Mon, 23 Feb 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E6%80%9D%E7%A7%91%E8%B7%AF%E7%94%B1%E5%99%A8%E4%BA%A4%E6%8D%A2%E6%9C%BA%E5%A4%87%E4%BB%BD%E5%AE%9E%E9%AA%8C/</guid>
+      <description>通过 TFTP 与本地存储备份 Cisco 路由器、交换机配置和 IOS 镜像，并完成配置恢复。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过本实验，使学生掌握网络设备备份方法。</p>
+<h2 id="知识点">【知识点】</h2><p>知识点1：路由器交换机</p>
+<p>交换机（又名交换式集线器），是一种用于电（光）信号转发的网络设备，它可以为接入交换机的任意两个网络节点提供独享的电信号通路。交换机的作用可以理解为将一些机器连接起来组成一个局域网。而路由器与交换机有明显区别，它的作用在于连接不同的网段并且找到网络中数据传输最合适的路径，可以说一般情况下个人用户需求不大。路由器是产生于交换机之后，用以连接网络中各种不同设备，它会根据信道的情况自动选择和设定路由，以最佳路径按前后顺序发送信号。路由器与交换机有一定联系，并不是完全独立的两种设备，路由器主要克服了交换机不能路由转发数据包的不足。</p>
+<h2 id="实验原理">【实验原理】</h2><p>通过tftp将路由器备份文件导出，导入。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>操作系统：win7</li>
+<li>网络设备：思科三层交换机</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-4e7de011105d.webp">
+        <img src="/images/emergency/em-4e7de011105d.webp"
+             alt="实验拓扑"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="586" height="430"/>
+    </a>
+</div>
+</p>
+<h2 id="实验目标">【实验目标】</h2><p>将路由器备份文件导出，并还原。</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1远程telnet连接路由器">1.远程telnet连接路由器</h3><p>进入Cisco控制台，进入特权模式</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">enable
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>进入全局配置模式</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">configure terminal
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>开启telnet会话口</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">line vty 0 4     (这里是指开启5个会话口)
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>配置telnet的密码为123456</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">password 123456 
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>配置特权模式密码，需要退回到全局模式</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">exit
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">enable secret 123456
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-9b12b680fb60.webp">
+        <img src="/images/emergency/em-9b12b680fb60.webp"
+             alt="思科路由器交换机备份实验：1.远程telnet连接路由器 配图 2"
+             
+             loading="lazy" decoding="async" width="1440" height="581"/>
+    </a>
+</div>
+</p>
+<p>切换到win7操作机，远程连接路由器</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-53edd3413ca0.webp">
+        <img src="/images/emergency/em-53edd3413ca0.webp"
+             alt="远程连接路由器"
+             
+             loading="lazy" decoding="async" width="697" height="674"/>
+    </a>
+</div>
+</p>
+<p>输入密码，连接成功</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-2d1351c0fcf8.webp">
+        <img src="/images/emergency/em-2d1351c0fcf8.webp"
+             alt="连接成功"
+             
+             loading="lazy" decoding="async" width="591" height="286"/>
+    </a>
+</div>
+</p>
+<h3 id="2思科路由器本地保存配置文件">2.思科路由器本地保存配置文件</h3><p>思科设备中存放在内存中的配置文件为running-config，只有将配置保存到startup-config文件中配置在下一次重启的时候才不会丢失。</p>
+<p>查看running-config配置文件</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-a25a6990a7a3.webp">
+        <img src="/images/emergency/em-a25a6990a7a3.webp"
+             alt="查看配置文件"
+             
+             loading="lazy" decoding="async" width="681" height="648"/>
+    </a>
+</div>
+</p>
+<p>通过命令在copy running-config、startup-config 或 write</p>
+<p>将配置文件running-config 保存到startup-config</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-e5484517675c.webp">
+        <img src="/images/emergency/em-e5484517675c.webp"
+             alt="复制文件"
+             
+             loading="lazy" decoding="async" width="559" height="136"/>
+    </a>
+</div>
+</p>
+<p>查看保存好的文件</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">show startup-config
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-b97348aef41c.webp">
+        <img src="/images/emergency/em-b97348aef41c.webp"
+             alt="思科路由器交换机备份实验：2.思科路由器本地保存配置文件 配图 7"
+             
+             loading="lazy" decoding="async" width="613" height="535"/>
+    </a>
+</div>
+</p>
+<h3 id="3将思科路由器配置文件导入pc">3.将思科路由器配置文件导入pc</h3><p>进入特权模式</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">enable
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>将路由器缓存的配置文件导出到TFTP服务器上</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span><span class="lnt">8
+</span><span class="lnt">9
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">copy running-config tftp:
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Address or name of remote host []? 10.10.10.2（保存到本地电脑的IP地址）
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Destination filename [887vagconfigback    up]? backupl（保存到电脑的名字）
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">!!
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">1184 bytes copied in 0.372 secs (3183 bytes/sec)
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-b8bb769d9830.webp">
+        <img src="/images/emergency/em-b8bb769d9830.webp"
+             alt="文件导入pc"
+             
+             loading="lazy" decoding="async" width="643" height="154"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-64eb760825f2.webp">
+        <img src="/images/emergency/em-64eb760825f2.webp"
+             alt="查看导入文件"
+             
+             loading="lazy" decoding="async" width="1263" height="944"/>
+    </a>
+</div>
+</p>
+<p>将备份的配置文件导入到路由器</p>
+<p>进入特权模式</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">enable 
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>将FTP服务器上的备份文件导入路由器，替换掉startup-config文件</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">copy tftp:backupl
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-849630eaa792.webp">
+        <img src="/images/emergency/em-849630eaa792.webp"
+             alt="思科路由器交换机备份实验：3.将思科路由器配置文件导入pc 配图 10"
+             
+             loading="lazy" decoding="async" width="339" height="115"/>
+    </a>
+</div>
+</p>
+<p>还原到路由器</p>
+<p>重启路由器即可。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>MySQL 数据库备份与恢复</title>
+      <link>https://yuexuan521.github.io/zh/posts/mysql%E6%95%B0%E6%8D%AE%E5%BA%93%E5%A4%87%E4%BB%BD%E4%B8%8E%E6%81%A2%E5%A4%8D/</link>
+      <pubDate>Wed, 11 Feb 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/mysql%E6%95%B0%E6%8D%AE%E5%BA%93%E5%A4%87%E4%BB%BD%E4%B8%8E%E6%81%A2%E5%A4%8D/</guid>
+      <description>使用 mysqldump 与物理备份方式完成 MySQL 数据库备份，并验证不同场景下的恢复流程。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过本实验掌握并实现MySQL数据库备份。</p>
+<h2 id="知识点">【知识点】</h2><h3 id="1-数据库备份的概念">1. 数据库备份的概念</h3><h4 id="1数据库备份">（1）数据库备份</h4><p>数据库备份是指将数据库中的数据、表结构等信息保存到文件或者其他存储介质中，以便于日后恢复数据和表结构。</p>
+<h4 id="2数据库备份的意义和目的">（2）数据库备份的意义和目的</h4><ul>
+<li>数据丢失风险：避免由于硬件故障、软件问题、人为失误等情况导致数据丢失的风险。</li>
+<li>恢复旧数据：当数据被意外删除或损坏时，可以通过备份文件来恢复最近的可用数据。</li>
+<li>迁移和复制数据：备份是将一个数据库移到另一个服务器或在相同的服务器上创建一个新的副本的首要途径。</li>
+</ul>
+<h3 id="2-主流的备份技术">2. 主流的备份技术</h3><h4 id="1直接备份拷贝备份">（1）直接备份（拷贝备份）：</h4><p>即针对数据进行的备份，直接复制所要存储的数据，或者将数据转换为镜像保存在计算机中。诸如Ghost等备份软件，光盘刻录和移动盘存储均属此类。其采用的模式相对容易理解，分为归档与镜像两种。一是直接对文件进行复制，另一是把文件压成镜像存放。
+优点是方便易用，也是广大用户最为常用的。
+缺点是安全性较低，容易出错，其针对数据进行备份，如果文件本身出现错误或者损坏，那备份的数据同样出现问题,无法恢复。因此这种数据备份适用于常规数据备份或重要数据的初级备份。</p>
+<h4 id="2磁轨备份物理备份">（2）磁轨备份（物理备份）：</h4><p>这种备份技术的原理是直接对磁盘的磁轨进行扫描，并记录下磁轨的变化，所以这种数据备份技术也被称为物理级的数据备份。
+优点是非常精确，因为是直接记录磁轨的变化，所以出错率几乎为0，数据恢复也变得异常容易、可靠。这种数据技术通常应用在中高端的专业存储设备，部分中高端NAS（网络附加存储），这种数据备份技术在国外企业数据备份应用非常广泛。</p>
+<h3 id="3-数据备份的主要方式">3. 数据备份的主要方式</h3><p>如果一个对计算机备份程序不熟悉的人，可能会说备份不过是把计算机上的所有数据，拷贝一份而已。换句话说，如果在星期二晚上做备份，星期三没有更动计算机上的任何数据，那么星期三晚上做的备份，与前一天晚上做的，是完全一样的，这是备份的方式之一，但实在没有必要这样做，要了解备份，得先知道备份的种类。</p>
+<h4 id="1完全备份">（1）完全备份：</h4><p>完全备份（full backup），每个档案都会被写进备份档去。如上所述，如果两个时间点备份之间，数据没有任何更动，那么所有备份数据都是一样的。
+这问题出自备份系统不会检查自上次备份后，档案有没有被更动过；它只是机械性地将每个档案读出、写入，不管档案有没有被修改过。备份全部选中的文件及文件夹，并不依赖文件的存盘属性来确定备份哪些文件。
+这是不会一味采取完全备份的原因 — 每个档案都会被写到备份装置上。这表示即使所有档案都没有变动，还是会占据许多存储空间。如果每天变动的档案只有 10 MB，每晚却要花费 100 GB 的存储空间做备份，这绝对不是个好方法；这就是推出增量备份（incremental backups） 的主要原因。</p>
+<h4 id="2增量备份">（2）增量备份：</h4><p>跟完全备份不同，增量备份在做数据备份前会先判断，档案的最后修改时间是否比上次备份的时间晚。如果不是的话，那表示自上次备份后，这档案并没有被更动过，所以这次不需要备份。换句话说，如果修改日期比上次更动的日期晚，那么档案就被更动过，需要备份。
+增量备份常常跟完全备份合用（例如每个星期做完全备份，每天做增量备份）。
+使用增量备份最大的好处在于备份速度：它的速度比完整备份快上许多，同时由于增量备份在做备份前会自动判断备份时间点及文件是否已作改动，所以相对于完全备份其对于节省存储空间也大有益处。增量备份的不足之处在于数据还原的时间较长，效率相对较低，例如，如果要还原一个备份档案，必须把所有增量备份的磁盘都找一遍，直到找到为止，如果要复原整个档案系统，那就得先复原最近一次的完整备份，然后复原一个又一个的增量备份。
+要避免复原一个又一个的递增数据，提升数据的复原的效率，把做法稍微改变一下，就变成了差异备份（differential backup）。</p>
+<h4 id="3差异备份">（3）差异备份：</h4><p>差异备份与增量备份一样，都只备份更动过的数据。但前者的备份是【累积】（cumulative）—— 一个档案只要自上次完整备份后，曾被更新过，那么接下来每次做差异备份时，这个档案都会被备份（直到下一次完整备份为止）。
+这表示差异备份中的档案，都是自上次完全备份之后，曾被改变的档案。如果要复原整个系统，那么只要先复原完全备份，再复原最后一次的差异备份即可。
+跟增量备份所使用的策略一样，平时只要定期做一次完全备份，再定时做差异备份即可。
+所以，差异备份的大小，会随着时间过去而不断增加（假设在完全备份间，每天修改的档案都不一样）。以备份空间与速度来说，差异备份介于递增备份与完全备份之间；但不管是复原一个档案或是整个系统，速度通常比完全备份、增量备份快（因为要搜寻 / 复原的磁盘数目比较少）。
+基于这些特点，差异备份是值得考虑的方案，增量备份与差异备份技术在部分中高端的网络附加存储设备如IBM、HP等品牌的部分产品的附带软件中已内置。</p>
+<h3 id="4-mysqldump工具">4. mysqldump工具</h3><p>mysqldump 是 MySQL 自带的备份工具之一，可以将 MySQL 数据库中的数据和结构导出到一个 SQL 脚本文件。通常用于备份整个数据库或者备份单独的表。</p>
+<h4 id="1以下是-mysqldump-命令的基本语法">（1）以下是 mysqldump 命令的基本语法：</h4><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysqldump [OPTIONS] database [tables]
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>其中 OPTIONS 为选项；database 是要备份的数据库名字；tables 是可选的，表示只备份某些表，不指定则备份整个数据库。</p>
+</blockquote>
+<h4 id="2以下是-mysqldump-常用的参数解释">（2）以下是 mysqldump 常用的参数解释：</h4><table>
+  <thead>
+      <tr>
+          <th>参数</th>
+          <th>描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>-h</code>, <code>--host</code></td>
+          <td>数据库服务器IP地址或域名，默认为localhost</td>
+      </tr>
+      <tr>
+          <td><code>-P</code>, <code>--port</code></td>
+          <td>数据库服务端口，默认为3306</td>
+      </tr>
+      <tr>
+          <td><code>-u</code></td>
+          <td>连接MySQL服务器的用户名</td>
+      </tr>
+      <tr>
+          <td><code>-p</code></td>
+          <td>连接MySQL服务器的密码（实际使用时推荐在提示时输入或通过其他安全方式传递）</td>
+      </tr>
+      <tr>
+          <td><code>--databases</code></td>
+          <td>指定要备份的数据库列表</td>
+      </tr>
+      <tr>
+          <td><code>--all-databases</code></td>
+          <td>备份所有数据库</td>
+      </tr>
+      <tr>
+          <td><code>--tables</code></td>
+          <td>指定要备份的表列表（限于单个数据库）</td>
+      </tr>
+      <tr>
+          <td><code>--where</code></td>
+          <td>指定备份数据的筛选条件</td>
+      </tr>
+      <tr>
+          <td><code>--result-file</code></td>
+          <td>指定备份输出文件名</td>
+      </tr>
+      <tr>
+          <td><code>--compress</code></td>
+          <td>是否启用gzip压缩备份结果文件</td>
+      </tr>
+  </tbody>
+</table>
+<p>例如备份整个数据库 db_example 并保存到备份文件 db_example.sql 中，可以使用如下命令：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysqldump -u db_user -p --add-drop-table db_example &gt; db_example.sql
+</span></span><span class="line"><span class="cl">--add-drop-table: 这是一个命令行参数，表示在备份的SQL脚本中为每个表添加DROP TABLE语句。这样，在恢复数据库时，如果表已经存在，将会先被删除，然后再重新创建，保证备份数据能够完全覆盖旧的数据，避免潜在的冲突。
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>这会将 db_example 数据库中的数据和结构备份到 db_example.sql 文件中。当需要还原时，可以使用 MySQL 命令行或者其他 MySQL 后台管理工具执行该脚本来恢复数据表架构及其数据。</p>
+<h3 id="5windows批处理文件">5.Windows批处理文件</h3><p>在Windows系统中，批处理文件（也称为.bat文件）是一种可以由操作系统解释和执行的文本文件。它可以被用来实现自动化任务、编写系统脚本等。</p>
+<h4 id="1常用的批处理命令">（1）常用的批处理命令</h4><table>
+  <thead>
+      <tr>
+          <th>命令</th>
+          <th>描述</th>
+          <th>示例</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>echo</code></td>
+          <td>用于输出字符串或变量内容</td>
+          <td><code>Echo hello world</code></td>
+      </tr>
+      <tr>
+          <td><code>set</code></td>
+          <td>用于设置和显示批处理文件中的环境变量</td>
+          <td><code>Set a=1</code></td>
+      </tr>
+      <tr>
+          <td><code>if</code></td>
+          <td>用于条件判断</td>
+          <td><code>if %a%==1 echo the value of a is 1</code></td>
+      </tr>
+      <tr>
+          <td><code>for</code></td>
+          <td>用于针对一些文件或者文件夹进行批量操作</td>
+          <td><code>For /r &quot;c:\test&quot; %f in (*.txt) do echo %f</code></td>
+      </tr>
+      <tr>
+          <td><code>call</code></td>
+          <td>用于执行其他批处理文件</td>
+          <td><code>Call other_batch_file.bat</code></td>
+      </tr>
+      <tr>
+          <td><code>rem</code></td>
+          <td>注释命令，将后面的内容视为注释，不会被执行</td>
+          <td>`Rem ******Backup MySQL</td>
+      </tr>
+      <tr>
+          <td><code>forfiles</code></td>
+          <td>遍历指定目录及其子目录下的文件，并对符合条件的文件执行特定的操作</td>
+          <td><code>Forfiles /p &quot;C:\logs&quot; /s /m *.log /c &quot;cmd /c del @path&quot;</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="2bat脚本示例">（2）Bat脚本示例</h4><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">@echo off 
+</span></span><span class="line"><span class="cl">rem 这是注释部分，不会被执行 
+</span></span><span class="line"><span class="cl">echo Hello World! 
+</span></span><span class="line"><span class="cl">pause exit
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>该脚本包含以下命令：
+@echo off：指定窗口不显示 CMD 命令的执行过程。
+rem：注释命令，将后面的内容视为注释，不会被执行。
+echo：输出命令，将指定的内容输出到控制台上。
+pause：暂停命令，使脚本在执行过程中暂停，等待用户按下任意键后继续执行。
+exit：结束命令，使脚本执行过程结束并退出 CMD 窗口。
+当双击该脚本文件时，CMD 窗口会打开并输出“Hello World!”，然后等待用户按下任意键后退出。</p>
+</blockquote>
+<h3 id="6mysql常见的命令">6.Mysql常见的命令</h3><table>
+  <thead>
+      <tr>
+          <th>命令</th>
+          <th>描述</th>
+          <th>示例</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>CREATE DATABASE db_name;</code></td>
+          <td>创建数据库命令</td>
+          <td><code>CREATE DATABASE test;</code></td>
+      </tr>
+      <tr>
+          <td><code>SHOW DATABASES;</code></td>
+          <td>显示当前所有数据库</td>
+          <td><code>SHOW DATABASES;</code></td>
+      </tr>
+      <tr>
+          <td><code>USE db_name;</code></td>
+          <td>进入某个数据库</td>
+          <td><code>USE test;</code></td>
+      </tr>
+      <tr>
+          <td><code>SHOW TABLES;</code></td>
+          <td>显示当前选中数据库中所有表</td>
+          <td><code>SHOW TABLES;</code></td>
+      </tr>
+      <tr>
+          <td><code>CREATE TABLE 表格名 (列1 数据类型, 列2 数据类型);</code></td>
+          <td>新建表格，定义列名和数据类型</td>
+          <td><code>CREATE TABLE user (name VARCHAR(20), age INT);</code></td>
+      </tr>
+      <tr>
+          <td><code>DESC table_name;</code></td>
+          <td>查看表结构</td>
+          <td><code>DESC user;</code></td>
+      </tr>
+      <tr>
+          <td><code>INSERT INTO table_name(column1, column2) VALUES (value1, value2);</code></td>
+          <td>插入数据到指定表的列中</td>
+          <td><code>INSERT INTO user(name, age) VALUES ('Bob', 26);</code></td>
+      </tr>
+      <tr>
+          <td><code>SELECT * FROM table_name WHERE condition;</code></td>
+          <td>根据条件查询数据</td>
+          <td><code>SELECT * FROM user WHERE name='bob';</code></td>
+      </tr>
+      <tr>
+          <td><code>UPDATE table_name SET column1 = value1, column2 = value2 WHERE condition;</code></td>
+          <td>根据条件更新表中的数据</td>
+          <td><code>UPDATE user SET name = 'admin' WHERE name = 'bob';</code></td>
+      </tr>
+      <tr>
+          <td><code>DELETE FROM table_name WHERE condition;</code></td>
+          <td>根据条件删除数据</td>
+          <td><code>DELETE FROM user WHERE name = 'admin';</code></td>
+      </tr>
+      <tr>
+          <td><code>DROP DATABASE db_name;</code></td>
+          <td>删除数据库</td>
+          <td><code>DROP DATABASE test;</code></td>
+      </tr>
+      <tr>
+          <td><code>SOURCE 文件路径;</code></td>
+          <td>执行外部SQL脚本文件</td>
+          <td><code>SOURCE /home/user/test.sql;</code></td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="7-windows计划任务">7. Windows计划任务</h3><p>Windows计划任务是Windows操作系统中的一项工具，可以用于自动化运行计算机上各种任务。它可以按预定时间、固定间隔或在计算机闲置期间执行程序，从而减轻用户的负担。
+通过Windows计划任务，用户可以方便地安排诸如备份、清理磁盘、更新软件、执行系统优化等任务，而这些任务通常需要人工干预才能完成。</p>
+<h2 id="实验原理">【实验原理】</h2><p>管理员使用mysqldump工具手动实施全部数据库备份和指定数据库备份；并结合.bat文件和制定Windows系统的计划任务，来实施数据库自动备份。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows server 2016一台；</li>
+<li>数据库：MySQL5.7.34；</li>
+<li>软件：mysqldump工具。</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><p>1.通过mysqldump工具对全部数据进行备份。
+2.通过mysqldump工具对指定数据库进行备份。
+3.通过编写bat脚本结合Windows计划任务实现自动备份数据库。</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1备份全部数据库">1.备份全部数据库</h3><p>（1）通过mysqldump进行全部数据库备份，若账户具有其他远程主机服务的权限，则可以将host参数更改为远程主机IP，进行远程备份。此处的密码为123456。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysqldump -u root -p --all-databases --host=127.0.0.1 &gt;c:\aa.sql
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-ac74d9068798.webp">
+        <img src="/images/emergency/em-ac74d9068798.webp"
+             alt="MySQL 数据库备份与恢复：1.备份全部数据库 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1440" height="867"/>
+    </a>
+</div>
+</p>
+<h3 id="2备份指定数据库">2.备份指定数据库</h3><p>（1）通过mysqldump进行指定数据库备份，若账户具有其他远程主机服务的权限，则可以将host参数更改为远程主机IP，进行远程备份。此处的密码为123456。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysqldump -u root -p tt --host=127.0.0.1 &gt;c:\tt.sql
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-8a4b2974b4e8.webp">
+        <img src="/images/emergency/em-8a4b2974b4e8.webp"
+             alt="MySQL 数据库备份与恢复：2.备份指定数据库 配图 2"
+             
+             loading="lazy" decoding="async" width="1440" height="1019"/>
+    </a>
+</div>
+</p>
+<h3 id="3通过创建脚本备份">3.通过创建脚本备份</h3><p>（1）通过计划任务实现自动备份，创建脚本，其功能为备份tt数据库。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">rem ******Backup MySQL Start******
+</span></span><span class="line"><span class="cl">@echo off
+</span></span><span class="line"><span class="cl">::设置时间变量
+</span></span><span class="line"><span class="cl">set &#34;Ymd=%date:~0,4%%date:~5,2%%date:~8,2%&#34;
+</span></span><span class="line"><span class="cl">::创建存储的文件夹
+</span></span><span class="line"><span class="cl">if not exist &#34;C:\mysql_backup&#34; md &#34;C:\mysql_backup&#34;
+</span></span><span class="line"><span class="cl">::执行备份操作
+</span></span><span class="line"><span class="cl">mysqldump --opt --user=root --password=123456 --host=127.0.0.1  --default-character-set=utf8  --events &#34;tt&#34; &gt; C:\mysql_backup\backup_demo_%Ymd%.sql
+</span></span><span class="line"><span class="cl">::删除两周前的备份数据
+</span></span><span class="line"><span class="cl">forfiles /p &#34;C:\mysql_backup&#34; /m backup_*.sql -d -14 /c &#34;cmd /c del /f @path&#34;
+</span></span><span class="line"><span class="cl">@echo on
+</span></span><span class="line"><span class="cl">rem ******Backup MySQL End******
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-7701e7360616.webp">
+        <img src="/images/emergency/em-7701e7360616.webp"
+             alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 3"
+             
+             loading="lazy" decoding="async" width="1440" height="738"/>
+    </a>
+</div>
+</p>
+<p>（2）打开任务计划：单击【开始】→【Windows管理工具】→【任务计划程序】。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-c09a2a23a5f7.webp">
+        <img src="/images/emergency/em-c09a2a23a5f7.webp"
+             alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 4"
+             
+             loading="lazy" decoding="async" width="1102" height="1162"/>
+    </a>
+</div>
+</p>
+<p>（3）单击创建基本任务，输入名称、描述后进行下一步。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-524c2c02895c.webp">
+        <img src="/images/emergency/em-524c2c02895c.webp"
+             alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 5"
+             
+             loading="lazy" decoding="async" width="1440" height="1055"/>
+    </a>
+</div>
+</p>
+<p>（4）选择备份周期为每周。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-d95b65b974c3.webp">
+        <img src="/images/emergency/em-d95b65b974c3.webp"
+             alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 6"
+             
+             loading="lazy" decoding="async" width="1194" height="942"/>
+    </a>
+</div>
+</p>
+<p>（5）因为本次仅做演示，所以默认下一步即可。在实际环境中，需根据需求进行调整，一般备份时间选择在深夜，因此时访问量人少。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-72ec39b7df32.webp">
+        <img src="/images/emergency/em-72ec39b7df32.webp"
+             alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 7"
+             
+             loading="lazy" decoding="async" width="1200" height="943"/>
+    </a>
+</div>
+</p>
+<p>（6）默认下一步。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-f829f84232a5.webp">
+        <img src="/images/emergency/em-f829f84232a5.webp"
+             alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 8"
+             
+             loading="lazy" decoding="async" width="1196" height="942"/>
+    </a>
+</div>
+</p>
+<p>（7）通过浏览，选择刚创建backup.bat脚本文件。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-9514736b360b.webp">
+        <img src="/images/emergency/em-9514736b360b.webp"
+             alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 9"
+             
+             loading="lazy" decoding="async" width="1197" height="944"/>
+    </a>
+</div>
+</p>
+<p>（8）确定任务内容无误后，单击完成。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-9cf31e2e9d60.webp">
+        <img src="/images/emergency/em-9cf31e2e9d60.webp"
+             alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 10"
+             
+             loading="lazy" decoding="async" width="1193" height="944"/>
+    </a>
+</div>
+</p>
+<p>（9）在任务计划程序库中，可以看到刚创建的计划任务。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-b5aeb5b787de.webp">
+        <img src="/images/emergency/em-b5aeb5b787de.webp"
+             alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 11"
+             
+             loading="lazy" decoding="async" width="1440" height="503"/>
+    </a>
+</div>
+</p>
+<p>（10）手动更改计算机当前时间或直接运行bat脚本，可以看到备份成功。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-e00fc0a850b9.webp">
+        <img src="/images/emergency/em-e00fc0a850b9.webp"
+             alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 12"
+             
+             loading="lazy" decoding="async" width="1440" height="508"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-b4400e66b977.webp">
+        <img src="/images/emergency/em-b4400e66b977.webp"
+             alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 13"
+             
+             loading="lazy" decoding="async" width="1440" height="771"/>
+    </a>
+</div>
+</p>
+<h3 id="4对备份文件进行恢复">4.对备份文件进行恢复</h3><p>（1）进入MySQL数据库，删除tt数据库。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">drop database tt;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-f3645ffa0add.webp">
+        <img src="/images/emergency/em-f3645ffa0add.webp"
+             alt="MySQL 数据库备份与恢复：4.对备份文件进行恢复 配图 14"
+             
+             loading="lazy" decoding="async" width="1096" height="511"/>
+    </a>
+</div>
+</p>
+<p>（2）在恢复数据前，首先创建同名数据库，例如实验中要恢复的数据库名称为tt，首先创建一个名为tt的数据，并查看表信息。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">create database tt;  创建数据库tt
+</span></span><span class="line"><span class="cl">use tt;    进入数据tt
+</span></span><span class="line"><span class="cl">show tables;  查看tt数据库表信息
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-f77dd59cce9a.webp">
+        <img src="/images/emergency/em-f77dd59cce9a.webp"
+             alt="MySQL 数据库备份与恢复：4.对备份文件进行恢复 配图 15"
+             
+             loading="lazy" decoding="async" width="553" height="274"/>
+    </a>
+</div>
+</p>
+<p>（3）对空数据库进行数据恢复操作。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">source C:\mysql_backup\backup_demo_20230628.sql
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-b083abc6a2e5.webp">
+        <img src="/images/emergency/em-b083abc6a2e5.webp"
+             alt="MySQL 数据库备份与恢复：4.对备份文件进行恢复 配图 16"
+             
+             loading="lazy" decoding="async" width="801" height="721"/>
+    </a>
+</div>
+</p>
+<p>（4）查看source恢复的数据库</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-0bcc5816ccd6.webp">
+        <img src="/images/emergency/em-0bcc5816ccd6.webp"
+             alt="MySQL 数据库备份与恢复：4.对备份文件进行恢复 配图 17"
+             
+             loading="lazy" decoding="async" width="397" height="274"/>
+    </a>
+</div>
+</p>
+<h2 id="实验结果">【实验结果】</h2><p>通过mysqldump工具对全部数据进行备份。
+通过mysqldump工具对指定数据库进行备份。
+通过编写bat脚本结合Windows计划任务实现自动备份数据库。</p>
+<h2 id="实验思考">【实验思考】</h2><p>数据备份后除了使用source恢复数据库外，还有执行什么命令可以恢复数据？</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Windows 系统备份</title>
+      <link>https://yuexuan521.github.io/zh/posts/windows%E7%B3%BB%E7%BB%9F%E5%A4%87%E4%BB%BD/</link>
+      <pubDate>Thu, 29 Jan 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/windows%E7%B3%BB%E7%BB%9F%E5%A4%87%E4%BB%BD/</guid>
+      <description>通过 Windows 自带备份功能完成系统镜像、文件备份与恢复，理解全量备份与增量备份的差异。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过学习本实验，可以掌握Windows备份功能的安装与使用；熟练对操作系统进行备份与恢复操作。</p>
+<h2 id="知识点">【知识点】</h2><h3 id="1-全量备份">1. 全量备份：</h3><p>全量备份就是指对某一个时间点上的所有数据或应用进行一个完全拷贝。实际应用中就是用存储介质（如磁盘或其他方式）对整个系统进行全量备份，包括其中的系统和所有数据。
+这种备份方式最大的好处就是只要将存储介质保存好，就可以恢复丢失的数据。因此大大加快了系统或数据的恢复时间。然而它的不足之处在于，各个全备份磁带中的备份数据存在大量的重复信息；另外，由于每次需要备份的数据量相当大，因此备份所需时间较长。</p>
+<h3 id="2-增量备份">2. 增量备份：</h3><p>增量备份是指在一次全备份或上一次增量备份后，以后每次的备份只需备份与前一次相比增加或者修改的文件。
+这就意味着，第一次增量备份的对象是进行全备后所产生的增加和修改的文件；第二次增量备份的对象是进行第一次增量备份后所产生的增加和修改的文件，以此类推。
+这种备份方式最显著的优点就是：没有重复的备份数据，因此备份的数据量不大，备份所需的时间很短。但增量备份的数据恢复是比较麻烦的。必须具有上一次全备份和所有增量备份数据（一旦丢失或损坏其中的一部分数据，就会造成失败，无法恢复），并且它们必须沿着从全备份到依次增量备份的时间顺序逐个反推恢复，因此这就延长了恢复时间。
+举例来说：
+如果系统在星期四的早晨发生故障，丢失大批数据，那么现在就需要将系统恢复到星期三晚上的状态：
+这时管理员需要首先找出星期一的完全备份磁带进行系统恢复，
+然后再找出星期二的磁带来恢复星期二的数据，
+然后再找出星期三的磁带来恢复星期三的数据。
+很明显这比第一种策略要麻烦得多。另外这种备份可靠性也差。在这种备份下，各磁带间的关系就像链子一样，一环套一环，其中任何一盘磁带出了问题都会导致整条链子脱节。</p>
+<h3 id="3-差异备份">3. 差异备份：</h3><p>差异备份是指在一次全备份后到进行差异备份的这段时间内，对那些增加或者修改文件的备份。
+在进行恢复时，我们只需对第一次全量备份和最后一次差异备份进行恢复。差异备份在避免了另外两种备份策略缺陷的同时，又具备了它们各自的优点。
+首先，它具有增量备份需要时间短、节省磁盘空间的优势；其次，它又具备全备份恢复所需磁带少、恢复时间短的特点。
+系统管理员只需要两盘磁带，即全备份磁带与灾难发生前一天的差异备份磁带，就可以将系统恢复。
+举例来说：
+在星期一，网络管理员按惯例进行系统全量备份；
+在星期二，假设系统内只多了一个资产清单，于是管理员只需将这份资产清单一并备份下来即可；
+在星期三，系统内又多了一份产品目录，于是管理员不仅要将这份目录备份，还要连同星期二的那份资产清单一并备份下来。
+如果在星期四系统内又多了一张工资表，那么星期四需要备份的内容就是：工资表+产品目录+资产清单。</p>
+<h3 id="4-完整备份">4. 完整备份：</h3><p>备份所有卷内的数据，即所有磁盘内的所有文件，包含应用程序和系统状态。可以使用此备份来将整台计算机还原。</p>
+<h3 id="5-自定义备份">5. 自定义备份：</h3><p>可以选择备份系统保留卷和一般卷（例如C：、D：和E：），也可以选择备份磁盘分区内指定的文件和备份系统状态等。</p>
+<h3 id="6-计划备份">6. 计划备份：</h3><p>可以制订计划，以便在指定的日期和时间自动执行备份工作，备份数据可以存储在本地磁盘、USB或外接式磁盘和网络共享文件夹等。</p>
+<h3 id="7-一次性备份">7. 一次性备份：</h3><p>手动立即执行单次备份工作，备份数据可以存储在本地磁盘、USB或外接式磁盘和网络共享文件夹中，如果计算机安装了DVD刻录机，还可以备份到DVD光盘内。</p>
+<h2 id="实验原理">【实验原理】</h2><p>首先安装备份程序，然后根据一次性备份向导执行一次备份，接着创建备份计划，备份计划中包括配置的类型、要备份的项目、备份时间以及指定目标类型，创建好备份计划之后就可以开始恢复备份，恢复之前，先删除一个文件，然后根据恢复向导依次设置备份日期、恢复类型、恢复项目以及恢复选项，这些都设置好之后就可以开始恢复了。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows server 2016一台；</li>
+<li>软件：Windows Server Backup。</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><ol>
+<li>安装备份服务</li>
+<li>执行一次备份</li>
+<li>创建备份计划</li>
+<li>恢复备份</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-安装备份服务">1. 安装备份服务</h3><p>（1） 单击【开始】菜单，选择【服务器管理】，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-a59136b1ec43.webp">
+        <img src="/images/emergency/em-a59136b1ec43.webp"
+             alt="Windows 系统备份：1. 安装备份服务 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="1094" height="1157"/>
+    </a>
+</div>
+</p>
+<p>（2） 在弹出的页面中，单击【管理】→【添加角色和功能】菜单，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-d9f5a7e25afd.webp">
+        <img src="/images/emergency/em-d9f5a7e25afd.webp"
+             alt="Windows 系统备份：1. 安装备份服务 配图 2"
+             
+             loading="lazy" decoding="async" width="1440" height="410"/>
+    </a>
+</div>
+</p>
+<p>（3） 在【添加角色和功能向导】对话框中，单击【下一步】按钮。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-0fddef302c13.webp">
+        <img src="/images/emergency/em-0fddef302c13.webp"
+             alt="Windows 系统备份：1. 安装备份服务 配图 3"
+             
+             loading="lazy" decoding="async" width="1345" height="958"/>
+    </a>
+</div>
+</p>
+<p>（4）选择【基于角色或基于功能的安装】，单击【下一步】。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-fd35b04f7632.webp">
+        <img src="/images/emergency/em-fd35b04f7632.webp"
+             alt="Windows 系统备份：1. 安装备份服务 配图 4"
+             
+             loading="lazy" decoding="async" width="1350" height="959"/>
+    </a>
+</div>
+</p>
+<p>（5） 在【服务器选择】配置页面中，选择【从服务器池中选择服务器】，然后单击【下一步】，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-be857865da0f.webp">
+        <img src="/images/emergency/em-be857865da0f.webp"
+             alt="Windows 系统备份：1. 安装备份服务 配图 5"
+             
+             loading="lazy" decoding="async" width="1342" height="953"/>
+    </a>
+</div>
+</p>
+<p>（6） 进入【服务器角色】选择界面，此处可以安装多种角色，在第一页中没有想要安装角色，单击【下一步】。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-7eca5e860382.webp">
+        <img src="/images/emergency/em-7eca5e860382.webp"
+             alt="Windows 系统备份：1. 安装备份服务 配图 6"
+             
+             loading="lazy" decoding="async" width="1348" height="955"/>
+    </a>
+</div>
+</p>
+<p>（7） 进入【功能】选择界面，此处要安装的功能是【Windows Server Backup】勾选，然后单击【下一步】。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-f7f431a663e5.webp">
+        <img src="/images/emergency/em-f7f431a663e5.webp"
+             alt="Windows 系统备份：1. 安装备份服务 配图 7"
+             
+             loading="lazy" decoding="async" width="1345" height="955"/>
+    </a>
+</div>
+</p>
+<p>（8） 进入【确认】安装界面，单击【安装】按钮。开始安装Windows server backup功能。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-51c21ec3eb1b.webp">
+        <img src="/images/emergency/em-51c21ec3eb1b.webp"
+             alt="Windows 系统备份：1. 安装备份服务 配图 8"
+             
+             loading="lazy" decoding="async" width="1345" height="958"/>
+    </a>
+</div>
+</p>
+<p>（9） 安装需要2分钟左右，安装成功后，提示【安装成功】，然后，单击【关闭】按钮。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-e1bb2b9f40e3.webp">
+        <img src="/images/emergency/em-e1bb2b9f40e3.webp"
+             alt="Windows 系统备份：1. 安装备份服务 配图 9"
+             
+             loading="lazy" decoding="async" width="1345" height="954"/>
+    </a>
+</div>
+</p>
+<h3 id="2-执行一次备份">2. 执行一次备份</h3><p>（1） 单击【开始】→【Windows 附件】→【Windows Server Backup】菜单，进入Windows Server Backup配置页面。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-9a5f8bf94fa6.webp">
+        <img src="/images/emergency/em-9a5f8bf94fa6.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 10"
+             
+             loading="lazy" decoding="async" width="1101" height="1156"/>
+    </a>
+</div>
+</p>
+<p>（2） 在【Windows Server Backup】配置页面中，单击【操作】配置模块中的【一次性备份】选项，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-900d06bb26f5.webp">
+        <img src="/images/emergency/em-900d06bb26f5.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 11"
+             
+             loading="lazy" decoding="async" width="1440" height="1051"/>
+    </a>
+</div>
+</p>
+<p>（3） 在【一次性备份向导】对话框中，【备份选项】步骤中选择【其他选项】，单击【下一步】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-7af3c17b8a9c.webp">
+        <img src="/images/emergency/em-7af3c17b8a9c.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 12"
+             
+             loading="lazy" decoding="async" width="1154" height="1075"/>
+    </a>
+</div>
+</p>
+<p>（4） 在【选择备份配置】步骤中选择【自定义】选项，单击【下一步】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-8f8b7c3f9444.webp">
+        <img src="/images/emergency/em-8f8b7c3f9444.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 13"
+             
+             loading="lazy" decoding="async" width="1155" height="1077"/>
+    </a>
+</div>
+</p>
+<p>（5） 在【选择要备份的项】步骤中单击【添加项目】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-b0e86274c0da.webp">
+        <img src="/images/emergency/em-b0e86274c0da.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 14"
+             
+             loading="lazy" decoding="async" width="1154" height="1079"/>
+    </a>
+</div>
+</p>
+<p>（6） 在【选择项】对话框中勾选【本地磁盘（C：）】，然后单击【确定】按钮，进入下一步，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-f56a35df6a32.webp">
+        <img src="/images/emergency/em-f56a35df6a32.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 15"
+             
+             loading="lazy" decoding="async" width="945" height="659"/>
+    </a>
+</div>
+</p>
+<p>（7） 在【选择要备份的项】步骤中，配置完成之后，单击【下一步】按钮。如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-a68b092fff4a.webp">
+        <img src="/images/emergency/em-a68b092fff4a.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 16"
+             
+             loading="lazy" decoding="async" width="1155" height="1072"/>
+    </a>
+</div>
+</p>
+<p>（8） 在【指定目标类型】步骤中选择【本地驱动器】选项，单击【下一步】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-026a9cea00dd.webp">
+        <img src="/images/emergency/em-026a9cea00dd.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 17"
+             
+             loading="lazy" decoding="async" width="1157" height="1082"/>
+    </a>
+</div>
+</p>
+<p>（9） 在【选择备份目标】步骤中，将【备份目标】设置为【新加卷F】选项，单击【下一步】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-4986e516f680.webp">
+        <img src="/images/emergency/em-4986e516f680.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 18"
+             
+             loading="lazy" decoding="async" width="1153" height="1079"/>
+    </a>
+</div>
+</p>
+<p>（10） 在【确认】所有配置信息无误后，单击【备份】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-36aaf36dfedb.webp">
+        <img src="/images/emergency/em-36aaf36dfedb.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 19"
+             
+             loading="lazy" decoding="async" width="1153" height="1084"/>
+    </a>
+</div>
+</p>
+<p>（11）开始备份</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-cb6524539331.webp">
+        <img src="/images/emergency/em-cb6524539331.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 20"
+             
+             loading="lazy" decoding="async" width="1149" height="1072"/>
+    </a>
+</div>
+</p>
+<p>（12） 可以在【备份进度】选项卡中观看实时备份进度，如图所示，也可以单击【关闭】按钮，备份操作会继续在后台进行。如图所示。</p>
+<p>（13） 在【备份进度】选项卡中看到状态为【已完成】时，说明备份已完成，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-8d1204d897ab.webp">
+        <img src="/images/emergency/em-8d1204d897ab.webp"
+             alt="Windows 系统备份：2. 执行一次备份 配图 21"
+             
+             loading="lazy" decoding="async" width="1149" height="1074"/>
+    </a>
+</div>
+</p>
+<h3 id="3-创建备份计划">3. 创建备份计划</h3><p>（1） 创建备份计划，每天00:30备份C盘；在【Windows Server Backup】配置页面中单击右侧【操作】配置模块下的【备份计划…】选项，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-941e9aa46126.webp">
+        <img src="/images/emergency/em-941e9aa46126.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 22"
+             
+             loading="lazy" decoding="async" width="1440" height="1054"/>
+    </a>
+</div>
+</p>
+<p>（2） 在【备份计划向导】对话框的【开始】步骤中阅读介绍后，单击【下一步】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-ea59ab2339b7.webp">
+        <img src="/images/emergency/em-ea59ab2339b7.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 23"
+             
+             loading="lazy" decoding="async" width="1150" height="1122"/>
+    </a>
+</div>
+</p>
+<p>（3） 在【选择备份配置】步骤中分为整个服务器备份和自定义备份，这里选择【自定义】选项，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-909fe3dc8639.webp">
+        <img src="/images/emergency/em-909fe3dc8639.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 24"
+             
+             loading="lazy" decoding="async" width="1149" height="1123"/>
+    </a>
+</div>
+</p>
+<p>（4） 在【选择要备份的项】配置步骤中单击【添加项目】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-b0e86274c0da.webp">
+        <img src="/images/emergency/em-b0e86274c0da.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 25"
+             
+             loading="lazy" decoding="async" width="1154" height="1079"/>
+    </a>
+</div>
+</p>
+<p>（5） 在【选择项】对话框中选择【本地磁盘（C：）】，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-f56a35df6a32.webp">
+        <img src="/images/emergency/em-f56a35df6a32.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 26"
+             
+             loading="lazy" decoding="async" width="945" height="659"/>
+    </a>
+</div>
+</p>
+<p>（6） 在【选择要备份的项】中，添加完成需要备份的磁盘之后，单击【下一步】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-a68b092fff4a.webp">
+        <img src="/images/emergency/em-a68b092fff4a.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 27"
+             
+             loading="lazy" decoding="async" width="1155" height="1072"/>
+    </a>
+</div>
+</p>
+<p>（7） 在【指定备份时间】步骤中，将频率设置为每天0:30进行备份，然后单击【下一步】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-7a58f00b1c07.webp">
+        <img src="/images/emergency/em-7a58f00b1c07.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 28"
+             
+             loading="lazy" decoding="async" width="1151" height="1121"/>
+    </a>
+</div>
+</p>
+<p>（8） 在【指定目标类型】步骤中选择【备份到卷】，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-549580cab06c.webp">
+        <img src="/images/emergency/em-549580cab06c.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 29"
+             
+             loading="lazy" decoding="async" width="1147" height="1116"/>
+    </a>
+</div>
+</p>
+<p>（9） 在【选择目标卷】步骤中单击【添加】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-24894c66687c.webp">
+        <img src="/images/emergency/em-24894c66687c.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 30"
+             
+             loading="lazy" decoding="async" width="1151" height="1114"/>
+    </a>
+</div>
+</p>
+<p>（10） 在【添加卷】中选择【新加卷F】后，单击【确定】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-0e42e5d9c50b.webp">
+        <img src="/images/emergency/em-0e42e5d9c50b.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 31"
+             
+             loading="lazy" decoding="async" width="808" height="454"/>
+    </a>
+</div>
+</p>
+<p>（11） 在【选择目标卷】步骤中单击【下一步】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-7ac966d28c04.webp">
+        <img src="/images/emergency/em-7ac966d28c04.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 32"
+             
+             loading="lazy" decoding="async" width="1150" height="1120"/>
+    </a>
+</div>
+</p>
+<p>（12） 在【备份计划向导】步骤中确认配置项，单击【完成】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-16c083eefd5b.webp">
+        <img src="/images/emergency/em-16c083eefd5b.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 33"
+             
+             loading="lazy" decoding="async" width="1144" height="1114"/>
+    </a>
+</div>
+</p>
+<p>（13）摘要界面</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-a88e3c6768c7.webp">
+        <img src="/images/emergency/em-a88e3c6768c7.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 34"
+             
+             loading="lazy" decoding="async" width="1158" height="1117"/>
+    </a>
+</div>
+</p>
+<p>（14）完成备份计划配置</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-99a2214ae355.webp">
+        <img src="/images/emergency/em-99a2214ae355.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 35"
+             
+             loading="lazy" decoding="async" width="1153" height="1120"/>
+    </a>
+</div>
+</p>
+<p>（15） 在【Windows Server Backup】的【状态】配置模块中可以看到下次执行备份的时间，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-06f9d259d689.webp">
+        <img src="/images/emergency/em-06f9d259d689.webp"
+             alt="Windows 系统备份：3. 创建备份计划 配图 36"
+             
+             loading="lazy" decoding="async" width="1440" height="911"/>
+    </a>
+</div>
+</p>
+<h3 id="4-恢复备份">4. 恢复备份</h3><p>（1） 先删除C盘的一个文件，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-18027acbc1ed.webp">
+        <img src="/images/emergency/em-18027acbc1ed.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 37"
+             
+             loading="lazy" decoding="async" width="1399" height="745"/>
+    </a>
+</div>
+</p>
+<p>（2）删除成功</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-ad87644f3915.webp">
+        <img src="/images/emergency/em-ad87644f3915.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 38"
+             
+             loading="lazy" decoding="async" width="1330" height="541"/>
+    </a>
+</div>
+</p>
+<p>（3） 在【Windows Server Backup】配置页中单击右侧【操作】配置模块中的【恢复】选项，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-c24f9b3574f4.webp">
+        <img src="/images/emergency/em-c24f9b3574f4.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 39"
+             
+             loading="lazy" decoding="async" width="1440" height="573"/>
+    </a>
+</div>
+</p>
+<p>（4） 在【恢复向导】对话框中单击【下一步】按钮，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-0a1ae41d9b4e.webp">
+        <img src="/images/emergency/em-0a1ae41d9b4e.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 40"
+             
+             loading="lazy" decoding="async" width="1277" height="1123"/>
+    </a>
+</div>
+</p>
+<p>（5） 在【选择备份日期】步骤中可以根据备份时间进行选择，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-197c018e7fa3.webp">
+        <img src="/images/emergency/em-197c018e7fa3.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 41"
+             
+             loading="lazy" decoding="async" width="1272" height="1122"/>
+    </a>
+</div>
+</p>
+<p>（6） 在【选择恢复类型】步骤中选择需要恢复的内容，可以选择【文件和文件夹】和【卷】两个恢复方式，本次选择【文件和文件夹】方式，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-160466cc5f5a.webp">
+        <img src="/images/emergency/em-160466cc5f5a.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 42"
+             
+             loading="lazy" decoding="async" width="1271" height="1118"/>
+    </a>
+</div>
+</p>
+<p>（7） 根据需要恢复的信息，在【选择要恢复的项目】步骤中进行配置，此处只选择到【本地磁盘（C：）】如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-28d5f2ba49a7.webp">
+        <img src="/images/emergency/em-28d5f2ba49a7.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 43"
+             
+             loading="lazy" decoding="async" width="1273" height="1114"/>
+    </a>
+</div>
+</p>
+<p>（8） 在【指定恢复选项】步骤中选择【不恢复已存在于恢复目标上的项目】如图所示配置。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-c4d13cb875ea.webp">
+        <img src="/images/emergency/em-c4d13cb875ea.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 44"
+             
+             loading="lazy" decoding="async" width="1284" height="1120"/>
+    </a>
+</div>
+</p>
+<p>（9） 在【确认】步骤中单击【恢复】按钮进行恢复操作，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-113cd902bb7c.webp">
+        <img src="/images/emergency/em-113cd902bb7c.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 45"
+             
+             loading="lazy" decoding="async" width="1271" height="1132"/>
+    </a>
+</div>
+</p>
+<p>（10）初始化进度</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-1aba395a75e9.webp">
+        <img src="/images/emergency/em-1aba395a75e9.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 46"
+             
+             loading="lazy" decoding="async" width="1275" height="1114"/>
+    </a>
+</div>
+</p>
+<p>（11） 在【恢复进度】中查看文件恢复进度，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-6dce098177f5.webp">
+        <img src="/images/emergency/em-6dce098177f5.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 47"
+             
+             loading="lazy" decoding="async" width="1271" height="1112"/>
+    </a>
+</div>
+</p>
+<p>（12） 回到删除文件的位置，查看文件是否恢复，如图所示。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-d3408c9c6095.webp">
+        <img src="/images/emergency/em-d3408c9c6095.webp"
+             alt="Windows 系统备份：4. 恢复备份 配图 48"
+             
+             loading="lazy" decoding="async" width="1324" height="512"/>
+    </a>
+</div>
+</p>
+<p>本次任务主要完成在本地存储备份的相关操作，但是为了能更好的利用备份功能，往往需要使用专门的备份设备，然后进行多种备份方式。
+全量备份、差异备份和增量备份按照备份的数据量进行比较可以总结出，全量备份大于差异备份，差异备份大于增量备份；按照数据恢复速度进行比较可以总结出全量备份恢复速度大于差异备份恢复速度，差异备份恢复速度大于增量备份恢复速度。
+不同备份类型组合起来使用的效率也不一样，将全量备份和增量备份相结。以每周数据备份为例，在星期一进行全量备份，在星期二至星期五进行增量备份。如果在星期五数据被破坏了，则你需要还原星期一的完全备份和从星期二至星期五的所有增量备份。
+这种策略备份数据需要较少的时间，但还原数据使用较多的时间。
+还原数据的步骤为：先还原周一的完全备份，然后依次还原周二至周四的增量备份。总共4次还原过程。
+当全量备份和差异备份相结合时，以每周数据备份计划为例，在星期一进行全量备份，在星期二至星期五进行差异备份。如果在星期五数据被破坏了，则你只需要还原星期一完全的备份和星期四的差异备份。
+这种策略备份数据需要较多的时间，但还原数据使用较少的时间。
+还原的步骤：先还原周一的完全备份，然后直接用周四的差异备份导入。共2次还原步骤。</p>
+<h2 id="实验结果">【实验结果】</h2><ol>
+<li>完成安装备份服务</li>
+<li>完成执行一次备份</li>
+<li>完成创建备份计划</li>
+<li>完成恢复备份</li>
+</ol>
+<h2 id="实验思考">【实验思考】</h2><p>假设公司有一个文件共享系统，请为这个系统设计一套合理的备份方案。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Linux 系统备份和恢复</title>
+      <link>https://yuexuan521.github.io/zh/posts/linux%E7%B3%BB%E7%BB%9F%E5%A4%87%E4%BB%BD%E5%92%8C%E6%81%A2%E5%A4%8D/</link>
+      <pubDate>Sat, 17 Jan 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/linux%E7%B3%BB%E7%BB%9F%E5%A4%87%E4%BB%BD%E5%92%8C%E6%81%A2%E5%A4%8D/</guid>
+      <description>掌握 Linux 下文件系统快照、分区镜像与数据恢复的常用方法，并完成备份与还原实验。</description>
+      <content:encoded><![CDATA[<h2 id="知识点">知识点</h2><blockquote>
+<p>知识点1：文件系统快照</p>
+<ul>
+<li>对于文件系统来说，快照是文件系统的一个即时拷贝，它包含了文件系统在快照生成时刻所有的信息，而且本身也是一个完整可用的副本。</li>
+</ul>
+<p>知识点2：分区镜像</p>
+<ul>
+<li>分区镜像是对磁盘分区进行bit级别的拷贝，它包含了分区中的一切信息，包括元数据，如文件系统、分区表等。</li>
+</ul>
+</blockquote>
+<p><strong>本实验中，快照与镜像的区别在：快照复制的是文件，而镜像则复制分区的每一个bit。</strong></p>
+<hr>
+<h2 id="实验步骤">实验步骤</h2><h3 id="1使用backintime创建和恢复系统快照">1.使用backintime创建和恢复系统快照</h3><h4 id="1配置backintime">（1）配置backintime</h4><p>打开终端，依次输入<code>su - root</code>命令→输入root口令：toor，切换到root身份。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-33bcf1da0597.webp">
+        <img src="/images/emergency/em-33bcf1da0597.webp"
+             alt="Linux 系统备份和恢复：（1）配置backintime 配图 1"
+             
+             loading="eager" decoding="async" fetchpriority="high" width="681" height="96"/>
+    </a>
+</div>
+</p>
+<p>输入命令：<code>backintime-qt</code>启动backintime图形程序。</p>
+<blockquote>
+<p><code>backintime-qt</code> 是 Back In Time 备份软件的图形界面版本。</p>
+</blockquote>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-84b5800d32aa.webp">
+        <img src="/images/emergency/em-84b5800d32aa.webp"
+             alt="Linux 系统备份和恢复：（1）配置backintime 配图 2"
+             
+             loading="lazy" decoding="async" width="1440" height="388"/>
+    </a>
+</div>
+</p>
+<p>选择No，启动backintime图形程序</p>
+<p>在General标签页，选择将快照文件以加密方式保存到本地的/data目录，并设置相应的密码。（密码123456789）</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-92a8224b2ec1.webp">
+        <img src="/images/emergency/em-92a8224b2ec1.webp"
+             alt="Linux 系统备份和恢复：（1）配置backintime 配图 3"
+             
+             loading="lazy" decoding="async" width="1095" height="961"/>
+    </a>
+</div>
+</p>
+<p>在Include标签页，单击【Addfolder】按钮，选择根目录。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-316dafc6bc72.webp">
+        <img src="/images/emergency/em-316dafc6bc72.webp"
+             alt="Linux 系统备份和恢复：（1）配置backintime 配图 4"
+             
+             loading="lazy" decoding="async" width="1108" height="963"/>
+    </a>
+</div>
+</p>
+<p>在Exclude标签页，选择排除在快照之外的文件类型，这里保持默认。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-8c6916b6fe09.webp">
+        <img src="/images/emergency/em-8c6916b6fe09.webp"
+             alt="Linux 系统备份和恢复：（1）配置backintime 配图 5"
+             
+             loading="lazy" decoding="async" width="1101" height="961"/>
+    </a>
+</div>
+</p>
+<p>其它标签页的配置也保持默认，单击【OK】按钮，保存配置更改。系统提示创建一个新的加密目录，单击【Yes】按钮。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-5aee8699a115.webp">
+        <img src="/images/emergency/em-5aee8699a115.webp"
+             alt="Linux 系统备份和恢复：（1）配置backintime 配图 6"
+             
+             loading="lazy" decoding="async" width="1108" height="961"/>
+    </a>
+</div>
+</p>
+<p>输入密码，单击【OK】按钮，结束配置。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-4d74eac6403d.webp">
+        <img src="/images/emergency/em-4d74eac6403d.webp"
+             alt="Linux 系统备份和恢复：（1）配置backintime 配图 7"
+             
+             loading="lazy" decoding="async" width="1096" height="952"/>
+    </a>
+</div>
+</p>
+<h4 id="2使用backintime创建快照">（2）使用backintime创建快照</h4><p>在BackInTime主窗口，单击最左边的拍摄快照按钮。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-9d5aa138a254.webp">
+        <img src="/images/emergency/em-9d5aa138a254.webp"
+             alt="Linux 系统备份和恢复：（2）使用backintime创建快照 配图 8"
+             
+             loading="lazy" decoding="async" width="1386" height="911"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-0c75a4b4dd45.webp">
+        <img src="/images/emergency/em-0c75a4b4dd45.webp"
+             alt="Linux 系统备份和恢复：（2）使用backintime创建快照 配图 9"
+             
+             loading="lazy" decoding="async" width="1390" height="931"/>
+    </a>
+</div>
+</p>
+<p>等待快照拍摄完成，查看快照，并关闭backintine软件。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-369a3d8cd1d7.webp">
+        <img src="/images/emergency/em-369a3d8cd1d7.webp"
+             alt="Linux 系统备份和恢复：（2）使用backintime创建快照 配图 10"
+             
+             loading="lazy" decoding="async" width="1388" height="913"/>
+    </a>
+</div>
+</p>
+<p>在/data目录下，可以看到快照的名称被加密了。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-ab46a2d1589a.webp">
+        <img src="/images/emergency/em-ab46a2d1589a.webp"
+             alt="Linux 系统备份和恢复：（2）使用backintime创建快照 配图 11"
+             
+             loading="lazy" decoding="async" width="731" height="127"/>
+    </a>
+</div>
+</p>
+<p>对备份文件进行打包、压缩，并计算散列值**（注：以下命令须在根目录下执行）**。</p>
+<p>根目录输入命令：<code>tar -czvf /data/backup.tar.gz /data/快照文件名</code>对备份文件打包并压缩。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">tar -czvf /data/backup.tar.gz /data/z-ZTq...
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-465bf3325ba5.webp">
+        <img src="/images/emergency/em-465bf3325ba5.webp"
+             alt="Linux 系统备份和恢复：（2）使用backintime创建快照 配图 12"
+             
+             loading="lazy" decoding="async" width="1180" height="37"/>
+    </a>
+</div>
+</p>
+<p>根目录输入命令：<code>md5sum /data/backup.tar.gz &gt; /data/backup.md5</code>将生成文件的md5保存到文件。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">md5sum /data/backup.tar.gz &gt; /data/backup.md5
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-23554e3b5b12.webp">
+        <img src="/images/emergency/em-23554e3b5b12.webp"
+             alt="Linux 系统备份和恢复：（2）使用backintime创建快照 配图 13"
+             
+             loading="lazy" decoding="async" width="925" height="31"/>
+    </a>
+</div>
+</p>
+<p>根目录输入命令：<code>rm -rf /data/快照文件名</code>删除备份目录。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">rm -rf /data/z-ZTq...
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-8de43570ce4c.webp">
+        <img src="/images/emergency/em-8de43570ce4c.webp"
+             alt="Linux 系统备份和恢复：（2）使用backintime创建快照 配图 14"
+             
+             loading="lazy" decoding="async" width="825" height="37"/>
+    </a>
+</div>
+</p>
+<p><strong>根目录</strong>输入命令：<code>tar xzf /data/backup.tar.gz</code>。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">tar xzf /data/backup.tar.gz
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-075cfeaffbdc.webp">
+        <img src="/images/emergency/em-075cfeaffbdc.webp"
+             alt="Linux 系统备份和恢复：（2）使用backintime创建快照 配图 15"
+             
+             loading="lazy" decoding="async" width="742" height="37"/>
+    </a>
+</div>
+</p>
+<h4 id="3使用backintime恢复快照">（3）使用backintime恢复快照</h4><p>为了验证快照的恢复效果，在恢复快照前输入命令：<code>apt remove net-tools</code>删除net-tools软件。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">apt</span> <span class="n">remove</span> <span class="n">net</span><span class="o">-</span><span class="n">tools</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-0c3e42a2150c.webp">
+        <img src="/images/emergency/em-0c3e42a2150c.webp"
+             alt="Linux 系统备份和恢复：（3）使用backintime恢复快照 配图 16"
+             
+             loading="lazy" decoding="async" width="1141" height="430"/>
+    </a>
+</div>
+</p>
+<p>net-tools软件删除后，将无法使用ifconfig命令。（<code>dpkg -l | grep net-tools</code> 这个命令组合在 Linux 系统中用于查找是否安装了 <code>net-tools</code> 软件包。）</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-970e0ff233e5.webp">
+        <img src="/images/emergency/em-970e0ff233e5.webp"
+             alt="Linux 系统备份和恢复：（3）使用backintime恢复快照 配图 17"
+             
+             loading="lazy" decoding="async" width="1261" height="90"/>
+    </a>
+</div>
+</p>
+<p>输入命令：<code>md5sum -c /data/backup.md5</code>通过md5值验证文件的完整性。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">md5sum -c /data/backup.md5
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-8e7b5a03324b.webp">
+        <img src="/images/emergency/em-8e7b5a03324b.webp"
+             alt="Linux 系统备份和恢复：（3）使用backintime恢复快照 配图 18"
+             
+             loading="lazy" decoding="async" width="717" height="82"/>
+    </a>
+</div>
+</p>
+<p>依次输入命令：<code>su – root</code>、<code>backintime-qt</code>运行backintime。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-bd080202fe19.webp">
+        <img src="/images/emergency/em-bd080202fe19.webp"
+             alt="Linux 系统备份和恢复：（3）使用backintime恢复快照 配图 19"
+             
+             loading="lazy" decoding="async" width="1411" height="268"/>
+    </a>
+</div>
+</p>
+<p>依次选择【Restore】→【Restore】，弹出确认窗口，单击【Yes】按钮。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-7ad75a6de79a.webp">
+        <img src="/images/emergency/em-7ad75a6de79a.webp"
+             alt="Linux 系统备份和恢复：（3）使用backintime恢复快照 配图 20"
+             
+             loading="lazy" decoding="async" width="1392" height="636"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-3f49dd16d925.webp">
+        <img src="/images/emergency/em-3f49dd16d925.webp"
+             alt="Linux 系统备份和恢复：（3）使用backintime恢复快照 配图 21"
+             
+             loading="lazy" decoding="async" width="591" height="742"/>
+    </a>
+</div>
+</p>
+<p>开始恢复快照，backintime将显示恢复的过程。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-91207f8d3c2d.webp">
+        <img src="/images/emergency/em-91207f8d3c2d.webp"
+             alt="Linux 系统备份和恢复：（3）使用backintime恢复快照 配图 22"
+             
+             loading="lazy" decoding="async" width="1030" height="871"/>
+    </a>
+</div>
+</p>
+<p>单击Close按钮，关闭Restore窗口，之后关闭backintime主窗口。</p>
+<p>在不重启计算机的情况下快照即可被恢复。查看net-tools软件的安装情况。ifconfig命令也可以使用了，说明快照恢复成功。</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-2d028c9c9680.webp">
+        <img src="/images/emergency/em-2d028c9c9680.webp"
+             alt="Linux 系统备份和恢复：（3）使用backintime恢复快照 配图 23"
+             
+             loading="lazy" decoding="async" width="1440" height="79"/>
+    </a>
+</div>
+</p>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-296bcc14fafd.webp">
+        <img src="/images/emergency/em-296bcc14fafd.webp"
+             alt="Linux 系统备份和恢复：（3）使用backintime恢复快照 配图 24"
+             
+             loading="lazy" decoding="async" width="1065" height="496"/>
+    </a>
+</div>
+</p>
+<hr>
+<h3 id="2使用dd创建和恢复分区镜像">2.使用dd创建和恢复分区镜像</h3><h4 id="1查看分区情况">（1）查看分区情况</h4><p>输入命令：<code>fdisk -l</code>查看文件系统。当前系统中存在一块硬盘，上面有三个分区：/dev/sda1和/dev/sda3都是Linux分区，/dev/sda5是交换分区。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">fdisk -l
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-283f61b26b09.webp">
+        <img src="/images/emergency/em-283f61b26b09.webp"
+             alt="Linux 系统备份和恢复：（1）查看分区情况 配图 25"
+             
+             loading="lazy" decoding="async" width="1206" height="381"/>
+    </a>
+</div>
+</p>
+<p>输入命令：<code>mount | grepsda</code>查看分区的挂载情况。/dev/sda1挂载为根文件系统，/dev/sda3挂载到/data目录。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mount | grepsda
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-680851d735fc.webp">
+        <img src="/images/emergency/em-680851d735fc.webp"
+             alt="Linux 系统备份和恢复：（1）查看分区情况 配图 26"
+             
+             loading="lazy" decoding="async" width="1101" height="103"/>
+    </a>
+</div>
+</p>
+<h4 id="2使用dd创建根分区的镜像文件">（2）使用dd创建根分区的镜像文件</h4><p>输入命令：<code>dd if=/dev/sda1 of=/data/sda1.img conv=noerror,sync</code>开始创建镜像文件。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">dd if=/dev/sda1 of=/data/sda1.img conv=noerror,sync
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p><code>dd</code> 是一个在类Unix系统中广泛使用的命令行工具，用于转换和复制数据。<code>dd</code> 命令的全称是 &ldquo;data duplicator&rdquo;，它可以逐位地复制文件或设备的内容，并支持多种转换操作。</p>
+<p>指令 <code>dd if=/dev/sda1 of=/data/sda1.img conv=noerror,sync</code> 具体分解如下：</p>
+<ul>
+<li>
+<p><strong>if=/dev/sda1</strong>：</p>
+<ul>
+<li><code>if</code> 参数代表“输入文件”（input file），在这个例子中指定的是 <code>/dev/sda1</code>，这是一个指向硬盘第一个主分区的设备文件。这意味着命令将从这个分区读取数据。</li>
+</ul>
+</li>
+<li>
+<p><strong>of=/data/sda1.img</strong>：</p>
+<ul>
+<li><code>of</code> 参数代表“输出文件”（output file），指定的是 <code>/data/sda1.img</code>。这意味着从 <code>/dev/sda1</code> 读取的数据将被复制并保存到名为 <code>sda1.img</code> 的文件中，这个文件会位于 <code>/data/</code> 目录下。最终得到的是一个包含了 <code>/dev/sda1</code> 分区完整内容的镜像文件。</li>
+</ul>
+</li>
+<li>
+<p><strong>conv=noerror,sync</strong>：</p>
+<ul>
+<li><code>conv</code> 参数指定了在复制过程中应使用的转换选项：
+<ul>
+<li><code>noerror</code>：即使在读取源设备（这里是 <code>/dev/sda1</code>）的过程中遇到错误（例如读取到坏块），<code>dd</code> 也会尝试继续复制其他部分，而不会立即停止。这有助于在制作磁盘镜像时即便存在一些读取错误也能尽可能多地保存有效数据。</li>
+<li><code>sync</code>：确保所有输入块都被完全填充（如果需要的话，用0填充），并在写入输出之前刷新缓存。这意味着在创建镜像文件时，它会确保每个输出块都是完整的，且所有数据都会同步到磁盘上，减少数据丢失的风险。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>总结来说，这条命令的作用是创建 <code>/dev/sda1</code> 分区的原始磁盘映像文件 <code>/data/sda1.img</code>，在复制过程中，即使遇到读错误也会继续，并确保所有数据同步写入目标文件。这个操作通常用于备份分区数据、制作可启动盘镜像或进行数据恢复工作等场景。</p>
+</blockquote>
+<p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-21264f641377.webp">
+        <img src="/images/emergency/em-21264f641377.webp"
+             alt="Linux 系统备份和恢复：（2）使用dd创建根分区的镜像文件 配图 27"
+             
+             loading="lazy" decoding="async" width="988" height="120"/>
+    </a>
+</div>
+</p>
+<p>打开一个新终端，输入命令：<code>watch -n 5 pkill -USR1 ^dd$</code>查看dd执行的进度。</p>
+<p>依次输入命令：<code>cd /data</code>、<code>ls -lh</code>查看镜像文件信息。如下图所示，生成了一个与/dev/sda2分区大小相同的文件。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">cd /data
+</span></span><span class="line"><span class="cl">ls -lh
+</span></span><span class="line"><span class="cl">ls -lh /data/
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-c2bb448d7393.webp">
+        <img src="/images/emergency/em-c2bb448d7393.webp"
+             alt="Linux 系统备份和恢复：（2）使用dd创建根分区的镜像文件 配图 28"
+             
+             loading="lazy" decoding="async" width="1086" height="244"/>
+    </a>
+</div>
+</p>
+<p>输入命令：<code>md5sum /data/sda1.img &gt; /data/sda1.md5</code>生成镜像文件的hash值。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">md5sum /data/sda1.img &gt; /data/sda1.md5
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-19942b1be5cc.webp">
+        <img src="/images/emergency/em-19942b1be5cc.webp"
+             alt="Linux 系统备份和恢复：（2）使用dd创建根分区的镜像文件 配图 29"
+             
+             loading="lazy" decoding="async" width="811" height="34"/>
+    </a>
+</div>
+</p>
+<h4 id="3使用dd通过镜像文件恢复根分区">（3）使用dd通过镜像文件恢复根分区</h4><p>输入命令：<code>apt remove net-tools</code>删除net-tools软件。</p>
+<p>输入命令：<code>md5sum -c /data/sda1.md5</code>验证镜像文件的完整性。</p>
+<p>输入命令：<code>dd if=/data/sda1.img of=/dev/sda1 conv=noerror,sync</code>开始恢复。（恢复过程时间较长，请耐心等待）</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">apt</span> <span class="n">remove</span> <span class="n">net</span><span class="o">-</span><span class="n">tools</span>
+</span></span><span class="line"><span class="cl"><span class="n">md5sum</span> <span class="o">-</span><span class="n">c</span> <span class="o">/</span><span class="n">data</span><span class="o">/</span><span class="n">sda1</span><span class="o">.</span><span class="n">md5</span>
+</span></span><span class="line"><span class="cl"><span class="n">dd</span> <span class="k">if</span><span class="o">=/</span><span class="n">data</span><span class="o">/</span><span class="n">sda1</span><span class="o">.</span><span class="n">img</span> <span class="n">of</span><span class="o">=/</span><span class="n">dev</span><span class="o">/</span><span class="n">sda1</span> <span class="n">conv</span><span class="o">=</span><span class="n">noerror</span><span class="p">,</span><span class="n">sync</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-14f40250d3be.webp">
+        <img src="/images/emergency/em-14f40250d3be.webp"
+             alt="Linux 系统备份和恢复：（3）使用dd通过镜像文件恢复根分区 配图 30"
+             
+             loading="lazy" decoding="async" width="1153" height="598"/>
+    </a>
+</div>
+</p>
+<p>在dd操作完成后输入命令：<code>reboot</code>重启系统。</p>
+<p>进入系统后，输入命令：<code>dpkg -l|grep net-tools</code>查看net-tools软件。可以看到安装了net-tools，<code>ifconfig</code>命令也成功执行，说明系统通过dd恢复成功。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">dpkg</span> <span class="o">-</span><span class="n">l</span><span class="o">|</span><span class="n">grep</span> <span class="n">net</span><span class="o">-</span><span class="n">tools</span>
+</span></span><span class="line"><span class="cl"><span class="n">ifconfig</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><div class="post-img-view">
+    <a data-fancybox="gallery" href="/images/emergency/em-7b697f305bfd.webp">
+        <img src="/images/emergency/em-7b697f305bfd.webp"
+             alt="Linux 系统备份和恢复：（3）使用dd通过镜像文件恢复根分区 配图 31"
+             
+             loading="lazy" decoding="async" width="1440" height="591"/>
+    </a>
+</div>
+</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>
