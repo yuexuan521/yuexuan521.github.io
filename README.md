@@ -2,7 +2,7 @@
 
 <h1><a href="https://yuexuan521.github.io/zh/" title="访问 YueXuan 博客"><img src="https://yuexuan521.github.io/apple-touch-icon.png" width="30" height="30" alt="YueXuan 博客"></a> YueXuan</h1>
 
-> 知识带给我们自由。
+> 知识带给我们自由
 
 这里是我的个人博客源码，目前有 330 余篇文章。内容覆盖 CTF、渗透测试、网络攻防、应急响应、数字取证、入侵检测，以及专升本与算法笔记。站点用 Hugo 与 PaperMod 构建，推送到 `master` 后自动发布到 GitHub Pages。
 
