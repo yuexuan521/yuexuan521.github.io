@@ -91,7 +91,11 @@ tags:
 
 - <img src="/images/blog/blog-b0d579107687.webp" alt="往年录取情况" style="zoom: 25%;" width="904" height="2352" loading="lazy" decoding="async">
 
-15、问题新增在这里！
+15、2026年考生成绩排名收集
+
+- 97 93 93 87 86 85 84 80 72 70
+
+16、问题新增在这里！
 
 
 
