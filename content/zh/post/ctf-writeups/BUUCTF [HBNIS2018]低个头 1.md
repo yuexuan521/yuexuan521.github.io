@@ -12,7 +12,7 @@ tags:
 - "MISC"
 ---
 
-![文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」](/images/blog/20251228191427262.png)
+![文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」](/images/blog/blog-073f6c8f928d.webp)
 
 **BUUCTF: [https://buuoj.cn/challenges](https://buuoj.cn/challenges)** 
 
@@ -23,7 +23,7 @@ tags:
 - [CTF Wiki](https://ctf-wiki.org/)
 
 
- ![题目页「［HBNIS2018］低个头 1」，附 GitHub 来源与 attachment.txt](/images/blog/20251228191430231.png)
+ ![题目页「［HBNIS2018］低个头 1」，附 GitHub 来源与 attachment.txt](/images/blog/blog-5c08453741c5.webp)
 
 ### 题目描述：
 
@@ -33,7 +33,7 @@ https://github.com/hebtuerror404/CTF_competition_warehouse_2018](https://github.
 ### 密文：
 
 下载附件，得到一个.txt文件。
- ![题目文字：密文 EWAZX RTY TGB IJN IO KL，要求提交大写明文](/images/blog/20251228191432302.png)
+ ![题目文字：密文 EWAZX RTY TGB IJN IO KL，要求提交大写明文](/images/blog/blog-c20b284e8ec5.webp)
 
 ---
 
@@ -51,7 +51,7 @@ lag格式：XXX 明文
 提交：直接提交明文（大写）
 ```
 
-![键盘示意图，红线沿 QWERTY 与 ZXCV 行连出字母位置，提示看键盘下一行](/images/blog/20251228191433585.jpeg)
+![键盘示意图，红线沿 QWERTY 与 ZXCV 行连出字母位置，提示看键盘下一行](/images/blog/blog-9ef2e426c40d.webp)
 
 ### flag：
 

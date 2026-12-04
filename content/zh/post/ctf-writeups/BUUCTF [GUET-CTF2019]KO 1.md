@@ -12,7 +12,7 @@ tags:
 - "MISC"
 ---
 
-![文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」](/images/blog/20251228191035573.png)
+![文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」](/images/blog/blog-073f6c8f928d.webp)
 
 **BUUCTF: [https://buuoj.cn/challenges](https://buuoj.cn/challenges)** 
 
@@ -23,7 +23,7 @@ tags:
 - [CTF Wiki](https://ctf-wiki.org/)
 
 
-![题目页「［GUET-CTF2019］KO 1」，附件 attachment.txt](/images/blog/20251228191038124.png)
+![题目页「［GUET-CTF2019］KO 1」，附件 attachment.txt](/images/blog/blog-2b220969a061.webp)
 
 ### 题目描述：
 
@@ -32,7 +32,7 @@ tags:
 ### 密文：
 
 下载附件得到一个.txt文本。
- ![满屏 Ook. Ook. Ook! 组成的 Ook 编码文本](/images/blog/20251228191039684.png)
+ ![满屏 Ook. Ook. Ook! 组成的 Ook 编码文本](/images/blog/blog-a7be9998ecc6.webp)
 
 ---
 
@@ -83,7 +83,7 @@ Ook. Ook? Ook.
 
 2、使用在线网站进行解密，得到flag值。
 [Ook！加密解密](https://www.splitbrain.org/services/ook) 
- ![Ook 解码工具，解码后得到 welcome to CTF](/images/blog/20251228191042731.png)
+ ![Ook 解码工具，解码后得到 welcome to CTF](/images/blog/blog-cc466f3c69e9.webp)
 
 ### flag：
 

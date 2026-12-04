@@ -10,7 +10,7 @@ tags:
 - "密码学"
 ---
 
-![文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」](/images/blog/20251216093033670.png)
+![文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」](/images/blog/blog-073f6c8f928d.webp)
 
 **BUUCTF: [https://buuoj.cn/challenges](https://buuoj.cn/challenges)** 
 
@@ -21,7 +21,7 @@ tags:
 - [CTF Wiki](https://ctf-wiki.org/)
 
 
-![题目页「［MRCTF2020］古典密码知多少 1」，附件 attachment…](/images/blog/20251216093033672.png)
+![题目页「［MRCTF2020］古典密码知多少 1」，附件 attachment…](/images/blog/blog-5ea1f71adff8.webp)
 
 ### 题目描述：
 
@@ -30,7 +30,7 @@ tags:
 
 ### 密文：
 
-![手绘的方框、三角、菱形符号，并附一句 maybe you can buy some fence~ all are uppercase letters](/images/blog/20251216093033673.jpeg)
+![手绘的方框、三角、菱形符号，并附一句 maybe you can buy some fence~ all are uppercase letters](/images/blog/blog-94bf9cd884fa.webp)
 
 ### 解题思路：
 
@@ -57,13 +57,13 @@ flag:CRYPTOFUN
 
 ***1.传统猪圈密码*** 
 
-![猪圈密码字母表：九宫格 A–I、J–R，X 形 S/T/U/V 与 W/X/Y/Z，示例给出 A 与 Z](/images/blog/20251216093033674.png)
+![猪圈密码字母表：九宫格 A–I、J–R，X 形 S/T/U/V 与 W/X/Y/Z，示例给出 A 与 Z](/images/blog/blog-4473d736e845.webp)
 
 ***2.圣堂武士密码*** 
 
-![猪圈密码的变体图形，带十字的四边形按 A–Q、X–Y 排布](/images/blog/20251216093033675.png)
+![猪圈密码的变体图形，带十字的四边形按 A–Q、X–Y 排布](/images/blog/blog-84a6ab9ca836.webp)
 
 ***3.标准银河字母加密*** 
 
-![The Standard Galactic Alphabet，符号与 A–Z 一一对照](/images/blog/20251216093033676.png)
+![The Standard Galactic Alphabet，符号与 A–Z 一一对照](/images/blog/blog-097fe423d8b2.webp)
 

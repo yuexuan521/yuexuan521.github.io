@@ -12,7 +12,7 @@ tags:
 - "流量分析"
 ---
 
-![文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」](/images/blog/20251228190856167.png)
+![文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」](/images/blog/blog-073f6c8f928d.webp)
 
 **BUUCTF: [https://buuoj.cn/challenges](https://buuoj.cn/challenges)** 
 
@@ -23,7 +23,7 @@ tags:
 - [CTF Wiki](https://ctf-wiki.org/)
 
 
- ![题目页「［CFI-CTF 2018］webLogon capture 1」，附件 attachment.tar](/images/blog/20251228190858220.png)
+ ![题目页「［CFI-CTF 2018］webLogon capture 1」，附件 attachment.tar](/images/blog/blog-cd6e2f70987a.webp)
 
 ### 题目描述：
 
@@ -33,7 +33,7 @@ tags:
 
 保存附件，解压得到tmp文件夹，内有logon.pcapng。
 
- ![解压出 ._logon.pcapng（1 KB）与 logon.pcapng（6 KB）](/images/blog/20251228190859752.png)
+ ![解压出 ._logon.pcapng（1 KB）与 logon.pcapng（6 KB）](/images/blog/blog-c1fe0fd00cfd.webp)
 
 ---
 
@@ -41,11 +41,11 @@ tags:
 
 1、没想到这道题这么简单。双击logon.pcapng文件，在Wireshark中打开，流量很少。
 
- ![Wireshark 里共 10 个包，POST /auth/login/ 与 401 UNAUTHORIZED 交替出现](/images/blog/20251228190901506.png)
+ ![Wireshark 里共 10 个包，POST /auth/login/ 与 401 UNAUTHORIZED 交替出现](/images/blog/blog-9296c09e6ba6.webp)
 
 直接追踪HTTP流，看一下内容。发现是登录流量，尝试登录三次，都失败了。但用户名和密码并没有变化，只是尝试登录了三次。
 
- ![跟踪 TCP 流，红框标出 {"email":"test@example","password":"%20%43%46…"} 与 401 响应](/images/blog/20251228190903449.png)
+ ![跟踪 TCP 流，红框标出 {"email":"test@example","password":"%20%43%46…"} 与 401 响应](/images/blog/blog-f1fe54ddc9e5.webp)
 
 登录所使用的 `password` ，使用URL编码。使用在线网站进行解码，得到flag： `CFI{1ns3cur3_l0g0n}` 。
 
@@ -55,7 +55,7 @@ tags:
 %20%43%46%49%7b%31%6e%73%33%63%75%72%33%5f%6c%30%67%30%6e%7d%20
 ```
 
- ![URL 解码工具把 %20%43%46%49%7b… 解成 CFI{1ns3cur3_10g0n}](/images/blog/20251228190906009.png)
+ ![URL 解码工具把 %20%43%46%49%7b… 解成 CFI{1ns3cur3_10g0n}](/images/blog/blog-2319c070bec0.webp)
 
 ### flag：
 

@@ -12,7 +12,7 @@ tags:
 - "MISC"
 ---
 
-![文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」](/images/blog/20251228173454199.png)
+![文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」](/images/blog/blog-073f6c8f928d.webp)
 
 **BUUCTF: [https://buuoj.cn/challenges](https://buuoj.cn/challenges)** 
 
@@ -23,7 +23,7 @@ tags:
 - [CTF Wiki](https://ctf-wiki.org/)
 
 
- ![题目页「［ACTF新生赛2020］base64隐写 1」，附件 attachment.tar](/images/blog/20251228173454200.png)
+ ![题目页「［ACTF新生赛2020］base64隐写 1」，附件 attachment.tar](/images/blog/blog-3cb8a0833ede.webp)
 
 ### 题目描述：
 
@@ -33,7 +33,7 @@ tags:
 
 下载附件，解压得到.zip文件，再次解压得到两个文件。
 
- ![解压出 ._近在眼前.zip、ComeOn!.txt、hint.jpeg 与 近在眼前.zip](/images/blog/20251228173454201.png)
+ ![解压出 ._近在眼前.zip、ComeOn!.txt、hint.jpeg 与 近在眼前.zip](/images/blog/blog-cf02f06f5d31.webp)
 
 ---
 
@@ -215,7 +215,7 @@ ZlFvPQ0=
 
 ```
 
- ![ComeOn!.txt 里整页的 base64 字符串](/images/blog/20251228173454202.png)
+ ![ComeOn!.txt 里整页的 base64 字符串](/images/blog/blog-87061ab04f39.webp)
 
 2、结合题目提示和密文特征，猜测为Base64隐写，使用如下Python脚本进行解密。
 
@@ -240,7 +240,7 @@ print(str)
 
 运行脚本，得到flag。
 
- ![终端输出 ACTF{6aseb4_f33!}，后面跟一长串 NULL](/images/blog/20251228173454203.png)
+ ![终端输出 ACTF{6aseb4_f33!}，后面跟一长串 NULL](/images/blog/blog-edf30aad15e2.webp)
 
 ### flag：
 

@@ -12,7 +12,7 @@ tags:
 - "Wireshark"
 ---
 
-![文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」](/images/blog/20251228185829179.png)
+![文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」](/images/blog/blog-073f6c8f928d.webp)
 
 **BUUCTF: [https://buuoj.cn/challenges](https://buuoj.cn/challenges)** 
 
@@ -23,7 +23,7 @@ tags:
 - [CTF Wiki](https://ctf-wiki.org/)
 
 
-![题目页「easycap 1」，附件 876932b1-5…](/images/blog/20251228185831284.png)
+![题目页「easycap 1」，附件 876932b1-5…](/images/blog/blog-f23b107b3f9c.webp)
 
 ### 题目描述：
 
@@ -31,7 +31,7 @@ tags:
 
 ### 密文：
 
-![easycap.pcap 文件，大小 7 KB](/images/blog/20251228185832712.png)
+![easycap.pcap 文件，大小 7 KB](/images/blog/blog-db63ccd75657.webp)
 
 ---
 
@@ -39,9 +39,9 @@ tags:
 
 1、这道题和它的名字一样，真的很easy。双击easycap.pcap文件，打开Wireshark。在Wireshark中，不管你追踪那个流量的TCP流，你都可以找到flag。
 
-![Wireshark 右键菜单里选择 Follow → TCP Stream](/images/blog/20251228185834098.png)
+![Wireshark 右键菜单里选择 Follow → TCP Stream](/images/blog/blog-4b5c15245e34.webp)
 
-![跟踪 TCP 流窗口里直接显示 FLAG:385b87afc8671dee07550290d16a8071](/images/blog/20251228185836174.png)
+![跟踪 TCP 流窗口里直接显示 FLAG:385b87afc8671dee07550290d16a8071](/images/blog/blog-2821d7e63f8f.webp)
 
 ### flag：
 

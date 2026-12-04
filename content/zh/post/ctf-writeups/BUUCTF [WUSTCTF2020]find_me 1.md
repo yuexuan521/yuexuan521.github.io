@@ -12,7 +12,7 @@ tags:
 - "BUUCTF"
 ---
 
-![文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」](/images/blog/20251228192226580.png)
+![文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」](/images/blog/blog-073f6c8f928d.webp)
 
 **BUUCTF: [https://buuoj.cn/challenges](https://buuoj.cn/challenges)** 
 
@@ -23,7 +23,7 @@ tags:
 - [CTF Wiki](https://ctf-wiki.org/)
 
 
- ![题目页「［WUSTCTF2020］find_me 1」，附件 attachment.jpg](/images/blog/20251228192228808.png)
+ ![题目页「［WUSTCTF2020］find_me 1」，附件 attachment.jpg](/images/blog/blog-f3732a506957.webp)
 
 ### 题目描述：
 
@@ -35,7 +35,7 @@ tags:
 
 下载附件，得到一个.jpg图片。
 
-![圆形蓝色徽标，写着「西安科技大学信息安全协会 Information Security Association」](/images/blog/20251228192230913.jpeg)
+![圆形蓝色徽标，写着「西安科技大学信息安全协会 Information Security Association」](/images/blog/blog-78e639dcc439.webp)
 
 ---
 
@@ -43,7 +43,7 @@ tags:
 
 1、得到一张图片，先查看它的属性。
 
- ![文件属性 → 详细信息，备注栏是一串盲文点阵，作者 52HeRtz](/images/blog/20251228192232727.png)
+ ![文件属性 → 详细信息，备注栏是一串盲文点阵，作者 52HeRtz](/images/blog/blog-4ece0604baa8.webp)
 
 ```bash
 ⡇⡓⡄⡖⠂⠀⠂⠀⡋⡉⠔⠀⠔⡅⡯⡖⠔⠁⠔⡞⠔⡔⠔⡯⡽⠔⡕⠔⡕⠔⡕⠔⡕⠔⡕⡍=
@@ -52,7 +52,7 @@ tags:
 2、在备注发现一串字符，似乎是盲文，使用在线网站进行解密，得到flag。
 [盲文加解密在线网站](https://www.qqxiuzi.cn/bianma/wenbenjiami.php?s=mangwen) 
 
- ![文本转盲文工具解码，得到 wctf2020{y$0$u_f$1$n$d$_M$e$e$e$e$e}](/images/blog/20251228192234429.png)
+ ![文本转盲文工具解码，得到 wctf2020{y$0$u_f$1$n$d$_M$e$e$e$e$e}](/images/blog/blog-8706ce924ac8.webp)
 
 ### flag：
 

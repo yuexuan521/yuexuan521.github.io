@@ -13,7 +13,7 @@ tags:
 - "流量分析"
 ---
 
-![文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」](/images/blog/20251228192825456.png)
+![文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」](/images/blog/blog-073f6c8f928d.webp)
 
 **BUUCTF: [https://buuoj.cn/challenges](https://buuoj.cn/challenges)** 
 
@@ -25,7 +25,7 @@ tags:
 - [BUUCTF:大流量分析（一）](https://blog.csdn.net/wangjin7356/article/details/122525900)
 
 
- ![题目页「大流量分析（一）1」：问黑客攻击 IP，附网盘链接与提取码 9jva](/images/blog/20251228192827137.png)
+ ![题目页「大流量分析（一）1」：问黑客攻击 IP，附网盘链接与提取码 9jva](/images/blog/blog-2025cc8ed746.webp)
 
 ### 题目描述：
 
@@ -35,7 +35,7 @@ tags:
 
 下载附件，有很多pcap流量包
 
- ![解压目录里 10 个 pcap 文件，每个约 488 MB](/images/blog/20251228192828717.png)
+ ![解压目录里 10 个 pcap 文件，每个约 488 MB](/images/blog/blog-94ea45dcf43a.webp)
 
 ---
 
@@ -45,7 +45,7 @@ tags:
 
 先统计IP，统计 → IPv4 Statistics → All Addresses
 
- ![统计 → IPv4 Statistics → All Addresses，红框 183.129.152.140，共 196601 个包](/images/blog/20251228192830566.png)
+ ![统计 → IPv4 Statistics → All Addresses，红框 183.129.152.140，共 196601 个包](/images/blog/blog-21c012ea0222.webp)
 
 将IP出现数量Count进行排序，发现除了 `183.129.152.140` ，其它全部是内网IP。
 
@@ -54,19 +54,19 @@ tags:
 > 172.16.0.0 – 172.31.255.255
 > 192.168.0.0 – 192.168.255.255
 
- ![统计菜单里红框标出「会话(C)」与「端点(E)」](/images/blog/20251228192833055.png)
+ ![统计菜单里红框标出「会话(C)」与「端点(E)」](/images/blog/blog-0e24fb053d47.webp)
 
 2、统计会话和端点，发现 `183.129.152.140` 的分组数，是除内网IP最多的。
 
- ![统计 → Conversations → IPv4，红框 183.129.152.140 与 172.16.61.206、.199 的大量会话](/images/blog/20251228192835290.png)
+ ![统计 → Conversations → IPv4，红框 183.129.152.140 与 172.16.61.206、.199 的大量会话](/images/blog/blog-3352c0bd28a9.webp)
 
 会话
 
- ![同一会话窗口，A→B 与 B→A 的包数、字节数对比](/images/blog/20251228192837106.png)
+ ![同一会话窗口，A→B 与 B→A 的包数、字节数对比](/images/blog/blog-1206cd945c8b.webp)
 
 端点
 
- ![端点窗口里红框同样是 183.129.152.140](/images/blog/20251228192839423.png)
+ ![端点窗口里红框同样是 183.129.152.140](/images/blog/blog-7a1509ae19bf.webp)
 
 最后，确认黑客的攻击ip是 `183.129.152.140` 。
 

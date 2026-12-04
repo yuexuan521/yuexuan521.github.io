@@ -12,7 +12,7 @@ tags:
 - "ZIP"
 ---
 
-![文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」](/images/blog/20251228190843252.png)
+![文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」](/images/blog/blog-073f6c8f928d.webp)
 
 **BUUCTF: [https://buuoj.cn/challenges](https://buuoj.cn/challenges)** 
 
@@ -23,7 +23,7 @@ tags:
 - [CTF Wiki](https://ctf-wiki.org/)
 
 
- ![题目页「［BSidesSF2019］zippy 1」，附件 attachment.p…](/images/blog/20251228190845318.png)
+ ![题目页「［BSidesSF2019］zippy 1」，附件 attachment.p…](/images/blog/blog-818a34aff393.webp)
 
 ### 题目描述：
 
@@ -33,7 +33,7 @@ tags:
 
 下载附件，得到attachment.pcapng文件
 
- ![attachment.pcapng，大小 4 KB，显示为 Wireshark capture](/images/blog/20251228190846936.png)
+ ![attachment.pcapng，大小 4 KB，显示为 Wireshark capture](/images/blog/blog-40fbaf0b2eba.webp)
 
 ---
 
@@ -48,19 +48,19 @@ unzip -P supercomplexpassword flag.zip
 使用 unzip 工具来解压 flag.zip 文件。-P 选项后面跟的是解压密码 supercomplexpassword。
 ```
 
- ![跟踪 TCP 流，可见 nc -lp 4445 > flag.zip 与 unzip -P supercomplexpassword flag.zip，inflating: flag.txt](/images/blog/20251228190848070.png)
+ ![跟踪 TCP 流，可见 nc -lp 4445 > flag.zip 与 unzip -P supercomplexpassword flag.zip，inflating: flag.txt](/images/blog/blog-59b41d774088.webp)
 
 其中，保存下来的flag.zip文件是解题的关键，解压密码 `supercomplexpassword` 也有用。
 
 2、在Kali中，使用foremost工具分离流量包中的flag.zip文件
 
- ![kali 里跑 foremost attachment.pcapng，输出 |foundat=flag.txtUT](/images/blog/20251228190849813.png)
+ ![kali 里跑 foremost attachment.pcapng，输出 |foundat=flag.txtUT](/images/blog/blog-abf3f2103af2.webp)
 
- ![cd output/zip 后 ls，得到 00000002.zip](/images/blog/20251228190851583.png)
+ ![cd output/zip 后 ls，得到 00000002.zip](/images/blog/blog-4785bb81321d.webp)
 
 使用解压密码 `supercomplexpassword` 解压flag.zip文件，得到flag.txt文件，得到flag
 
- ![记事本打开 flag.txt，内容是 CTF{this flag is your flag}](/images/blog/20251228190854676.png)
+ ![记事本打开 flag.txt，内容是 CTF{this flag is your flag}](/images/blog/blog-d692f94fde92.webp)
 
 ### flag：
 
