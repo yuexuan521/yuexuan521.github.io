@@ -1,5 +1,6 @@
 ---
 title: "BUUCTF [WUSTCTF2020]girlfriend 1"
+description: "BUUCTF [WUSTCTF2020]girlfriend 1 Writeup，围绕Web 漏洞分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
 date: 2024-11-18 12:58:09
 category: "BUUCTF MISC"
 categories: 

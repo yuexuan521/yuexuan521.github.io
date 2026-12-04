@@ -1,5 +1,6 @@
 ---
 title: "Packet Tracer - Configuring ASA Basic Settings and Firewall Using CLI（使用CLI配置ASA基本设置和防火墙）"
+description: "您的公司有一个地点通过ISP进行互联网接入。R1代表由ISP管理的CPE设备。R2代表一个互联网路由器中继节点。R3代表一个ISP，它连接着一家网络管理公司的管理员，该管理员受雇远程管理您的网络。"
 date: 2025-01-23 12:46:18
 category: "CCNA思科实验"
 categories: 

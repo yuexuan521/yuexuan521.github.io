@@ -1,5 +1,6 @@
 ---
 title: "BUUCTF 还原大师 1"
+description: "BUUCTF 还原大师 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
 date: 2024-11-04 20:41:34
 category: "BUUCTF Crypto"
 categories: 

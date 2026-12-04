@@ -1,5 +1,6 @@
 ---
 title: "Packet Tracer - Configure and Verify a Site-to-Site IPsec VPN Using CLI（使用命令行界面配置和验证站点到站点IPsec VPN）"
+description: "网络拓扑图显示了三个路由器。您的任务是配置R1和R3，以便在各自局域网（LAN）之间的流量流动时支持站点到站点的IPsec VPN。"
 date: 2025-01-23 16:37:23
 category: "CCNA思科实验"
 categories: 

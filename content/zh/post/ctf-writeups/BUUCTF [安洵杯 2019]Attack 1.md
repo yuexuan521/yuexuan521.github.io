@@ -1,5 +1,6 @@
 ---
 title: "BUUCTF [安洵杯 2019]Attack 1"
+description: "BUUCTF [安洵杯 2019]Attack 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
 date: 2024-12-30 08:45:00
 category: "BUUCTF MISC"
 categories: 

@@ -1,5 +1,6 @@
 ---
 title: "BUUCTF Mysterious 1"
+description: "BUUCTF Mysterious 1 Writeup，围绕逆向分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
 date: 2024-08-21 20:20:58
 category: "BUUCTF MISC"
 categories: 

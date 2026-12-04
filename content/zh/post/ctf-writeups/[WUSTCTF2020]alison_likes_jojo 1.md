@@ -1,5 +1,6 @@
 ---
 title: "[WUSTCTF2020]alison_likes_jojo 1"
+description: "CTF Writeup：[WUSTCTF2020]alison_likes_jojo 1，围绕题目分析、关键步骤、工具使用与 flag 获取过程整理，便于复盘。"
 date: 2024-04-22 20:22:28
 category: "BUUCTF MISC"
 categories: 

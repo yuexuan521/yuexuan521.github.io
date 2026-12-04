@@ -1,5 +1,6 @@
 ---
 title: "BUUCTF [RCTF2019]draw 1"
+description: "BUUCTF [RCTF2019]draw 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
 date: 2025-09-15 08:30:00
 category: "BUUCTF MISC"
 categories: 

@@ -1,5 +1,6 @@
 ---
 title: "Frp二级隧道代理"
+description: "通过使用frp代理工具进行二级隧道代理，成功代理到内网，了解并掌握二级隧道代理的原理。"
 date: 2026-04-11 12:17:10
 category: "渗透测试"
 categories: 

@@ -1,5 +1,6 @@
 ---
 title: "网络安全 DVWA通关指南 DVWA Weak Session IDs（弱会话）"
+description: "DVWA Weak Session IDs（弱会话） 的通关记录，包含漏洞原理、利用步骤、Payload 说明与防御要点。"
 date: 2024-09-21 12:25:16
 category: "DVWA靶场"
 categories: 

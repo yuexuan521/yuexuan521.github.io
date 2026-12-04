@@ -1,5 +1,6 @@
 ---
 title: "Packet Tracer - Layer 2 Security（第二层安全配置任务）"
+description: "为了确保网络性能和安全性达到最优状态，管理员希望确定中心3560型号交换机作为根桥。为防止对生成树协议进行篡改攻击，管理员希望确保STP参数得到安全配置。"
 date: 2025-01-23 12:48:13
 category: "CCNA思科实验"
 categories: 

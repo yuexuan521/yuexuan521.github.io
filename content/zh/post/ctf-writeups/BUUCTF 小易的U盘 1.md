@@ -1,5 +1,6 @@
 ---
 title: "BUUCTF 小易的U盘 1"
+description: "BUUCTF 小易的U盘 1 Writeup，围绕逆向分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
 date: 2024-08-25 20:25:04
 category: "BUUCTF MISC"
 categories: 

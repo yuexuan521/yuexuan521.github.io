@@ -1,5 +1,6 @@
 ---
 title: "BUUCTF Alice与Bob 1"
+description: "BUUCTF Alice与Bob 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
 date: 2024-11-19 10:46:07
 category: "BUUCTF Crypto"
 categories: 

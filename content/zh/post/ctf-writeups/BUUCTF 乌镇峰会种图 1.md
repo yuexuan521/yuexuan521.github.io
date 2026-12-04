@@ -1,5 +1,6 @@
 ---
 title: "BUUCTF 乌镇峰会种图 1"
+description: "BUUCTF 乌镇峰会种图 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
 date: 2023-10-24 22:38:05
 category: "BUUCTF Crypto"
 categories: 

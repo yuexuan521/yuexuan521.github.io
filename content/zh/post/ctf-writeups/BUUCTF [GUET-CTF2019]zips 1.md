@@ -1,5 +1,6 @@
 ---
 title: "BUUCTF [GUET-CTF2019]zips 1"
+description: "BUUCTF [GUET-CTF2019]zips 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
 date: 2024-04-21 20:14:36
 category: "BUUCTF MISC"
 categories: 

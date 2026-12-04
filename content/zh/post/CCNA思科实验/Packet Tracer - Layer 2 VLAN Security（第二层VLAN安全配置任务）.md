@@ -1,5 +1,6 @@
 ---
 title: "Packet Tracer - Layer 2 VLAN Security（第二层VLAN安全配置任务）"
+description: "一家公司的网络当前使用两个独立的VLAN：VLAN 5和VLAN 10。此外，所有干线端口都已配置为本征VLAN 15。"
 date: 2025-01-23 12:47:44
 category: "CCNA思科实验"
 categories: 

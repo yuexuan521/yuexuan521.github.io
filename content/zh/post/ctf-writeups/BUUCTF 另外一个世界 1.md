@@ -1,5 +1,6 @@
 ---
 title: "BUUCTF 另外一个世界 1"
+description: "BUUCTF 另外一个世界 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
 date: 2024-02-24 16:37:44
 category: "BUUCTF MISC"
 categories: 

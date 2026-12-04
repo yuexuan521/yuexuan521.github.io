@@ -1,5 +1,6 @@
 ---
 title: "BUUCTF [XMAN2018排位赛]通行证 1"
+description: "BUUCTF [XMAN2018排位赛]通行证 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
 date: 2024-09-21 20:10:52
 category: "BUUCTF MISC"
 categories: 

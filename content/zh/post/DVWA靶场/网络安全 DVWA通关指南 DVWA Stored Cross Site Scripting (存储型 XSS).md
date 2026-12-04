@@ -1,5 +1,6 @@
 ---
 title: "网络安全 DVWA通关指南 DVWA Stored Cross Site Scripting (存储型 XSS)"
+description: "DVWA Stored Cross Site Scripting (存储型 XSS) 的通关记录，包含漏洞原理、利用步骤、Payload 说明与防御要点。"
 date: 2024-09-22 12:21:39
 category: "DVWA靶场"
 categories: 

@@ -1,5 +1,6 @@
 ---
 title: "网络安全 DVWA通关指南 Cross Site Request Forgery (CSRF)"
+description: "DVWA Cross Site Request Forgery (CSRF) 的通关记录，包含漏洞原理、利用步骤、Payload 说明与防御要点。"
 date: 2024-09-26 12:24:47
 category: "DVWA靶场"
 categories: 

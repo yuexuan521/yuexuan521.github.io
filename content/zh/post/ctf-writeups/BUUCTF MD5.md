@@ -1,5 +1,6 @@
 ---
 title: "BUUCTF MD5"
+description: "BUUCTF MD5 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
 date: 2023-06-06 14:06:56
 category: "BUUCTF Crypto"
 categories: 

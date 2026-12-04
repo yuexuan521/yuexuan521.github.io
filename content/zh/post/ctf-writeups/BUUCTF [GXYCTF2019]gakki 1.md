@@ -1,5 +1,6 @@
 ---
 title: "BUUCTF [GXYCTF2019]gakki 1"
+description: "BUUCTF [GXYCTF2019]gakki 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
 date: 2024-07-22 23:05:16
 category: "BUUCTF MISC"
 categories: 

@@ -1,5 +1,6 @@
 ---
 title: "Packet Tracer - Configure IOS Intrusion Prevention System (IPS) Using the CLI（使用CLI配置IOS入侵防御系统）"
+description: "标记为“Syslog”的服务器用于接收和记录IPS消息。您需要配置路由器以识别该syslog服务器，并将日志消息发送到该服务器。"
 date: 2025-01-23 12:46:59
 category: "CCNA思科实验"
 categories: 

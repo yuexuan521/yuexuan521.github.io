@@ -1,5 +1,6 @@
 ---
 title: "BUUCTF [安洵杯 2019]吹着贝斯扫二维码 1"
+description: "BUUCTF [安洵杯 2019]吹着贝斯扫二维码 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
 date: 2024-02-21 20:18:10
 category: "BUUCTF MISC"
 categories: 

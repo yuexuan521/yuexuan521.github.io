@@ -1,5 +1,6 @@
 ---
 title: "BUUCTF 变异凯撒 1"
+description: "BUUCTF 变异凯撒 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
 date: 2024-11-08 21:34:48
 category: "BUUCTF Crypto"
 categories: 

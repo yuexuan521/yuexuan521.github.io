@@ -1,5 +1,6 @@
 ---
 title: "Packet Tracer - Configuring a Zone-Based Policy Firewall (配置基于区域的策略防火墙 ZPF)"
+description: "基于区域的策略（Zone-Based Policy，ZPF）防火墙是Cisco防火墙技术发展的最新成果。在本活动中，您将在边缘路由器R3上配置一个基本的ZPF防火墙，允许内部主机访问外部资源，并阻止外部主机访问内部资源。"
 date: 2025-01-23 12:41:12
 category: "CCNA思科实验"
 categories: 

@@ -1,5 +1,6 @@
 ---
 title: "BUUCTF john-in-the-middle 1"
+description: "BUUCTF john-in-the-middle 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
 date: 2024-06-22 20:46:52
 category: "BUUCTF MISC"
 categories: 

@@ -1,5 +1,6 @@
 ---
 title: "网络安全 DVWA通关指南 DVWA DOM Based Cross Site Scripting (DOM型 XSS)"
+description: "DVWA DOM Based Cross Site Scripting (DOM型 XSS) 的通关记录，包含漏洞原理、利用步骤、Payload 说明与防御要点。"
 date: 2024-09-29 12:23:38
 category: "DVWA靶场"
 categories: 

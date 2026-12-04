@@ -1,5 +1,6 @@
 ---
 title: "BUUCTF [安洵杯 2019]easy misc 1"
+description: "BUUCTF [安洵杯 2019]easy misc 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
 date: 2025-01-27 09:02:52
 category: "BUUCTF MISC"
 categories: 

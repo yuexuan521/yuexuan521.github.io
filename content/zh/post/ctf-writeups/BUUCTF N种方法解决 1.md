@@ -1,5 +1,6 @@
 ---
 title: "BUUCTF N种方法解决 1"
+description: "BUUCTF N种方法解决 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
 date: 2024-06-27 22:41:47
 category: "BUUCTF MISC"
 categories: 

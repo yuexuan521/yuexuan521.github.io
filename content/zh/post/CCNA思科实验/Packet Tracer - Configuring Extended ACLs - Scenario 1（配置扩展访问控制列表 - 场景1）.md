@@ -1,5 +1,6 @@
 ---
 title: "Packet Tracer - Configuring Extended ACLs - Scenario 1（配置扩展访问控制列表 - 场景1）"
+description: "Cisco Packet Tracer 实验：配置并验证编号扩展 ACL（Scenario 1），包含拓扑、ACL 规则与连通性测试。"
 date: 2025-01-23 12:47:58
 category: "CCNA思科实验"
 categories: 

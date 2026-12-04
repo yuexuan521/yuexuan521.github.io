@@ -1,5 +1,6 @@
 ---
 title: "网络安全 DVWA通关指南 DVWA File Upload（文件上传）"
+description: "DVWA File Upload（文件上传） 的通关记录，包含漏洞原理、利用步骤、Payload 说明与防御要点。"
 date: 2024-09-25 12:22:56
 category: "DVWA靶场"
 categories: 

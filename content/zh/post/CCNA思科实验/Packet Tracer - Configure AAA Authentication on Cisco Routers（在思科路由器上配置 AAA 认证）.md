@@ -1,5 +1,6 @@
 ---
 title: "Packet Tracer - Configure AAA Authentication on Cisco Routers（在思科路由器上配置 AAA 认证）"
+description: "网络拓扑图显示了路由器R1、R2和R3。目前，所有管理安全性都基于enable secret密码。您的任务是配置并测试本地及基于服务器的AAA解决方案。"
 date: 2025-01-23 12:48:24
 category: "CCNA思科实验"
 categories: 

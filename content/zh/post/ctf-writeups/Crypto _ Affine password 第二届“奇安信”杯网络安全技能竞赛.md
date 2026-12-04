@@ -1,5 +1,6 @@
 ---
 title: "Crypto | Affine password 第二届“奇安信”杯网络安全技能竞赛"
+description: "CTF Writeup：Crypto | Affine password 第二届“奇安信”杯网络安全技能竞赛，记录题目分析、关键步骤与 flag 获取过程。"
 date: 2024-09-24 22:29:43
 category: "“奇安信”杯网络安全技能竞赛"
 categories: 

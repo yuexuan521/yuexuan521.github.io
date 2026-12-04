@@ -1,5 +1,6 @@
 ---
 title: "BUUCTF [MRCTF2020]古典密码知多少 1"
+description: "BUUCTF [MRCTF2020]古典密码知多少 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
 date: 2024-09-25 20:36:30
 category: "BUUCTF Crypto"
 categories: 
