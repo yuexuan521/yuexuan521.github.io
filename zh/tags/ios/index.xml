@@ -20,8 +20,8 @@
       <pubDate>Thu, 23 Jan 2025 12:46:59 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/packet-tracer-configure-ios-intrusion-prevention-system-ips-using-the-cli%E4%BD%BF%E7%94%A8cli%E9%85%8D%E7%BD%AEios%E5%85%A5%E4%BE%B5%E9%98%B2%E5%BE%A1%E7%B3%BB%E7%BB%9F/</guid>
       <description>&lt;h2 id=&#34;packet-tracer---使用cli配置ios入侵防御系统ips&#34;&gt;Packet Tracer - 使用CLI配置IOS入侵防御系统（IPS）&lt;/h2&gt;&lt;h3 id=&#34;地址表&#34;&gt;地址表&lt;/h3&gt;&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228212610089.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228212610089.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-e4c1efdc5a8e.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-e4c1efdc5a8e.webp&#34;
              alt=&#34;地址规划表：R1 192.168.1.1、R2 两条串口、R3 192.168.3.1，Syslog 服务器 192.168.1.50，以及 PC-A、PC-C&#34;
              
              loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;1288&#34; height=&#34;550&#34;/&gt;
@@ -29,8 +29,8 @@
 &lt;/div&gt;
 &lt;/p&gt;</description>
       <content:encoded><![CDATA[<h2 id="packet-tracer---使用cli配置ios入侵防御系统ips">Packet Tracer - 使用CLI配置IOS入侵防御系统（IPS）</h2><h3 id="地址表">地址表</h3><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212610089.png">
-        <img src="/images/blog/20251228212610089.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-e4c1efdc5a8e.webp">
+        <img src="/images/blog/blog-e4c1efdc5a8e.webp"
              alt="地址规划表：R1 192.168.1.1、R2 两条串口、R3 192.168.3.1，Syslog 服务器 192.168.1.50，以及 PC-A、PC-C"
              
              loading="eager" decoding="async" fetchpriority="high" width="1288" height="550"/>
@@ -77,8 +77,8 @@ R1#reload</p>
 <p><strong>步骤2：验证网络连接性。</strong></p>
 <p>a. 从PC-C向PC-A发送ping请求。应能成功ping通。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212612030.png">
-        <img src="/images/blog/20251228212612030.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-dc0f4e92ca46.webp">
+        <img src="/images/blog/blog-dc0f4e92ca46.webp"
              alt="PC-C ping 192.168.1.2 通，25% 丢包"
              
              loading="lazy" decoding="async" width="784" height="510"/>
@@ -87,8 +87,8 @@ R1#reload</p>
 </p>
 <p>b. 从PC-A向PC-C发送ping请求。应能成功ping通。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212617990.png">
-        <img src="/images/blog/20251228212617990.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-3a20ab6bb4cd.webp">
+        <img src="/images/blog/blog-3a20ab6bb4cd.webp"
              alt="PC-A ping 192.168.3.2 通，0% 丢包"
              
              loading="lazy" decoding="async" width="757" height="502"/>
@@ -168,8 +168,8 @@ R1(config-sigdef)#exit</p>
 <p><strong>步骤2：使用show命令验证IPS配置。</strong></p>
 <p>使用 <code>show ip ips all</code> 命令查看IPS配置状态摘要。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212619669.png">
-        <img src="/images/blog/20251228212619669.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-a7e63057f988.webp">
+        <img src="/images/blog/blog-a7e63057f988.webp"
              alt="R1 的 show ip ips all：IPS 规则名 iosips，fail closed 关闭，GigabitEthernet0/1 的出向规则为 iosips"
              
              loading="lazy" decoding="async" width="676" height="532"/>
@@ -180,8 +180,8 @@ R1(config-sigdef)#exit</p>
 <p><strong>步骤3：验证IPS是否正常工作。</strong></p>
 <p>a. 从PC-C尝试ping PC-A。这些ping请求成功了吗？请解释原因。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212621339.png">
-        <img src="/images/blog/20251228212621339.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-c0fb65c6cf8c.webp">
+        <img src="/images/blog/blog-c0fb65c6cf8c.webp"
              alt="PC-C ping 192.168.1.2 全部超时，100% 丢包（IPS 签名已生效）"
              
              loading="lazy" decoding="async" width="790" height="421"/>
@@ -190,8 +190,8 @@ R1(config-sigdef)#exit</p>
 </p>
 <p>b. 从PC-A尝试ping PC-C。这些ping请求成功了吗？请解释原因。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212623416.png">
-        <img src="/images/blog/20251228212623416.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-2a5e7455b8d3.webp">
+        <img src="/images/blog/blog-2a5e7455b8d3.webp"
              alt="PC-A ping 192.168.3.2 仍通，25% 丢包"
              
              loading="lazy" decoding="async" width="790" height="417"/>
@@ -201,8 +201,8 @@ R1(config-sigdef)#exit</p>
 <p><strong>步骤4：查看syslog消息。</strong></p>
 <p>a. 点击Syslog服务器。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212625436.png">
-        <img src="/images/blog/20251228212625436.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-0ee6bc94850b.webp">
+        <img src="/images/blog/blog-0ee6bc94850b.webp"
              alt="实验拓扑：Syslog 服务器 192.168.1.50 接 S1，R1–R2–R3 串口相连，右侧为 192.168.3.0/24"
              
              loading="lazy" decoding="async" width="989" height="373"/>
@@ -211,8 +211,8 @@ R1(config-sigdef)#exit</p>
 </p>
 <p>b. 选择“服务”标签页。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212627003.png">
-        <img src="/images/blog/20251228212627003.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-0b64e7f1a175.webp">
+        <img src="/images/blog/blog-0b64e7f1a175.webp"
              alt="Syslog 服务器的 Services → SYSLOG 页面，日志列表里多条 %IPS-4-SIGNATURE 记录"
              
              loading="lazy" decoding="async" width="1037" height="515"/>

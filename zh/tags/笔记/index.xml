@@ -20,8 +20,8 @@
       <pubDate>Thu, 23 Jan 2025 12:47:44 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/packet-tracer-layer-2-vlan-security%E7%AC%AC%E4%BA%8C%E5%B1%82vlan%E5%AE%89%E5%85%A8%E9%85%8D%E7%BD%AE%E4%BB%BB%E5%8A%A1/</guid>
       <description>&lt;h2 id=&#34;packettracer---第二层vlan安全配置任务&#34;&gt;PacketTracer - 第二层VLAN安全配置任务&lt;/h2&gt;&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228212730148.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228212730148.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-af0c7d58dccc.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-af0c7d58dccc.webp&#34;
              alt=&#34;实验拓扑：R1 1941 接 Cloud0，Central 2950T 下挂 SW-1/SW-2，SW-A/SW-B 各接 VLAN10、VLAN5 主机，管理机在 VLAN20&#34;
              
              loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;964&#34; height=&#34;622&#34;/&gt;
@@ -29,8 +29,8 @@
 &lt;/div&gt;
 &lt;/p&gt;</description>
       <content:encoded><![CDATA[<h2 id="packettracer---第二层vlan安全配置任务">PacketTracer - 第二层VLAN安全配置任务</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212730148.png">
-        <img src="/images/blog/20251228212730148.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-af0c7d58dccc.webp">
+        <img src="/images/blog/blog-af0c7d58dccc.webp"
              alt="实验拓扑：R1 1941 接 Cloud0，Central 2950T 下挂 SW-1/SW-2，SW-A/SW-B 各接 VLAN10、VLAN5 主机，管理机在 VLAN20"
              
              loading="eager" decoding="async" fetchpriority="high" width="964" height="622"/>
@@ -67,8 +67,8 @@
 </ul>
 <h3 id="第一部分验证连通性">第一部分：验证连通性</h3><p><strong>步骤1：验证C2（VLAN 10）与C3（VLAN 10）之间的连通性。</strong></p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212732555.png">
-        <img src="/images/blog/20251228212732555.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-600359949525.webp">
+        <img src="/images/blog/blog-600359949525.webp"
              alt="C2 ping 192.168.10.2 通，TTL=128，0% 丢包"
              
              loading="lazy" decoding="async" width="946" height="541"/>
@@ -76,8 +76,8 @@
 </div>
 </p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212734673.png">
-        <img src="/images/blog/20251228212734673.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-f71638680e0d.webp">
+        <img src="/images/blog/blog-f71638680e0d.webp"
              alt="C3 ping 192.168.10.1 通，0% 丢包"
              
              loading="lazy" decoding="async" width="946" height="576"/>
@@ -87,8 +87,8 @@
 <p><strong>步骤2：验证C2（VLAN 10）与D1（VLAN 5）之间的连通性。</strong>
 注：如果使用简易PDU GUI包，请确保ping两次以允许ARP过程完成。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212736073.png">
-        <img src="/images/blog/20251228212736073.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-8b87ed416b08.webp">
+        <img src="/images/blog/blog-8b87ed416b08.webp"
              alt="C2 ping 192.168.5.2 通，TTL=127"
              
              loading="lazy" decoding="async" width="942" height="523"/>
@@ -96,8 +96,8 @@
 </div>
 </p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212738694.png">
-        <img src="/images/blog/20251228212738694.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-ba191b6434b9.webp">
+        <img src="/images/blog/blog-ba191b6434b9.webp"
              alt="D1 ping 192.168.10.1，首个包超时，丢包率 25%"
              
              loading="lazy" decoding="async" width="936" height="595"/>
@@ -107,8 +107,8 @@
 <h3 id="第二部分在sw-1和sw-2之间创建冗余链路">第二部分：在SW-1和SW-2之间创建冗余链路</h3><p><strong>步骤1：连接SW-1和SW-2。</strong></p>
 <p>使用交叉线缆将SW-1的F0/23端口与SW-2的F0/23端口相连。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212740831.png">
-        <img src="/images/blog/20251228212740831.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-8d438d15b3f3.webp">
+        <img src="/images/blog/blog-8d438d15b3f3.webp"
              alt="拓扑局部红框：SW-A 与 SW-B 之间经 Gi0/1 与 Fa0/23 互联"
              
              loading="lazy" decoding="async" width="653" height="259"/>
@@ -181,8 +181,8 @@ SW-B(config-if)#ip address 192.168.20.5 255.255.255.0</p>
 <p><strong>步骤3：连接并配置管理PC。</strong></p>
 <p>将管理PC连接到SW-A的F0/1端口，并确保为其分配192.168.20.0/24网络内的可用IP地址。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212742442.png">
-        <img src="/images/blog/20251228212742442.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-7f0298c135ec.webp">
+        <img src="/images/blog/blog-7f0298c135ec.webp"
              alt="拓扑局部红框：管理主机 C1 接在 SW-A 的 Fa0/1 口（VLAN20）"
              
              loading="lazy" decoding="async" width="416" height="254"/>
@@ -190,8 +190,8 @@ SW-B(config-if)#ip address 192.168.20.5 255.255.255.0</p>
 </div>
 </p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212744001.png">
-        <img src="/images/blog/20251228212744001.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-bf9c3a480b03.webp">
+        <img src="/images/blog/blog-bf9c3a480b03.webp"
              alt="C1 的 IP 配置：静态 192.168.20.6/24，网关 192.168.20.100"
              
              loading="lazy" decoding="async" width="945" height="394"/>
@@ -208,8 +208,8 @@ SW-A(config-if)#no shutdown</p>
 <p><strong>步骤5：验证管理PC与所有交换机之间的连通性</strong> 。</p>
 <p>管理PC应能成功ping通SW-A、SW-B、SW-1、SW-2和中央交换机。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212745938.png">
-        <img src="/images/blog/20251228212745938.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-473b28a8023e.webp">
+        <img src="/images/blog/blog-473b28a8023e.webp"
              alt="C1 依次 ping 192.168.20.1、.2、.3，均首个包超时后通，丢包 25%"
              
              loading="lazy" decoding="async" width="895" height="1480"/>
@@ -217,8 +217,8 @@ SW-A(config-if)#no shutdown</p>
 </div>
 </p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212748325.png">
-        <img src="/images/blog/20251228212748325.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-c8d38680b38f.webp">
+        <img src="/images/blog/blog-c8d38680b38f.webp"
              alt="C1 继续 ping 192.168.20.4 与 .5，同样 25% 丢包"
              
              loading="lazy" decoding="async" width="847" height="926"/>
@@ -264,8 +264,8 @@ R1(config-line)#access-class 102 in</p>
 <p>PC&gt; ssh -l SSHadmin 192.168.20.100</p>
 </blockquote>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212750446.png">
-        <img src="/images/blog/20251228212750446.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-8c91e98b721c.webp">
+        <img src="/images/blog/blog-8c91e98b721c.webp"
              alt="在 C1 上 ssh -l SSHadmin 192.168.20.100 登录路由器，进入 R1#"
              
              loading="lazy" decoding="async" width="496" height="211"/>
@@ -274,8 +274,8 @@ R1(config-line)#access-class 102 in</p>
 </p>
 <p>b. 从管理PC尝试ping SW-A、SW-B和R1，是否成功？请解释结果。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212751788.png">
-        <img src="/images/blog/20251228212751788.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-583fea0604df.webp">
+        <img src="/images/blog/blog-583fea0604df.webp"
              alt="配置生效后 C1 ping .1、.5、.100 全部 0% 丢包"
              
              loading="lazy" decoding="async" width="841" height="1002"/>
@@ -287,8 +287,8 @@ R1(config-line)#access-class 102 in</p>
 </blockquote>
 <p>c. 从D1尝试ping管理PC，是否成功？请解释结果。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212754164.png">
-        <img src="/images/blog/20251228212754164.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-2807e6746f1e.webp">
+        <img src="/images/blog/blog-2807e6746f1e.webp"
              alt="D1 ping 192.168.20.6 全部失败，回显 Destination host unreachable，说明 VLAN ACL 已阻断"
              
              loading="lazy" decoding="async" width="909" height="478"/>
@@ -442,8 +442,8 @@ R1(config-line)#access-class 102 in</p>
       <pubDate>Thu, 23 Jan 2025 12:46:18 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/packet-tracer-configuring-asa-basic-settings-and-firewall-using-cli%E4%BD%BF%E7%94%A8cli%E9%85%8D%E7%BD%AEasa%E5%9F%BA%E6%9C%AC%E8%AE%BE%E7%BD%AE%E5%92%8C%E9%98%B2%E7%81%AB%E5%A2%99/</guid>
       <description>&lt;h2 id=&#34;packet-tracer---使用cli配置asa基本设置和防火墙&#34;&gt;Packet Tracer - 使用CLI配置ASA基本设置和防火墙&lt;/h2&gt;&lt;h3 id=&#34;ip地址表&#34;&gt;IP地址表&lt;/h3&gt;&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228212646524.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228212646524.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-417d72792598.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-417d72792598.webp&#34;
              alt=&#34;地址规划表：R1/R2/R3 各接口地址，ASA 的 inside 192.168.1.1、outside 209.165.200.226、dmz 192.168.2.1，以及 DMZ Server 与 PC-B、PC-C&#34;
              
              loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;877&#34; height=&#34;526&#34;/&gt;
@@ -451,8 +451,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;/div&gt;
 &lt;/p&gt;</description>
       <content:encoded><![CDATA[<h2 id="packet-tracer---使用cli配置asa基本设置和防火墙">Packet Tracer - 使用CLI配置ASA基本设置和防火墙</h2><h3 id="ip地址表">IP地址表</h3><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212646524.png">
-        <img src="/images/blog/20251228212646524.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-417d72792598.webp">
+        <img src="/images/blog/blog-417d72792598.webp"
              alt="地址规划表：R1/R2/R3 各接口地址，ASA 的 inside 192.168.1.1、outside 209.165.200.226、dmz 192.168.2.1，以及 DMZ Server 与 PC-B、PC-C"
              
              loading="eager" decoding="async" fetchpriority="high" width="877" height="526"/>
@@ -581,8 +581,8 @@ R1(config-line)#access-class 102 in</p>
 <p><strong>步骤5：测试到ASA的连接性。</strong></p>
 <p>a. 应该可以从PC-B成功ping通ASA内部接口地址（192.168.1.1）。如果无法ping通，请按需排查配置问题。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212649034.png">
-        <img src="/images/blog/20251228212649034.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-ab8d1a01698a.webp">
+        <img src="/images/blog/blog-ab8d1a01698a.webp"
              alt="PC-B ping 网关 192.168.1.1 通，0% 丢包"
              
              loading="lazy" decoding="async" width="934" height="585"/>
@@ -591,8 +591,8 @@ R1(config-line)#access-class 102 in</p>
 </p>
 <p>b. 从PC-B尝试ping VLAN 2（外部）接口的IP地址209.165.200.226。理论上您不应该能ping通这个地址。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212651625.png">
-        <img src="/images/blog/20251228212651625.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-9c201bb63406.webp">
+        <img src="/images/blog/blog-9c201bb63406.webp"
              alt="PC-B ping 209.165.200.226（ASA Outside）全部超时，丢包 100%"
              
              loading="lazy" decoding="async" width="939" height="502"/>
@@ -631,8 +631,8 @@ R1(config-line)#access-class 102 in</p>
 </div><p>b. ASA将配置拆分为定义要转换的网络的对象部分以及实际的nat命令参数。这些内容会在运行配置中的两个不同位置显示。使用 <code>show run</code> 命令显示NAT对象配置。</p>
 <p>c. 从PC-B尝试ping R1 G0/0接口IP地址209.165.200.225。这些ping请求应失败。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212653563.png">
-        <img src="/images/blog/20251228212653563.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-13401466830d.webp">
+        <img src="/images/blog/blog-13401466830d.webp"
              alt="PC-B ping 209.165.200.225（R1）同样全部超时"
              
              loading="lazy" decoding="async" width="948" height="496"/>
@@ -668,8 +668,8 @@ R1(config-line)#access-class 102 in</p>
 </div>
 </div><p>b. 从PC-B再次尝试ping R1 G0/0接口IP地址209.165.200.225。这次ping应该成功，因为现在ICMP流量正在被检查，合法的返回流量被允许通过。若ping失败，请排查您的配置。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212655546.png">
-        <img src="/images/blog/20251228212655546.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-e68661454806.webp">
+        <img src="/images/blog/blog-e68661454806.webp"
              alt="配置 NAT 后 PC-B 再 ping 209.165.200.225，已通，TTL=254"
              
              loading="lazy" decoding="async" width="945" height="535"/>
@@ -706,8 +706,8 @@ R1(config-line)#access-class 102 in</p>
 </div>
 </div><p>d. 将PC-B从静态IP地址更改为DHCP客户端，并验证其是否接收到IP地址信息。如有必要，请解决任何问题。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212657871.png">
-        <img src="/images/blog/20251228212657871.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-8873316a2c74.webp">
+        <img src="/images/blog/blog-8873316a2c74.webp"
              alt="PC-B 通过 DHCP 获得 192.168.1.5，网关 192.168.1.1，DNS 209.165.201.2"
              
              loading="lazy" decoding="async" width="940" height="400"/>
@@ -767,8 +767,8 @@ R1(config-line)#access-class 102 in</p>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212700132.png">
-        <img src="/images/blog/20251228212700132.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-89845dca416f.webp">
+        <img src="/images/blog/blog-89845dca416f.webp"
              alt="PC-C 用 ssh -l admin 209.165.200.226 登录 ASA，进入 CCNAS-ASA&gt;"
              
              loading="lazy" decoding="async" width="943" height="391"/>
@@ -785,8 +785,8 @@ R1(config-line)#access-class 102 in</p>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212701975.png">
-        <img src="/images/blog/20251228212701975.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-071fe6d0920b.webp">
+        <img src="/images/blog/blog-071fe6d0920b.webp"
              alt="PC-B 用 ssh -l admin 192.168.1.1 从内网登录 ASA"
              
              loading="lazy" decoding="async" width="940" height="385"/>
@@ -830,8 +830,8 @@ R1(config-line)#access-class 102 in</p>
 <li>
 <p>使用 <code>show interface ip brief</code> 命令显示所有ASA接口的状态。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212704275.png">
-        <img src="/images/blog/20251228212704275.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-7496dce5088e.webp">
+        <img src="/images/blog/blog-7496dce5088e.webp"
              alt="ASA 上 show interface ip brief：Vlan1 192.168.1.1、Vlan2 209.165.200.226、Vlan3 192.168.2.1"
              
              loading="lazy" decoding="async" width="1149" height="765"/>
@@ -842,8 +842,8 @@ R1(config-line)#access-class 102 in</p>
 <li>
 <p>使用 <code>show ip address</code> 命令显示第3层VLAN接口的信息。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212706400.png">
-        <img src="/images/blog/20251228212706400.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-608f3c14bf45.webp">
+        <img src="/images/blog/blog-608f3c14bf45.webp"
              alt="ASA 上 show ip address：inside/outside/dmz 三个接口的地址与掩码"
              
              loading="lazy" decoding="async" width="1144" height="325"/>
@@ -854,8 +854,8 @@ R1(config-line)#access-class 102 in</p>
 <li>
 <p>使用 <code>show switch vlan</code> 命令显示ASA上的inside和outside VLAN配置以及分配的端口信息。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212708670.png">
-        <img src="/images/blog/20251228212708670.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-298e5abbac1f.webp">
+        <img src="/images/blog/blog-298e5abbac1f.webp"
              alt="ASA 上 show switch vlan：VLAN1 inside、VLAN2 outside、VLAN3 dmz 及各自成员端口"
              
              loading="lazy" decoding="async" width="1093" height="210"/>
@@ -1048,8 +1048,8 @@ R1(config-line)#access-class 102 in</p>
       <pubDate>Thu, 23 Jan 2025 12:41:12 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/packet-tracer-configuring-a-zone-based-policy-firewall-%E9%85%8D%E7%BD%AE%E5%9F%BA%E4%BA%8E%E5%8C%BA%E5%9F%9F%E7%9A%84%E7%AD%96%E7%95%A5%E9%98%B2%E7%81%AB%E5%A2%99-zpf/</guid>
       <description>&lt;h2 id=&#34;packet-tracer---配置基于区域的策略防火墙zpf&#34;&gt;Packet Tracer - 配置基于区域的策略防火墙（ZPF）&lt;/h2&gt;&lt;h3 id=&#34;地址表&#34;&gt;地址表&lt;/h3&gt;&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228212629252.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228212629252.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-eeec2498d97a.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-eeec2498d97a.webp&#34;
              alt=&#34;地址规划表：R1 Fa0/1 192.168.1.1、R2 两条串口、R3 Fa0/1 192.168.3.1，以及 PC-A、PC-C&#34;
              
              loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;1153&#34; height=&#34;468&#34;/&gt;
@@ -1060,8 +1060,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;li&gt;
 &lt;p&gt;在防火墙配置前验证设备之间的连通性。&lt;/p&gt;</description>
       <content:encoded><![CDATA[<h2 id="packet-tracer---配置基于区域的策略防火墙zpf">Packet Tracer - 配置基于区域的策略防火墙（ZPF）</h2><h3 id="地址表">地址表</h3><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212629252.png">
-        <img src="/images/blog/20251228212629252.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-eeec2498d97a.webp">
+        <img src="/images/blog/blog-eeec2498d97a.webp"
              alt="地址规划表：R1 Fa0/1 192.168.1.1、R2 两条串口、R3 Fa0/1 192.168.3.1，以及 PC-A、PC-C"
              
              loading="eager" decoding="async" fetchpriority="high" width="1153" height="468"/>
@@ -1101,8 +1101,8 @@ R1(config-line)#access-class 102 in</p>
 <h3 id="第一部分验证基本网络连通性">第一部分：验证基本网络连通性</h3><p>在配置基于区域的策略防火墙之前，验证网络连通性。</p>
 <p><strong>步骤1：从PC-A命令提示符，ping PC-C的192.168.3.3地址。</strong>
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212631463.png">
-        <img src="/images/blog/20251228212631463.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-cb234d8e5bd9.webp">
+        <img src="/images/blog/blog-cb234d8e5bd9.webp"
              alt="PC-A ping 192.168.3.3 通，25% 丢包"
              
              loading="lazy" decoding="async" width="789" height="459"/>
@@ -1111,8 +1111,8 @@ R1(config-line)#access-class 102 in</p>
 </p>
 <p><strong>步骤2：从PC-C命令提示符，通过telnet连接到Router R2 S0/0/1接口的10.2.2.2地址。退出Telnet会话。</strong>
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212633272.png">
-        <img src="/images/blog/20251228212633272.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-503f06803542.webp">
+        <img src="/images/blog/blog-503f06803542.webp"
              alt="PC-C telnet 10.2.2.2 到 R2，出现 User Access Verification 提示"
              
              loading="lazy" decoding="async" width="886" height="373"/>
@@ -1122,8 +1122,8 @@ R1(config-line)#access-class 102 in</p>
 <p><strong>步骤3：从PC-C打开一个网页浏览器访问PC-A服务器。</strong></p>
 <p>a. 点击桌面标签页并点击Web浏览器应用程序。将PC-A的IP地址 <strong>192.168.1.3</strong> 作为URL输入。此时应显示来自Web服务器的Packet Tracer欢迎页面。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212634919.png">
-        <img src="/images/blog/20251228212634919.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-8883cd746513.webp">
+        <img src="/images/blog/blog-8883cd746513.webp"
              alt="PC-C 浏览器访问 http://192.168.1.3，显示 Packet Tracer 5.x 示例页面"
              
              loading="lazy" decoding="async" width="1036" height="351"/>
@@ -1275,8 +1275,8 @@ R1(config-line)#access-class 102 in</p>
 <p><strong>步骤1：从内部PC-C，ping外部PC-A服务器。</strong></p>
 <p>从PC-C命令提示符，ping PC-A的192.168.1.3地址。ping操作应成功。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212636519.png">
-        <img src="/images/blog/20251228212636519.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-5de9691d05e3.webp">
+        <img src="/images/blog/blog-5de9691d05e3.webp"
              alt="PC-C ping 192.168.1.3，0% 丢包"
              
              loading="lazy" decoding="async" width="772" height="456"/>
@@ -1286,8 +1286,8 @@ R1(config-line)#access-class 102 in</p>
 <p><strong>步骤2：从内部PC-C，telnet到路由器R2 S0/0/1接口。</strong></p>
 <p>a. 从PC-C命令提示符，telnet到R2的10.2.2.2，并提供vty密码 <strong>ciscovtypa55</strong> 。Telnet会话应成功。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212638375.png">
-        <img src="/images/blog/20251228212638375.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-ba7a924f80bb.webp">
+        <img src="/images/blog/blog-ba7a924f80bb.webp"
              alt="PC-C 再次 telnet 10.2.2.2，输入密码后进入 R2&gt;"
              
              loading="lazy" decoding="async" width="756" height="339"/>
@@ -1296,8 +1296,8 @@ R1(config-line)#access-class 102 in</p>
 </p>
 <p>b. 在活动的Telnet会话中，在R3上执行命令 <code>show policy-map type inspect zone-pair sessions</code> 以查看已建立的会话。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212640108.png">
-        <img src="/images/blog/20251228212640108.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-9308d907f521.webp">
+        <img src="/images/blog/blog-9308d907f521.webp"
              alt="R3 的 show policy-map type inspect zone-pair sessions：IN-2-OUT-ZPAIR 已建立 192.168.3.3→10.2.2.2:23 的会话"
              
              loading="lazy" decoding="async" width="1027" height="544"/>
@@ -1311,8 +1311,8 @@ R1(config-line)#access-class 102 in</p>
 <p>在浏览器URL字段中输入服务器IP地址192.168.1.3，并点击“Go”。HTTP会话应成功。在HTTP会话活动期间，在R3上执行命令 <code>show policy-map type inspect zone-pair sessions</code> 以查看已建立的会话。</p>
 <p>注：如果在您在R3上执行命令之前HTTP会话超时，您需要在PC-C上点击“Go”按钮来生成PC-C与PC-A之间的会话。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212641865.png">
-        <img src="/images/blog/20251228212641865.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-5536096a78c2.webp">
+        <img src="/images/blog/blog-5536096a78c2.webp"
              alt="同一输出里又出现 192.168.3.3→192.168.1.3:80 的会话，说明放行生效"
              
              loading="lazy" decoding="async" width="934" height="640"/>
@@ -1326,8 +1326,8 @@ R1(config-line)#access-class 102 in</p>
 <p><strong>步骤1：从PC-A服务器命令提示符，ping PC-C。</strong></p>
 <p>从PC-A命令提示符，ping PC-C的192.168.3.3地址。ping操作应失败。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212643452.png">
-        <img src="/images/blog/20251228212643452.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-16a2f5b1d225.webp">
+        <img src="/images/blog/blog-16a2f5b1d225.webp"
              alt="PC-A ping 192.168.3.3 全部超时，100% 丢包"
              
              loading="lazy" decoding="async" width="862" height="406"/>
@@ -1337,8 +1337,8 @@ R1(config-line)#access-class 102 in</p>
 <p><strong>步骤2：从路由器R2，ping PC-C。</strong></p>
 <p>从R2，ping PC-C的192.168.3.3地址。ping操作应失败。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212645060.png">
-        <img src="/images/blog/20251228212645060.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-dd6dd31d6029.webp">
+        <img src="/images/blog/blog-dd6dd31d6029.webp"
              alt="R2 ping 192.168.3.3，5 个包全部超时，成功率 0%"
              
              loading="lazy" decoding="async" width="946" height="279"/>
@@ -1355,8 +1355,8 @@ R1(config-line)#access-class 102 in</p>
       <pubDate>Sun, 24 Nov 2024 11:40:18 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-wustctf2020%E7%88%AC-1/</guid>
       <description>&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228192257155.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228192257155.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;
              alt=&#34;文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」&#34;
              
              loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;640&#34; height=&#34;360&#34;/&gt;
@@ -1372,8 +1372,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;li&gt;&lt;a href=&#34;https://ns.openctf.net/learn/&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;NewStar CTF&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228192259208.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228192259208.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-bbbc7afc6715.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-bbbc7afc6715.webp&#34;
              alt=&#34;题目页「［WUSTCTF2020］爬 1」，感谢 Iven Huang 师傅供题，附 ctfgame 链接与 attachment.zip&#34;
              
              loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;753&#34; height=&#34;642&#34;/&gt;
@@ -1383,8 +1383,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;h3 id=&#34;题目描述&#34;&gt;题目描述：&lt;/h3&gt;&lt;p&gt;得到的 flag 请包上 flag{} 提交。&lt;/p&gt;
 &lt;h3 id=&#34;密文&#34;&gt;密文：&lt;/h3&gt;&lt;p&gt;下载附件，得到一个没有后缀的文件。
 &lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228192301260.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228192301260.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-c7d548b3c407.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-c7d548b3c407.webp&#34;
              alt=&#34;解压出的文件就叫「爬」，没有扩展名&#34;
              
              loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;151&#34; height=&#34;196&#34;/&gt;
@@ -1402,8 +1402,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228192302299.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228192302299.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-dc932745e3d7.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-dc932745e3d7.webp&#34;
              alt=&#34;十六进制开头是 %PDF-1.7，可见 /Type/Catalog/Pages、/StructTreeRoot&#34;
              
              loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;1413&#34; height=&#34;325&#34;/&gt;
@@ -1411,8 +1411,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;/div&gt;
 &lt;/p&gt;</description>
       <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192257155.png">
-        <img src="/images/blog/20251228192257155.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+        <img src="/images/blog/blog-073f6c8f928d.webp"
              alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
              
              loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
@@ -1428,8 +1428,8 @@ R1(config-line)#access-class 102 in</p>
 <li><a href="https://ns.openctf.net/learn/"target="_blank" rel="noopener noreferrer">NewStar CTF</a></li>
 </ul>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192259208.png">
-        <img src="/images/blog/20251228192259208.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-bbbc7afc6715.webp">
+        <img src="/images/blog/blog-bbbc7afc6715.webp"
              alt="题目页「［WUSTCTF2020］爬 1」，感谢 Iven Huang 师傅供题，附 ctfgame 链接与 attachment.zip"
              
              loading="lazy" decoding="async" width="753" height="642"/>
@@ -1439,8 +1439,8 @@ R1(config-line)#access-class 102 in</p>
 <h3 id="题目描述">题目描述：</h3><p>得到的 flag 请包上 flag{} 提交。</p>
 <h3 id="密文">密文：</h3><p>下载附件，得到一个没有后缀的文件。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192301260.png">
-        <img src="/images/blog/20251228192301260.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-c7d548b3c407.webp">
+        <img src="/images/blog/blog-c7d548b3c407.webp"
              alt="解压出的文件就叫「爬」，没有扩展名"
              
              loading="lazy" decoding="async" width="151" height="196"/>
@@ -1458,8 +1458,8 @@ R1(config-line)#access-class 102 in</p>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192302299.png">
-        <img src="/images/blog/20251228192302299.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-dc932745e3d7.webp">
+        <img src="/images/blog/blog-dc932745e3d7.webp"
              alt="十六进制开头是 %PDF-1.7，可见 /Type/Catalog/Pages、/StructTreeRoot"
              
              loading="lazy" decoding="async" width="1413" height="325"/>
@@ -1468,8 +1468,8 @@ R1(config-line)#access-class 102 in</p>
 </p>
 <p>修改文件后缀为.pdf，打开如下图所示。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192304095.png">
-        <img src="/images/blog/20251228192304095.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-0fb4b2482b64.webp">
+        <img src="/images/blog/blog-0fb4b2482b64.webp"
              alt="PDF 里的图片是一块金色「爬」字标志牌，页脚写着「Flag 被图片覆盖住了」"
              
              loading="lazy" decoding="async" width="808" height="870"/>
@@ -1478,11 +1478,11 @@ R1(config-line)#access-class 102 in</p>
 </p>
 <p>2、提示flag在图片的后面，但PDF文件是无法修改的。使用电脑上的Word打开PDF文件，转换为word文件进行编辑。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192306428.png">
-        <img src="/images/blog/20251228192306428.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-fed36b0cddc2.webp">
+        <img src="/images/blog/blog-fed36b0cddc2.webp"
              alt="用 Word 打开该 PDF，红框标出左侧「打开」与「这台电脑」"
              
-             loading="lazy" decoding="async" width="1926" height="780"/>
+             loading="lazy" decoding="async" width="1600" height="648"/>
     </a>
 </div>
 </p>
@@ -1496,8 +1496,8 @@ R1(config-line)#access-class 102 in</p>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192308325.png">
-        <img src="/images/blog/20251228192308325.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-ed29ca4418c5.webp">
+        <img src="/images/blog/blog-ed29ca4418c5.webp"
              alt="图片上层还压着一行 0x7763746632303230…70686f7430736830707d"
              
              loading="lazy" decoding="async" width="841" height="789"/>
@@ -1506,8 +1506,8 @@ R1(config-line)#access-class 102 in</p>
 </p>
 <p>3、将这串十六进制数据转换为ASCII字符串，得到flag。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192310311.png">
-        <img src="/images/blog/20251228192310311.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-479dc2e8bf87.webp">
+        <img src="/images/blog/blog-479dc2e8bf87.webp"
              alt="十六进制转 ASCII：wctf2020{th1s_1s_@_pdf_and_y0u_can_use_phot0sh0p}"
              
              loading="lazy" decoding="async" width="895" height="378"/>
@@ -1530,8 +1530,8 @@ R1(config-line)#access-class 102 in</p>
       <pubDate>Fri, 01 Nov 2024 11:37:26 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-%E5%B0%8F%E6%98%8E%E7%9A%84%E4%BF%9D%E9%99%A9%E7%AE%B1-1/</guid>
       <description>&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228192920231.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228192920231.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;
              alt=&#34;文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」&#34;
              
              loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;640&#34; height=&#34;360&#34;/&gt;
@@ -1547,8 +1547,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;li&gt;&lt;a href=&#34;https://ns.openctf.net/learn/&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;NewStar CTF&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228192922350.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228192922350.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-cd96ff765a99.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-cd96ff765a99.webp&#34;
              alt=&#34;题目页「小明的保险箱 1」：四位纯数字密码&#34;
              
              loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;766&#34; height=&#34;692&#34;/&gt;
@@ -1558,8 +1558,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;h3 id=&#34;题目描述&#34;&gt;题目描述：&lt;/h3&gt;&lt;p&gt;小明有一个保险箱，里面珍藏了小明的日记本，他记录了什么秘密呢？。。。告诉你，其实保险箱的密码四位纯数字密码。&lt;/p&gt;
 &lt;h3 id=&#34;密文&#34;&gt;密文：&lt;/h3&gt;&lt;p&gt;下载附件，得到一张.jpg图片。&lt;/p&gt;
 &lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228192924269.jpeg&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228192924269.jpeg&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-2a765f6da965.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-2a765f6da965.webp&#34;
              alt=&#34;3D 小人站在保险箱旁提公文包，是这道题的配图素材&#34;
              
              loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;650&#34; height=&#34;585&#34;/&gt;
@@ -1570,8 +1570,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;h3 id=&#34;解题思路&#34;&gt;解题思路：&lt;/h3&gt;&lt;p&gt;1、读完题目，感觉这是一道图片隐藏文件的题目，另外还需要用到压缩包密码破解的知识。先使用010 Editor查看图片，没有找到PK（zip文件的标志），反而被一个域名和一些HTML源代码扰乱方向，StegSolve上也没有什么帮助。转换方向，使用Kali的binwalk工具，看到图片中隐藏了一个rar压缩包，确定目标。
 &lt;a href=&#34;https://blog.csdn.net/weixin_45728231/article/details/120988424&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;Windows平台参考思路&lt;/a&gt;&lt;/p&gt;</description>
       <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192920231.png">
-        <img src="/images/blog/20251228192920231.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+        <img src="/images/blog/blog-073f6c8f928d.webp"
              alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
              
              loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
@@ -1587,8 +1587,8 @@ R1(config-line)#access-class 102 in</p>
 <li><a href="https://ns.openctf.net/learn/"target="_blank" rel="noopener noreferrer">NewStar CTF</a></li>
 </ul>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192922350.png">
-        <img src="/images/blog/20251228192922350.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-cd96ff765a99.webp">
+        <img src="/images/blog/blog-cd96ff765a99.webp"
              alt="题目页「小明的保险箱 1」：四位纯数字密码"
              
              loading="lazy" decoding="async" width="766" height="692"/>
@@ -1598,8 +1598,8 @@ R1(config-line)#access-class 102 in</p>
 <h3 id="题目描述">题目描述：</h3><p>小明有一个保险箱，里面珍藏了小明的日记本，他记录了什么秘密呢？。。。告诉你，其实保险箱的密码四位纯数字密码。</p>
 <h3 id="密文">密文：</h3><p>下载附件，得到一张.jpg图片。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192924269.jpeg">
-        <img src="/images/blog/20251228192924269.jpeg"
+    <a data-fancybox="gallery" href="/images/blog/blog-2a765f6da965.webp">
+        <img src="/images/blog/blog-2a765f6da965.webp"
              alt="3D 小人站在保险箱旁提公文包，是这道题的配图素材"
              
              loading="lazy" decoding="async" width="650" height="585"/>
@@ -1610,8 +1610,8 @@ R1(config-line)#access-class 102 in</p>
 <h3 id="解题思路">解题思路：</h3><p>1、读完题目，感觉这是一道图片隐藏文件的题目，另外还需要用到压缩包密码破解的知识。先使用010 Editor查看图片，没有找到PK（zip文件的标志），反而被一个域名和一些HTML源代码扰乱方向，StegSolve上也没有什么帮助。转换方向，使用Kali的binwalk工具，看到图片中隐藏了一个rar压缩包，确定目标。
 <a href="https://blog.csdn.net/weixin_45728231/article/details/120988424"target="_blank" rel="noopener noreferrer">Windows平台参考思路</a></p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192925919.png">
-        <img src="/images/blog/20251228192925919.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-a571a96f902b.webp">
+        <img src="/images/blog/blog-a571a96f902b.webp"
              alt="binwalk 该 jpg：JPEG、TIFF，还有 RAR archive data（version 4.x）"
              
              loading="lazy" decoding="async" width="1419" height="367"/>
@@ -1620,8 +1620,8 @@ R1(config-line)#access-class 102 in</p>
 </p>
 <p>2、我没有直接在Kali平台下直接分离文件，而是在Windows下，通过修改图片文件后缀名为.rar来实现。解压压缩包果然需要密码。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192928061.png">
-        <img src="/images/blog/20251228192928061.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-9600c70848dd.webp">
+        <img src="/images/blog/blog-9600c70848dd.webp"
              alt="分离出的 4a81409d-…rar，大小 70 KB"
              
              loading="lazy" decoding="async" width="1062" height="51"/>
@@ -1630,8 +1630,8 @@ R1(config-line)#access-class 102 in</p>
 </p>
 <p>3、根据题目的提示，密码为四位纯数字。使用RARP工具暴力破解密码，选定合适的约束条件可以大幅减少破解所需要的时间。破解得到的密码为7869。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192929495.png">
-        <img src="/images/blog/20251228192929495.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-040e7795ec3d.webp">
+        <img src="/images/blog/blog-040e7795ec3d.webp"
              alt="RAR Password Unlocker：4 位、0-9，日志「恢复成功，密码是: 7869」"
              
              loading="lazy" decoding="async" width="902" height="806"/>
@@ -1639,8 +1639,8 @@ R1(config-line)#access-class 102 in</p>
 </div>
 </p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192931547.png">
-        <img src="/images/blog/20251228192931547.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-21ac7ee436d2.webp">
+        <img src="/images/blog/blog-21ac7ee436d2.webp"
              alt="弹窗「密码已恢复」，文件的密码是 7869"
              
              loading="lazy" decoding="async" width="660" height="260"/>
@@ -1649,8 +1649,8 @@ R1(config-line)#access-class 102 in</p>
 </p>
 <p>3、使用密码来解压压缩包，得到2.txt文件，打开得到flag。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192933191.png">
-        <img src="/images/blog/20251228192933191.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-044919d3797a.webp">
+        <img src="/images/blog/blog-044919d3797a.webp"
              alt="2.txt 内容 flag{75a3d68bf071ee188c418ea6cf0bb043}"
              
              loading="lazy" decoding="async" width="512" height="207"/>
@@ -1673,8 +1673,8 @@ R1(config-line)#access-class 102 in</p>
       <pubDate>Thu, 31 Oct 2024 22:49:00 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-%E8%A2%AB%E5%97%85%E6%8E%A2%E7%9A%84%E6%B5%81%E9%87%8F-1/</guid>
       <description>&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228193502458.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228193502458.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;
              alt=&#34;文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」&#34;
              
              loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;640&#34; height=&#34;360&#34;/&gt;
@@ -1688,8 +1688,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;li&gt;&lt;a href=&#34;https://ctf-wiki.org/&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;CTF Wiki&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228193504562.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228193504562.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-e2903666e6f5.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-e2903666e6f5.webp&#34;
              alt=&#34;题目页「被嗅探的流量 1」：分析抓到的到底是什么文件&#34;
              
              loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;766&#34; height=&#34;658&#34;/&gt;
@@ -1699,8 +1699,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;h3 id=&#34;题目描述&#34;&gt;题目描述：&lt;/h3&gt;&lt;p&gt;某黑客潜入到某公司内网通过嗅探抓取了一段文件传输的数据，该数据也被该公司截获，你能帮该公司分析他抓取的到底是什么文件的数据吗？&lt;/p&gt;
 &lt;h3 id=&#34;密文&#34;&gt;密文：&lt;/h3&gt;&lt;p&gt;下载附件，解压得到一个.pcapng文件。&lt;/p&gt;
 &lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228193506954.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228193506954.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-2c72017f1f75.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-2c72017f1f75.webp&#34;
              alt=&#34;被嗅探的流量.pcapng，207 KB，显示为 Wireshark capture&#34;
              
              loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;1020&#34; height=&#34;49&#34;/&gt;
@@ -1709,17 +1709,17 @@ R1(config-line)#access-class 102 in</p>
 &lt;/p&gt;
 &lt;h3 id=&#34;解题思路&#34;&gt;解题思路：&lt;/h3&gt;&lt;p&gt;1、双击.pcapng文件，在Wireshark中打开，开始分析流量。我首先大致浏览了一下流量，发现HTTP协议的流量有上传文件的痕迹。（upload上传）&lt;/p&gt;
 &lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228193508795.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228193508795.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-245d9a6ed0a6.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-245d9a6ed0a6.webp&#34;
              alt=&#34;过滤 http，No.54 是 POST /upload.php，响应 864 HTTP/1.1 200 OK&#34;
              
-             loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;2560&#34; height=&#34;755&#34;/&gt;
+             loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;1600&#34; height=&#34;472&#34;/&gt;
     &lt;/a&gt;
 &lt;/div&gt;
 &lt;/p&gt;</description>
       <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193502458.png">
-        <img src="/images/blog/20251228193502458.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+        <img src="/images/blog/blog-073f6c8f928d.webp"
              alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
              
              loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
@@ -1733,8 +1733,8 @@ R1(config-line)#access-class 102 in</p>
 <li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
 </ul>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193504562.png">
-        <img src="/images/blog/20251228193504562.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-e2903666e6f5.webp">
+        <img src="/images/blog/blog-e2903666e6f5.webp"
              alt="题目页「被嗅探的流量 1」：分析抓到的到底是什么文件"
              
              loading="lazy" decoding="async" width="766" height="658"/>
@@ -1744,8 +1744,8 @@ R1(config-line)#access-class 102 in</p>
 <h3 id="题目描述">题目描述：</h3><p>某黑客潜入到某公司内网通过嗅探抓取了一段文件传输的数据，该数据也被该公司截获，你能帮该公司分析他抓取的到底是什么文件的数据吗？</p>
 <h3 id="密文">密文：</h3><p>下载附件，解压得到一个.pcapng文件。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193506954.png">
-        <img src="/images/blog/20251228193506954.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-2c72017f1f75.webp">
+        <img src="/images/blog/blog-2c72017f1f75.webp"
              alt="被嗅探的流量.pcapng，207 KB，显示为 Wireshark capture"
              
              loading="lazy" decoding="async" width="1020" height="49"/>
@@ -1754,50 +1754,50 @@ R1(config-line)#access-class 102 in</p>
 </p>
 <h3 id="解题思路">解题思路：</h3><p>1、双击.pcapng文件，在Wireshark中打开，开始分析流量。我首先大致浏览了一下流量，发现HTTP协议的流量有上传文件的痕迹。（upload上传）</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193508795.png">
-        <img src="/images/blog/20251228193508795.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-245d9a6ed0a6.webp">
+        <img src="/images/blog/blog-245d9a6ed0a6.webp"
              alt="过滤 http，No.54 是 POST /upload.php，响应 864 HTTP/1.1 200 OK"
              
-             loading="lazy" decoding="async" width="2560" height="755"/>
+             loading="lazy" decoding="async" width="1600" height="472"/>
     </a>
 </div>
 </p>
 <p>2、通过在顶部过滤器输入“http”语句，将HTTP流量过滤出来。（也可以使用“http.request.method==POST”语句实现更精确的过滤）</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193511377.png">
-        <img src="/images/blog/20251228193511377.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-fde902b41ccc.webp">
+        <img src="/images/blog/blog-fde902b41ccc.webp"
              alt="过滤 http 后的完整列表，含 GET/POST /upload.php 与一条 JPEG JFIF image"
              
-             loading="lazy" decoding="async" width="2143" height="548"/>
+             loading="lazy" decoding="async" width="1600" height="409"/>
     </a>
 </div>
 </p>
 <p>3、我是将每一条上传的流量都追踪HTTP流，最后找到有flag的报文。其实，可以查看流量的提示信息更快的定位目标流量。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193513413.png">
-        <img src="/images/blog/20251228193513413.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-bcaef055c67b.webp">
+        <img src="/images/blog/blog-bcaef055c67b.webp"
              alt="同一列表，Info 列被红框整体圈出"
              
-             loading="lazy" decoding="async" width="2143" height="548"/>
+             loading="lazy" decoding="async" width="1600" height="409"/>
     </a>
 </div>
 </p>
 <p>4、在这条流量的提示信息中，我们看到包含JPEG图像，追踪这条流量的HTTP流，看到很多的数据，在数据的最下面找到flag。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193515560.png">
-        <img src="/images/blog/20251228193515560.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-b991b84aafac.webp">
+        <img src="/images/blog/blog-b991b84aafac.webp"
              alt="放大那一条：233 POST /upload.php (JPEG JFIF image)"
              
-             loading="lazy" decoding="async" width="2110" height="49"/>
+             loading="lazy" decoding="async" width="1600" height="37"/>
     </a>
 </div>
 </p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193516983.png">
-        <img src="/images/blog/20251228193516983.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-9c6374622b80.webp">
+        <img src="/images/blog/blog-9c6374622b80.webp"
              alt="跟踪流，正文里能看到 flag{da73d88936010da1eeeb36e945ec4b97}"
              
-             loading="lazy" decoding="async" width="1675" height="535"/>
+             loading="lazy" decoding="async" width="1600" height="511"/>
     </a>
 </div>
 </p>
@@ -1817,8 +1817,8 @@ R1(config-line)#access-class 102 in</p>
       <pubDate>Tue, 29 Oct 2024 22:37:55 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-%E4%BD%A0%E7%AB%9F%E7%84%B6%E8%B5%B6%E6%88%91%E8%B5%B0-1/</guid>
       <description>&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228192621766.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228192621766.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;
              alt=&#34;文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」&#34;
              
              loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;640&#34; height=&#34;360&#34;/&gt;
@@ -1832,8 +1832,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;li&gt;&lt;a href=&#34;https://ctf-wiki.org/&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;CTF Wiki&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228192624322.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228192624322.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-7a1153e23cc9.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-7a1153e23cc9.webp&#34;
              alt=&#34;题目页「你竟然赶我走 1」，附件 d6541cef-5…&#34;
              
              loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;789&#34; height=&#34;599&#34;/&gt;
@@ -1842,8 +1842,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;/p&gt;
 &lt;h3 id=&#34;题目描述&#34;&gt;题目描述：&lt;/h3&gt;&lt;p&gt;下载附件后有一张图片。&lt;/p&gt;
 &lt;h3 id=&#34;密文&#34;&gt;密文：&lt;/h3&gt;&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228192625993.jpeg&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228192625993.jpeg&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-ce7010629df6.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-ce7010629df6.webp&#34;
              alt=&#34;一张黑白简笔画兔子表情包，配字「你竟然赶我走」&#34;
              
              loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;440&#34; height=&#34;444&#34;/&gt;
@@ -1853,8 +1853,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;h3 id=&#34;解题思路&#34;&gt;解题思路：&lt;/h3&gt;&lt;p&gt;有两种解题方法&lt;/p&gt;
 &lt;h4 id=&#34;方法一&#34;&gt;方法一：&lt;/h4&gt;&lt;p&gt;1、使用StegSolve打开图片。&lt;/p&gt;
 &lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228192627438.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228192627438.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-faeb380a3727.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-faeb380a3727.webp&#34;
              alt=&#34;Stegsolve 主界面，红框标出 File → Open&#34;
              
              loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;721&#34; height=&#34;885&#34;/&gt;
@@ -1863,8 +1863,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;/p&gt;
 &lt;p&gt;2、打开FileFormat（文件格式）&lt;/p&gt;
 &lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228192628780.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228192628780.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-f7c6baa71dec.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-f7c6baa71dec.webp&#34;
              alt=&#34;Stegsolve 的 Analyse 菜单，红框标出 File Format&#34;
              
              loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;727&#34; height=&#34;382&#34;/&gt;
@@ -1872,8 +1872,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;/div&gt;
 &lt;/p&gt;</description>
       <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192621766.png">
-        <img src="/images/blog/20251228192621766.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+        <img src="/images/blog/blog-073f6c8f928d.webp"
              alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
              
              loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
@@ -1887,8 +1887,8 @@ R1(config-line)#access-class 102 in</p>
 <li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
 </ul>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192624322.png">
-        <img src="/images/blog/20251228192624322.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-7a1153e23cc9.webp">
+        <img src="/images/blog/blog-7a1153e23cc9.webp"
              alt="题目页「你竟然赶我走 1」，附件 d6541cef-5…"
              
              loading="lazy" decoding="async" width="789" height="599"/>
@@ -1897,8 +1897,8 @@ R1(config-line)#access-class 102 in</p>
 </p>
 <h3 id="题目描述">题目描述：</h3><p>下载附件后有一张图片。</p>
 <h3 id="密文">密文：</h3><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192625993.jpeg">
-        <img src="/images/blog/20251228192625993.jpeg"
+    <a data-fancybox="gallery" href="/images/blog/blog-ce7010629df6.webp">
+        <img src="/images/blog/blog-ce7010629df6.webp"
              alt="一张黑白简笔画兔子表情包，配字「你竟然赶我走」"
              
              loading="lazy" decoding="async" width="440" height="444"/>
@@ -1908,8 +1908,8 @@ R1(config-line)#access-class 102 in</p>
 <h3 id="解题思路">解题思路：</h3><p>有两种解题方法</p>
 <h4 id="方法一">方法一：</h4><p>1、使用StegSolve打开图片。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192627438.png">
-        <img src="/images/blog/20251228192627438.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-faeb380a3727.webp">
+        <img src="/images/blog/blog-faeb380a3727.webp"
              alt="Stegsolve 主界面，红框标出 File → Open"
              
              loading="lazy" decoding="async" width="721" height="885"/>
@@ -1918,8 +1918,8 @@ R1(config-line)#access-class 102 in</p>
 </p>
 <p>2、打开FileFormat（文件格式）</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192628780.png">
-        <img src="/images/blog/20251228192628780.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-f7c6baa71dec.webp">
+        <img src="/images/blog/blog-f7c6baa71dec.webp"
              alt="Stegsolve 的 Analyse 菜单，红框标出 File Format"
              
              loading="lazy" decoding="async" width="727" height="382"/>
@@ -1928,8 +1928,8 @@ R1(config-line)#access-class 102 in</p>
 </p>
 <p>3、拉到最下面，找到flag。（注意要消除所有的空格）</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192633841.png">
-        <img src="/images/blog/20251228192633841.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-9ed6651565f2.webp">
+        <img src="/images/blog/blog-9ed6651565f2.webp"
              alt="File Format Analysis 窗口：End of Image 之后 Additional bytes = 38，Ascii 区可见 flag{stego_is_s0_borling}"
              
              loading="lazy" decoding="async" width="964" height="716"/>
@@ -1938,11 +1938,11 @@ R1(config-line)#access-class 102 in</p>
 </p>
 <h4 id="方法二">方法二：</h4><p>1、使用WinHex打开图片，找到flag。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228192635420.png">
-        <img src="/images/blog/20251228192635420.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-43df844f6ae7.webp">
+        <img src="/images/blog/blog-43df844f6ae7.webp"
              alt="WinHex 打开 biubiu.jpg，0x6360h 行的 ASCII 区高亮 -flag is flag{stego_is_s0_borling}"
              
-             loading="lazy" decoding="async" width="1678" height="1361"/>
+             loading="lazy" decoding="async" width="1600" height="1298"/>
     </a>
 </div>
 </p>
@@ -1962,8 +1962,8 @@ R1(config-line)#access-class 102 in</p>
       <pubDate>Mon, 28 Oct 2024 22:36:19 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-%E9%87%91%E4%B8%89-1/</guid>
       <description>&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228193543814.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228193543814.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;
              alt=&#34;文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」&#34;
              
              loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;640&#34; height=&#34;360&#34;/&gt;
@@ -1977,8 +1977,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;li&gt;&lt;a href=&#34;https://ctf-wiki.org/&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;CTF Wiki&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228193545912.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228193545912.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-d8a367c26b51.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-d8a367c26b51.webp&#34;
              alt=&#34;一张「图片违规！」的占位图，笑脸 X 眼配一个对话框&#34;
              
              loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;1068&#34; height=&#34;598&#34;/&gt;
@@ -1991,8 +1991,8 @@ R1(config-line)#access-class 102 in</p>
 2、使用StegSolve工具，对图片进行逐帧查看。&lt;/p&gt;
 &lt;p&gt;在StegSolve中打开GIF图片&lt;/p&gt;
 &lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228193547762.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228193547762.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-faeb380a3727.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-faeb380a3727.webp&#34;
              alt=&#34;Stegsolve 主界面，红框标出 File → Open&#34;
              
              loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;721&#34; height=&#34;885&#34;/&gt;
@@ -2000,8 +2000,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;/div&gt;
 &lt;/p&gt;</description>
       <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193543814.png">
-        <img src="/images/blog/20251228193543814.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+        <img src="/images/blog/blog-073f6c8f928d.webp"
              alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
              
              loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
@@ -2015,8 +2015,8 @@ R1(config-line)#access-class 102 in</p>
 <li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
 </ul>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193545912.png">
-        <img src="/images/blog/20251228193545912.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-d8a367c26b51.webp">
+        <img src="/images/blog/blog-d8a367c26b51.webp"
              alt="一张「图片违规！」的占位图，笑脸 X 眼配一个对话框"
              
              loading="lazy" decoding="async" width="1068" height="598"/>
@@ -2029,8 +2029,8 @@ R1(config-line)#access-class 102 in</p>
 2、使用StegSolve工具，对图片进行逐帧查看。</p>
 <p>在StegSolve中打开GIF图片</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193547762.png">
-        <img src="/images/blog/20251228193547762.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-faeb380a3727.webp">
+        <img src="/images/blog/blog-faeb380a3727.webp"
              alt="Stegsolve 主界面，红框标出 File → Open"
              
              loading="lazy" decoding="async" width="721" height="885"/>
@@ -2039,8 +2039,8 @@ R1(config-line)#access-class 102 in</p>
 </p>
 <p>打开逐帧查看</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193549564.png">
-        <img src="/images/blog/20251228193549564.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-73842b89c97a.webp">
+        <img src="/images/blog/blog-73842b89c97a.webp"
              alt="StegSolve 1.4 的 Analyse 菜单，红框标出 Frame Browser"
              
              loading="lazy" decoding="async" width="722" height="237"/>
@@ -2049,8 +2049,8 @@ R1(config-line)#access-class 102 in</p>
 </p>
 <p>在这里可以逐帧查看图片（理论上可以在这里看到逐帧的图片，但我这显示不出来）</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193551191.png">
-        <img src="/images/blog/20251228193551191.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-26eba88249f3.webp">
+        <img src="/images/blog/blog-26eba88249f3.webp"
              alt="Frame Browser 窗口显示「Frame : 1 of 89」，底部是 &lt; &gt; 与 Save"
              
              loading="lazy" decoding="async" width="574" height="620"/>
@@ -2059,8 +2059,8 @@ R1(config-line)#access-class 102 in</p>
 </p>
 <p>3、找到三张带有flag的图片，拼在一起得到flag。(中间的那张图片“he11o”，中间是两个数字1)</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193552982.bmp">
-        <img src="/images/blog/20251228193552982.bmp"
+    <a data-fancybox="gallery" href="/images/blog/blog-342bfaa5fa70.webp">
+        <img src="/images/blog/blog-342bfaa5fa70.webp"
              alt="红底黑字的一帧：flag{"
              
              loading="lazy" decoding="async" width="219" height="186"/>
@@ -2068,8 +2068,8 @@ R1(config-line)#access-class 102 in</p>
 </div>
 </p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193554839.bmp">
-        <img src="/images/blog/20251228193554839.bmp"
+    <a data-fancybox="gallery" href="/images/blog/blog-065af98cc27c.webp">
+        <img src="/images/blog/blog-065af98cc27c.webp"
              alt="另一帧：he11o"
              
              loading="lazy" decoding="async" width="219" height="186"/>
@@ -2077,8 +2077,8 @@ R1(config-line)#access-class 102 in</p>
 </div>
 </p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193556699.bmp">
-        <img src="/images/blog/20251228193556699.bmp"
+    <a data-fancybox="gallery" href="/images/blog/blog-5cb071eedda2.webp">
+        <img src="/images/blog/blog-5cb071eedda2.webp"
              alt="再一帧：hongke}"
              
              loading="lazy" decoding="async" width="219" height="186"/>
@@ -2087,11 +2087,11 @@ R1(config-line)#access-class 102 in</p>
 </p>
 <h4 id="方法二">方法二：</h4><p>1、使用Photoshop打开GIF图片，也可以逐帧查看图片。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193558520.png">
-        <img src="/images/blog/20251228193558520.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-c979b28f6a58.webp">
+        <img src="/images/blog/blog-c979b28f6a58.webp"
              alt="Photoshop 里图层 1 到 26，其中图层 21 显示红方块与 flag{"
              
-             loading="lazy" decoding="async" width="1818" height="979"/>
+             loading="lazy" decoding="async" width="1600" height="862"/>
     </a>
 </div>
 </p>
@@ -2111,8 +2111,8 @@ R1(config-line)#access-class 102 in</p>
       <pubDate>Sun, 20 Oct 2024 22:49:54 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-%E8%A2%AB%E5%8A%AB%E6%8C%81%E7%9A%84%E7%A5%9E%E7%A7%98%E7%A4%BC%E7%89%A9-1/</guid>
       <description>&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228193448672.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228193448672.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;
              alt=&#34;文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」&#34;
              
              loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;640&#34; height=&#34;360&#34;/&gt;
@@ -2126,8 +2126,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;li&gt;&lt;a href=&#34;https://ctf-wiki.org/&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;CTF Wiki&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228193450784.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228193450784.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-6f525dc98ca4.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-6f525dc98ca4.webp&#34;
              alt=&#34;题目页「被劫持的神秘礼物 1」：找出账号密码串起来做 32 位小写 MD5，附网盘链接与提取码 31vk&#34;
              
              loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;757&#34; height=&#34;721&#34;/&gt;
@@ -2137,8 +2137,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;h3 id=&#34;题目描述&#34;&gt;题目描述：&lt;/h3&gt;&lt;p&gt;某天小明收到了一件很特别的礼物，有奇怪的后缀，奇怪的名字和格式。小明找到了知心姐姐度娘，度娘好像知道这是啥，但是度娘也不知道里面是啥。。。你帮帮小明？找到帐号密码，串在一起，用32位小写MD5哈希一下得到的就是答案。 链接: &lt;a href=&#34;https://pan.baidu.com/s/1pwVVpA5_WWY8Og6dhCcWRw&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;https://pan.baidu.com/s/1pwVVpA5_WWY8Og6dhCcWRw&lt;/a&gt; 提取码: 31vk&lt;/p&gt;
 &lt;h3 id=&#34;密文&#34;&gt;密文：&lt;/h3&gt;&lt;p&gt;下载附件，得到一个名为gift.pcapng的wireshark流量包。&lt;/p&gt;
 &lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228193452658.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228193452658.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-934fd851cc1d.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-934fd851cc1d.webp&#34;
              alt=&#34;gift.pcapng，30.4 KB，显示为 Wireshark capture&#34;
              
              loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;349&#34; height=&#34;104&#34;/&gt;
@@ -2148,17 +2148,17 @@ R1(config-line)#access-class 102 in</p>
 &lt;hr&gt;
 &lt;h3 id=&#34;解题思路&#34;&gt;解题思路：&lt;/h3&gt;&lt;p&gt;1、双击gift.pcapng文件，进入Wireshark中。&lt;/p&gt;
 &lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228193454456.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228193454456.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-8a60cd444173.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-8a60cd444173.webp&#34;
              alt=&#34;Wireshark 包列表，可见 POST /index.php?r=member/index/login HTTP/1.1&#34;
              
-             loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;2496&#34; height=&#34;520&#34;/&gt;
+             loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;1600&#34; height=&#34;333&#34;/&gt;
     &lt;/a&gt;
 &lt;/div&gt;
 &lt;/p&gt;</description>
       <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193448672.png">
-        <img src="/images/blog/20251228193448672.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+        <img src="/images/blog/blog-073f6c8f928d.webp"
              alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
              
              loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
@@ -2172,8 +2172,8 @@ R1(config-line)#access-class 102 in</p>
 <li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
 </ul>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193450784.png">
-        <img src="/images/blog/20251228193450784.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-6f525dc98ca4.webp">
+        <img src="/images/blog/blog-6f525dc98ca4.webp"
              alt="题目页「被劫持的神秘礼物 1」：找出账号密码串起来做 32 位小写 MD5，附网盘链接与提取码 31vk"
              
              loading="lazy" decoding="async" width="757" height="721"/>
@@ -2183,8 +2183,8 @@ R1(config-line)#access-class 102 in</p>
 <h3 id="题目描述">题目描述：</h3><p>某天小明收到了一件很特别的礼物，有奇怪的后缀，奇怪的名字和格式。小明找到了知心姐姐度娘，度娘好像知道这是啥，但是度娘也不知道里面是啥。。。你帮帮小明？找到帐号密码，串在一起，用32位小写MD5哈希一下得到的就是答案。 链接: <a href="https://pan.baidu.com/s/1pwVVpA5_WWY8Og6dhCcWRw"target="_blank" rel="noopener noreferrer">https://pan.baidu.com/s/1pwVVpA5_WWY8Og6dhCcWRw</a> 提取码: 31vk</p>
 <h3 id="密文">密文：</h3><p>下载附件，得到一个名为gift.pcapng的wireshark流量包。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193452658.png">
-        <img src="/images/blog/20251228193452658.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-934fd851cc1d.webp">
+        <img src="/images/blog/blog-934fd851cc1d.webp"
              alt="gift.pcapng，30.4 KB，显示为 Wireshark capture"
              
              loading="lazy" decoding="async" width="349" height="104"/>
@@ -2194,31 +2194,31 @@ R1(config-line)#access-class 102 in</p>
 <hr>
 <h3 id="解题思路">解题思路：</h3><p>1、双击gift.pcapng文件，进入Wireshark中。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193454456.png">
-        <img src="/images/blog/20251228193454456.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-8a60cd444173.webp">
+        <img src="/images/blog/blog-8a60cd444173.webp"
              alt="Wireshark 包列表，可见 POST /index.php?r=member/index/login HTTP/1.1"
              
-             loading="lazy" decoding="async" width="2496" height="520"/>
+             loading="lazy" decoding="async" width="1600" height="333"/>
     </a>
 </div>
 </p>
 <p>题目要求找到帐号密码，我们先将HTTP流量过滤出来看一下。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193456943.png">
-        <img src="/images/blog/20251228193456943.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-d35631d1a114.webp">
+        <img src="/images/blog/blog-d35631d1a114.webp"
              alt="过滤 http 后共 5 条请求，登录 POST 之后紧跟 302 Found"
              
-             loading="lazy" decoding="async" width="2559" height="339"/>
+             loading="lazy" decoding="async" width="1600" height="212"/>
     </a>
 </div>
 </p>
 <p>看到一个POST方法和两个GET方法，直奔POST方法的那条流量，追踪它的HTTP流，找到账号和密码。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193459085.png">
-        <img src="/images/blog/20251228193459085.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-ec9fe2b5e9d8.webp">
+        <img src="/images/blog/blog-ec9fe2b5e9d8.webp"
              alt="请求详情里红框标出 name=admin&amp;word=adminb&amp;cookie…&amp;checkcode=5129"
              
-             loading="lazy" decoding="async" width="1670" height="508"/>
+             loading="lazy" decoding="async" width="1600" height="487"/>
     </a>
 </div>
 </p>
@@ -2233,8 +2233,8 @@ R1(config-line)#access-class 102 in</p>
 </div><p>2、将帐号密码串在一起，使用在线网站对字符串进行32位小写MD5哈希加密，得到flag值。
 <a href="https://www.sojson.com/md5/"target="_blank" rel="noopener noreferrer">MD5加密解密工具</a>
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193500996.png">
-        <img src="/images/blog/20251228193500996.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-20b64b4edd53.webp">
+        <img src="/images/blog/blog-20b64b4edd53.webp"
              alt="MD5 工具：adminaadminb → 1d240aafe21a86afc11f38a45b541a49"
              
              loading="lazy" decoding="async" width="1480" height="328"/>
@@ -2257,8 +2257,8 @@ R1(config-line)#access-class 102 in</p>
       <pubDate>Thu, 17 Oct 2024 20:34:22 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-hbnis2018%E6%9D%A5%E9%A2%98%E4%B8%AD%E7%AD%89%E7%9A%84%E5%90%A7-1/</guid>
       <description>&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228191435882.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228191435882.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;
              alt=&#34;文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」&#34;
              
              loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;640&#34; height=&#34;360&#34;/&gt;
@@ -2272,8 +2272,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;li&gt;&lt;a href=&#34;https://ctf-wiki.org/&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;CTF Wiki&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228191437871.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228191437871.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-9515687a1050.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-9515687a1050.webp&#34;
              alt=&#34;题目页「［HBNIS2018］来题中等的吧 1」，附 GitHub 来源与 attachment.zip&#34;
              
              loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;757&#34; height=&#34;613&#34;/&gt;
@@ -2283,8 +2283,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;h3 id=&#34;题目描述&#34;&gt;题目描述：&lt;/h3&gt;&lt;p&gt;得到的 flag 请包上 flag{} 提交。来源： &lt;a href=&#34;https://github.com/hebtuerror404/CTF_competition_warehouse_2018&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;https://github.com/hebtuerror404/CTF_competition_warehouse_2018&lt;/a&gt;&lt;/p&gt;
 &lt;h3 id=&#34;密文&#34;&gt;密文：&lt;/h3&gt;&lt;p&gt;下载附件，解压得到一个.png图片。&lt;/p&gt;
 &lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228191439482.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228191439482.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-b5063d8b03c8.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-b5063d8b03c8.webp&#34;
              alt=&#34;一张竖条纹码图案，条宽并不一致&#34;
              
              loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;639&#34; height=&#34;177&#34;/&gt;
@@ -2296,8 +2296,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;p&gt;1、这个图片类似一段音频，有很多分组，分组内由粗的音块和细的音块组成，类似莫尔斯电码的“-”和“.”。
 举例如下图。按照这样的对应将音轨上的分组全部转译为莫尔斯电码，转换为“.- .-… .–. … .- .-… .- -…”。&lt;/p&gt;</description>
       <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228191435882.png">
-        <img src="/images/blog/20251228191435882.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+        <img src="/images/blog/blog-073f6c8f928d.webp"
              alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
              
              loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
@@ -2311,8 +2311,8 @@ R1(config-line)#access-class 102 in</p>
 <li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
 </ul>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228191437871.png">
-        <img src="/images/blog/20251228191437871.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-9515687a1050.webp">
+        <img src="/images/blog/blog-9515687a1050.webp"
              alt="题目页「［HBNIS2018］来题中等的吧 1」，附 GitHub 来源与 attachment.zip"
              
              loading="lazy" decoding="async" width="757" height="613"/>
@@ -2322,8 +2322,8 @@ R1(config-line)#access-class 102 in</p>
 <h3 id="题目描述">题目描述：</h3><p>得到的 flag 请包上 flag{} 提交。来源： <a href="https://github.com/hebtuerror404/CTF_competition_warehouse_2018"target="_blank" rel="noopener noreferrer">https://github.com/hebtuerror404/CTF_competition_warehouse_2018</a></p>
 <h3 id="密文">密文：</h3><p>下载附件，解压得到一个.png图片。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228191439482.png">
-        <img src="/images/blog/20251228191439482.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-b5063d8b03c8.webp">
+        <img src="/images/blog/blog-b5063d8b03c8.webp"
              alt="一张竖条纹码图案，条宽并不一致"
              
              loading="lazy" decoding="async" width="639" height="177"/>
@@ -2335,8 +2335,8 @@ R1(config-line)#access-class 102 in</p>
 <p>1、这个图片类似一段音频，有很多分组，分组内由粗的音块和细的音块组成，类似莫尔斯电码的“-”和“.”。
 举例如下图。按照这样的对应将音轨上的分组全部转译为莫尔斯电码，转换为“.- .-… .–. … .- .-… .- -…”。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228191441020.png">
-        <img src="/images/blog/20251228191441020.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-38a188c5bfbd.webp">
+        <img src="/images/blog/blog-38a188c5bfbd.webp"
              alt="同一图案，红框圈出三段宽窄不同的条纹"
              
              loading="lazy" decoding="async" width="639" height="177"/>
@@ -2358,8 +2358,8 @@ R1(config-line)#access-class 102 in</p>
 <a href="https://charactercalculator.com/zh-cn/case-converter/"target="_blank" rel="noopener noreferrer">字母大小写转换工具
 </a></p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228191442583.png">
-        <img src="/images/blog/20251228191442583.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-e66336fe0c8f.webp">
+        <img src="/images/blog/blog-e66336fe0c8f.webp"
              alt="摩尔斯解码工具：输入 .- -&hellip; .. -.-. &hellip;. &hellip; 得到 ALPHALAB"
              
              loading="lazy" decoding="async" width="829" height="763"/>
@@ -2367,8 +2367,8 @@ R1(config-line)#access-class 102 in</p>
 </div>
 </p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228191443965.png">
-        <img src="/images/blog/20251228191443965.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-b9397a7965b3.webp">
+        <img src="/images/blog/blog-b9397a7965b3.webp"
              alt="字母大小写转换工具，把结果转成小写 alphalab"
              
              loading="lazy" decoding="async" width="984" height="229"/>

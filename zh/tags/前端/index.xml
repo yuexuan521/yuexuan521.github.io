@@ -20,11 +20,11 @@
       <pubDate>Sun, 29 Sep 2024 12:23:38 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8-dvwa%E9%80%9A%E5%85%B3%E6%8C%87%E5%8D%97-dvwa-dom-based-cross-site-scripting-dom%E5%9E%8B-xss/</guid>
       <description>&lt;h2 id=&#34;dvwa-dom-based-cross-site-scripting-dom型-xss&#34;&gt;DVWA DOM Based Cross Site Scripting (DOM型 XSS)&lt;/h2&gt;&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251225165244123.jpeg&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251225165244123.jpeg&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-232c9d97d5fd.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-232c9d97d5fd.webp&#34;
              alt=&#34;DVWA 标志（文章封面）&#34;
              
-             loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;2392&#34; height=&#34;1524&#34;/&gt;
+             loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;1600&#34; height=&#34;1019&#34;/&gt;
     &lt;/a&gt;
 &lt;/div&gt;
 &lt;/p&gt;
@@ -39,11 +39,11 @@
 &lt;p&gt;浏览器同源策略：只有发布Cookie的网站才能读取Cookie。&lt;/p&gt;
 &lt;p&gt;会造成Cookie窃取、劫持用户Web行为、结合CSRF进行针对性攻击等危害&lt;/p&gt;</description>
       <content:encoded><![CDATA[<h2 id="dvwa-dom-based-cross-site-scripting-dom型-xss">DVWA DOM Based Cross Site Scripting (DOM型 XSS)</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251225165244123.jpeg">
-        <img src="/images/blog/20251225165244123.jpeg"
+    <a data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
+        <img src="/images/blog/blog-232c9d97d5fd.webp"
              alt="DVWA 标志（文章封面）"
              
-             loading="eager" decoding="async" fetchpriority="high" width="2392" height="1524"/>
+             loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
     </a>
 </div>
 </p>
@@ -82,8 +82,8 @@
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251225165244124.png">
-        <img src="/images/blog/20251225165244124.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-b767fb2f9bb5.webp">
+        <img src="/images/blog/blog-b767fb2f9bb5.webp"
              alt="DOM XSS 页面，地址栏 default=English（红框），下方是语言下拉框与 Select 按钮"
              
              loading="lazy" decoding="async" width="1593" height="597"/>
@@ -100,8 +100,8 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251225165244125.png">
-        <img src="/images/blog/20251225165244125.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-11cd324629f8.webp">
+        <img src="/images/blog/blog-11cd324629f8.webp"
              alt="地址栏换成 default=，页面弹出 /XSS/"
              
              loading="lazy" decoding="async" width="1350" height="268"/>
@@ -145,8 +145,8 @@
 </div>
 </div><p>增加对&quot;&lt;script&quot;字符的过滤，查看前端代码</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251225165244126.png">
-        <img src="/images/blog/20251225165244126.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-a4e39b3b3bb1.webp">
+        <img src="/images/blog/blog-a4e39b3b3bb1.webp"
              alt="开发者工具里 select 元素被插入了 script 标签（红框）"
              
              loading="lazy" decoding="async" width="786" height="344"/>
@@ -163,8 +163,8 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251225165244127.png">
-        <img src="/images/blog/20251225165244127.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-6f2fe507eb88.webp">
+        <img src="/images/blog/blog-6f2fe507eb88.webp"
              alt="用 /option&gt;&ndash;&gt;  闭合标签，弹窗同时把语言列表渲染出来"
              
              loading="lazy" decoding="async" width="1212" height="379"/>
@@ -172,8 +172,8 @@
 </div>
 </p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251225165244128.png">
-        <img src="/images/blog/20251225165244128.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-8bd7282b64f6.webp">
+        <img src="/images/blog/blog-8bd7282b64f6.webp"
              alt="开发者工具里 option value 内被注入 %3C/option%3E… 与 img onerror（红框）"
              
              loading="lazy" decoding="async" width="889" height="145"/>
@@ -237,17 +237,17 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251225165244129.png">
-        <img src="/images/blog/20251225165244129.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-61c5773bb0ef.webp">
+        <img src="/images/blog/blog-61c5773bb0ef.webp"
              alt="地址栏 default=English#，弹窗照样触发（红框）"
              
-             loading="lazy" decoding="async" width="1630" height="391"/>
+             loading="lazy" decoding="async" width="1600" height="384"/>
     </a>
 </div>
 </p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251225165244130.png">
-        <img src="/images/blog/20251225165244130.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-6aff440a26a6.webp">
+        <img src="/images/blog/blog-6aff440a26a6.webp"
              alt="开发者工具里 option value 变成 English#%3Cscript%3E…（红框）"
              
              loading="lazy" decoding="async" width="820" height="279"/>

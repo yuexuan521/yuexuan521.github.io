@@ -20,8 +20,8 @@
       <pubDate>Thu, 23 Jan 2025 16:37:23 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/packet-tracer-configure-and-verify-a-site-to-site-ipsec-vpn-using-cli%E4%BD%BF%E7%94%A8%E5%91%BD%E4%BB%A4%E8%A1%8C%E7%95%8C%E9%9D%A2%E9%85%8D%E7%BD%AE%E5%92%8C%E9%AA%8C%E8%AF%81%E7%AB%99%E7%82%B9%E5%88%B0%E7%AB%99%E7%82%B9ipsec-vpn/</guid>
       <description>&lt;h2 id=&#34;packettracer---使用命令行界面配置和验证站点到站点ipsec-vpn&#34;&gt;PacketTracer - 使用命令行界面配置和验证站点到站点IPsec VPN&lt;/h2&gt;&lt;h3 id=&#34;地址表&#34;&gt;地址表&lt;/h3&gt;&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228212547156.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228212547156.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-22597925fd92.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-22597925fd92.webp&#34;
              alt=&#34;地址规划表：R1 192.168.1.1、R2 两条串口、R3 192.168.3.1，以及 PC-A/B/C 的地址与网关&#34;
              
              loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;1036&#34; height=&#34;498&#34;/&gt;
@@ -32,8 +32,8 @@
 &lt;li&gt;
 &lt;p&gt;验证整个网络的连通性。&lt;/p&gt;</description>
       <content:encoded><![CDATA[<h2 id="packettracer---使用命令行界面配置和验证站点到站点ipsec-vpn">PacketTracer - 使用命令行界面配置和验证站点到站点IPsec VPN</h2><h3 id="地址表">地址表</h3><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212547156.png">
-        <img src="/images/blog/20251228212547156.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-22597925fd92.webp">
+        <img src="/images/blog/blog-22597925fd92.webp"
              alt="地址规划表：R1 192.168.1.1、R2 两条串口、R3 192.168.3.1，以及 PC-A/B/C 的地址与网关"
              
              loading="eager" decoding="async" fetchpriority="high" width="1036" height="498"/>
@@ -51,8 +51,8 @@
 <h3 id="背景场景">背景/场景</h3><p>网络拓扑图显示了三个路由器。您的任务是配置R1和R3，以便在各自局域网（LAN）之间的流量流动时支持站点到站点的IPsec VPN。IPsec VPN隧道从R1经由R2到达R3。R2充当通过设备，并不了解VPN的存在。IPsec提供了一种在不受保护的网络（如互联网）上安全传输敏感信息的方法。IPsec在网络层运行，负责保护并验证参与IPsec设备（对等体）之间的IP数据包，例如Cisco路由器。</p>
 <p><strong>ISAKMP阶段1策略参数</strong></p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212549003.png">
-        <img src="/images/blog/20251228212549003.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-6281bf9212ff.webp">
+        <img src="/images/blog/blog-6281bf9212ff.webp"
              alt="ISAKMP 策略参数表：AES 256、SHA-1、pre-share、DH 5、86400 秒、预共享密钥 vpnpa55"
              
              loading="lazy" decoding="async" width="1056" height="346"/>
@@ -62,8 +62,8 @@
 <p>注意：加粗参数为默认值。只有非加粗参数需要明确配置。</p>
 <p><strong>IPsec阶段2策略参数</strong></p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212550698.png">
-        <img src="/images/blog/20251228212550698.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-fbd3be8a8b66.webp">
+        <img src="/images/blog/blog-fbd3be8a8b66.webp"
              alt="IPsec 参数表：VPN-SET（esp-aes &#43; esp-sha-hmac）、对端地址、access-list 110、VPN-MAP、ipsec-isakmp"
              
              loading="lazy" decoding="async" width="828" height="409"/>
@@ -79,8 +79,8 @@
 <h3 id="第一部分在r1上配置ipsec参数">第一部分：在R1上配置IPsec参数</h3><p><strong>步骤1：测试连通性。</strong></p>
 <p>从PC-A向PC-C发送ping请求。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212552384.png">
-        <img src="/images/blog/20251228212552384.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-1cd0ca78366f.webp">
+        <img src="/images/blog/blog-1cd0ca78366f.webp"
              alt="PC-A ping 192.168.3.3，首包超时后连通，平均 9 ms"
              
              loading="lazy" decoding="async" width="829" height="454"/>
@@ -90,8 +90,8 @@
 <p><strong>步骤2：启用安全技术包。</strong></p>
 <p>a. 在R1上执行 <code>show version</code> 命令查看安全技术包许可证信息。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212554645.png">
-        <img src="/images/blog/20251228212554645.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-c63c07519701.webp">
+        <img src="/images/blog/blog-c63c07519701.webp"
              alt="R1 的 license 输出：ipbasek9 为 Permanent，securityk9 为 Evaluation"
              
              loading="lazy" decoding="async" width="904" height="412"/>
@@ -182,8 +182,8 @@ R3(config-if)# crypto map VPN-MAP</p>
 <h3 id="第三部分验证ipsec-vpn">第三部分：验证IPsec VPN</h3><p><strong>步骤1：在出现感兴趣流量之前验证隧道。</strong></p>
 <p>在R1上执行 <code>show crypto ipsec sa</code> 命令。注意封装、加密、解封装和解密的包数量均设置为 <strong>0</strong> 。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212557007.png">
-        <img src="/images/blog/20251228212557007.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-c5d421a5593f.webp">
+        <img src="/images/blog/blog-c5d421a5593f.webp"
              alt="R1 执行 show crypto ipsec sa，加密与解密计数都是 0，SA 尚未建立"
              
              loading="lazy" decoding="async" width="955" height="892"/>
@@ -193,8 +193,8 @@ R3(config-if)# crypto map VPN-MAP</p>
 <p><strong>步骤2：创建感兴趣流量。</strong></p>
 <p>从PC-A向PC-C发送ping请求。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212558358.png">
-        <img src="/images/blog/20251228212558358.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-79e533d74f0a.webp">
+        <img src="/images/blog/blog-79e533d74f0a.webp"
              alt="PC-A 再 ping 192.168.3.3，首包超时后通，25% 丢包（隧道正在协商）"
              
              loading="lazy" decoding="async" width="783" height="456"/>
@@ -204,8 +204,8 @@ R3(config-if)# crypto map VPN-MAP</p>
 <p><strong>步骤3：在产生感兴趣流量后验证隧道。</strong></p>
 <p>在R1上重新执行 <code>show crypto ipsec sa</code> 命令。注意包的数量大于0，这表明IPsec VPN隧道正在工作。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212600560.png">
-        <img src="/images/blog/20251228212600560.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-11d9873566e5.webp">
+        <img src="/images/blog/blog-11d9873566e5.webp"
              alt="R1 的 show crypto ipsec sa：encaps/decaps 各 3，入向 ESP SA 的 spi 与 Status ACTIVE"
              
              loading="lazy" decoding="async" width="975" height="945"/>
@@ -215,8 +215,8 @@ R3(config-if)# crypto map VPN-MAP</p>
 <p><strong>步骤4：创建非感兴趣流量。</strong></p>
 <p>从PC-A向PC-B发送ping请求。注：从路由器R1向PC-C或R3向PC-A发送ping请求不属于感兴趣流量。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212602410.png">
-        <img src="/images/blog/20251228212602410.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-1ab4cabec524.webp">
+        <img src="/images/blog/blog-1ab4cabec524.webp"
              alt="PC-A ping 192.168.2.3，25% 丢包，平均 20 ms"
              
              loading="lazy" decoding="async" width="850" height="456"/>
@@ -226,8 +226,8 @@ R3(config-if)# crypto map VPN-MAP</p>
 <p><strong>步骤5：再次验证隧道。</strong></p>
 <p>在R1上重新执行 <code>show crypto ipsec sa</code> 命令。注意包的数量没有改变，这证实了非感兴趣流量并未被加密。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212604285.png">
-        <img src="/images/blog/20251228212604285.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-085aea65983f.webp">
+        <img src="/images/blog/blog-085aea65983f.webp"
              alt="再次查看 IPsec SA，入向 SA 仍为 ACTIVE，计数器保持 3/3"
              
              loading="lazy" decoding="async" width="955" height="892"/>
@@ -334,8 +334,8 @@ R3(config-if)# crypto map VPN-MAP</p>
       <pubDate>Thu, 23 Jan 2025 12:48:36 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/packet-tracer-configure-cisco-routers-for-syslog-ntp-and-ssh-operations%E9%85%8D%E7%BD%AEcisco%E8%B7%AF%E7%94%B1%E5%99%A8%E4%BB%A5%E5%AE%9E%E7%8E%B0syslogntp/</guid>
       <description>&lt;h2 id=&#34;packettracer---配置cisco路由器以实现syslogntp和ssh功能&#34;&gt;PacketTracer - 配置Cisco路由器以实现Syslog、NTP和SSH功能&lt;/h2&gt;&lt;h3 id=&#34;地址表&#34;&gt;地址表&lt;/h3&gt;&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228212606259.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228212606259.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-50a019e0e2b0.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-50a019e0e2b0.webp&#34;
              alt=&#34;地址规划表：R1 192.168.1.1、R2 两条串口、R3 192.168.3.1，以及 PC-A、PC-B、PC-C&#34;
              
              loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;1036&#34; height=&#34;439&#34;/&gt;
@@ -343,8 +343,8 @@ R3(config-if)# crypto map VPN-MAP</p>
 &lt;/div&gt;
 &lt;/p&gt;</description>
       <content:encoded><![CDATA[<h2 id="packettracer---配置cisco路由器以实现syslogntp和ssh功能">PacketTracer - 配置Cisco路由器以实现Syslog、NTP和SSH功能</h2><h3 id="地址表">地址表</h3><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212606259.png">
-        <img src="/images/blog/20251228212606259.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-50a019e0e2b0.webp">
+        <img src="/images/blog/blog-50a019e0e2b0.webp"
              alt="地址规划表：R1 192.168.1.1、R2 两条串口、R3 192.168.3.1，以及 PC-A、PC-B、PC-C"
              
              loading="eager" decoding="async" fetchpriority="high" width="1036" height="439"/>
@@ -458,8 +458,8 @@ R3(config-if)# crypto map VPN-MAP</p>
 <p>a. 在PC-A上，点击服务标签下的“NTP”以确认NTP服务已启用。</p>
 <p>b. 为配置NTP身份验证，请点击“认证”下的“启用”。使用密钥1和密码NTPpa55进行身份验证。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212608233.png">
-        <img src="/images/blog/20251228212608233.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-a7aef51574c1.webp">
+        <img src="/images/blog/blog-a7aef51574c1.webp"
              alt="PC-A 的 Services → NTP 页面：启用认证，Key 1、密码 NTPpa55，日历停在 2024 年 1 月"
              
              loading="lazy" decoding="async" width="957" height="845"/>
@@ -838,8 +838,8 @@ R3(config-if)# crypto map VPN-MAP</p>
       <pubDate>Thu, 23 Jan 2025 12:48:24 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/packet-tracer-configure-aaa-authentication-on-cisco-routers%E5%9C%A8%E6%80%9D%E7%A7%91%E8%B7%AF%E7%94%B1%E5%99%A8%E4%B8%8A%E9%85%8D%E7%BD%AE-aaa-%E8%AE%A4%E8%AF%81/</guid>
       <description>&lt;h2 id=&#34;packet-tracer---在思科路由器上配置-aaa-认证&#34;&gt;Packet Tracer - 在思科路由器上配置 AAA 认证&lt;/h2&gt;&lt;h3 id=&#34;地址表&#34;&gt;地址表&lt;/h3&gt;&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228212534006.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228212534006.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-00d5c804ee80.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-00d5c804ee80.webp&#34;
              alt=&#34;地址规划表：R1/R2/R3 各接口，TACACS&amp;#43; Server 192.168.2.2、RADIUS Server 192.168.3.2，以及 PC-A/B/C&#34;
              
              loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;1024&#34; height=&#34;549&#34;/&gt;
@@ -850,8 +850,8 @@ R3(config-if)# crypto map VPN-MAP</p>
 &lt;li&gt;
 &lt;p&gt;在R1上配置本地用户账户，并使用本地AAA进行控制台和vty线路的身份验证。&lt;/p&gt;</description>
       <content:encoded><![CDATA[<h2 id="packet-tracer---在思科路由器上配置-aaa-认证">Packet Tracer - 在思科路由器上配置 AAA 认证</h2><h3 id="地址表">地址表</h3><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212534006.png">
-        <img src="/images/blog/20251228212534006.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-00d5c804ee80.webp">
+        <img src="/images/blog/blog-00d5c804ee80.webp"
              alt="地址规划表：R1/R2/R3 各接口，TACACS&#43; Server 192.168.2.2、RADIUS Server 192.168.3.2，以及 PC-A/B/C"
              
              loading="eager" decoding="async" fetchpriority="high" width="1024" height="549"/>
@@ -950,8 +950,8 @@ R1(config-line)# login authentication default</p>
 </ul>
 <p>通过以上配置后，可以在R1的控制台上用Admin1账户和对应的密码admin1pa55进行登录，验证本地AAA身份验证是否生效。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212536693.png">
-        <img src="/images/blog/20251228212536693.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-4766f9d0f873.webp">
+        <img src="/images/blog/blog-4766f9d0f873.webp"
              alt="登录提示输入 Username: Admin1，密码通过后进入 R1&gt;"
              
              loading="lazy" decoding="async" width="568" height="147"/>
@@ -1007,8 +1007,8 @@ R1(config-line)# login authentication SSH-LOGIN</p>
 <ul>
 <li>从PC-A的命令提示符处通过SSH连接到R1，验证SSH配置及AAA身份验证。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212538090.png">
-        <img src="/images/blog/20251228212538090.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-1893707110ab.webp">
+        <img src="/images/blog/blog-1893707110ab.webp"
              alt="PC 上执行 ssh -l Admin1 192.168.1.1，登录后进入 R1&gt;"
              
              loading="lazy" decoding="async" width="487" height="168"/>
@@ -1028,8 +1028,8 @@ R1(config-line)# login authentication SSH-LOGIN</p>
 <li>点击TACACS+ Server，查看“服务”选项卡中的AAA设置，确认存在针对R2的网络配置条目和针对Admin2的用户设置条目。</li>
 </ul>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212539539.png">
-        <img src="/images/blog/20251228212539539.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-234628e1b959.webp">
+        <img src="/images/blog/blog-234628e1b959.webp"
              alt="TACACS&#43; Server 的 AAA 配置：客户端 R2 192.168.2.1、密钥 tacacspa55，用户 Admin2/admin2pa55"
              
              loading="lazy" decoding="async" width="953" height="847"/>
@@ -1066,8 +1066,8 @@ R2(config-line)#login authentication default</p>
 <ul>
 <li>通过AAA TACACS+服务器验证用户EXEC登录。可以尝试从另一设备通过console或SSH等方式登录R2并观察其是否成功通过TACACS+服务器进行身份验证。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212542088.png">
-        <img src="/images/blog/20251228212542088.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-7014a76c738b.webp">
+        <img src="/images/blog/blog-7014a76c738b.webp"
              alt="登录时输入 Username: Admin2，认证通过进入 R2&gt;"
              
              loading="lazy" decoding="async" width="388" height="157"/>
@@ -1087,8 +1087,8 @@ R2(config-line)#login authentication default</p>
 <li>点击RADIUS服务器，并查看“服务”选项卡中的AAA设置。注意其中包含针对R3的网络配置条目和针对Admin3的用户设置条目。</li>
 </ul>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212543941.png">
-        <img src="/images/blog/20251228212543941.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-e77ef5cf4896.webp">
+        <img src="/images/blog/blog-e77ef5cf4896.webp"
              alt="RADIUS Server 的 AAA 配置：客户端 R3 192.168.3.1、密钥 radiuspa55，用户 Admin3/admin3pa55"
              
              loading="lazy" decoding="async" width="951" height="851"/>
@@ -1125,8 +1125,8 @@ R3(config-line)#login authentication default</p>
 <ul>
 <li>通过AAA RADIUS服务器验证用户EXEC登录。可以尝试从另一设备通过console或SSH等方式登录R3并观察其是否成功通过RADIUS服务器进行身份验证。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212545768.png">
-        <img src="/images/blog/20251228212545768.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-a6d3d6cef579.webp">
+        <img src="/images/blog/blog-a6d3d6cef579.webp"
              alt="登录时输入 Username: Admin3，认证通过进入 R3&gt;"
              
              loading="lazy" decoding="async" width="445" height="135"/>
@@ -1146,8 +1146,8 @@ R3(config-line)#login authentication default</p>
       <pubDate>Thu, 23 Jan 2025 12:47:44 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/packet-tracer-layer-2-vlan-security%E7%AC%AC%E4%BA%8C%E5%B1%82vlan%E5%AE%89%E5%85%A8%E9%85%8D%E7%BD%AE%E4%BB%BB%E5%8A%A1/</guid>
       <description>&lt;h2 id=&#34;packettracer---第二层vlan安全配置任务&#34;&gt;PacketTracer - 第二层VLAN安全配置任务&lt;/h2&gt;&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228212730148.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228212730148.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-af0c7d58dccc.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-af0c7d58dccc.webp&#34;
              alt=&#34;实验拓扑：R1 1941 接 Cloud0，Central 2950T 下挂 SW-1/SW-2，SW-A/SW-B 各接 VLAN10、VLAN5 主机，管理机在 VLAN20&#34;
              
              loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;964&#34; height=&#34;622&#34;/&gt;
@@ -1155,8 +1155,8 @@ R3(config-line)#login authentication default</p>
 &lt;/div&gt;
 &lt;/p&gt;</description>
       <content:encoded><![CDATA[<h2 id="packettracer---第二层vlan安全配置任务">PacketTracer - 第二层VLAN安全配置任务</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212730148.png">
-        <img src="/images/blog/20251228212730148.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-af0c7d58dccc.webp">
+        <img src="/images/blog/blog-af0c7d58dccc.webp"
              alt="实验拓扑：R1 1941 接 Cloud0，Central 2950T 下挂 SW-1/SW-2，SW-A/SW-B 各接 VLAN10、VLAN5 主机，管理机在 VLAN20"
              
              loading="eager" decoding="async" fetchpriority="high" width="964" height="622"/>
@@ -1193,8 +1193,8 @@ R3(config-line)#login authentication default</p>
 </ul>
 <h3 id="第一部分验证连通性">第一部分：验证连通性</h3><p><strong>步骤1：验证C2（VLAN 10）与C3（VLAN 10）之间的连通性。</strong></p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212732555.png">
-        <img src="/images/blog/20251228212732555.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-600359949525.webp">
+        <img src="/images/blog/blog-600359949525.webp"
              alt="C2 ping 192.168.10.2 通，TTL=128，0% 丢包"
              
              loading="lazy" decoding="async" width="946" height="541"/>
@@ -1202,8 +1202,8 @@ R3(config-line)#login authentication default</p>
 </div>
 </p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212734673.png">
-        <img src="/images/blog/20251228212734673.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-f71638680e0d.webp">
+        <img src="/images/blog/blog-f71638680e0d.webp"
              alt="C3 ping 192.168.10.1 通，0% 丢包"
              
              loading="lazy" decoding="async" width="946" height="576"/>
@@ -1213,8 +1213,8 @@ R3(config-line)#login authentication default</p>
 <p><strong>步骤2：验证C2（VLAN 10）与D1（VLAN 5）之间的连通性。</strong>
 注：如果使用简易PDU GUI包，请确保ping两次以允许ARP过程完成。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212736073.png">
-        <img src="/images/blog/20251228212736073.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-8b87ed416b08.webp">
+        <img src="/images/blog/blog-8b87ed416b08.webp"
              alt="C2 ping 192.168.5.2 通，TTL=127"
              
              loading="lazy" decoding="async" width="942" height="523"/>
@@ -1222,8 +1222,8 @@ R3(config-line)#login authentication default</p>
 </div>
 </p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212738694.png">
-        <img src="/images/blog/20251228212738694.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-ba191b6434b9.webp">
+        <img src="/images/blog/blog-ba191b6434b9.webp"
              alt="D1 ping 192.168.10.1，首个包超时，丢包率 25%"
              
              loading="lazy" decoding="async" width="936" height="595"/>
@@ -1233,8 +1233,8 @@ R3(config-line)#login authentication default</p>
 <h3 id="第二部分在sw-1和sw-2之间创建冗余链路">第二部分：在SW-1和SW-2之间创建冗余链路</h3><p><strong>步骤1：连接SW-1和SW-2。</strong></p>
 <p>使用交叉线缆将SW-1的F0/23端口与SW-2的F0/23端口相连。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212740831.png">
-        <img src="/images/blog/20251228212740831.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-8d438d15b3f3.webp">
+        <img src="/images/blog/blog-8d438d15b3f3.webp"
              alt="拓扑局部红框：SW-A 与 SW-B 之间经 Gi0/1 与 Fa0/23 互联"
              
              loading="lazy" decoding="async" width="653" height="259"/>
@@ -1307,8 +1307,8 @@ SW-B(config-if)#ip address 192.168.20.5 255.255.255.0</p>
 <p><strong>步骤3：连接并配置管理PC。</strong></p>
 <p>将管理PC连接到SW-A的F0/1端口，并确保为其分配192.168.20.0/24网络内的可用IP地址。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212742442.png">
-        <img src="/images/blog/20251228212742442.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-7f0298c135ec.webp">
+        <img src="/images/blog/blog-7f0298c135ec.webp"
              alt="拓扑局部红框：管理主机 C1 接在 SW-A 的 Fa0/1 口（VLAN20）"
              
              loading="lazy" decoding="async" width="416" height="254"/>
@@ -1316,8 +1316,8 @@ SW-B(config-if)#ip address 192.168.20.5 255.255.255.0</p>
 </div>
 </p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212744001.png">
-        <img src="/images/blog/20251228212744001.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-bf9c3a480b03.webp">
+        <img src="/images/blog/blog-bf9c3a480b03.webp"
              alt="C1 的 IP 配置：静态 192.168.20.6/24，网关 192.168.20.100"
              
              loading="lazy" decoding="async" width="945" height="394"/>
@@ -1334,8 +1334,8 @@ SW-A(config-if)#no shutdown</p>
 <p><strong>步骤5：验证管理PC与所有交换机之间的连通性</strong> 。</p>
 <p>管理PC应能成功ping通SW-A、SW-B、SW-1、SW-2和中央交换机。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212745938.png">
-        <img src="/images/blog/20251228212745938.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-473b28a8023e.webp">
+        <img src="/images/blog/blog-473b28a8023e.webp"
              alt="C1 依次 ping 192.168.20.1、.2、.3，均首个包超时后通，丢包 25%"
              
              loading="lazy" decoding="async" width="895" height="1480"/>
@@ -1343,8 +1343,8 @@ SW-A(config-if)#no shutdown</p>
 </div>
 </p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212748325.png">
-        <img src="/images/blog/20251228212748325.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-c8d38680b38f.webp">
+        <img src="/images/blog/blog-c8d38680b38f.webp"
              alt="C1 继续 ping 192.168.20.4 与 .5，同样 25% 丢包"
              
              loading="lazy" decoding="async" width="847" height="926"/>
@@ -1390,8 +1390,8 @@ R1(config-line)#access-class 102 in</p>
 <p>PC&gt; ssh -l SSHadmin 192.168.20.100</p>
 </blockquote>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212750446.png">
-        <img src="/images/blog/20251228212750446.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-8c91e98b721c.webp">
+        <img src="/images/blog/blog-8c91e98b721c.webp"
              alt="在 C1 上 ssh -l SSHadmin 192.168.20.100 登录路由器，进入 R1#"
              
              loading="lazy" decoding="async" width="496" height="211"/>
@@ -1400,8 +1400,8 @@ R1(config-line)#access-class 102 in</p>
 </p>
 <p>b. 从管理PC尝试ping SW-A、SW-B和R1，是否成功？请解释结果。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212751788.png">
-        <img src="/images/blog/20251228212751788.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-583fea0604df.webp">
+        <img src="/images/blog/blog-583fea0604df.webp"
              alt="配置生效后 C1 ping .1、.5、.100 全部 0% 丢包"
              
              loading="lazy" decoding="async" width="841" height="1002"/>
@@ -1413,8 +1413,8 @@ R1(config-line)#access-class 102 in</p>
 </blockquote>
 <p>c. 从D1尝试ping管理PC，是否成功？请解释结果。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212754164.png">
-        <img src="/images/blog/20251228212754164.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-2807e6746f1e.webp">
+        <img src="/images/blog/blog-2807e6746f1e.webp"
              alt="D1 ping 192.168.20.6 全部失败，回显 Destination host unreachable，说明 VLAN ACL 已阻断"
              
              loading="lazy" decoding="async" width="909" height="478"/>
@@ -1568,8 +1568,8 @@ R1(config-line)#access-class 102 in</p>
       <pubDate>Thu, 23 Jan 2025 12:46:59 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/packet-tracer-configure-ios-intrusion-prevention-system-ips-using-the-cli%E4%BD%BF%E7%94%A8cli%E9%85%8D%E7%BD%AEios%E5%85%A5%E4%BE%B5%E9%98%B2%E5%BE%A1%E7%B3%BB%E7%BB%9F/</guid>
       <description>&lt;h2 id=&#34;packet-tracer---使用cli配置ios入侵防御系统ips&#34;&gt;Packet Tracer - 使用CLI配置IOS入侵防御系统（IPS）&lt;/h2&gt;&lt;h3 id=&#34;地址表&#34;&gt;地址表&lt;/h3&gt;&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228212610089.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228212610089.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-e4c1efdc5a8e.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-e4c1efdc5a8e.webp&#34;
              alt=&#34;地址规划表：R1 192.168.1.1、R2 两条串口、R3 192.168.3.1，Syslog 服务器 192.168.1.50，以及 PC-A、PC-C&#34;
              
              loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;1288&#34; height=&#34;550&#34;/&gt;
@@ -1577,8 +1577,8 @@ R1(config-line)#access-class 102 in</p>
 &lt;/div&gt;
 &lt;/p&gt;</description>
       <content:encoded><![CDATA[<h2 id="packet-tracer---使用cli配置ios入侵防御系统ips">Packet Tracer - 使用CLI配置IOS入侵防御系统（IPS）</h2><h3 id="地址表">地址表</h3><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212610089.png">
-        <img src="/images/blog/20251228212610089.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-e4c1efdc5a8e.webp">
+        <img src="/images/blog/blog-e4c1efdc5a8e.webp"
              alt="地址规划表：R1 192.168.1.1、R2 两条串口、R3 192.168.3.1，Syslog 服务器 192.168.1.50，以及 PC-A、PC-C"
              
              loading="eager" decoding="async" fetchpriority="high" width="1288" height="550"/>
@@ -1625,8 +1625,8 @@ R1#reload</p>
 <p><strong>步骤2：验证网络连接性。</strong></p>
 <p>a. 从PC-C向PC-A发送ping请求。应能成功ping通。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212612030.png">
-        <img src="/images/blog/20251228212612030.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-dc0f4e92ca46.webp">
+        <img src="/images/blog/blog-dc0f4e92ca46.webp"
              alt="PC-C ping 192.168.1.2 通，25% 丢包"
              
              loading="lazy" decoding="async" width="784" height="510"/>
@@ -1635,8 +1635,8 @@ R1#reload</p>
 </p>
 <p>b. 从PC-A向PC-C发送ping请求。应能成功ping通。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212617990.png">
-        <img src="/images/blog/20251228212617990.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-3a20ab6bb4cd.webp">
+        <img src="/images/blog/blog-3a20ab6bb4cd.webp"
              alt="PC-A ping 192.168.3.2 通，0% 丢包"
              
              loading="lazy" decoding="async" width="757" height="502"/>
@@ -1716,8 +1716,8 @@ R1(config-sigdef)#exit</p>
 <p><strong>步骤2：使用show命令验证IPS配置。</strong></p>
 <p>使用 <code>show ip ips all</code> 命令查看IPS配置状态摘要。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212619669.png">
-        <img src="/images/blog/20251228212619669.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-a7e63057f988.webp">
+        <img src="/images/blog/blog-a7e63057f988.webp"
              alt="R1 的 show ip ips all：IPS 规则名 iosips，fail closed 关闭，GigabitEthernet0/1 的出向规则为 iosips"
              
              loading="lazy" decoding="async" width="676" height="532"/>
@@ -1728,8 +1728,8 @@ R1(config-sigdef)#exit</p>
 <p><strong>步骤3：验证IPS是否正常工作。</strong></p>
 <p>a. 从PC-C尝试ping PC-A。这些ping请求成功了吗？请解释原因。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212621339.png">
-        <img src="/images/blog/20251228212621339.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-c0fb65c6cf8c.webp">
+        <img src="/images/blog/blog-c0fb65c6cf8c.webp"
              alt="PC-C ping 192.168.1.2 全部超时，100% 丢包（IPS 签名已生效）"
              
              loading="lazy" decoding="async" width="790" height="421"/>
@@ -1738,8 +1738,8 @@ R1(config-sigdef)#exit</p>
 </p>
 <p>b. 从PC-A尝试ping PC-C。这些ping请求成功了吗？请解释原因。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212623416.png">
-        <img src="/images/blog/20251228212623416.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-2a5e7455b8d3.webp">
+        <img src="/images/blog/blog-2a5e7455b8d3.webp"
              alt="PC-A ping 192.168.3.2 仍通，25% 丢包"
              
              loading="lazy" decoding="async" width="790" height="417"/>
@@ -1749,8 +1749,8 @@ R1(config-sigdef)#exit</p>
 <p><strong>步骤4：查看syslog消息。</strong></p>
 <p>a. 点击Syslog服务器。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212625436.png">
-        <img src="/images/blog/20251228212625436.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-0ee6bc94850b.webp">
+        <img src="/images/blog/blog-0ee6bc94850b.webp"
              alt="实验拓扑：Syslog 服务器 192.168.1.50 接 S1，R1–R2–R3 串口相连，右侧为 192.168.3.0/24"
              
              loading="lazy" decoding="async" width="989" height="373"/>
@@ -1759,8 +1759,8 @@ R1(config-sigdef)#exit</p>
 </p>
 <p>b. 选择“服务”标签页。</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212627003.png">
-        <img src="/images/blog/20251228212627003.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-0b64e7f1a175.webp">
+        <img src="/images/blog/blog-0b64e7f1a175.webp"
              alt="Syslog 服务器的 Services → SYSLOG 页面，日志列表里多条 %IPS-4-SIGNATURE 记录"
              
              loading="lazy" decoding="async" width="1037" height="515"/>
@@ -1778,8 +1778,8 @@ R1(config-sigdef)#exit</p>
       <pubDate>Thu, 23 Jan 2025 12:46:18 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/packet-tracer-configuring-asa-basic-settings-and-firewall-using-cli%E4%BD%BF%E7%94%A8cli%E9%85%8D%E7%BD%AEasa%E5%9F%BA%E6%9C%AC%E8%AE%BE%E7%BD%AE%E5%92%8C%E9%98%B2%E7%81%AB%E5%A2%99/</guid>
       <description>&lt;h2 id=&#34;packet-tracer---使用cli配置asa基本设置和防火墙&#34;&gt;Packet Tracer - 使用CLI配置ASA基本设置和防火墙&lt;/h2&gt;&lt;h3 id=&#34;ip地址表&#34;&gt;IP地址表&lt;/h3&gt;&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228212646524.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228212646524.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-417d72792598.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-417d72792598.webp&#34;
              alt=&#34;地址规划表：R1/R2/R3 各接口地址，ASA 的 inside 192.168.1.1、outside 209.165.200.226、dmz 192.168.2.1，以及 DMZ Server 与 PC-B、PC-C&#34;
              
              loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;877&#34; height=&#34;526&#34;/&gt;
@@ -1787,8 +1787,8 @@ R1(config-sigdef)#exit</p>
 &lt;/div&gt;
 &lt;/p&gt;</description>
       <content:encoded><![CDATA[<h2 id="packet-tracer---使用cli配置asa基本设置和防火墙">Packet Tracer - 使用CLI配置ASA基本设置和防火墙</h2><h3 id="ip地址表">IP地址表</h3><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212646524.png">
-        <img src="/images/blog/20251228212646524.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-417d72792598.webp">
+        <img src="/images/blog/blog-417d72792598.webp"
              alt="地址规划表：R1/R2/R3 各接口地址，ASA 的 inside 192.168.1.1、outside 209.165.200.226、dmz 192.168.2.1，以及 DMZ Server 与 PC-B、PC-C"
              
              loading="eager" decoding="async" fetchpriority="high" width="877" height="526"/>
@@ -1917,8 +1917,8 @@ R1(config-sigdef)#exit</p>
 <p><strong>步骤5：测试到ASA的连接性。</strong></p>
 <p>a. 应该可以从PC-B成功ping通ASA内部接口地址（192.168.1.1）。如果无法ping通，请按需排查配置问题。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212649034.png">
-        <img src="/images/blog/20251228212649034.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-ab8d1a01698a.webp">
+        <img src="/images/blog/blog-ab8d1a01698a.webp"
              alt="PC-B ping 网关 192.168.1.1 通，0% 丢包"
              
              loading="lazy" decoding="async" width="934" height="585"/>
@@ -1927,8 +1927,8 @@ R1(config-sigdef)#exit</p>
 </p>
 <p>b. 从PC-B尝试ping VLAN 2（外部）接口的IP地址209.165.200.226。理论上您不应该能ping通这个地址。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212651625.png">
-        <img src="/images/blog/20251228212651625.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-9c201bb63406.webp">
+        <img src="/images/blog/blog-9c201bb63406.webp"
              alt="PC-B ping 209.165.200.226（ASA Outside）全部超时，丢包 100%"
              
              loading="lazy" decoding="async" width="939" height="502"/>
@@ -1967,8 +1967,8 @@ R1(config-sigdef)#exit</p>
 </div><p>b. ASA将配置拆分为定义要转换的网络的对象部分以及实际的nat命令参数。这些内容会在运行配置中的两个不同位置显示。使用 <code>show run</code> 命令显示NAT对象配置。</p>
 <p>c. 从PC-B尝试ping R1 G0/0接口IP地址209.165.200.225。这些ping请求应失败。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212653563.png">
-        <img src="/images/blog/20251228212653563.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-13401466830d.webp">
+        <img src="/images/blog/blog-13401466830d.webp"
              alt="PC-B ping 209.165.200.225（R1）同样全部超时"
              
              loading="lazy" decoding="async" width="948" height="496"/>
@@ -2004,8 +2004,8 @@ R1(config-sigdef)#exit</p>
 </div>
 </div><p>b. 从PC-B再次尝试ping R1 G0/0接口IP地址209.165.200.225。这次ping应该成功，因为现在ICMP流量正在被检查，合法的返回流量被允许通过。若ping失败，请排查您的配置。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212655546.png">
-        <img src="/images/blog/20251228212655546.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-e68661454806.webp">
+        <img src="/images/blog/blog-e68661454806.webp"
              alt="配置 NAT 后 PC-B 再 ping 209.165.200.225，已通，TTL=254"
              
              loading="lazy" decoding="async" width="945" height="535"/>
@@ -2042,8 +2042,8 @@ R1(config-sigdef)#exit</p>
 </div>
 </div><p>d. 将PC-B从静态IP地址更改为DHCP客户端，并验证其是否接收到IP地址信息。如有必要，请解决任何问题。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212657871.png">
-        <img src="/images/blog/20251228212657871.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-8873316a2c74.webp">
+        <img src="/images/blog/blog-8873316a2c74.webp"
              alt="PC-B 通过 DHCP 获得 192.168.1.5，网关 192.168.1.1，DNS 209.165.201.2"
              
              loading="lazy" decoding="async" width="940" height="400"/>
@@ -2103,8 +2103,8 @@ R1(config-sigdef)#exit</p>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212700132.png">
-        <img src="/images/blog/20251228212700132.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-89845dca416f.webp">
+        <img src="/images/blog/blog-89845dca416f.webp"
              alt="PC-C 用 ssh -l admin 209.165.200.226 登录 ASA，进入 CCNAS-ASA&gt;"
              
              loading="lazy" decoding="async" width="943" height="391"/>
@@ -2121,8 +2121,8 @@ R1(config-sigdef)#exit</p>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212701975.png">
-        <img src="/images/blog/20251228212701975.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-071fe6d0920b.webp">
+        <img src="/images/blog/blog-071fe6d0920b.webp"
              alt="PC-B 用 ssh -l admin 192.168.1.1 从内网登录 ASA"
              
              loading="lazy" decoding="async" width="940" height="385"/>
@@ -2166,8 +2166,8 @@ R1(config-sigdef)#exit</p>
 <li>
 <p>使用 <code>show interface ip brief</code> 命令显示所有ASA接口的状态。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212704275.png">
-        <img src="/images/blog/20251228212704275.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-7496dce5088e.webp">
+        <img src="/images/blog/blog-7496dce5088e.webp"
              alt="ASA 上 show interface ip brief：Vlan1 192.168.1.1、Vlan2 209.165.200.226、Vlan3 192.168.2.1"
              
              loading="lazy" decoding="async" width="1149" height="765"/>
@@ -2178,8 +2178,8 @@ R1(config-sigdef)#exit</p>
 <li>
 <p>使用 <code>show ip address</code> 命令显示第3层VLAN接口的信息。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212706400.png">
-        <img src="/images/blog/20251228212706400.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-608f3c14bf45.webp">
+        <img src="/images/blog/blog-608f3c14bf45.webp"
              alt="ASA 上 show ip address：inside/outside/dmz 三个接口的地址与掩码"
              
              loading="lazy" decoding="async" width="1144" height="325"/>
@@ -2190,8 +2190,8 @@ R1(config-sigdef)#exit</p>
 <li>
 <p>使用 <code>show switch vlan</code> 命令显示ASA上的inside和outside VLAN配置以及分配的端口信息。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212708670.png">
-        <img src="/images/blog/20251228212708670.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-298e5abbac1f.webp">
+        <img src="/images/blog/blog-298e5abbac1f.webp"
              alt="ASA 上 show switch vlan：VLAN1 inside、VLAN2 outside、VLAN3 dmz 及各自成员端口"
              
              loading="lazy" decoding="async" width="1093" height="210"/>
@@ -2384,8 +2384,8 @@ R1(config-sigdef)#exit</p>
       <pubDate>Thu, 23 Jan 2025 12:41:12 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/packet-tracer-configuring-a-zone-based-policy-firewall-%E9%85%8D%E7%BD%AE%E5%9F%BA%E4%BA%8E%E5%8C%BA%E5%9F%9F%E7%9A%84%E7%AD%96%E7%95%A5%E9%98%B2%E7%81%AB%E5%A2%99-zpf/</guid>
       <description>&lt;h2 id=&#34;packet-tracer---配置基于区域的策略防火墙zpf&#34;&gt;Packet Tracer - 配置基于区域的策略防火墙（ZPF）&lt;/h2&gt;&lt;h3 id=&#34;地址表&#34;&gt;地址表&lt;/h3&gt;&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228212629252.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228212629252.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-eeec2498d97a.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-eeec2498d97a.webp&#34;
              alt=&#34;地址规划表：R1 Fa0/1 192.168.1.1、R2 两条串口、R3 Fa0/1 192.168.3.1，以及 PC-A、PC-C&#34;
              
              loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;1153&#34; height=&#34;468&#34;/&gt;
@@ -2396,8 +2396,8 @@ R1(config-sigdef)#exit</p>
 &lt;li&gt;
 &lt;p&gt;在防火墙配置前验证设备之间的连通性。&lt;/p&gt;</description>
       <content:encoded><![CDATA[<h2 id="packet-tracer---配置基于区域的策略防火墙zpf">Packet Tracer - 配置基于区域的策略防火墙（ZPF）</h2><h3 id="地址表">地址表</h3><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212629252.png">
-        <img src="/images/blog/20251228212629252.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-eeec2498d97a.webp">
+        <img src="/images/blog/blog-eeec2498d97a.webp"
              alt="地址规划表：R1 Fa0/1 192.168.1.1、R2 两条串口、R3 Fa0/1 192.168.3.1，以及 PC-A、PC-C"
              
              loading="eager" decoding="async" fetchpriority="high" width="1153" height="468"/>
@@ -2437,8 +2437,8 @@ R1(config-sigdef)#exit</p>
 <h3 id="第一部分验证基本网络连通性">第一部分：验证基本网络连通性</h3><p>在配置基于区域的策略防火墙之前，验证网络连通性。</p>
 <p><strong>步骤1：从PC-A命令提示符，ping PC-C的192.168.3.3地址。</strong>
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212631463.png">
-        <img src="/images/blog/20251228212631463.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-cb234d8e5bd9.webp">
+        <img src="/images/blog/blog-cb234d8e5bd9.webp"
              alt="PC-A ping 192.168.3.3 通，25% 丢包"
              
              loading="lazy" decoding="async" width="789" height="459"/>
@@ -2447,8 +2447,8 @@ R1(config-sigdef)#exit</p>
 </p>
 <p><strong>步骤2：从PC-C命令提示符，通过telnet连接到Router R2 S0/0/1接口的10.2.2.2地址。退出Telnet会话。</strong>
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212633272.png">
-        <img src="/images/blog/20251228212633272.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-503f06803542.webp">
+        <img src="/images/blog/blog-503f06803542.webp"
              alt="PC-C telnet 10.2.2.2 到 R2，出现 User Access Verification 提示"
              
              loading="lazy" decoding="async" width="886" height="373"/>
@@ -2458,8 +2458,8 @@ R1(config-sigdef)#exit</p>
 <p><strong>步骤3：从PC-C打开一个网页浏览器访问PC-A服务器。</strong></p>
 <p>a. 点击桌面标签页并点击Web浏览器应用程序。将PC-A的IP地址 <strong>192.168.1.3</strong> 作为URL输入。此时应显示来自Web服务器的Packet Tracer欢迎页面。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212634919.png">
-        <img src="/images/blog/20251228212634919.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-8883cd746513.webp">
+        <img src="/images/blog/blog-8883cd746513.webp"
              alt="PC-C 浏览器访问 http://192.168.1.3，显示 Packet Tracer 5.x 示例页面"
              
              loading="lazy" decoding="async" width="1036" height="351"/>
@@ -2611,8 +2611,8 @@ R1(config-sigdef)#exit</p>
 <p><strong>步骤1：从内部PC-C，ping外部PC-A服务器。</strong></p>
 <p>从PC-C命令提示符，ping PC-A的192.168.1.3地址。ping操作应成功。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212636519.png">
-        <img src="/images/blog/20251228212636519.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-5de9691d05e3.webp">
+        <img src="/images/blog/blog-5de9691d05e3.webp"
              alt="PC-C ping 192.168.1.3，0% 丢包"
              
              loading="lazy" decoding="async" width="772" height="456"/>
@@ -2622,8 +2622,8 @@ R1(config-sigdef)#exit</p>
 <p><strong>步骤2：从内部PC-C，telnet到路由器R2 S0/0/1接口。</strong></p>
 <p>a. 从PC-C命令提示符，telnet到R2的10.2.2.2，并提供vty密码 <strong>ciscovtypa55</strong> 。Telnet会话应成功。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212638375.png">
-        <img src="/images/blog/20251228212638375.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-ba7a924f80bb.webp">
+        <img src="/images/blog/blog-ba7a924f80bb.webp"
              alt="PC-C 再次 telnet 10.2.2.2，输入密码后进入 R2&gt;"
              
              loading="lazy" decoding="async" width="756" height="339"/>
@@ -2632,8 +2632,8 @@ R1(config-sigdef)#exit</p>
 </p>
 <p>b. 在活动的Telnet会话中，在R3上执行命令 <code>show policy-map type inspect zone-pair sessions</code> 以查看已建立的会话。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212640108.png">
-        <img src="/images/blog/20251228212640108.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-9308d907f521.webp">
+        <img src="/images/blog/blog-9308d907f521.webp"
              alt="R3 的 show policy-map type inspect zone-pair sessions：IN-2-OUT-ZPAIR 已建立 192.168.3.3→10.2.2.2:23 的会话"
              
              loading="lazy" decoding="async" width="1027" height="544"/>
@@ -2647,8 +2647,8 @@ R1(config-sigdef)#exit</p>
 <p>在浏览器URL字段中输入服务器IP地址192.168.1.3，并点击“Go”。HTTP会话应成功。在HTTP会话活动期间，在R3上执行命令 <code>show policy-map type inspect zone-pair sessions</code> 以查看已建立的会话。</p>
 <p>注：如果在您在R3上执行命令之前HTTP会话超时，您需要在PC-C上点击“Go”按钮来生成PC-C与PC-A之间的会话。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212641865.png">
-        <img src="/images/blog/20251228212641865.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-5536096a78c2.webp">
+        <img src="/images/blog/blog-5536096a78c2.webp"
              alt="同一输出里又出现 192.168.3.3→192.168.1.3:80 的会话，说明放行生效"
              
              loading="lazy" decoding="async" width="934" height="640"/>
@@ -2662,8 +2662,8 @@ R1(config-sigdef)#exit</p>
 <p><strong>步骤1：从PC-A服务器命令提示符，ping PC-C。</strong></p>
 <p>从PC-A命令提示符，ping PC-C的192.168.3.3地址。ping操作应失败。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212643452.png">
-        <img src="/images/blog/20251228212643452.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-16a2f5b1d225.webp">
+        <img src="/images/blog/blog-16a2f5b1d225.webp"
              alt="PC-A ping 192.168.3.3 全部超时，100% 丢包"
              
              loading="lazy" decoding="async" width="862" height="406"/>
@@ -2673,8 +2673,8 @@ R1(config-sigdef)#exit</p>
 <p><strong>步骤2：从路由器R2，ping PC-C。</strong></p>
 <p>从R2，ping PC-C的192.168.3.3地址。ping操作应失败。
 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228212645060.png">
-        <img src="/images/blog/20251228212645060.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-dd6dd31d6029.webp">
+        <img src="/images/blog/blog-dd6dd31d6029.webp"
              alt="R2 ping 192.168.3.3，5 个包全部超时，成功率 0%"
              
              loading="lazy" decoding="async" width="946" height="279"/>
@@ -2691,8 +2691,8 @@ R1(config-sigdef)#exit</p>
       <pubDate>Tue, 22 Oct 2024 22:54:27 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-%E8%8D%B7%E5%85%B0%E5%AE%BD%E5%B8%A6%E6%95%B0%E6%8D%AE%E6%B3%84%E9%9C%B2-1/</guid>
       <description>&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228193257943.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228193257943.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;
              alt=&#34;文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」&#34;
              
              loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;640&#34; height=&#34;360&#34;/&gt;
@@ -2706,8 +2706,8 @@ R1(config-sigdef)#exit</p>
 &lt;li&gt;&lt;a href=&#34;https://ctf-wiki.org/&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;CTF Wiki&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228193259978.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228193259978.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-71859c1682b2.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-71859c1682b2.webp&#34;
              alt=&#34;题目页「荷兰宽带数据泄露 1」，附件 200fd993-69…&#34;
              
              loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;765&#34; height=&#34;581&#34;/&gt;
@@ -2716,8 +2716,8 @@ R1(config-sigdef)#exit</p>
 &lt;/p&gt;
 &lt;h3 id=&#34;题目描述&#34;&gt;题目描述：&lt;/h3&gt;&lt;p&gt;下载附件，解压得到一个.bin文件。&lt;/p&gt;
 &lt;h3 id=&#34;密文&#34;&gt;密文：&lt;/h3&gt;&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228193301660.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228193301660.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-4305ddd7c3d9.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-4305ddd7c3d9.webp&#34;
              alt=&#34;解压出的 conf.bin，大小 15 KB&#34;
              
              loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;1033&#34; height=&#34;51&#34;/&gt;
@@ -2727,8 +2727,8 @@ R1(config-sigdef)#exit</p>
 &lt;hr&gt;
 &lt;h3 id=&#34;解题思路&#34;&gt;解题思路：&lt;/h3&gt;&lt;p&gt;1、刚开始没什么思路，看了别人的题解，了解到一个新工具RouterPassView。大多数现代路由器都可以让您备份一个文件路由器的配置文件，该软件可以读取这个路由配置文件。联系题目，conf.bin文件可能为一个路由器的配置文件。我们用RouterPassView打开conf.bin文件，如下：&lt;/p&gt;
 &lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/20251228193302710.png&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/20251228193302710.png&#34;
+    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-5713013e6bdf.webp&#34;&gt;
+        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-5713013e6bdf.webp&#34;
              alt=&#34;RouterPassView 打开 conf.bin，XML 里一行 AdminPwd val=123456789&#34;
              
              loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;1045&#34; height=&#34;789&#34;/&gt;
@@ -2737,8 +2737,8 @@ R1(config-sigdef)#exit</p>
 &lt;/p&gt;
 &lt;p&gt;2、查看文件没有发现什么特殊信息，题目也没有提示。我们尝试将用户名（Username）和密码（Password）作为flag值提交，最后确认用户名为flag值。（如果找不到Username、Password，可以使用Ctrl+f查找）&lt;/p&gt;</description>
       <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193257943.png">
-        <img src="/images/blog/20251228193257943.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+        <img src="/images/blog/blog-073f6c8f928d.webp"
              alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
              
              loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
@@ -2752,8 +2752,8 @@ R1(config-sigdef)#exit</p>
 <li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
 </ul>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193259978.png">
-        <img src="/images/blog/20251228193259978.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-71859c1682b2.webp">
+        <img src="/images/blog/blog-71859c1682b2.webp"
              alt="题目页「荷兰宽带数据泄露 1」，附件 200fd993-69…"
              
              loading="lazy" decoding="async" width="765" height="581"/>
@@ -2762,8 +2762,8 @@ R1(config-sigdef)#exit</p>
 </p>
 <h3 id="题目描述">题目描述：</h3><p>下载附件，解压得到一个.bin文件。</p>
 <h3 id="密文">密文：</h3><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193301660.png">
-        <img src="/images/blog/20251228193301660.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-4305ddd7c3d9.webp">
+        <img src="/images/blog/blog-4305ddd7c3d9.webp"
              alt="解压出的 conf.bin，大小 15 KB"
              
              loading="lazy" decoding="async" width="1033" height="51"/>
@@ -2773,8 +2773,8 @@ R1(config-sigdef)#exit</p>
 <hr>
 <h3 id="解题思路">解题思路：</h3><p>1、刚开始没什么思路，看了别人的题解，了解到一个新工具RouterPassView。大多数现代路由器都可以让您备份一个文件路由器的配置文件，该软件可以读取这个路由配置文件。联系题目，conf.bin文件可能为一个路由器的配置文件。我们用RouterPassView打开conf.bin文件，如下：</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193302710.png">
-        <img src="/images/blog/20251228193302710.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-5713013e6bdf.webp">
+        <img src="/images/blog/blog-5713013e6bdf.webp"
              alt="RouterPassView 打开 conf.bin，XML 里一行 AdminPwd val=123456789"
              
              loading="lazy" decoding="async" width="1045" height="789"/>
@@ -2783,8 +2783,8 @@ R1(config-sigdef)#exit</p>
 </p>
 <p>2、查看文件没有发现什么特殊信息，题目也没有提示。我们尝试将用户名（Username）和密码（Password）作为flag值提交，最后确认用户名为flag值。（如果找不到Username、Password，可以使用Ctrl+f查找）</p>
 <p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/20251228193304870.png">
-        <img src="/images/blog/20251228193304870.png"
+    <a data-fancybox="gallery" href="/images/blog/blog-876ce80c0709.webp">
+        <img src="/images/blog/blog-876ce80c0709.webp"
              alt="在文件里查找 username，定位到 "
              
              loading="lazy" decoding="async" width="826" height="723"/>
