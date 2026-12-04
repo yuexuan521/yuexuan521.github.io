@@ -19,18 +19,7 @@
       <link>https://yuexuan521.github.io/zh/posts/%E5%AE%9E%E6%88%98%E6%8C%87%E5%8D%97%E5%9F%BA%E4%BA%8E-hfish--python--github-pages-%E6%9E%84%E5%BB%BA%E8%87%AA%E5%8A%A8%E5%8C%96%E5%A8%81%E8%83%81%E6%83%85%E6%8A%A5%E6%BA%90/</link>
       <pubDate>Thu, 05 Mar 2026 12:00:00 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/%E5%AE%9E%E6%88%98%E6%8C%87%E5%8D%97%E5%9F%BA%E4%BA%8E-hfish--python--github-pages-%E6%9E%84%E5%BB%BA%E8%87%AA%E5%8A%A8%E5%8C%96%E5%A8%81%E8%83%81%E6%83%85%E6%8A%A5%E6%BA%90/</guid>
-      <description>&lt;p&gt;&lt;a href=&#34;https://github.com/hacklcx/HFish/blob/master/docs/6-4-api.md&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;HFish API配置文档&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://yuexuan521.github.io/honeypot-blocklist/ip_list.txt&#34;&gt;威胁情报开源示例：ip_list&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&#34;https://github.com/yuexuan521/honeypot-blocklist&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;honeypot-blocklist 项目地址&lt;/a&gt;&lt;/p&gt;
-&lt;h2 id=&#34;规划&#34;&gt;规划&lt;/h2&gt;&lt;p&gt;蜜罐（Honeypot）最核心的特点是：&lt;strong&gt;没有任何正常的业务流量会访问它&lt;/strong&gt;。因此，凡是进入蜜罐的数据，本质上都是“可疑”或“恶意”的。这使得蜜罐收集到的数据具有&lt;strong&gt;极高的信噪比（高保真）&lt;/strong&gt;。&lt;/p&gt;
-&lt;p&gt;蜜罐可以捕获攻击者的基础信息，将其转化为&lt;strong&gt;入侵指标（IOCs）&lt;/strong&gt;：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;攻击源 IP 地址&lt;/strong&gt;：识别攻击者来自哪里（国家、ASN、代理池）。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;恶意哈希值（File Hash）&lt;/strong&gt;：上传的恶意软件的 MD5/SHA256。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;恶意域名/URL&lt;/strong&gt;：恶意软件回连的 C2（命令与控制）服务器地址。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;用途&lt;/strong&gt;：将这些数据实时同步给防火墙（FW）、WAF 或入侵检测系统（IDS），实现“一处被攻，全网封禁”。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;本文即是实现将Hifsh蜜罐获得的攻击信息，通过使用其自带的 API 接口进行自动化提取，并利用 GitHub/Gitee Pages 进行分发。（提取简单的攻击源 IP 地址为例）&lt;/p&gt;</description>
+      <description>蜜罐（Honeypot）最核心的特点是：没有任何正常的业务流量会访问它。因此，凡是进入蜜罐的数据，本质上都是“可疑”或“恶意”的。</description>
       <content:encoded><![CDATA[<p><a href="https://github.com/hacklcx/HFish/blob/master/docs/6-4-api.md"target="_blank" rel="noopener noreferrer">HFish API配置文档</a></p>
 <p><a href="https://yuexuan521.github.io/honeypot-blocklist/ip_list.txt">威胁情报开源示例：ip_list</a></p>
 <p><a href="https://github.com/yuexuan521/honeypot-blocklist"target="_blank" rel="noopener noreferrer">honeypot-blocklist 项目地址</a></p>
@@ -742,43 +731,7 @@
       <link>https://yuexuan521.github.io/zh/posts/buuctf-rctf2019draw-1/</link>
       <pubDate>Mon, 15 Sep 2025 08:30:00 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-rctf2019draw-1/</guid>
-      <description>&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;
-             alt=&#34;文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」&#34;
-             
-             loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;640&#34; height=&#34;360&#34;/&gt;
-    &lt;/a&gt;
-&lt;/div&gt;
-&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;BUUCTF: &lt;a href=&#34;https://buuoj.cn/challenges&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;https://buuoj.cn/challenges&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;相关阅读&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&#34;https://ctf-wiki.org/&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;CTF Wiki&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;https://blog.csdn.net/mochu7777777/article/details/105369804&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;BUUCTF：［RCTF2019］draw&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;https://blog.rois.io/2019/06/06/rctf-2019-official-writeup/#:~:text=%E4%BD%BF%E7%94%A8Wire&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;RCTF 2019 Official Writeup&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-3f2a322f5d3f.webp&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-3f2a322f5d3f.webp&#34;
-             alt=&#34;题目页「［RCTF2019］draw 1」，附件 attachment.txt&#34;
-             
-             loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;736&#34; height=&#34;553&#34;/&gt;
-    &lt;/a&gt;
-&lt;/div&gt;
-&lt;/p&gt;
-&lt;h3 id=&#34;题目描述&#34;&gt;题目描述：&lt;/h3&gt;&lt;p&gt;得到的 flag 请包上 flag{} 提交。&lt;/p&gt;
-&lt;h3 id=&#34;密文&#34;&gt;密文：&lt;/h3&gt;&lt;p&gt;保存attachment.txt文件，内容如下：&lt;/p&gt;
-&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-4a0c9cfa8624.webp&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-4a0c9cfa8624.webp&#34;
-             alt=&#34;Logo 绘图指令文本，含 cs、pu、lt、fd、setcolor pick 等命令&#34;
-             
-             loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;1600&#34; height=&#34;213&#34;/&gt;
-    &lt;/a&gt;
-&lt;/div&gt;
-&lt;/p&gt;</description>
+      <description>BUUCTF [RCTF2019]draw 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
       <content:encoded><![CDATA[<p><div class="post-img-view">
     <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
         <img src="/images/blog/blog-073f6c8f928d.webp"
@@ -1217,32 +1170,7 @@
       <link>https://yuexuan521.github.io/zh/posts/buuctf-gkctf-2021%E7%AD%BE%E5%88%B0-1/</link>
       <pubDate>Mon, 18 Aug 2025 08:00:00 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-gkctf-2021%E7%AD%BE%E5%88%B0-1/</guid>
-      <description>&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;
-             alt=&#34;文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」&#34;
-             
-             loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;640&#34; height=&#34;360&#34;/&gt;
-    &lt;/a&gt;
-&lt;/div&gt;
-&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;BUUCTF: &lt;a href=&#34;https://buuoj.cn/challenges&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;https://buuoj.cn/challenges&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;相关阅读&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&#34;https://ctf-wiki.org/&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;CTF Wiki&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;https://www.freebuf.com/articles/web/278710.html&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;GKCTF X DASCTF应急挑战杯 签到题WP&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;https://www.cnblogs.com/fishjumpriver/p/18015798&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;［GKCTF 2021］签到&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-0684edafa6ed.webp&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-0684edafa6ed.webp&#34;
-             alt=&#34;题目页「［GKCTF 2021］签到 1」，flag 由 flag 头包裹，附件 tmpshell.pca…&#34;
-             
-             loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;733&#34; height=&#34;552&#34;/&gt;
-    &lt;/a&gt;
-&lt;/div&gt;
-&lt;/p&gt;</description>
+      <description>BUUCTF [GKCTF 2021]签到 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
       <content:encoded><![CDATA[<p><div class="post-img-view">
     <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
         <img src="/images/blog/blog-073f6c8f928d.webp"
@@ -1537,13 +1465,7 @@
       <link>https://yuexuan521.github.io/zh/posts/%E7%A0%81%E8%B9%84%E6%9D%AF%E8%AF%AD%E8%A8%80%E5%9F%BA%E7%A1%80%E5%85%AC%E5%BC%8F%E4%B8%8E%E8%AE%A1%E7%AE%97c%E8%AF%AD%E8%A8%80/</link>
       <pubDate>Mon, 03 Mar 2025 09:30:02 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/%E7%A0%81%E8%B9%84%E6%9D%AF%E8%AF%AD%E8%A8%80%E5%9F%BA%E7%A1%80%E5%85%AC%E5%BC%8F%E4%B8%8E%E8%AE%A1%E7%AE%97c%E8%AF%AD%E8%A8%80/</guid>
-      <description>&lt;p&gt;码蹄集网站地址：https://www.matiji.net/exam/ojquestionlist&lt;/p&gt;
-&lt;h2 id=&#34;mt1041求圆面积和周长&#34;&gt;⭐MT1041求圆面积和周长&lt;/h2&gt;&lt;p&gt;请编写一个简单程序，输入半径，输出圆面积和周长。（PI是3.1415926）&lt;/p&gt;
-&lt;p&gt;格式
-输入格式：
-double型&lt;/p&gt;
-&lt;p&gt;输出格式：
-分2行输出圆面积和周长，保留6位小数&lt;/p&gt;</description>
+      <description>请编写一个简单程序，输入长半轴和短半轴长度，计算输出椭圆的面积。（PI是3.1415926）。</description>
       <content:encoded><![CDATA[<p>码蹄集网站地址：https://www.matiji.net/exam/ojquestionlist</p>
 <h2 id="mt1041求圆面积和周长">⭐MT1041求圆面积和周长</h2><p>请编写一个简单程序，输入半径，输出圆面积和周长。（PI是3.1415926）</p>
 <p>格式
@@ -1953,35 +1875,7 @@ S=1/2 * |x1y2+x2y3+x3y1-x1y3-x2y1-x3y2|</p>
       <link>https://yuexuan521.github.io/zh/posts/buuctf-%E8%9C%98%E8%9B%9B%E4%BE%A0%E5%91%80-1/</link>
       <pubDate>Tue, 28 Jan 2025 09:17:18 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-%E8%9C%98%E8%9B%9B%E4%BE%A0%E5%91%80-1/</guid>
-      <description>&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;
-             alt=&#34;文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」&#34;
-             
-             loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;640&#34; height=&#34;360&#34;/&gt;
-    &lt;/a&gt;
-&lt;/div&gt;
-&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;BUUCTF: &lt;a href=&#34;https://buuoj.cn/challenges&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;https://buuoj.cn/challenges&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;相关阅读&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&#34;https://ctf-wiki.org/&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;CTF Wiki&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;https://hello-ctf.com/HC_Start/&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;Hello CTF&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;https://ns.openctf.net/learn/&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;NewStar CTF&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;https://blog.csdn.net/amber_o0k/article/details/124262757&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;buuctf-蜘蛛侠呀&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;https://blog.csdn.net/mochu7777777/article/details/109645038&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;BUUCTF：蜘蛛侠呀&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;https://guokeya.github.io/post/Y7dlMvs3K/&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;MISC（时间隐写）蜘蛛侠呀&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-3bbcae2f4f5d.webp&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-3bbcae2f4f5d.webp&#34;
-             alt=&#34;题目页「蜘蛛侠呀 1」：将获得的明显信息 md5 加密后，以 flag{xxx} 格式提交&#34;
-             
-             loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;738&#34; height=&#34;592&#34;/&gt;
-    &lt;/a&gt;
-&lt;/div&gt;
-&lt;/p&gt;</description>
+      <description>BUUCTF 蜘蛛侠呀 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
       <content:encoded><![CDATA[<p><div class="post-img-view">
     <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
         <img src="/images/blog/blog-073f6c8f928d.webp"
@@ -2284,18 +2178,7 @@ $$</p>
       <link>https://yuexuan521.github.io/zh/posts/packet-tracer-layer-2-security%E7%AC%AC%E4%BA%8C%E5%B1%82%E5%AE%89%E5%85%A8%E9%85%8D%E7%BD%AE%E4%BB%BB%E5%8A%A1/</link>
       <pubDate>Thu, 23 Jan 2025 12:48:13 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/packet-tracer-layer-2-security%E7%AC%AC%E4%BA%8C%E5%B1%82%E5%AE%89%E5%85%A8%E9%85%8D%E7%BD%AE%E4%BB%BB%E5%8A%A1/</guid>
-      <description>&lt;h2 id=&#34;packettracer---第二层安全配置任务&#34;&gt;PacketTracer - 第二层安全配置任务&lt;/h2&gt;&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-38387518fc83.webp&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-38387518fc83.webp&#34;
-             alt=&#34;实验拓扑：R1 经 Se0/0/0 接 Cloud0，Central 3560-24PS 下挂 SW-1/SW-2，两台交换机交叉互联并接 C1–C4、D1–D4&#34;
-             
-             loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;988&#34; height=&#34;616&#34;/&gt;
-    &lt;/a&gt;
-&lt;/div&gt;
-&lt;/p&gt;
-&lt;h3 id=&#34;目标&#34;&gt;目标&lt;/h3&gt;&lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;确保将中心交换机（3560型号）设置为根桥。&lt;/p&gt;</description>
+      <description>为了确保网络性能和安全性达到最优状态，管理员希望确定中心3560型号交换机作为根桥。为防止对生成树协议进行篡改攻击，管理员希望确保STP参数得到安全配置。</description>
       <content:encoded><![CDATA[<h2 id="packettracer---第二层安全配置任务">PacketTracer - 第二层安全配置任务</h2><p><div class="post-img-view">
     <a data-fancybox="gallery" href="/images/blog/blog-38387518fc83.webp">
         <img src="/images/blog/blog-38387518fc83.webp"
@@ -2690,31 +2573,7 @@ SW-B(config-if-range)#shutdown</p>
       <link>https://yuexuan521.github.io/zh/posts/buuctf-%E8%BF%98%E5%8E%9F%E5%A4%A7%E5%B8%88-1/</link>
       <pubDate>Mon, 04 Nov 2024 20:41:34 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-%E8%BF%98%E5%8E%9F%E5%A4%A7%E5%B8%88-1/</guid>
-      <description>&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-073f6c8f928d.webp&#34;
-             alt=&#34;文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」&#34;
-             
-             loading=&#34;eager&#34; decoding=&#34;async&#34; fetchpriority=&#34;high&#34; width=&#34;640&#34; height=&#34;360&#34;/&gt;
-    &lt;/a&gt;
-&lt;/div&gt;
-&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;BUUCTF: &lt;a href=&#34;https://buuoj.cn/challenges&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;https://buuoj.cn/challenges&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;相关阅读&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&#34;https://ctf-wiki.org/&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;CTF Wiki&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;div class=&#34;post-img-view&#34;&gt;
-    &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://yuexuan521.github.io/images/blog/blog-34cb6f917f46.webp&#34;&gt;
-        &lt;img src=&#34;https://yuexuan521.github.io/images/blog/blog-34cb6f917f46.webp&#34;
-             alt=&#34;BUUCTF「还原大师 1」题目页：神秘字符串 TASC?O3RJMV?WDJKX?ZM，附残缺 MD5 E903???4DAB…&#34;
-             
-             loading=&#34;lazy&#34; decoding=&#34;async&#34; width=&#34;790&#34; height=&#34;711&#34;/&gt;
-    &lt;/a&gt;
-&lt;/div&gt;
-&lt;/p&gt;
-&lt;h3 id=&#34;题目描述&#34;&gt;题目描述：&lt;/h3&gt;&lt;p&gt;我们得到了一串神秘字符串：TASC?O3RJMV?WDJKX?ZM,问号部分是未知大写字母，为了确定这个神秘字符串，我们通过了其他途径获得了这个字串的32位MD5码。但是我们获得它的32位MD5码也是残缺不全，E903???4DAB???08???51?80??8A?,请猜出神秘字符串的原本模样，并且提交这个字串的32位MD5码作为答案。 注意：得到的 flag 请包上 flag{} 提交&lt;/p&gt;</description>
+      <description>BUUCTF 还原大师 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
       <content:encoded><![CDATA[<p><div class="post-img-view">
     <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
         <img src="/images/blog/blog-073f6c8f928d.webp"
@@ -2803,10 +2662,7 @@ SW-B(config-if-range)#shutdown</p>
       <link>https://yuexuan521.github.io/zh/posts/%E7%AE%97%E6%B3%95%E7%AB%9E%E8%B5%9B%E5%85%A5%E9%97%A8%E7%A0%81%E8%B9%84%E9%9B%86%E6%96%B0%E6%89%8B%E6%9D%91600%E9%A2%98mt1120-1140c%E8%AF%AD%E8%A8%80/</link>
       <pubDate>Sun, 19 Nov 2023 11:03:44 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/%E7%AE%97%E6%B3%95%E7%AB%9E%E8%B5%9B%E5%85%A5%E9%97%A8%E7%A0%81%E8%B9%84%E9%9B%86%E6%96%B0%E6%89%8B%E6%9D%91600%E9%A2%98mt1120-1140c%E8%AF%AD%E8%A8%80/</guid>
-      <description>&lt;p&gt;码蹄集网站地址： &lt;a href=&#34;https://www.matiji.net/exam/ojquestionlist&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;https://www.matiji.net/exam/ojquestionlist&lt;/a&gt;&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;目录&#34;&gt;目录&lt;/h2&gt;&lt;h3 id=&#34;mt1121小码哥考完咯&#34;&gt;MT1121小码哥考完咯&lt;/h3&gt;&lt;p&gt;&lt;em&gt;&lt;strong&gt;（1）题目&lt;/strong&gt;&lt;/em&gt;
-小码哥考完咯，你是她的老师，请使用switch语句编写一个程序，输出她的分数对应的成绩等级ABCDF。使用以下分级标准：A=90-100，B=80-89，C=70-79，D=60-69，F=0-59。不考虑负数或者其他特殊情况。本题要求使用switch语句。&lt;/p&gt;</description>
+      <description>小码哥考完咯，你是她的老师，请使用switch语句编写一个程序，输出她的分数对应的成绩等级ABCDF。使用以下分级标准：A=90-100，B=80-89，C=70-79，D=60-69，F=0-59。</description>
       <content:encoded><![CDATA[<p>码蹄集网站地址： <a href="https://www.matiji.net/exam/ojquestionlist"target="_blank" rel="noopener noreferrer">https://www.matiji.net/exam/ojquestionlist</a></p>
 <hr>
 <h2 id="目录">目录</h2><h3 id="mt1121小码哥考完咯">MT1121小码哥考完咯</h3><p><em><strong>（1）题目</strong></em>
@@ -5253,10 +5109,7 @@ SW-B(config-if-range)#shutdown</p>
       <link>https://yuexuan521.github.io/zh/posts/%E7%AE%97%E6%B3%95%E7%AB%9E%E8%B5%9B%E5%85%A5%E9%97%A8%E7%A0%81%E8%B9%84%E9%9B%86%E6%96%B0%E6%89%8B%E6%9D%91600%E9%A2%98mt1280-1300c%E8%AF%AD%E8%A8%80/</link>
       <pubDate>Thu, 14 Sep 2023 18:57:36 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/%E7%AE%97%E6%B3%95%E7%AB%9E%E8%B5%9B%E5%85%A5%E9%97%A8%E7%A0%81%E8%B9%84%E9%9B%86%E6%96%B0%E6%89%8B%E6%9D%91600%E9%A2%98mt1280-1300c%E8%AF%AD%E8%A8%80/</guid>
-      <description>&lt;p&gt;码蹄集网站地址： &lt;a href=&#34;https://www.matiji.net/exam/ojquestionlist&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;https://www.matiji.net/exam/ojquestionlist&lt;/a&gt;&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;目录&#34;&gt;目录&lt;/h2&gt;&lt;h3 id=&#34;mt1281-n的m次方&#34;&gt;MT1281 N的M次方&lt;/h3&gt;&lt;p&gt;&lt;em&gt;&lt;strong&gt;（1）题目&lt;/strong&gt;&lt;/em&gt;
-输入正整数N(&amp;lt;1500)，首先计算其逆序数M(比如12逆序后是21）。然后输出N的M次方的最后3位数。&lt;/p&gt;</description>
+      <description>输入正整数N(&amp;lt;1500)，首先计算其逆序数M(比如12逆序后是21）。然后输出N的M次方的最后3位数。</description>
       <content:encoded><![CDATA[<p>码蹄集网站地址： <a href="https://www.matiji.net/exam/ojquestionlist"target="_blank" rel="noopener noreferrer">https://www.matiji.net/exam/ojquestionlist</a></p>
 <hr>
 <h2 id="目录">目录</h2><h3 id="mt1281-n的m次方">MT1281 N的M次方</h3><p><em><strong>（1）题目</strong></em>
@@ -7069,10 +6922,7 @@ SW-B(config-if-range)#shutdown</p>
       <link>https://yuexuan521.github.io/zh/posts/%E7%AE%97%E6%B3%95%E7%AB%9E%E8%B5%9B%E5%85%A5%E9%97%A8%E7%A0%81%E8%B9%84%E9%9B%86%E6%96%B0%E6%89%8B%E6%9D%91600%E9%A2%98mt1260-1280c%E8%AF%AD%E8%A8%80/</link>
       <pubDate>Mon, 11 Sep 2023 21:08:09 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/%E7%AE%97%E6%B3%95%E7%AB%9E%E8%B5%9B%E5%85%A5%E9%97%A8%E7%A0%81%E8%B9%84%E9%9B%86%E6%96%B0%E6%89%8B%E6%9D%91600%E9%A2%98mt1260-1280c%E8%AF%AD%E8%A8%80/</guid>
-      <description>&lt;p&gt;码蹄集网站地址： &lt;a href=&#34;https://www.matiji.net/exam/ojquestionlist&#34;target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;https://www.matiji.net/exam/ojquestionlist&lt;/a&gt;&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;目录&#34;&gt;目录&lt;/h2&gt;&lt;h3 id=&#34;mt1260-袋鼠躲猫猫&#34;&gt;MT1260 袋鼠躲猫猫&lt;/h3&gt;&lt;p&gt;&lt;em&gt;&lt;strong&gt;（1）题目&lt;/strong&gt;&lt;/em&gt;
-两只袋鼠在一个总长L米的圆环上躲猫猫。假定环上某一点为坐标原点0，袋鼠宝宝的出发坐标是x，袋鼠妈妈出发坐标是y，单位是米，宝宝一小时能跳a次，妈妈一小时跳b次，假定他们每一跳的距离都是1米，求多少小时后宝宝和妈妈才能见面。如果无法见面则输出-1。x，y，a，b，L都属于正常int范围。“见面”以每小时结束时刻，两只袋鼠的落点相同为准。&lt;/p&gt;</description>
+      <description>两只袋鼠在一个总长L米的圆环上躲猫猫。假定环上某一点为坐标原点0，袋鼠宝宝的出发坐标是x，袋鼠妈妈出发坐标是y，单位是米，宝宝一小时能跳a次，妈妈一小时跳b次，假定他们每一跳的距离都是1米，求多少小时后宝宝和妈妈才能见面。</description>
       <content:encoded><![CDATA[<p>码蹄集网站地址： <a href="https://www.matiji.net/exam/ojquestionlist"target="_blank" rel="noopener noreferrer">https://www.matiji.net/exam/ojquestionlist</a></p>
 <hr>
 <h2 id="目录">目录</h2><h3 id="mt1260-袋鼠躲猫猫">MT1260 袋鼠躲猫猫</h3><p><em><strong>（1）题目</strong></em>
