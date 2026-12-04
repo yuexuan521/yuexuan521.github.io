@@ -1,0 +1,16 @@
+{{- $index := slice -}}
+{{- range site.RegularPages -}}
+    {{- if and (not .Params.searchHidden) (ne .Layout `archives`) (ne .Layout `search`) -}}
+        {{- $tags := .Params.tags | default (slice) -}}
+        {{- $categories := .Params.categories | default (slice) -}}
+        {{- $index = $index | append (dict
+            "title" .Title
+            "content" (.Plain | truncate 6000 "")
+            "summary" (.Summary | plainify | truncate 300 "")
+            "tags" (delimit $tags " ")
+            "categories" (delimit $categories " ")
+            "permalink" .Permalink
+        ) -}}
+    {{- end -}}
+{{- end -}}
+{{- $index | jsonify -}}

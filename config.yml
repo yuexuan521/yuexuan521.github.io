@@ -130,9 +130,16 @@ params:
     shouldSort: true              # 搜索结果是否按相关度排序。
     location: 0                   # 模糊匹配参数 (建议保持默认)。
     distance: 1000                # 模糊匹配距离 (建议保持默认)。
-    threshold: 0.4                # 匹配阈值：0=完全匹配，1=匹配任何东西。0.4 是比较好的
-    minMatchCharLength: 0         # 最少输入几个字符才开始搜索。
-    keys: ["title", "permalink", "summary", "content"] # 搜索哪些内容 (标题、链接、摘要、正文)。
+    threshold: 0.35               # 匹配阈值：0=完全匹配，1=匹配任何东西。
+    minMatchCharLength: 1         # 最少匹配字符数。
+    limit: 20                     # 最多返回 20 条结果。
+    keys:                         # 搜索字段与权重；中文由 fastsearch.js 做 CJK 切分。
+      - { name: title, weight: 3 }
+      - { name: tags, weight: 2 }
+      - { name: categories, weight: 1.5 }
+      - { name: summary, weight: 1.2 }
+      - { name: content, weight: 0.6 }
+      - { name: permalink, weight: 0.2 }
 
   # --- 评论系统 (Giscus) ---
   giscus:
