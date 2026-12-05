@@ -133,3 +133,100 @@
         font-size: 15px;
     }
 }
+
+/* ==================================================================
+   移动端汉堡菜单：完整导航，不再依赖横向滚动
+   ================================================================== */
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: var(--primary);
+    padding: 6px;
+    line-height: 0;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    margin: 4px 0;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .18s ease, opacity .18s ease;
+}
+
+@media screen and (max-width: 680px) {
+    .header {
+        z-index: 50;
+    }
+
+    /* 不再需要“右侧还有内容”的渐隐提示 */
+    .header::after {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-left: auto;
+        margin-right: 8px;
+        order: 3;
+    }
+
+    #menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin: 0;
+        padding: 8px 12px 14px;
+        max-height: 70vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+        background: var(--theme);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 18px 28px rgba(0, 0, 0, .12);
+    }
+
+    .nav.menu-open #menu {
+        display: flex;
+    }
+
+    #menu li,
+    #menu li + li {
+        margin: 0;
+    }
+
+    #menu a {
+        display: block;
+        padding: 11px 8px;
+        font-size: 16px;
+        line-height: 1.4;
+        border-radius: 6px;
+    }
+
+    #menu a:hover,
+    #menu a:focus-visible {
+        background: var(--code-bg);
+    }
+
+    .nav.menu-open .menu-toggle span:nth-child(1) {
+        transform: translateY(6px) rotate(45deg);
+    }
+
+    .nav.menu-open .menu-toggle span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .nav.menu-open .menu-toggle span:nth-child(3) {
+        transform: translateY(-6px) rotate(-45deg);
+    }
+}

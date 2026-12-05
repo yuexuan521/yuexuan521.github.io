@@ -188,3 +188,46 @@
   }, 12000);
 })();
 </script>
+
+<script>
+  /* 移动端汉堡菜单：展开/收起、点外部关闭、Esc 关闭 */
+  (function () {
+    var nav = document.querySelector('.nav');
+    var btn = document.querySelector('.menu-toggle');
+    if (!nav || !btn) return;
+
+    function setOpen(open) {
+      nav.classList.toggle('menu-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+    }
+
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      setOpen(!nav.classList.contains('menu-open'));
+    });
+
+    nav.querySelectorAll('#menu a:not(.dropdown-toggle)').forEach(function (a) {
+      a.addEventListener('click', function () { setOpen(false); });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('menu-open') && !nav.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('menu-open')) {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 680 && nav.classList.contains('menu-open')) {
+        setOpen(false);
+      }
+    });
+  })();
+</script>
