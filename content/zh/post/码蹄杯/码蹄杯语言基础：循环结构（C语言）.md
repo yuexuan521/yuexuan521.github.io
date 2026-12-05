@@ -1,6 +1,8 @@
 ---
 title: "码蹄杯语言基础：循环结构（C语言）"
 description: "请编写一个简单程序，从大到小输出所有小于n的正整数，直到0为止(不含0)。n从键盘输入。"
+images:
+  - "/images/og/og-d16cb671c7.png"
 date: 2023-05-30 16:25:24
 category: "码蹄杯"
 categories: 

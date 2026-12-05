@@ -1,6 +1,8 @@
 ---
 title: "码蹄杯语言基础：基本输入输出（C语言）"
 description: "欢迎来到程序设计的世界，请编写一个简单程序，输出2行字符，第一行为“This is my first program!”，第二行为“Coding is fun!。"
+images:
+  - "/images/og/og-be300b3c94.png"
 date: 2023-05-21 12:17:10
 category: "码蹄杯"
 categories: 

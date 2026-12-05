@@ -1,6 +1,8 @@
 ---
 title: "码蹄杯语言基础：公式与计算（C语言）"
 description: "请编写一个简单程序，输入长半轴和短半轴长度，计算输出椭圆的面积。（PI是3.1415926）。"
+images:
+  - "/images/og/og-06728c8078.png"
 date: 2025-03-03 09:30:02
 category: "码蹄杯"
 categories: 

@@ -1,6 +1,8 @@
 ---
 title: "码蹄杯语言基础：函数（C语言）"
 description: "定义一个函数intadd(int x,int y) ，在主函数中输入两个整数a，b，调用add函数求a，b的和，再在主函数中输出和。"
+images:
+  - "/images/og/og-6a6989f937.png"
 date: 2023-06-09 17:05:12
 category: "码蹄杯"
 categories: 

@@ -4,6 +4,8 @@ date: 2026-06-02T09:00:00+08:00
 categories: ["渗透测试"]
 tags: ["渗透测试"]
 description: "通过利用mimikatz的漏洞攻击模块，将域机器账户密码置空，并通过PTH 哈希传递获取shell，恢复域机器账户，了解并掌握漏洞原理以及PTH 哈希传递。"
+images:
+  - "/images/og/og-71a471e38b.png"
 ---
 
 ## 【实验目的】

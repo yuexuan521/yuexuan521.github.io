@@ -4,6 +4,8 @@ date: 2026-09-29T09:00:00+08:00
 categories: ["渗透测试"]
 tags: ["渗透测试", "C2框架"]
 description: "通过对DMZ区的主机进行信息收集，使用Nmap寻找可利用的漏洞和使用Metasploit对其漏洞检测并成功利用漏洞返回会话，了解并掌握Metasploit命令的使用方法。"
+images:
+  - "/images/og/og-ab42281abb.png"
 ---
 
 ## 【实验目的】

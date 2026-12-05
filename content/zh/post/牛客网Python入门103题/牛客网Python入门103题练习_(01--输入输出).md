@@ -1,6 +1,8 @@
 ---
 title: "牛客网Python入门103题练习|(01--输入输出)"
 description: "将字符串 'Hello World!' 存储到变量str中，再使用print语句将其打印出来。"
+images:
+  - "/images/og/og-bc9e688e97.png"
 date: 2023-03-20 13:30:09
 category: "牛客网Python入门103题"
 categories: 

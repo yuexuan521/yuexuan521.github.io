@@ -1,6 +1,8 @@
 ---
 title: "牛客网Python入门103题练习|【08--元组】"
 description: "牛客运动会上有一项双人项目，因为报名成功以后双人成员不允许被修改，因此请使用元组（tuple）进行记录。先输入两个人的名字，请输出他们报名成功以后的元组。"
+images:
+  - "/images/og/og-ab63d1353f.png"
 date: 2023-08-18 10:58:41
 category: "牛客网Python入门103题"
 categories: 

@@ -4,6 +4,8 @@ date: 2026-10-01T09:00:00+08:00
 categories: ["应急响应"]
 tags: ["Linux", "Rootkit", "rkhunter"]
 description: "使用 rkhunter 检查 Rootkit 特征、端口与关键文件变更，完成主机入侵检测。"
+images:
+  - "/images/og/og-f27731fbc9.png"
 ---
 
 > 注：本文部分配图在原始文档或实验环境中已不可用，仅保留可用的本地配图与文字。

@@ -1,6 +1,8 @@
 ---
 title: "码蹄杯语言基础：预处理命令（C语言）"
 description: "请编写一个简单程序，把f(x)=(xx)定义成带参数的宏，计算f(9)/f(6)并输出结果。"
+images:
+  - "/images/og/og-00afd9df30.png"
 date: 2023-05-28 16:42:09
 category: "码蹄杯"
 categories: 

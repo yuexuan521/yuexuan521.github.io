@@ -4,6 +4,8 @@ date: 2026-06-19T09:00:00+08:00
 categories: ["渗透测试"]
 tags: ["渗透测试", "痕迹清理"]
 description: "通过分别使用metasploit和powershell命令清除windows日志内容，了解并掌握windows日志事件的日志文件以及如何清除痕迹。"
+images:
+  - "/images/og/og-0d680f0b8b.png"
 ---
 
 ## 【实验目的】

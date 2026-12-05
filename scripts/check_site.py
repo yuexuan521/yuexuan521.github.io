@@ -16,6 +16,7 @@ IMG_RE = re.compile(r'<img\b[^>]*\bsrc=["\']?([^"\'\s>]+)', re.I)
 ASSET_RE = re.compile(r'<(?:script|link)\b[^>]*(?:src|href)=["\']?([^"\'\s>]+)', re.I)
 HEADING_RE = re.compile(r'<h([1-6])\b', re.I)
 DESC_RE = re.compile(r'<meta\s+name=description\s+content="([^"]*)"', re.I)
+OG_RE = re.compile(r'<meta\s+property=og:image\s+content="([^"]+)"', re.I)
 CANONICAL_RE = re.compile(r'<link\s+rel=canonical\s+href=([^ >]+)', re.I)
 
 SKIP_SCHEMES = ("http://", "https://", "//", "mailto:", "tel:", "javascript:", "data:")
@@ -84,6 +85,12 @@ def main():
                     errors.append(f"{rel}: missing or too-short meta description")
                 if "og:image" not in html:
                     errors.append(f"{rel}: missing og:image")
+                for og_url in OG_RE.findall(html):
+                    path = urllib.parse.urlparse(og_url).path
+                    if path.startswith("/images/"):
+                        target = os.path.join(root, path.lstrip("/"))
+                        if not os.path.isfile(target):
+                            errors.append(f"{rel}: missing og:image file {path}")
 
             if rel in ("zh/post/index.html", "zh/404.html", "zh/search/index.html"):
                 if not re.search(r'name=robots\s+content="[^"]*noindex', html, re.I):

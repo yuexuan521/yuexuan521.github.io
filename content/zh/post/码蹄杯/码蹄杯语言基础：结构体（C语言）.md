@@ -1,6 +1,8 @@
 ---
 title: "码蹄杯语言基础：结构体（C语言）"
 description: "输出结构体数组中年龄最大者的数据 ，请设计一个结构体， 信息包括名字，年龄 。输入5个人信息，然后再输出年龄最大的人的信息。"
+images:
+  - "/images/og/og-e68bd791df.png"
 date: 2023-06-26 16:41:19
 category: "码蹄杯"
 categories: 

@@ -1,6 +1,8 @@
 ---
 title: "码蹄杯语言基础：选择结构（C语言）"
 description: "请编写一个简单程序，检查一个正整数是偶数还是奇数，如果是偶数输出Y，否则输出N。（不考虑0）。"
+images:
+  - "/images/og/og-bed1c94222.png"
 date: 2023-05-28 16:56:02
 category: "码蹄杯"
 categories: 

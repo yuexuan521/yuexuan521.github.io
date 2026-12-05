@@ -1,6 +1,8 @@
 ---
 title: "牛客网Python入门103题练习|(03--字符串)"
 description: "牛牛有两个最好的朋友，他们的名字分别用input读入记录在两个字符串中，请使用字符串连接（+）帮助牛牛将两个朋友的名字依次连接在一个字符串中输出。"
+images:
+  - "/images/og/og-2e1ed29ae6.png"
 date: 2023-03-23 22:59:04
 category: "牛客网Python入门103题"
 categories: 

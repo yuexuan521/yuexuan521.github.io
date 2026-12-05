@@ -1,6 +1,8 @@
 ---
 title: "码蹄杯语言基础：数组（C语言）"
 description: "在一组给定的数据中，找出某个数据是否存在。定义长度为10的数组，输入数组元素，和要查找的数据，如果找到输出下标。没找到则输出No。"
+images:
+  - "/images/og/og-880d6f6a2e.png"
 date: 2023-06-09 17:17:45
 category: "码蹄杯"
 categories: 

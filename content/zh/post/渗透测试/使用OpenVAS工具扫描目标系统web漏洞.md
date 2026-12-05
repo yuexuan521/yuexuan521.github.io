@@ -4,6 +4,8 @@ date: 2026-07-12T09:00:00+08:00
 categories: ["渗透测试"]
 tags: ["渗透测试", "漏洞扫描"]
 description: "理解和掌握OpenVAS漏洞扫描工具基本配置步骤和Web漏洞扫描方法。"
+images:
+  - "/images/og/og-c0ab878ca0.png"
 ---
 
 ## 【实验目的】
