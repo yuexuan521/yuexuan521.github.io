@@ -2,6 +2,9 @@
 title: "实战指南：基于 HFish + Python + GitHub Pages 构建自动化威胁情报源"
 description: "蜜罐（Honeypot）最核心的特点是：没有任何正常的业务流量会访问它。因此，凡是进入蜜罐的数据，本质上都是“可疑”或“恶意”的。"
 date: 2026-03-05 12:00:00
+category: "渗透测试"
+categories:
+  - "渗透测试"
 tags:
 - "威胁情报"
 - "蜜罐"
