@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Build-time sanity checks for the generated site.
+
+Zero external dependencies: run after `hugo --minify` with the output dir
+(defaults to ./public). Fails on broken local assets, heading jumps in
+articles, missing descriptions/OG images, or missing noindex on utility pages.
+"""
+
+import argparse
+import os
+import re
+import sys
+import urllib.parse
+
+IMG_RE = re.compile(r'<img\b[^>]*\bsrc=["\']?([^"\'\s>]+)', re.I)
+ASSET_RE = re.compile(r'<(?:script|link)\b[^>]*(?:src|href)=["\']?([^"\'\s>]+)', re.I)
+HEADING_RE = re.compile(r'<h([1-6])\b', re.I)
+DESC_RE = re.compile(r'<meta\s+name=description\s+content="([^"]*)"', re.I)
+CANONICAL_RE = re.compile(r'<link\s+rel=canonical\s+href=([^ >]+)', re.I)
+
+SKIP_SCHEMES = ("http://", "https://", "//", "mailto:", "tel:", "javascript:", "data:")
+
+
+def local_path(url):
+    url = urllib.parse.unquote(url).split("#", 1)[0].split("?", 1)[0]
+    return url
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("root", nargs="?", default="public")
+    args = ap.parse_args()
+    root = os.path.abspath(args.root)
+    if not os.path.isdir(root):
+        print(f"ERROR: output directory not found: {root}")
+        return 1
+
+    errors = []
+    pages = 0
+    images = 0
+    for dirpath, _, filenames in os.walk(root):
+        for fn in filenames:
+            if not fn.endswith(".html"):
+                continue
+            p = os.path.join(dirpath, fn)
+            rel = os.path.relpath(p, root).replace(os.sep, "/")
+            html = open(p, encoding="utf-8", errors="replace").read()
+            pages += 1
+
+            for url in IMG_RE.findall(html):
+                url = local_path(url)
+                if not url or url.startswith(SKIP_SCHEMES) or url.startswith("{"):
+                    continue
+                images += 1
+                if url.startswith("/"):
+                    target = os.path.join(root, url.lstrip("/"))
+                else:
+                    target = os.path.normpath(os.path.join(dirpath, url))
+                if not os.path.isfile(target):
+                    errors.append(f"{rel}: missing image {url}")
+
+            for url in ASSET_RE.findall(html):
+                url = local_path(url)
+                if not url or url.startswith(SKIP_SCHEMES):
+                    continue
+                if not url.startswith(("/assets/", "/favicon", "/apple-touch-icon")):
+                    continue
+                target = os.path.join(root, url.lstrip("/"))
+                if not os.path.isfile(target):
+                    errors.append(f"{rel}: missing asset {url}")
+
+            if rel.startswith("zh/posts/") or rel == "zh/archives/index.html":
+                levels = [int(x) for x in HEADING_RE.findall(html)]
+                prev = 0
+                for lv in levels:
+                    if prev and lv > prev + 1:
+                        errors.append(f"{rel}: heading jump h{prev}->h{lv}")
+                        break
+                    prev = lv
+
+            if rel.startswith("zh/posts/") and rel.endswith("/index.html"):
+                m = DESC_RE.search(html)
+                if not m or len(m.group(1).strip()) < 20:
+                    errors.append(f"{rel}: missing or too-short meta description")
+                if "og:image" not in html:
+                    errors.append(f"{rel}: missing og:image")
+
+            if rel in ("zh/post/index.html", "zh/404.html", "zh/search/index.html"):
+                if not re.search(r'name=robots\s+content="[^"]*noindex', html, re.I):
+                    errors.append(f"{rel}: expected noindex")
+
+            if rel == "zh/page/2/index.html":
+                m = CANONICAL_RE.search(html)
+                if not m or "/zh/page/2/" not in m.group(1):
+                    errors.append(f"{rel}: paginator canonical is not self")
+            if rel == "zh/post/page/2/index.html":
+                m = CANONICAL_RE.search(html)
+                if not m or "/zh/post/page/2/" not in m.group(1):
+                    errors.append(f"{rel}: section paginator canonical is not self")
+
+            if '<p><div class=post-img-view' in html:
+                errors.append(f"{rel}: invalid <p><div> image wrapper")
+
+    print(f"checked {pages} HTML pages, {images} local image references")
+    if errors:
+        print(f"\n{len(errors)} issue(s):")
+        for e in errors[:25]:
+            print(" -", e)
+        if len(errors) > 25:
+            print(f" ... and {len(errors) - 25} more")
+        return 1
+    print("OK: assets, headings, descriptions, OG and noindex checks passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

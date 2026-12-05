@@ -49,6 +49,9 @@ jobs:
           rm -f public/en/sitemap.xml
           echo "en sitemap removed (if any)"
 
+      - name: Check site
+        run: python3 scripts/check_site.py public
+
       - name: Deploy
         if: github.ref == 'refs/heads/master'
         uses: peaceiris/actions-gh-pages@v4
