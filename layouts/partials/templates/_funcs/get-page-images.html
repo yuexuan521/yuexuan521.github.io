@@ -1,0 +1,65 @@
+{{- $imgs := slice }}
+{{- $imgParams := .Params.images }}
+{{- $resources := .Resources.ByType "image" -}}
+{{/* Find featured image resources if the images parameter is empty. */}}
+{{- if not $imgParams }}
+  {{- $featured := $resources.GetMatch "*feature*" -}}
+  {{- if not $featured }}{{ $featured = $resources.GetMatch "{*cover*,*thumbnail*}" }}{{ end -}}
+  {{- with $featured }}
+    {{- $imgs = $imgs | append (dict
+      "Image" .
+      "RelPermalink" .RelPermalink
+      "Permalink" .Permalink) }}
+  {{- end }}
+{{- end }}
+{{/* Fall back to the first inline image in the article body. */}}
+{{- if and (not $imgParams) (not $imgs) -}}
+  {{- $first := "" -}}
+  {{- with findRESubmatch `!\[[^\]]*\]\((/images/[^)\s]+)\)` .RawContent 1 -}}
+    {{- $first = index (index . 0) 1 -}}
+  {{- end -}}
+  {{- if not $first -}}
+    {{- with findRESubmatch `<img[^>]+src=["'](/images/[^"']+)` .RawContent 1 -}}
+      {{- $first = index (index . 0) 1 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $first -}}
+    {{- $imgs = $imgs | append (dict
+      "RelPermalink" (relURL .)
+      "Permalink" (absURL .)
+    ) -}}
+  {{- end -}}
+{{- end }}
+{{/* Use the first site image as the fallback. */}}
+{{- if and (not $imgParams) (not $imgs) }}
+  {{- with site.Params.images }}
+    {{- $imgParams = first 1 . }}
+  {{- end }}
+{{- end }}
+{{/* Parse page's images parameter. */}}
+{{- range $imgParams }}
+  {{- $img := . }}
+  {{- $url := urls.Parse $img }}
+  {{- if eq $url.Scheme "" }}
+    {{/* Internal image. */}}
+    {{- with $resources.GetMatch $img -}}
+      {{/* Image resource. */}}
+      {{- $imgs = $imgs | append (dict
+        "Image" .
+        "RelPermalink" .RelPermalink
+        "Permalink" .Permalink) }}
+    {{- else }}
+      {{- $imgs = $imgs | append (dict
+        "RelPermalink" (relURL $img)
+        "Permalink" (absURL $img)
+      ) }}
+    {{- end }}
+  {{- else }}
+    {{/* External image. */}}
+    {{- $imgs = $imgs | append (dict
+      "RelPermalink" $img
+      "Permalink" $img
+    ) }}
+  {{- end }}
+{{- end }}
+{{- return $imgs }}
