@@ -25,7 +25,7 @@
     {{- with site.Params.description }}{{ . }}{{- end }}{{- end }}{{- end -}}">
 <meta name="author" content="{{ (partial "author.html" . ) }}">
 {{- $canonical := .Permalink -}}
-{{- if and .IsNode (or .IsHome (eq .Kind "section")) -}}
+{{- if and .IsNode (or .IsHome (eq .Kind "section") (eq .Kind "term")) -}}
   {{- with .Paginator -}}
     {{- if gt .PageNumber 1 -}}{{- $canonical = .URL | absURL -}}{{- end -}}
   {{- end -}}

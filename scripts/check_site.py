@@ -96,14 +96,13 @@ def main():
                 if not re.search(r'name=robots\s+content="[^"]*noindex', html, re.I):
                     errors.append(f"{rel}: expected noindex")
 
-            if rel == "zh/page/2/index.html":
+            page_match = re.search(r'/page/(\d+)/index\.html$', rel)
+            if page_match and int(page_match.group(1)) > 1:
                 m = CANONICAL_RE.search(html)
-                if not m or "/zh/page/2/" not in m.group(1):
+                expected = urllib.parse.unquote("/" + rel[:-len("index.html")])
+                canonical = urllib.parse.unquote(urllib.parse.urlparse(m.group(1)).path) if m else ""
+                if expected not in canonical:
                     errors.append(f"{rel}: paginator canonical is not self")
-            if rel == "zh/post/page/2/index.html":
-                m = CANONICAL_RE.search(html)
-                if not m or "/zh/post/page/2/" not in m.group(1):
-                    errors.append(f"{rel}: section paginator canonical is not self")
 
             if '<p><div class=post-img-view' in html:
                 errors.append(f"{rel}: invalid <p><div> image wrapper")
