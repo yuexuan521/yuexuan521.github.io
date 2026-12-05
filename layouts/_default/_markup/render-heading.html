@@ -13,8 +13,17 @@
 {{- $title := .Page.Title | strings.TrimSpace -}}
 {{- $isDup := and (eq .Level 1) (eq (replaceRE `\s+` "" $text) (replaceRE `\s+` "" $title)) -}}
 {{- if not $isDup -}}
+{{- $hasH2 := .Page.Store.Get "pageHasH2" -}}
+{{- if not $hasH2 -}}
+  {{- $hasH2 = findRE `(?m)^##[ \t]` .Page.RawContent -}}
+  {{- .Page.Store.Set "pageHasH2" $hasH2 -}}
+{{- end -}}
 {{- $level := .Level -}}
-{{- if lt $level 2 -}}{{- $level = 2 -}}{{- end -}}
+{{- if lt $level 2 -}}
+  {{- $level = 2 -}}
+{{- else if and (not $hasH2) (ge $level 3) -}}
+  {{- $level = sub $level 1 -}}
+{{- end -}}
 {{- $class := "" -}}
 {{- with .Attributes.class -}}{{- $class = printf " class=%q" . -}}{{- end -}}
 <h{{ $level }} id="{{ .Anchor }}"{{ $class | safeHTMLAttr }}>{{ .Text }}</h{{ $level }}>

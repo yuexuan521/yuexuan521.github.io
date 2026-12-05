@@ -5,13 +5,11 @@
 {{- $meta := index hugo.Data.images_meta (path.Base (urls.Parse .Destination).Path) -}}
 {{- $loading := "lazy" -}}{{- $fetch := "" -}}
 {{- if eq .Ordinal 0 -}}{{- $loading = "eager" -}}{{- $fetch = ` fetchpriority="high"` -}}{{- end -}}
-<div class="post-img-view">
-    <a data-fancybox="gallery" href="{{ $dest }}">
-        <img src="{{ $dest }}"
-             alt="{{ .Text }}"
-             {{ with .Title}} title="{{ . }}"{{ end }}
-             loading="{{ $loading }}" decoding="async"{{ $fetch | safeHTMLAttr }}
-             {{- with $meta }} width="{{ .w }}" height="{{ .h }}"{{ end -}}
-        />
-    </a>
-</div>
+<a class="post-img-view" data-fancybox="gallery" href="{{ $dest }}">
+    <img src="{{ $dest }}"
+         alt="{{ .Text }}"
+         {{ with .Title}} title="{{ . }}"{{ end }}
+         loading="{{ $loading }}" decoding="async"{{ $fetch | safeHTMLAttr }}
+         {{- with $meta }} width="{{ .w }}" height="{{ .h }}"{{ end -}}
+    />
+</a>

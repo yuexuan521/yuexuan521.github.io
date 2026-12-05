@@ -37,7 +37,7 @@ Burp Suite_community
 
 ## 【实验步骤】
 
-#### 1. 登录拓扑图右侧的web服务器，用户名/密码：administrator/com.1234。双击桌面左侧phpStudy图标，单击【启动】按钮，启动Apache和MySQL服务，如图所示。
+### 1. 登录拓扑图右侧的web服务器，用户名/密码：administrator/com.1234。双击桌面左侧phpStudy图标，单击【启动】按钮，启动Apache和MySQL服务，如图所示。
 
 ![Burp Suite 探测敏感信息路径：1. 登录拓扑图右侧的web服务器，用户名/密码：administrator/…](/images/security/sec-065b1a3f1edf.webp)
 

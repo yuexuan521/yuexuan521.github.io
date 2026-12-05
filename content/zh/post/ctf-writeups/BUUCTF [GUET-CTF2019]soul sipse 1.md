@@ -27,7 +27,7 @@ tags:
 
  ![题目页「［GUET-CTF2019］soul sipse 1」，附件 attachment.zip](/images/blog/blog-c4ed07e75b70.webp)
 
-### 题目描述：
+## 题目描述：
 
 得到的 flag 请包上 flag{} 提交。
 
@@ -115,7 +115,7 @@ flag{5304}
 
 ## 🔒 YueXuan | 网络安全拓扑空间
 
-#### 🛡️ 攻防演化方程
+### 🛡️ 攻防演化方程
 
 `#CTF_TOP10% | #misc | #密码学 | #漏洞宇宙` 
 

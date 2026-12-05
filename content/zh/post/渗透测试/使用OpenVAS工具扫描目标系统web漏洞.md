@@ -38,7 +38,7 @@ OpenVAS（Open Vulnerability Assessment System）是一款基于Nessus漏洞扫�
 
 ## 【实验步骤】
 
-#### （1）打开浏览器并访问OpenVAS工具Web管理界面
+### （1）打开浏览器并访问OpenVAS工具Web管理界面
 
 登录拓扑图左上方的【攻击机1-kali Linux】，用户名/密码：root/com.1234。单击操作机左上角的菜单栏图标，在右侧找到【Web Browser】，单击【Web Browser】打开浏览器。
 

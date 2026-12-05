@@ -41,10 +41,10 @@
 {{- if gt (len $highlightedPosts) 0 }}
 <div class="highlighted-posts">
   <div class="archive-month">
-    <h3 class="archive-month-header">
+    <h2 class="archive-month-header">
       {{ i18n "highlighted_posts" }}
       <sup class="archive-count">{{ len $highlightedPosts }}</sup>
-    </h3>
+    </h2>
     <div class="archive-posts highlighted">
       {{- range $highlightedPosts }}
       <div class="archive-entry">
@@ -83,10 +83,10 @@
   </summary>
   {{- range .Pages.GroupByDate "January" }}
   <div class="archive-month">
-    <h3 class="archive-month-header">
+    <h2 class="archive-month-header">
       {{- .Key -}}
       <sup class="archive-count">{{ len .Pages }}</sup>
-    </h3>
+    </h2>
     <div class="archive-posts">
       {{- range .Pages }}
       {{- if eq .Kind "page" }}

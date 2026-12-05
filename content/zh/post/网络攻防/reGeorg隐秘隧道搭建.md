@@ -47,7 +47,7 @@ Python2.7、reGeorg、Proxifier3.42。
 
 ## 【实验步骤】
 
-#### （1） 登录拓扑图中间的服务器，用户名/密码：administrator/com.1234。双击桌面左侧phpStudy.exe图标，开启phpStudy程序，如图所示。单击phpStudy界面的【启动】按钮，启动phpStudy，如图所示。
+### （1） 登录拓扑图中间的服务器，用户名/密码：administrator/com.1234。双击桌面左侧phpStudy.exe图标，开启phpStudy程序，如图所示。单击phpStudy界面的【启动】按钮，启动phpStudy，如图所示。
 
 ![reGeorg 隐秘隧道搭建：（1） 登录拓扑图中间的服务器，用户名/密码：administrator/com.123…](/images/security/sec-543537c9b571.webp)
 

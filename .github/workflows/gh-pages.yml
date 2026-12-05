@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: true   # 主题 PaperMod 是子模块
-          fetch-depth: 0     # 完整历史，用于生成"最后修改时间"
+          fetch-depth: 1     # 只取当前提交；未启用 GitInfo，无需全历史
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3

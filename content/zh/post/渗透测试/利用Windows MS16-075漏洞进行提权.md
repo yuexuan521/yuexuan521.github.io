@@ -41,7 +41,7 @@ Windows SMB 服务器特权提升漏洞（CVE漏洞编号：CVE-2016-3225）当�
 
 ## 【实验步骤】
 
-#### 1.生成windows木马
+### 1.生成windows木马
 
 登录实验拓扑左上方的【攻击机1-kali Linux】，用户名/密码：root/com.1234。右键单击虚拟机桌面空白处，在所弹出的快捷菜单中选择【Open Terminal Here】选项，在【攻击机1-kali Linux】中打开终端窗口，如下图所示。
 

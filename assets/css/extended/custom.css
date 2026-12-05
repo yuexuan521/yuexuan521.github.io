@@ -31,13 +31,14 @@
     border-radius: 0.3rem;
     font-size: 0.9rem;
     text-decoration: none;
-    background-color: #f0f0f0;
-    color: #666;
+    background-color: var(--code-bg);
+    color: var(--secondary);
+    border: 1px solid var(--border);
 }
 
 .archive-tag:hover {
-    background-color: #e0e0e0;
-    color: #333;
+    background-color: var(--tertiary);
+    color: var(--primary);
 }
 
 .qr-container {
@@ -164,7 +165,7 @@ main:focus {
 
 .post-content .highlight .lnt,
 .post-content .highlight .ln {
-    color: var(--faint, #9a9a9a) !important;
+    color: var(--secondary) !important;
     user-select: none;
 }
 
@@ -231,6 +232,18 @@ main:focus {
     /* 渲染钩子注入了 width/height 属性，窄屏下宽度被 max-width 压缩后
        必须让高度自适应，否则图片被纵向拉长 */
     height: auto;
+}
+
+/* 图片链接保持块级布局，同时避免在 <p> 内再嵌一个 <div>（非法嵌套） */
+.post-img-view {
+    display: block;
+    margin: 0;
+    text-decoration: none;
+}
+
+.post-img-view img {
+    display: block;
+    margin: 1rem auto;
 }
 
 /* ==================================================================
@@ -411,7 +424,7 @@ details.archive-year > summary:hover::before {
 
 .footer-meta {
     font-size: 12px;
-    color: var(--faint, #9a9a9a);
+    color: var(--secondary);
     margin-top: 2px;
 }
 
@@ -548,6 +561,13 @@ details.archive-year > summary:hover::before {
 
     .y404-quote p {
         font-size: 17px;
+    }
+
+    .post-title {
+        font-size: 30px;
+        line-height: 1.25;
+        overflow-wrap: break-word;
+        word-break: normal;
     }
 }
 
