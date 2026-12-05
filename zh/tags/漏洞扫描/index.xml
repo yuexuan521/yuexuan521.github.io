@@ -30,14 +30,12 @@ WPScan提供了丰富的命令行参数来定制和控制扫描过程，包括�
 <li>交换机/路由器：路由器1台；</li>
 <li>软件：WPScan。</li>
 </ul>
-<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-8c548acfe21c.webp">
-        <img src="/images/security/sec-8c548acfe21c.webp"
-             alt="使用 WPScan 工具扫描目标系统 Web 漏洞：【实验拓扑】 配图 1"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
-    </a>
-</div>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-8c548acfe21c.webp">
+    <img src="/images/security/sec-8c548acfe21c.webp"
+         alt="使用 WPScan 工具扫描目标系统 Web 漏洞：【实验拓扑】 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+</a>
 </p>
 <h2 id="实验思路">【实验思路】</h2><ol>
 <li>测试目标网站是否可以正常访问；</li>
@@ -45,34 +43,28 @@ WPScan提供了丰富的命令行参数来定制和控制扫描过程，包括�
 </ol>
 <h2 id="实验预期">【实验预期】</h2><p>通过WPScan工具扫描出目标网站相关漏洞信息。</p>
 <h2 id="实验步骤">【实验步骤】</h2><h3 id="1-测试目标网站是否可以正常访问">1. 测试目标网站是否可以正常访问</h3><p>登录拓扑图左上方的【攻击机1-kali Linux】，用户名/密码：root/com.1234。单击虚拟机桌面左上角的菜单栏图标，在右侧找到【Web Browser】，单击【Web Browser】打开浏览器，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-4644c2be2975.webp">
-        <img src="/images/security/sec-4644c2be2975.webp"
-             alt="使用 WPScan 工具扫描目标系统 Web 漏洞：1. 测试目标网站是否可以正常访问 配图 2"
-             
-             loading="lazy" decoding="async" width="1040" height="554"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-4644c2be2975.webp">
+    <img src="/images/security/sec-4644c2be2975.webp"
+         alt="使用 WPScan 工具扫描目标系统 Web 漏洞：1. 测试目标网站是否可以正常访问 配图 2"
+         
+         loading="lazy" decoding="async" width="1040" height="554"/>
+</a>
 </p>
 <p>首先访问目标网站，在浏览器的地址栏中输入URL地址：<code>http://202.1.10.57</code>，发现目标网站可以正常访问，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-d1fa74ff9caf.webp">
-        <img src="/images/security/sec-d1fa74ff9caf.webp"
-             alt="使用 WPScan 工具扫描目标系统 Web 漏洞：1. 测试目标网站是否可以正常访问 配图 3"
-             
-             loading="lazy" decoding="async" width="1440" height="871"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-d1fa74ff9caf.webp">
+    <img src="/images/security/sec-d1fa74ff9caf.webp"
+         alt="使用 WPScan 工具扫描目标系统 Web 漏洞：1. 测试目标网站是否可以正常访问 配图 3"
+         
+         loading="lazy" decoding="async" width="1440" height="871"/>
+</a>
 </p>
 <h3 id="2-使用wpscan对目标网站进行漏洞扫描">2. 使用WPScan对目标网站进行漏洞扫描</h3><p>在【攻击机1-kali Linux】虚拟机中右键单击桌面空白处，选择【Open Terminal Here】选项，在【攻击机1-kali Linux】中打开终端窗口，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
-        <img src="/images/security/sec-6beac2af503f.webp"
-             alt="使用 WPScan 工具扫描目标系统 Web 漏洞：2. 使用WPScan对目标网站进行漏洞扫描 配图 4"
-             
-             loading="lazy" decoding="async" width="326" height="584"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+    <img src="/images/security/sec-6beac2af503f.webp"
+         alt="使用 WPScan 工具扫描目标系统 Web 漏洞：2. 使用WPScan对目标网站进行漏洞扫描 配图 4"
+         
+         loading="lazy" decoding="async" width="326" height="584"/>
+</a>
 </p>
 <p>输入以下命令并按回车，使用wpscsan扫描工具扫描目标系统Web站点，当提示【Do you want to update now】按回车即可，如下图所示。</p>
 <div class="highlight"><div class="chroma">
@@ -83,54 +75,44 @@ WPScan提供了丰富的命令行参数来定制和控制扫描过程，包括�
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">wpscan --url http://202.1.10.57
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-1753f00356cc.webp">
-        <img src="/images/security/sec-1753f00356cc.webp"
-             alt="使用 WPScan 工具扫描目标系统 Web 漏洞：2. 使用WPScan对目标网站进行漏洞扫描 配图 5"
-             
-             loading="lazy" decoding="async" width="603" height="370"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-1753f00356cc.webp">
+    <img src="/images/security/sec-1753f00356cc.webp"
+         alt="使用 WPScan 工具扫描目标系统 Web 漏洞：2. 使用WPScan对目标网站进行漏洞扫描 配图 5"
+         
+         loading="lazy" decoding="async" width="603" height="370"/>
+</a>
 </p>
 <p>扫描完成后查看扫描结果，可以判断当前Wordpress站点开启了XML-RPC功能，并且存在xmlrpc.php文件（XML-RPC是WordPress的一项功能，可以实现数据传输，其中HTTP作为传输机制，XML作为编码机制），如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-568e4c264e7b.webp">
-        <img src="/images/security/sec-568e4c264e7b.webp"
-             alt="使用 WPScan 工具扫描目标系统 Web 漏洞：2. 使用WPScan对目标网站进行漏洞扫描 配图 6"
-             
-             loading="lazy" decoding="async" width="1242" height="661"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-568e4c264e7b.webp">
+    <img src="/images/security/sec-568e4c264e7b.webp"
+         alt="使用 WPScan 工具扫描目标系统 Web 漏洞：2. 使用WPScan对目标网站进行漏洞扫描 配图 6"
+         
+         loading="lazy" decoding="async" width="1242" height="661"/>
+</a>
 </p>
 <p>通过扫描结果可以发现，目标站点启用了WP-Cron，可能存在拒绝服务（Dos）攻击，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-3b740ebc6a90.webp">
-        <img src="/images/security/sec-3b740ebc6a90.webp"
-             alt="使用 WPScan 工具扫描目标系统 Web 漏洞：2. 使用WPScan对目标网站进行漏洞扫描 配图 7"
-             
-             loading="lazy" decoding="async" width="1100" height="192"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-3b740ebc6a90.webp">
+    <img src="/images/security/sec-3b740ebc6a90.webp"
+         alt="使用 WPScan 工具扫描目标系统 Web 漏洞：2. 使用WPScan对目标网站进行漏洞扫描 配图 7"
+         
+         loading="lazy" decoding="async" width="1100" height="192"/>
+</a>
 </p>
 <p>通过扫描结果发现目标系统所使用的Wordpress版本为3.8.1，可结合该版本所存在的漏洞进行分析，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-206c483572dd.webp">
-        <img src="/images/security/sec-206c483572dd.webp"
-             alt="使用 WPScan 工具扫描目标系统 Web 漏洞：2. 使用WPScan对目标网站进行漏洞扫描 配图 8"
-             
-             loading="lazy" decoding="async" width="1381" height="147"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-206c483572dd.webp">
+    <img src="/images/security/sec-206c483572dd.webp"
+         alt="使用 WPScan 工具扫描目标系统 Web 漏洞：2. 使用WPScan对目标网站进行漏洞扫描 配图 8"
+         
+         loading="lazy" decoding="async" width="1381" height="147"/>
+</a>
 </p>
 <p>当前Wordpress所使用的主题样式版本过于陈旧，可能存在主题样式漏洞，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-74ab8277d979.webp">
-        <img src="/images/security/sec-74ab8277d979.webp"
-             alt="使用 WPScan 工具扫描目标系统 Web 漏洞：2. 使用WPScan对目标网站进行漏洞扫描 配图 9"
-             
-             loading="lazy" decoding="async" width="1418" height="547"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-74ab8277d979.webp">
+    <img src="/images/security/sec-74ab8277d979.webp"
+         alt="使用 WPScan 工具扫描目标系统 Web 漏洞：2. 使用WPScan对目标网站进行漏洞扫描 配图 9"
+         
+         loading="lazy" decoding="async" width="1418" height="547"/>
+</a>
 </p>
 <h2 id="实验结论">【实验结论】</h2><p>通过上述实验操作，对目标网站利用WPScan工具进行漏洞扫描，可以扫描出目标系统Web可能存在的漏洞，满足实验预期要求。</p>
 ]]></content:encoded>
@@ -155,7 +137,7 @@ WPScan提供了丰富的命令行参数来定制和控制扫描过程，包括�
 <li>扫描结果查看。</li>
 </ol>
 <h2 id="实验预期">【实验预期】</h2><p>能够在Kali Linux攻击机本地使用OpenVAS工具对目标服务器Web漏洞进行扫描。</p>
-<h2 id="实验步骤">【实验步骤】</h2><h4 id="1打开浏览器并访问openvas工具web管理界面">（1）打开浏览器并访问OpenVAS工具Web管理界面</h4><p>登录拓扑图左上方的【攻击机1-kali Linux】，用户名/密码：root/com.1234。单击操作机左上角的菜单栏图标，在右侧找到【Web Browser】，单击【Web Browser】打开浏览器。</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1打开浏览器并访问openvas工具web管理界面">（1）打开浏览器并访问OpenVAS工具Web管理界面</h3><p>登录拓扑图左上方的【攻击机1-kali Linux】，用户名/密码：root/com.1234。单击操作机左上角的菜单栏图标，在右侧找到【Web Browser】，单击【Web Browser】打开浏览器。</p>
 <p>在浏览器的地址栏中，输入<code>https://127.0.0.1/login/logon.html</code>并按回车键，页面显示OpenVAS登录界面。</p>
 <p>填入Username和Password信息，其中【Username】为“admin”，【Password】为“admin”，填入后单击【login】按钮。</p>
 <p>登录成功后，页面跳转至OpenVAS工具首页。</p>
@@ -190,225 +172,177 @@ Metasploit Framework简称MSF, 是一个免费的、可下载的框架，通过�
 </ul>
 <h2 id="软件工具">【软件工具】</h2><p>Nessus、Metasploit</p>
 <h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-629cfa062ef5.webp">
-        <img src="/images/security/sec-629cfa062ef5.webp"
-             alt="系统漏洞扫描：【实验拓扑】 配图 1"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="707" height="300"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-629cfa062ef5.webp">
+    <img src="/images/security/sec-629cfa062ef5.webp"
+         alt="系统漏洞扫描：【实验拓扑】 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="707" height="300"/>
+</a>
 </p>
 <h2 id="实验思路">【实验思路】</h2><ol>
 <li>使用Nessus扫描目标主机，发现目标主机存在MS17-010漏洞。</li>
 <li>使用Metasploit工具进行漏洞利用。</li>
 </ol>
-<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-nessus扫描目标主机">1. Nessus扫描目标主机</h3><h4 id="1-登录拓扑图右侧的攻击端主机用户名密码rootcom1234右击桌面空白处选择open-terminal-here打开终端如图所示">（1） 登录拓扑图右侧的攻击端主机，用户名/密码：root/com.1234。右击桌面空白处，选择Open Terminal Here,打开终端，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
-        <img src="/images/security/sec-6beac2af503f.webp"
-             alt="系统漏洞扫描：（1） 登录拓扑图右侧的攻击端主机，用户名/密码：root/com.1234。右击桌面空白处，选择Ope…"
-             
-             loading="lazy" decoding="async" width="326" height="584"/>
-    </a>
-</div>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-nessus扫描目标主机">1. Nessus扫描目标主机</h3><h4 id="1-登录拓扑图右侧的攻击端主机用户名密码rootcom1234右击桌面空白处选择open-terminal-here打开终端如图所示">（1） 登录拓扑图右侧的攻击端主机，用户名/密码：root/com.1234。右击桌面空白处，选择Open Terminal Here,打开终端，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+    <img src="/images/security/sec-6beac2af503f.webp"
+         alt="系统漏洞扫描：（1） 登录拓扑图右侧的攻击端主机，用户名/密码：root/com.1234。右击桌面空白处，选择Ope…"
+         
+         loading="lazy" decoding="async" width="326" height="584"/>
+</a>
 
-<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-247d6072f7a9.webp">
-        <img src="/images/security/sec-247d6072f7a9.webp"
-             alt="系统漏洞扫描：（1） 登录拓扑图右侧的攻击端主机，用户名/密码：root/com.1234。右击桌面空白处，选择Ope…"
-             
-             loading="lazy" decoding="async" width="1105" height="871"/>
-    </a>
-</div>
+<a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-247d6072f7a9.webp">
+    <img src="/images/security/sec-247d6072f7a9.webp"
+         alt="系统漏洞扫描：（1） 登录拓扑图右侧的攻击端主机，用户名/密码：root/com.1234。右击桌面空白处，选择Ope…"
+         
+         loading="lazy" decoding="async" width="1105" height="871"/>
+</a>
 </p>
-<h4 id="2-在终端中执行命令etcinitdnessusd-start以配置文件的形式启动服务再执行命令netstat--ntpl--grep-nessus查看nessus服务是否启动如图所示nessus的端口为8834">（2） 在终端中执行命令/etc/init.d/nessusd start。以配置文件的形式启动服务。再执行命令netstat -ntpl | grep nessus，查看Nessus服务是否启动，如图所示，Nessus的端口为8834。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-dadf68fc3e3d.webp">
-        <img src="/images/security/sec-dadf68fc3e3d.webp"
-             alt="系统漏洞扫描：（2） 在终端中执行命令/etc/init.d/nessusd start。以配置文件的形式启动服务。再…"
-             
-             loading="lazy" decoding="async" width="628" height="109"/>
-    </a>
-</div>
+<h4 id="2-在终端中执行命令etcinitdnessusd-start以配置文件的形式启动服务再执行命令netstat--ntpl--grep-nessus查看nessus服务是否启动如图所示nessus的端口为8834">（2） 在终端中执行命令/etc/init.d/nessusd start。以配置文件的形式启动服务。再执行命令netstat -ntpl | grep nessus，查看Nessus服务是否启动，如图所示，Nessus的端口为8834。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-dadf68fc3e3d.webp">
+    <img src="/images/security/sec-dadf68fc3e3d.webp"
+         alt="系统漏洞扫描：（2） 在终端中执行命令/etc/init.d/nessusd start。以配置文件的形式启动服务。再…"
+         
+         loading="lazy" decoding="async" width="628" height="109"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-3a8e07c3951a.webp">
-        <img src="/images/security/sec-3a8e07c3951a.webp"
-             alt="系统漏洞扫描：（2） 在终端中执行命令/etc/init.d/nessusd start。以配置文件的形式启动服务。再…"
-             
-             loading="lazy" decoding="async" width="1288" height="145"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-3a8e07c3951a.webp">
+    <img src="/images/security/sec-3a8e07c3951a.webp"
+         alt="系统漏洞扫描：（2） 在终端中执行命令/etc/init.d/nessusd start。以配置文件的形式启动服务。再…"
+         
+         loading="lazy" decoding="async" width="1288" height="145"/>
+</a>
 </p>
-<h4 id="3-通过浏览器进入nessus点击桌面左上角图标输入fire点击第一个图标firefoxesr打开浏览器如图所示在浏览器地址栏中输入nessus的url地址https1270018834键入用户名密码798391744798391744单击sign-in按钮进行登录如图所示">（3） 通过浏览器进入Nessus。点击桌面左上角图标，输入fire，点击第一个图标FirefoxESR，打开浏览器，如图所示。在浏览器地址栏中输入Nessus的URL地址https://127.0.0.1:8834。键入用户名/密码：798391744@/798391744@，单击Sign in按钮，进行登录，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-485e5efa90cf.webp">
-        <img src="/images/security/sec-485e5efa90cf.webp"
-             alt="系统漏洞扫描：（3） 通过浏览器进入Nessus。点击桌面左上角图标，输入fire，点击第一个图标FirefoxESR…"
-             
-             loading="lazy" decoding="async" width="1029" height="633"/>
-    </a>
-</div>
+<h4 id="3-通过浏览器进入nessus点击桌面左上角图标输入fire点击第一个图标firefoxesr打开浏览器如图所示在浏览器地址栏中输入nessus的url地址https1270018834键入用户名密码798391744798391744单击sign-in按钮进行登录如图所示">（3） 通过浏览器进入Nessus。点击桌面左上角图标，输入fire，点击第一个图标FirefoxESR，打开浏览器，如图所示。在浏览器地址栏中输入Nessus的URL地址https://127.0.0.1:8834。键入用户名/密码：798391744@/798391744@，单击Sign in按钮，进行登录，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-485e5efa90cf.webp">
+    <img src="/images/security/sec-485e5efa90cf.webp"
+         alt="系统漏洞扫描：（3） 通过浏览器进入Nessus。点击桌面左上角图标，输入fire，点击第一个图标FirefoxESR…"
+         
+         loading="lazy" decoding="async" width="1029" height="633"/>
+</a>
 
-<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-3eeb53e7945e.webp">
-        <img src="/images/security/sec-3eeb53e7945e.webp"
-             alt="系统漏洞扫描：（3） 通过浏览器进入Nessus。点击桌面左上角图标，输入fire，点击第一个图标FirefoxESR…"
-             
-             loading="lazy" decoding="async" width="1440" height="959"/>
-    </a>
-</div>
+<a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-3eeb53e7945e.webp">
+    <img src="/images/security/sec-3eeb53e7945e.webp"
+         alt="系统漏洞扫描：（3） 通过浏览器进入Nessus。点击桌面左上角图标，输入fire，点击第一个图标FirefoxESR…"
+         
+         loading="lazy" decoding="async" width="1440" height="959"/>
+</a>
 </p>
-<h4 id="4-登录成功后先将浏览器页面缩小否则无法完全展示界面单击右上角open-menu图标-将页面缩至80即可如图所示">（4） 登录成功后，先将浏览器页面缩小，否则无法完全展示界面。单击右上角Open menu图标 ，将页面缩至80%即可，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-5edd89780751.webp">
-        <img src="/images/security/sec-5edd89780751.webp"
-             alt="系统漏洞扫描：（4） 登录成功后，先将浏览器页面缩小，否则无法完全展示界面。单击右上角Open menu图标 ，将页面…"
-             
-             loading="lazy" decoding="async" width="580" height="490"/>
-    </a>
-</div>
+<h4 id="4-登录成功后先将浏览器页面缩小否则无法完全展示界面单击右上角open-menu图标-将页面缩至80即可如图所示">（4） 登录成功后，先将浏览器页面缩小，否则无法完全展示界面。单击右上角Open menu图标 ，将页面缩至80%即可，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-5edd89780751.webp">
+    <img src="/images/security/sec-5edd89780751.webp"
+         alt="系统漏洞扫描：（4） 登录成功后，先将浏览器页面缩小，否则无法完全展示界面。单击右上角Open menu图标 ，将页面…"
+         
+         loading="lazy" decoding="async" width="580" height="490"/>
+</a>
 </p>
-<h4 id="5-单击页面右上角new-scan按钮新建扫描任务如图所示">（5） 单击页面右上角New Scan按钮，新建扫描任务，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-116efca21219.webp">
-        <img src="/images/security/sec-116efca21219.webp"
-             alt="系统漏洞扫描：（5） 单击页面右上角New Scan按钮，新建扫描任务，如图所示。 配图 9"
-             
-             loading="lazy" decoding="async" width="520" height="220"/>
-    </a>
-</div>
+<h4 id="5-单击页面右上角new-scan按钮新建扫描任务如图所示">（5） 单击页面右上角New Scan按钮，新建扫描任务，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-116efca21219.webp">
+    <img src="/images/security/sec-116efca21219.webp"
+         alt="系统漏洞扫描：（5） 单击页面右上角New Scan按钮，新建扫描任务，如图所示。 配图 9"
+         
+         loading="lazy" decoding="async" width="520" height="220"/>
+</a>
 </p>
-<h4 id="6-进入scan-templates页面选择扫描方式单击advanced-scan高级扫描选择此项扫描该扫描项目比较全面可以有针对性的选择扫描系统漏洞如图所示">（6） 进入Scan Templates页面，选择扫描方式。单击Advanced Scan（高级扫描），选择此项扫描，该扫描项目比较全面，可以有针对性的选择扫描系统漏洞，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-0b2bc81e1768.webp">
-        <img src="/images/security/sec-0b2bc81e1768.webp"
-             alt="系统漏洞扫描：（6） 进入Scan Templates页面，选择扫描方式。单击Advanced Scan（高级扫描）…"
-             
-             loading="lazy" decoding="async" width="921" height="675"/>
-    </a>
-</div>
+<h4 id="6-进入scan-templates页面选择扫描方式单击advanced-scan高级扫描选择此项扫描该扫描项目比较全面可以有针对性的选择扫描系统漏洞如图所示">（6） 进入Scan Templates页面，选择扫描方式。单击Advanced Scan（高级扫描），选择此项扫描，该扫描项目比较全面，可以有针对性的选择扫描系统漏洞，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-0b2bc81e1768.webp">
+    <img src="/images/security/sec-0b2bc81e1768.webp"
+         alt="系统漏洞扫描：（6） 进入Scan Templates页面，选择扫描方式。单击Advanced Scan（高级扫描）…"
+         
+         loading="lazy" decoding="async" width="921" height="675"/>
+</a>
 </p>
-<h4 id="7-参数设置name与description的内容可以自定义targets的值为目标主机的ip地址192168120设置完毕后单击左下方的save按钮即可如图所示">（7） 参数设置。Name与Description的内容可以自定义，targets的值为目标主机的IP地址192.168.1.20，设置完毕后单击左下方的Save按钮即可，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-bf14a4204aa4.webp">
-        <img src="/images/security/sec-bf14a4204aa4.webp"
-             alt="系统漏洞扫描：（7） 参数设置。Name与Description的内容可以自定义，targets的值为目标主机的IP地…"
-             
-             loading="lazy" decoding="async" width="1261" height="858"/>
-    </a>
-</div>
+<h4 id="7-参数设置name与description的内容可以自定义targets的值为目标主机的ip地址192168120设置完毕后单击左下方的save按钮即可如图所示">（7） 参数设置。Name与Description的内容可以自定义，targets的值为目标主机的IP地址192.168.1.20，设置完毕后单击左下方的Save按钮即可，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-bf14a4204aa4.webp">
+    <img src="/images/security/sec-bf14a4204aa4.webp"
+         alt="系统漏洞扫描：（7） 参数设置。Name与Description的内容可以自定义，targets的值为目标主机的IP地…"
+         
+         loading="lazy" decoding="async" width="1261" height="858"/>
+</a>
 </p>
-<h4 id="8-页面跳转回主页单击-按钮开始扫描如图所示">（8） 页面跳转回主页，单击▶ 按钮，开始扫描，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-c6712f243eea.webp">
-        <img src="/images/security/sec-c6712f243eea.webp"
-             alt="系统漏洞扫描：（8） 页面跳转回主页，单击▶ 按钮，开始扫描，如图所示。 配图 12"
-             
-             loading="lazy" decoding="async" width="1440" height="198"/>
-    </a>
-</div>
+<h4 id="8-页面跳转回主页单击-按钮开始扫描如图所示">（8） 页面跳转回主页，单击▶ 按钮，开始扫描，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-c6712f243eea.webp">
+    <img src="/images/security/sec-c6712f243eea.webp"
+         alt="系统漏洞扫描：（8） 页面跳转回主页，单击▶ 按钮，开始扫描，如图所示。 配图 12"
+         
+         loading="lazy" decoding="async" width="1440" height="198"/>
+</a>
 </p>
-<h4 id="9-开始扫描后可以单击扫描目标进入扫描详情页如图所示">（9） 开始扫描后可以单击扫描目标，进入扫描详情页，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-661e5182bf9d.webp">
-        <img src="/images/security/sec-661e5182bf9d.webp"
-             alt="系统漏洞扫描：（9） 开始扫描后可以单击扫描目标，进入扫描详情页，如图所示。 配图 13"
-             
-             loading="lazy" decoding="async" width="1440" height="103"/>
-    </a>
-</div>
+<h4 id="9-开始扫描后可以单击扫描目标进入扫描详情页如图所示">（9） 开始扫描后可以单击扫描目标，进入扫描详情页，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-661e5182bf9d.webp">
+    <img src="/images/security/sec-661e5182bf9d.webp"
+         alt="系统漏洞扫描：（9） 开始扫描后可以单击扫描目标，进入扫描详情页，如图所示。 配图 13"
+         
+         loading="lazy" decoding="async" width="1440" height="103"/>
+</a>
 
-<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-af69e4ac777e.webp">
-        <img src="/images/security/sec-af69e4ac777e.webp"
-             alt="系统漏洞扫描：（9） 开始扫描后可以单击扫描目标，进入扫描详情页，如图所示。 配图 14"
-             
-             loading="lazy" decoding="async" width="1440" height="329"/>
-    </a>
-</div>
+<a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-af69e4ac777e.webp">
+    <img src="/images/security/sec-af69e4ac777e.webp"
+         alt="系统漏洞扫描：（9） 开始扫描后可以单击扫描目标，进入扫描详情页，如图所示。 配图 14"
+         
+         loading="lazy" decoding="async" width="1440" height="329"/>
+</a>
 </p>
-<h4 id="10-等待几分钟待nessus扫描结束扫描结束后单击红框处内容查看扫描报告如图所示">（10） 等待几分钟，待Nessus扫描结束。扫描结束后，单击红框处内容，查看扫描报告，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-3eb254ed6d5c.webp">
-        <img src="/images/security/sec-3eb254ed6d5c.webp"
-             alt="系统漏洞扫描：（10） 等待几分钟，待Nessus扫描结束。扫描结束后，单击红框处内容，查看扫描报告，如图所示。 配图 15"
-             
-             loading="lazy" decoding="async" width="1440" height="339"/>
-    </a>
-</div>
+<h4 id="10-等待几分钟待nessus扫描结束扫描结束后单击红框处内容查看扫描报告如图所示">（10） 等待几分钟，待Nessus扫描结束。扫描结束后，单击红框处内容，查看扫描报告，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-3eb254ed6d5c.webp">
+    <img src="/images/security/sec-3eb254ed6d5c.webp"
+         alt="系统漏洞扫描：（10） 等待几分钟，待Nessus扫描结束。扫描结束后，单击红框处内容，查看扫描报告，如图所示。 配图 15"
+         
+         loading="lazy" decoding="async" width="1440" height="339"/>
+</a>
 </p>
-<h4 id="11-单击第一行microsoft-windowsmultiple-issues如图所示扫描报告显示目标主机存在高危漏洞ms17-010如图所示">（11） 单击第一行Microsoft Windows(Multiple Issues)，如图所示。扫描报告显示目标主机存在高危漏洞MS17-010，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-597d3d44ac8c.webp">
-        <img src="/images/security/sec-597d3d44ac8c.webp"
-             alt="系统漏洞扫描：（11） 单击第一行Microsoft Windows(Multiple Issues)，如图所示。扫描…"
-             
-             loading="lazy" decoding="async" width="1440" height="609"/>
-    </a>
-</div>
+<h4 id="11-单击第一行microsoft-windowsmultiple-issues如图所示扫描报告显示目标主机存在高危漏洞ms17-010如图所示">（11） 单击第一行Microsoft Windows(Multiple Issues)，如图所示。扫描报告显示目标主机存在高危漏洞MS17-010，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-597d3d44ac8c.webp">
+    <img src="/images/security/sec-597d3d44ac8c.webp"
+         alt="系统漏洞扫描：（11） 单击第一行Microsoft Windows(Multiple Issues)，如图所示。扫描…"
+         
+         loading="lazy" decoding="async" width="1440" height="609"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-a3d82f84a97f.webp">
-        <img src="/images/security/sec-a3d82f84a97f.webp"
-             alt="系统漏洞扫描：（11） 单击第一行Microsoft Windows(Multiple Issues)，如图所示。扫描…"
-             
-             loading="lazy" decoding="async" width="1440" height="665"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-a3d82f84a97f.webp">
+    <img src="/images/security/sec-a3d82f84a97f.webp"
+         alt="系统漏洞扫描：（11） 单击第一行Microsoft Windows(Multiple Issues)，如图所示。扫描…"
+         
+         loading="lazy" decoding="async" width="1440" height="665"/>
+</a>
 </p>
-<h3 id="2-使用metasploit工具-利用漏洞实施攻击">2. 使用Metasploit工具， 利用漏洞实施攻击</h3><h4 id="1-打开终端在终端中执行命令msfconsole进入metasploit控制台如图所示">（1） 打开终端，在终端中执行命令msfconsole，进入Metasploit控制台，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-98f87e2bd840.webp">
-        <img src="/images/security/sec-98f87e2bd840.webp"
-             alt="系统漏洞扫描：（1） 打开终端，在终端中执行命令msfconsole，进入Metasploit控制台，如图所示。 配图 18"
-             
-             loading="lazy" decoding="async" width="1440" height="982"/>
-    </a>
-</div>
+<h3 id="2-使用metasploit工具-利用漏洞实施攻击">2. 使用Metasploit工具， 利用漏洞实施攻击</h3><h4 id="1-打开终端在终端中执行命令msfconsole进入metasploit控制台如图所示">（1） 打开终端，在终端中执行命令msfconsole，进入Metasploit控制台，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-98f87e2bd840.webp">
+    <img src="/images/security/sec-98f87e2bd840.webp"
+         alt="系统漏洞扫描：（1） 打开终端，在终端中执行命令msfconsole，进入Metasploit控制台，如图所示。 配图 18"
+         
+         loading="lazy" decoding="async" width="1440" height="982"/>
+</a>
 </p>
-<h4 id="2-执行命令search-ms17-010搜索ms17-010漏洞相关模块如图所示">（2） 执行命令search ms17-010，搜索ms17-010漏洞相关模块，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-d43bf7ccfc3f.webp">
-        <img src="/images/security/sec-d43bf7ccfc3f.webp"
-             alt="系统漏洞扫描：（2） 执行命令search ms17-010，搜索ms17-010漏洞相关模块，如图所示。 配图 19"
-             
-             loading="lazy" decoding="async" width="1440" height="338"/>
-    </a>
-</div>
+<h4 id="2-执行命令search-ms17-010搜索ms17-010漏洞相关模块如图所示">（2） 执行命令search ms17-010，搜索ms17-010漏洞相关模块，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-d43bf7ccfc3f.webp">
+    <img src="/images/security/sec-d43bf7ccfc3f.webp"
+         alt="系统漏洞扫描：（2） 执行命令search ms17-010，搜索ms17-010漏洞相关模块，如图所示。 配图 19"
+         
+         loading="lazy" decoding="async" width="1440" height="338"/>
+</a>
 </p>
-<h4 id="3-执行命令use-auxiliaryscannersmbsmb_ms17_010使用ms17-010扫描模块验证nessus扫描结果目标主机是否真的存在ms17-010漏洞执行命令show-options查看需要配置的参数信息如图所示只需要设置扫描地址即可">（3） 执行命令use auxiliary/scanner/smb/smb_ms17_010，使用ms17-010扫描模块，验证Nessus扫描结果，目标主机是否真的存在ms17-010漏洞。执行命令show options，查看需要配置的参数信息，如图所示，只需要设置扫描地址即可。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-414c68a6f881.webp">
-        <img src="/images/security/sec-414c68a6f881.webp"
-             alt="系统漏洞扫描：（3） 执行命令use auxiliary/scanner/smb/smbms17010，使用ms17-…"
-             
-             loading="lazy" decoding="async" width="1440" height="326"/>
-    </a>
-</div>
+<h4 id="3-执行命令use-auxiliaryscannersmbsmb_ms17_010使用ms17-010扫描模块验证nessus扫描结果目标主机是否真的存在ms17-010漏洞执行命令show-options查看需要配置的参数信息如图所示只需要设置扫描地址即可">（3） 执行命令use auxiliary/scanner/smb/smb_ms17_010，使用ms17-010扫描模块，验证Nessus扫描结果，目标主机是否真的存在ms17-010漏洞。执行命令show options，查看需要配置的参数信息，如图所示，只需要设置扫描地址即可。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-414c68a6f881.webp">
+    <img src="/images/security/sec-414c68a6f881.webp"
+         alt="系统漏洞扫描：（3） 执行命令use auxiliary/scanner/smb/smbms17010，使用ms17-…"
+         
+         loading="lazy" decoding="async" width="1440" height="326"/>
+</a>
 </p>
-<h4 id="4-执行命令set-rhosts-192168120设置扫描地址为目标地址的ip执行命令run开始实施扫描如图所示扫描结果显示目标主机存在ms17-010漏洞">（4） 执行命令set rhosts 192.168.1.20，设置扫描地址为目标地址的IP。执行命令run，开始实施扫描，如图所示。扫描结果显示目标主机存在MS17-010漏洞。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-1a56196c34ea.webp">
-        <img src="/images/security/sec-1a56196c34ea.webp"
-             alt="系统漏洞扫描：（4） 执行命令set rhosts 192.168.1.20，设置扫描地址为目标地址的IP。执行命令r…"
-             
-             loading="lazy" decoding="async" width="1440" height="183"/>
-    </a>
-</div>
+<h4 id="4-执行命令set-rhosts-192168120设置扫描地址为目标地址的ip执行命令run开始实施扫描如图所示扫描结果显示目标主机存在ms17-010漏洞">（4） 执行命令set rhosts 192.168.1.20，设置扫描地址为目标地址的IP。执行命令run，开始实施扫描，如图所示。扫描结果显示目标主机存在MS17-010漏洞。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-1a56196c34ea.webp">
+    <img src="/images/security/sec-1a56196c34ea.webp"
+         alt="系统漏洞扫描：（4） 执行命令set rhosts 192.168.1.20，设置扫描地址为目标地址的IP。执行命令r…"
+         
+         loading="lazy" decoding="async" width="1440" height="183"/>
+</a>
 </p>
-<h4 id="5-检测到目标主机存在漏洞后执行命令back返回msf平台执行命令use-exploitwindowssmbms17_010_eternalblue使用攻击模块执行命令show-opitons查看需要配置的参数信息如图所示">（5） 检测到目标主机存在漏洞后，执行命令back，返回msf平台。执行命令use exploit/windows/smb/ms17_010_eternalblue，使用攻击模块。执行命令show opitons，查看需要配置的参数信息，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-445971b1b6b6.webp">
-        <img src="/images/security/sec-445971b1b6b6.webp"
-             alt="系统漏洞扫描：（5） 检测到目标主机存在漏洞后，执行命令back，返回msf平台。执行命令use exploit/wi…"
-             
-             loading="lazy" decoding="async" width="1440" height="798"/>
-    </a>
-</div>
+<h4 id="5-检测到目标主机存在漏洞后执行命令back返回msf平台执行命令use-exploitwindowssmbms17_010_eternalblue使用攻击模块执行命令show-opitons查看需要配置的参数信息如图所示">（5） 检测到目标主机存在漏洞后，执行命令back，返回msf平台。执行命令use exploit/windows/smb/ms17_010_eternalblue，使用攻击模块。执行命令show opitons，查看需要配置的参数信息，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-445971b1b6b6.webp">
+    <img src="/images/security/sec-445971b1b6b6.webp"
+         alt="系统漏洞扫描：（5） 检测到目标主机存在漏洞后，执行命令back，返回msf平台。执行命令use exploit/wi…"
+         
+         loading="lazy" decoding="async" width="1440" height="798"/>
+</a>
 </p>
-<h4 id="6-根据显示结果执行命令set-rhosts-192168120set-lhost-192168110分别设置为目标主机的地址和本机地址再执行命令run发起攻击如图所示">（6） 根据显示结果，执行命令set rhosts 192.168.1.20、set lhost 192.168.1.10，分别设置为目标主机的地址和本机地址。再执行命令run，发起攻击，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-492bf109bdf3.webp">
-        <img src="/images/security/sec-492bf109bdf3.webp"
-             alt="系统漏洞扫描：（6） 根据显示结果，执行命令set rhosts 192.168.1.20、set lhost 192…"
-             
-             loading="lazy" decoding="async" width="1440" height="804"/>
-    </a>
-</div>
+<h4 id="6-根据显示结果执行命令set-rhosts-192168120set-lhost-192168110分别设置为目标主机的地址和本机地址再执行命令run发起攻击如图所示">（6） 根据显示结果，执行命令set rhosts 192.168.1.20、set lhost 192.168.1.10，分别设置为目标主机的地址和本机地址。再执行命令run，发起攻击，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-492bf109bdf3.webp">
+    <img src="/images/security/sec-492bf109bdf3.webp"
+         alt="系统漏洞扫描：（6） 根据显示结果，执行命令set rhosts 192.168.1.20、set lhost 192…"
+         
+         loading="lazy" decoding="async" width="1440" height="804"/>
+</a>
 </p>
-<h4 id="7-执行cmd命令即可比如ipconfig如图所示回显正确的信息说明ms17-010漏洞利用成功">（7） 执行CMD命令即可，比如ipconfig，如图所示，回显正确的信息，说明MS17-010漏洞利用成功。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-9b7f88b4277c.webp">
-        <img src="/images/security/sec-9b7f88b4277c.webp"
-             alt="系统漏洞扫描：（7） 执行CMD命令即可，比如ipconfig，如图所示，回显正确的信息，说明MS17-010漏洞利用…"
-             
-             loading="lazy" decoding="async" width="826" height="943"/>
-    </a>
-</div>
+<h4 id="7-执行cmd命令即可比如ipconfig如图所示回显正确的信息说明ms17-010漏洞利用成功">（7） 执行CMD命令即可，比如ipconfig，如图所示，回显正确的信息，说明MS17-010漏洞利用成功。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-9b7f88b4277c.webp">
+    <img src="/images/security/sec-9b7f88b4277c.webp"
+         alt="系统漏洞扫描：（7） 执行CMD命令即可，比如ipconfig，如图所示，回显正确的信息，说明MS17-010漏洞利用…"
+         
+         loading="lazy" decoding="async" width="826" height="943"/>
+</a>
 </p>
 ]]></content:encoded>
     </item>
@@ -427,163 +361,129 @@ Sqlmap是一个用来SQL注入攻击的自动化工具，利用Python编写，�
 </ul>
 <h2 id="软件工具">【软件工具】</h2><p>Nikto、SQLmap、Phpstudy</p>
 <h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-666e68f36773.webp">
-        <img src="/images/security/sec-666e68f36773.webp"
-             alt="Web 漏洞扫描：【实验拓扑】 配图 1"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="883" height="670"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-666e68f36773.webp">
+    <img src="/images/security/sec-666e68f36773.webp"
+         alt="Web 漏洞扫描：【实验拓扑】 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="883" height="670"/>
+</a>
 </p>
 <h2 id="实验思路">【实验思路】</h2><ol>
 <li>利用Nikto工具扫描出存在的web漏洞。</li>
 <li>使用SQLmap工具对目标主机站点服务进行扫描。</li>
 </ol>
-<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-执行攻击操作">1. 执行攻击操作</h3><h4 id="1-登录拓扑图右侧的目标主机用户名密码administratorcom1234双击桌面左侧的phpstudy图标确定phpstudy服务程序是否正常运行如未启动则单击启动按钮进行启动如图所示">（1） 登录拓扑图右侧的目标主机，用户名/密码：administrator/com.1234。双击桌面左侧的phpStudy图标，确定phpStudy服务程序是否正常运行，如未启动则单击【启动】按钮进行启动，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-300436310a02.webp">
-        <img src="/images/security/sec-300436310a02.webp"
-             alt="Web 漏洞扫描：（1） 登录拓扑图右侧的目标主机，用户名/密码：administrator/com.1234。双击桌…"
-             
-             loading="lazy" decoding="async" width="802" height="526"/>
-    </a>
-</div>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-执行攻击操作">1. 执行攻击操作</h3><h4 id="1-登录拓扑图右侧的目标主机用户名密码administratorcom1234双击桌面左侧的phpstudy图标确定phpstudy服务程序是否正常运行如未启动则单击启动按钮进行启动如图所示">（1） 登录拓扑图右侧的目标主机，用户名/密码：administrator/com.1234。双击桌面左侧的phpStudy图标，确定phpStudy服务程序是否正常运行，如未启动则单击【启动】按钮进行启动，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-300436310a02.webp">
+    <img src="/images/security/sec-300436310a02.webp"
+         alt="Web 漏洞扫描：（1） 登录拓扑图右侧的目标主机，用户名/密码：administrator/com.1234。双击桌…"
+         
+         loading="lazy" decoding="async" width="802" height="526"/>
+</a>
 </p>
-<h4 id="2-登录拓扑图左侧上方的攻击端1主机账号密码rootcom1234右键桌面空白处选择快捷菜单中的open-terminal-here选项打开终端如图所示">（2） 登录拓扑图左侧上方的攻击端1主机，账号/密码：root/com.1234。右键桌面空白处选择快捷菜单中的open Terminal Here选项，打开终端，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
-        <img src="/images/security/sec-6beac2af503f.webp"
-             alt="Web 漏洞扫描：（2） 登录拓扑图左侧上方的攻击端1主机，账号/密码：root/com.1234。右键桌面空白处选择…"
-             
-             loading="lazy" decoding="async" width="326" height="584"/>
-    </a>
-</div>
+<h4 id="2-登录拓扑图左侧上方的攻击端1主机账号密码rootcom1234右键桌面空白处选择快捷菜单中的open-terminal-here选项打开终端如图所示">（2） 登录拓扑图左侧上方的攻击端1主机，账号/密码：root/com.1234。右键桌面空白处选择快捷菜单中的open Terminal Here选项，打开终端，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+    <img src="/images/security/sec-6beac2af503f.webp"
+         alt="Web 漏洞扫描：（2） 登录拓扑图左侧上方的攻击端1主机，账号/密码：root/com.1234。右键桌面空白处选择…"
+         
+         loading="lazy" decoding="async" width="326" height="584"/>
+</a>
 </p>
-<h4 id="3-打开终端后执行命令nikto-host-http192168110510cms对服务端站点进行扫描其中host参数指定为目标站点url值如果需要将扫描结果以文件的形式进行输出则可以使用-o参数欲保留文件名称具体扫描过程如图所示">（3） 打开终端后，执行命令nikto –host http://192.168.1.10/510cms，对服务端站点进行扫描。其中host参数指定为目标站点URL值，如果需要将扫描结果以文件的形式进行输出，则可以使用-o参数+欲保留文件名称。具体扫描过程如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-d7dc5b601e36.webp">
-        <img src="/images/security/sec-d7dc5b601e36.webp"
-             alt="Web 漏洞扫描：（3） 打开终端后，执行命令nikto –host http://192.168.1.10/510c…"
-             
-             loading="lazy" decoding="async" width="1440" height="485"/>
-    </a>
-</div>
+<h4 id="3-打开终端后执行命令nikto-host-http192168110510cms对服务端站点进行扫描其中host参数指定为目标站点url值如果需要将扫描结果以文件的形式进行输出则可以使用-o参数欲保留文件名称具体扫描过程如图所示">（3） 打开终端后，执行命令nikto –host http://192.168.1.10/510cms，对服务端站点进行扫描。其中host参数指定为目标站点URL值，如果需要将扫描结果以文件的形式进行输出，则可以使用-o参数+欲保留文件名称。具体扫描过程如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-d7dc5b601e36.webp">
+    <img src="/images/security/sec-d7dc5b601e36.webp"
+         alt="Web 漏洞扫描：（3） 打开终端后，执行命令nikto –host http://192.168.1.10/510c…"
+         
+         loading="lazy" decoding="async" width="1440" height="485"/>
+</a>
 </p>
-<h4 id="4-通过扫描后可以发现有关目标站点大量相关信息并且存在相关漏洞扫描后发现目标站点的部署搭建信息如图所示">（4） 通过扫描后可以发现有关目标站点大量相关信息，并且存在相关漏洞。扫描后发现目标站点的部署搭建信息，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-0a8bf884aac5.webp">
-        <img src="/images/security/sec-0a8bf884aac5.webp"
-             alt="Web 漏洞扫描：（4） 通过扫描后可以发现有关目标站点大量相关信息，并且存在相关漏洞。扫描后发现目标站点的部署搭建信…"
-             
-             loading="lazy" decoding="async" width="1060" height="180"/>
-    </a>
-</div>
+<h4 id="4-通过扫描后可以发现有关目标站点大量相关信息并且存在相关漏洞扫描后发现目标站点的部署搭建信息如图所示">（4） 通过扫描后可以发现有关目标站点大量相关信息，并且存在相关漏洞。扫描后发现目标站点的部署搭建信息，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-0a8bf884aac5.webp">
+    <img src="/images/security/sec-0a8bf884aac5.webp"
+         alt="Web 漏洞扫描：（4） 通过扫描后可以发现有关目标站点大量相关信息，并且存在相关漏洞。扫描后发现目标站点的部署搭建信…"
+         
+         loading="lazy" decoding="async" width="1060" height="180"/>
+</a>
 </p>
-<h4 id="5-可以发现目标站点还存在弱口令等其它漏洞可被利用如图所示">（5） 可以发现目标站点还存在弱口令等其它漏洞可被利用，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-8a7ebddff58f.webp">
-        <img src="/images/security/sec-8a7ebddff58f.webp"
-             alt="Web 漏洞扫描：（5） 可以发现目标站点还存在弱口令等其它漏洞可被利用，如图所示。 配图 6"
-             
-             loading="lazy" decoding="async" width="1440" height="331"/>
-    </a>
-</div>
+<h4 id="5-可以发现目标站点还存在弱口令等其它漏洞可被利用如图所示">（5） 可以发现目标站点还存在弱口令等其它漏洞可被利用，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-8a7ebddff58f.webp">
+    <img src="/images/security/sec-8a7ebddff58f.webp"
+         alt="Web 漏洞扫描：（5） 可以发现目标站点还存在弱口令等其它漏洞可被利用，如图所示。 配图 6"
+         
+         loading="lazy" decoding="async" width="1440" height="331"/>
+</a>
 </p>
 <h4 id="6-扫描出服务站点所包含可利用漏洞后此后便可以进行相关漏洞利用过程由于本实用主旨在于帮助学员领会漏洞扫描过程因此具体相关漏洞不进行利用">（6） 扫描出服务站点所包含可利用漏洞后，此后便可以进行相关漏洞利用过程，由于本实用主旨在于帮助学员领会漏洞扫描过程，因此具体相关漏洞不进行利用。</h4><h3 id="2-使用sqlmap对目标主机站点服务进行扫描">2. 使用Sqlmap对目标主机站点服务进行扫描</h3><p>利用sqlmap自动化工具扫描站点是否存在SQL注入漏洞，现搭建Python环境（PS：sqlmap是Python脚本）。</p>
-<h4 id="1-为模仿不同操作系统攻击机对目标站点进行扫描攻击因此此过程在攻击端2主机中完成操作登录拓扑图左侧下方的攻击端2主机用户名密码administratorcom1234双击桌面左侧的实验工具文件夹双击python-27安装包如图所示">（1） 为模仿不同操作系统攻击机对目标站点进行扫描攻击，因此此过程在攻击端2主机中完成操作。登录拓扑图左侧下方的攻击端2主机，用户名/密码：administrator/com.1234。双击桌面左侧的【实验工具】文件夹，双击python-2.7安装包，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-34414e045820.webp">
-        <img src="/images/security/sec-34414e045820.webp"
-             alt="Web 漏洞扫描：（1） 为模仿不同操作系统攻击机对目标站点进行扫描攻击，因此此过程在攻击端2主机中完成操作。登录拓扑…"
-             
-             loading="lazy" decoding="async" width="1440" height="365"/>
-    </a>
-</div>
+<h4 id="1-为模仿不同操作系统攻击机对目标站点进行扫描攻击因此此过程在攻击端2主机中完成操作登录拓扑图左侧下方的攻击端2主机用户名密码administratorcom1234双击桌面左侧的实验工具文件夹双击python-27安装包如图所示">（1） 为模仿不同操作系统攻击机对目标站点进行扫描攻击，因此此过程在攻击端2主机中完成操作。登录拓扑图左侧下方的攻击端2主机，用户名/密码：administrator/com.1234。双击桌面左侧的【实验工具】文件夹，双击python-2.7安装包，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-34414e045820.webp">
+    <img src="/images/security/sec-34414e045820.webp"
+         alt="Web 漏洞扫描：（1） 为模仿不同操作系统攻击机对目标站点进行扫描攻击，因此此过程在攻击端2主机中完成操作。登录拓扑…"
+         
+         loading="lazy" decoding="async" width="1440" height="365"/>
+</a>
 </p>
-<h4 id="2-安装过程保持默认设置单击next至finish如图所示接下来为python搭建环境变量桌面右键计算机单击属性选择并单击高级系统设置找到环境变量n选项如图所示">（2） 安装过程保持默认设置，单击Next至Finish，如图所示。接下来为Python搭建环境变量，桌面右键【计算机】，单击【属性®】，选择并单击【高级系统设置】，找到【环境变量(N)】选项，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-ed1d3417ce2e.webp">
-        <img src="/images/security/sec-ed1d3417ce2e.webp"
-             alt="Web 漏洞扫描：（2） 安装过程保持默认设置，单击Next至Finish，如图所示。接下来为Python搭建环境变量…"
-             
-             loading="lazy" decoding="async" width="919" height="787"/>
-    </a>
-</div>
+<h4 id="2-安装过程保持默认设置单击next至finish如图所示接下来为python搭建环境变量桌面右键计算机单击属性选择并单击高级系统设置找到环境变量n选项如图所示">（2） 安装过程保持默认设置，单击Next至Finish，如图所示。接下来为Python搭建环境变量，桌面右键【计算机】，单击【属性®】，选择并单击【高级系统设置】，找到【环境变量(N)】选项，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-ed1d3417ce2e.webp">
+    <img src="/images/security/sec-ed1d3417ce2e.webp"
+         alt="Web 漏洞扫描：（2） 安装过程保持默认设置，单击Next至Finish，如图所示。接下来为Python搭建环境变量…"
+         
+         loading="lazy" decoding="async" width="919" height="787"/>
+</a>
 
-<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-120fbf5517bf.webp">
-        <img src="/images/security/sec-120fbf5517bf.webp"
-             alt="Web 漏洞扫描：（2） 安装过程保持默认设置，单击Next至Finish，如图所示。接下来为Python搭建环境变量…"
-             
-             loading="lazy" decoding="async" width="1209" height="907"/>
-    </a>
-</div>
+<a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-120fbf5517bf.webp">
+    <img src="/images/security/sec-120fbf5517bf.webp"
+         alt="Web 漏洞扫描：（2） 安装过程保持默认设置，单击Next至Finish，如图所示。接下来为Python搭建环境变量…"
+         
+         loading="lazy" decoding="async" width="1209" height="907"/>
+</a>
 </p>
-<h4 id="3-单击环境变量n在系统变量s找到path变量选中path单击编辑i在变量值的最后增加cpython27确认无误后依次单击确定退出如图所示">（3） 单击【环境变量(N)】在【系统变量(S)】找到Path变量，选中Path，单击【编辑(I)…】在变量值的最后增加;C:\Python27，确认无误后，依次单击【确定】退出，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-4513f01842cf.webp">
-        <img src="/images/security/sec-4513f01842cf.webp"
-             alt="Web 漏洞扫描：（3） 单击【环境变量(N)】在【系统变量(S)】找到Path变量，选中Path，单击【编辑(I)……"
-             
-             loading="lazy" decoding="async" width="733" height="814"/>
-    </a>
-</div>
+<h4 id="3-单击环境变量n在系统变量s找到path变量选中path单击编辑i在变量值的最后增加cpython27确认无误后依次单击确定退出如图所示">（3） 单击【环境变量(N)】在【系统变量(S)】找到Path变量，选中Path，单击【编辑(I)…】在变量值的最后增加;C:\Python27，确认无误后，依次单击【确定】退出，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-4513f01842cf.webp">
+    <img src="/images/security/sec-4513f01842cf.webp"
+         alt="Web 漏洞扫描：（3） 单击【环境变量(N)】在【系统变量(S)】找到Path变量，选中Path，单击【编辑(I)……"
+         
+         loading="lazy" decoding="async" width="733" height="814"/>
+</a>
 </p>
-<h4 id="4-接下来单击桌面左下角开始菜单在搜索框内输入cmd进入命令窗口如图所示执行命令python检验python是否安装成功出现python版本说明安装成功如图所示">（4） 接下来单击桌面左下角【开始】菜单，在搜索框内输入cmd，进入命令窗口，如图所示。执行命令python，检验Python是否安装成功，出现Python版本说明安装成功，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-cc4046f2445f.webp">
-        <img src="/images/security/sec-cc4046f2445f.webp"
-             alt="Web 漏洞扫描：（4） 接下来单击桌面左下角【开始】菜单，在搜索框内输入cmd，进入命令窗口，如图所示。执行命令py…"
-             
-             loading="lazy" decoding="async" width="744" height="889"/>
-    </a>
-</div>
+<h4 id="4-接下来单击桌面左下角开始菜单在搜索框内输入cmd进入命令窗口如图所示执行命令python检验python是否安装成功出现python版本说明安装成功如图所示">（4） 接下来单击桌面左下角【开始】菜单，在搜索框内输入cmd，进入命令窗口，如图所示。执行命令python，检验Python是否安装成功，出现Python版本说明安装成功，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-cc4046f2445f.webp">
+    <img src="/images/security/sec-cc4046f2445f.webp"
+         alt="Web 漏洞扫描：（4） 接下来单击桌面左下角【开始】菜单，在搜索框内输入cmd，进入命令窗口，如图所示。执行命令py…"
+         
+         loading="lazy" decoding="async" width="744" height="889"/>
+</a>
 
-<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-e01533664d1b.webp">
-        <img src="/images/security/sec-e01533664d1b.webp"
-             alt="Web 漏洞扫描：（4） 接下来单击桌面左下角【开始】菜单，在搜索框内输入cmd，进入命令窗口，如图所示。执行命令py…"
-             
-             loading="lazy" decoding="async" width="1228" height="352"/>
-    </a>
-</div>
+<a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-e01533664d1b.webp">
+    <img src="/images/security/sec-e01533664d1b.webp"
+         alt="Web 漏洞扫描：（4） 接下来单击桌面左下角【开始】菜单，在搜索框内输入cmd，进入命令窗口，如图所示。执行命令py…"
+         
+         loading="lazy" decoding="async" width="1228" height="352"/>
+</a>
 </p>
-<h4 id="5-双击桌面实验工具文件夹进入到sqlmap目录下按住shift按键的同时右击文件夹空白处在快捷菜单中选择在此处打开命令窗口w进入命令窗口如图所示">（5） 双击桌面【实验工具】文件夹，进入到sqlmap目录下，按住Shift按键的同时右击文件夹空白处，在快捷菜单中选择【在此处打开命令窗口(W)】,进入命令窗口，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-7d90850b02d3.webp">
-        <img src="/images/security/sec-7d90850b02d3.webp"
-             alt="Web 漏洞扫描：（5） 双击桌面【实验工具】文件夹，进入到sqlmap目录下，按住Shift按键的同时右击文件夹空白…"
-             
-             loading="lazy" decoding="async" width="312" height="465"/>
-    </a>
-</div>
+<h4 id="5-双击桌面实验工具文件夹进入到sqlmap目录下按住shift按键的同时右击文件夹空白处在快捷菜单中选择在此处打开命令窗口w进入命令窗口如图所示">（5） 双击桌面【实验工具】文件夹，进入到sqlmap目录下，按住Shift按键的同时右击文件夹空白处，在快捷菜单中选择【在此处打开命令窗口(W)】,进入命令窗口，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-7d90850b02d3.webp">
+    <img src="/images/security/sec-7d90850b02d3.webp"
+         alt="Web 漏洞扫描：（5） 双击桌面【实验工具】文件夹，进入到sqlmap目录下，按住Shift按键的同时右击文件夹空白…"
+         
+         loading="lazy" decoding="async" width="312" height="465"/>
+</a>
 
-<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-7080012417e6.webp">
-        <img src="/images/security/sec-7080012417e6.webp"
-             alt="Web 漏洞扫描：（5） 双击桌面【实验工具】文件夹，进入到sqlmap目录下，按住Shift按键的同时右击文件夹空白…"
-             
-             loading="lazy" decoding="async" width="787" height="166"/>
-    </a>
-</div>
+<a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-7080012417e6.webp">
+    <img src="/images/security/sec-7080012417e6.webp"
+         alt="Web 漏洞扫描：（5） 双击桌面【实验工具】文件夹，进入到sqlmap目录下，按住Shift按键的同时右击文件夹空白…"
+         
+         loading="lazy" decoding="async" width="787" height="166"/>
+</a>
 </p>
-<h4 id="6-执行命令python-sqlmappy-u-http192168110510cms-level-3进行目标站点sql注入漏洞扫描如图所示">（6） 执行命令python sqlmap.py –u http://192.168.1.10/510cms &ndash;level 3，进行目标站点SQL注入漏洞扫描，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-21b0ba23b8f0.webp">
-        <img src="/images/security/sec-21b0ba23b8f0.webp"
-             alt="Web 漏洞扫描：（6） 执行命令python sqlmap.py –u http://192.168.1.10/51…"
-             
-             loading="lazy" decoding="async" width="1195" height="601"/>
-    </a>
-</div>
+<h4 id="6-执行命令python-sqlmappy-u-http192168110510cms-level-3进行目标站点sql注入漏洞扫描如图所示">（6） 执行命令python sqlmap.py –u http://192.168.1.10/510cms &ndash;level 3，进行目标站点SQL注入漏洞扫描，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-21b0ba23b8f0.webp">
+    <img src="/images/security/sec-21b0ba23b8f0.webp"
+         alt="Web 漏洞扫描：（6） 执行命令python sqlmap.py –u http://192.168.1.10/51…"
+         
+         loading="lazy" decoding="async" width="1195" height="601"/>
+</a>
 </p>
-<h4 id="7-在自动化过程中出现yn输入y即可从而继续完成后续扫描过程如图所示">（7） 在自动化过程中，出现[y/n]输入y即可，从而继续完成后续扫描过程，如图所示。</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-4d52b04d0dc3.webp">
-        <img src="/images/security/sec-4d52b04d0dc3.webp"
-             alt="Web 漏洞扫描：（7） 在自动化过程中，出现 y/n 输入y即可，从而继续完成后续扫描过程，如图所示。 配图 16"
-             
-             loading="lazy" decoding="async" width="1204" height="159"/>
-    </a>
-</div>
+<h4 id="7-在自动化过程中出现yn输入y即可从而继续完成后续扫描过程如图所示">（7） 在自动化过程中，出现[y/n]输入y即可，从而继续完成后续扫描过程，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-4d52b04d0dc3.webp">
+    <img src="/images/security/sec-4d52b04d0dc3.webp"
+         alt="Web 漏洞扫描：（7） 在自动化过程中，出现 y/n 输入y即可，从而继续完成后续扫描过程，如图所示。 配图 16"
+         
+         loading="lazy" decoding="async" width="1204" height="159"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-f18548111ea2.webp">
-        <img src="/images/security/sec-f18548111ea2.webp"
-             alt="Web 漏洞扫描：（7） 在自动化过程中，出现 y/n 输入y即可，从而继续完成后续扫描过程，如图所示。 配图 17"
-             
-             loading="lazy" decoding="async" width="1200" height="1144"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-f18548111ea2.webp">
+    <img src="/images/security/sec-f18548111ea2.webp"
+         alt="Web 漏洞扫描：（7） 在自动化过程中，出现 y/n 输入y即可，从而继续完成后续扫描过程，如图所示。 配图 17"
+         
+         loading="lazy" decoding="async" width="1200" height="1144"/>
+</a>
 </p>
 ]]></content:encoded>
     </item>

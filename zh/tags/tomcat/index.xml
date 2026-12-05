@@ -89,42 +89,36 @@ a. 查看HTTP Referer：
 HTTP Referer表明了客户端是从哪个URL访问当前页面的。如果页面被恶意网站欺骗并提交了一个跨站请求，HTTP Referer通常会发送至服务器，这可以用来鉴别CSRF攻击。</p>
 <blockquote>
 <p>如果服务器收到了以下请求，HTTP Referer的值为攻击者的站点，并且请求包含合法的用户会话Cookie。这可能是CSRF攻击，因为攻击者可能诱使用户进入其中一个链接，欺骗用户提交了一个请求，向受害者的账户中进行转账。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-e19e37ade7e4.webp">
-        <img src="/images/emergency/em-e19e37ade7e4.webp"
-             alt="649e9d8a1c3f6"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="503" height="355"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e19e37ade7e4.webp">
+    <img src="/images/emergency/em-e19e37ade7e4.webp"
+         alt="649e9d8a1c3f6"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="503" height="355"/>
+</a>
 </p>
 </blockquote>
 <p>b. 检查日志中的重复请求：
 CSRF攻击常常涉及到攻击者在用户不知情的情况下重复发送请求，为了鉴别此类攻击，可以检查日志中具有相同参数和URL的重复请求。</p>
 <blockquote>
 <p>如果服务器收到了以下请求，日志文件中出现了与上面请求相同内容的请求（url和参数都相同），则需要进一步确认该请求是否是由受害者用户发起的。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-7e08ba30edf2.webp">
-        <img src="/images/emergency/em-7e08ba30edf2.webp"
-             alt="649e9e4105844"
-             
-             loading="lazy" decoding="async" width="491" height="319"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7e08ba30edf2.webp">
+    <img src="/images/emergency/em-7e08ba30edf2.webp"
+         alt="649e9e4105844"
+         
+         loading="lazy" decoding="async" width="491" height="319"/>
+</a>
 </p>
 </blockquote>
 <p>c. 检查目标URL和参数列表：
 攻击者可能会利用CSRF攻击发送包含恶意参数的请求，为此可以检查攻击目标的URL和参数数组是否与正常情况下用户提交的数据相符。</p>
 <blockquote>
 <p>如果用户通常使用http://www.example.com/transfer_money.jsp?from=Alice&amp;to=Bob&amp;amount=100URL来访问应用程序，当看到以下请求时，攻击者修改了“to”的参数，将其修改为“MaliciousServer”。这可能是CSRF攻击的表现，因为正常情况下，to参数应该是Bob而不是MaliciousServer。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-33f970658184.webp">
-        <img src="/images/emergency/em-33f970658184.webp"
-             alt="649e9e89d5011"
-             
-             loading="lazy" decoding="async" width="591" height="281"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-33f970658184.webp">
+    <img src="/images/emergency/em-33f970658184.webp"
+         alt="649e9e89d5011"
+         
+         loading="lazy" decoding="async" width="591" height="281"/>
+</a>
 </p>
 </blockquote>
 <p>文件上传漏洞攻击
@@ -132,42 +126,36 @@ a. 检查请求中的Content-Type：
 文件上传通常需要使用multipart/form-data形式的POST请求，通过检查Content-Type是否包含&quot;multipart/form-data&quot;来判断该请求是否具有文件上传的特征。</p>
 <blockquote>
 <p>如果服务器接收到以下请求，可以看到Content-Type中包含了&quot;multipart/form-data&quot;，并且请求中包含文件上传的特征，通过检查Content-Type可以快速判断请求是否包含文件上传漏洞攻击。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-b34540bc6cc5.webp">
-        <img src="/images/emergency/em-b34540bc6cc5.webp"
-             alt="649e9f19a7e24"
-             
-             loading="lazy" decoding="async" width="619" height="507"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b34540bc6cc5.webp">
+    <img src="/images/emergency/em-b34540bc6cc5.webp"
+         alt="649e9f19a7e24"
+         
+         loading="lazy" decoding="async" width="619" height="507"/>
+</a>
 </p>
 </blockquote>
 <p>b. 检查文件上传的文件类型：
 检查文件上传请求中上传的文件类型，例如检查文件扩展名、MIME类型等，以判断上传的文件是否为恶意文件。</p>
 <blockquote>
 <p>假设黑客试图上传一个PHP文件到服务器，如果服务器接收到以下请求，通过检查上传的文件名和内容，可以快速判断出该请求包含恶意文件上传的特征。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-99a009d6be24.webp">
-        <img src="/images/emergency/em-99a009d6be24.webp"
-             alt="649e9f673ffb3"
-             
-             loading="lazy" decoding="async" width="677" height="548"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-99a009d6be24.webp">
+    <img src="/images/emergency/em-99a009d6be24.webp"
+         alt="649e9f673ffb3"
+         
+         loading="lazy" decoding="async" width="677" height="548"/>
+</a>
 </p>
 </blockquote>
 <p>c. 检查上传文件大小：
 文件上传漏洞攻击可能会上传很大的文件，耗费服务器的带宽和存储资源，通过检查上传的文件大小，可以快速判断该请求是否包含恶意文件上传。</p>
 <blockquote>
 <p>如果限制上传文件的大小不超过10MB，当服务器接收到以下上传请求，由于该上传请求包含524MB的二进制数据，远远超过了限制的大小，可以快速判断出该请求包含恶意文件上传的特征。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-33c06d94a21f.webp">
-        <img src="/images/emergency/em-33c06d94a21f.webp"
-             alt="649e9f9ade154"
-             
-             loading="lazy" decoding="async" width="680" height="538"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-33c06d94a21f.webp">
+    <img src="/images/emergency/em-33c06d94a21f.webp"
+         alt="649e9f9ade154"
+         
+         loading="lazy" decoding="async" width="680" height="538"/>
+</a>
 </p>
 </blockquote>
 <p>命令注入攻击
@@ -175,42 +163,36 @@ a. 检查请求中是否包含特殊字符：
 命令注入漏洞攻击通常会在请求中注入特殊字符，例如单引号、双引号、分号、反斜杠等，通过检查请求中是否包含这些字符来判断该请求是否具有命令注入的特征。</p>
 <blockquote>
 <p>如果服务器接收到以下请求，可以看到请求中包含了一段SQL注入语句 “1 and 1=2 union select 1,(select load_file(concat(’/etc/passwd’))),3 from vulnerable_table” ，其中包含了concat()函数和load_file()函数，可以执行操作系统命令，并尝试读取 /etc/passwd 文件，如果服务器正确执行该请求，则存在命令注入漏洞攻击。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-4a50f343bc66.webp">
-        <img src="/images/emergency/em-4a50f343bc66.webp"
-             alt="649e9fd1a33e1 (1)"
-             
-             loading="lazy" decoding="async" width="720" height="137"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4a50f343bc66.webp">
+    <img src="/images/emergency/em-4a50f343bc66.webp"
+         alt="649e9fd1a33e1 (1)"
+         
+         loading="lazy" decoding="async" width="720" height="137"/>
+</a>
 </p>
 </blockquote>
 <p>b. 检查请求中是否包含系统命令：
 比起在请求中注入特殊字符，黑客可能会将完整的系统命令或者可疑的命令行参数直接传递到服务器上。通过检查请求中是否包含这些命令来判断该请求是否具有命令注入的特征。</p>
 <blockquote>
 <p>如果服务器接收到以下请求，可以看到请求中包含了系统命令 “cat /etc/passwd” ，如果服务器直接执行该命令，则可能存在命令注入漏洞攻击。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-aed0d18d765b.webp">
-        <img src="/images/emergency/em-aed0d18d765b.webp"
-             alt="649ea003ef5c0"
-             
-             loading="lazy" decoding="async" width="742" height="91"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-aed0d18d765b.webp">
+    <img src="/images/emergency/em-aed0d18d765b.webp"
+         alt="649ea003ef5c0"
+         
+         loading="lazy" decoding="async" width="742" height="91"/>
+</a>
 </p>
 </blockquote>
 <p>c. 检查响应中是否包含异常信息：
 命令注入漏洞攻击可能导致服务器产生异常信息或者非正常响应，通过检查响应是否包含这些异常信息来判断该请求是否存在命令注入漏洞攻击。</p>
 <blockquote>
 <p>如果服务器接收到以下请求，可以看到请求中执行了一个非法命令 “uname -a” ，如果服务器执行该命令，可能会产生异常信息或非正常响应，在分析响应时需要特别注意是否存在异常信息。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-b090b481f7e5.webp">
-        <img src="/images/emergency/em-b090b481f7e5.webp"
-             alt="649ea02b76525"
-             
-             loading="lazy" decoding="async" width="761" height="300"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b090b481f7e5.webp">
+    <img src="/images/emergency/em-b090b481f7e5.webp"
+         alt="649ea02b76525"
+         
+         loading="lazy" decoding="async" width="761" height="300"/>
+</a>
 </p>
 </blockquote>
 <h3 id="2tomcat日志">2.Tomcat日志</h3><p>Tomcat日志文件包含了Tomcat服务器运行过程中的所有事件和错误信息。通过分析Tomcat日志，可以了解Web应用程序是否正常工作，发现损坏或错误的应用程序和识别潜在的安全问题。</p>
@@ -286,273 +268,219 @@ Notepad&ndash;主要功能特性：
 </ul>
 <h2 id="实验目标">【实验目标】</h2><p>通过查找日志信息的关键字符串分析攻击者的攻击行为。</p>
 <h2 id="实验步骤">【实验步骤】</h2><h3 id="1打开tomcat日志">1.打开Tomcat日志</h3><p>（1）打开Windows2016，用户名administrator，密码为com.1234登录到系统。用notepad&ndash;对tomcat日志进行分析。桌面上双击【logs】文件夹，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-ac00d7ca7d3e.webp">
-        <img src="/images/emergency/em-ac00d7ca7d3e.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：1.打开Tomcat日志 配图 10"
-             
-             loading="lazy" decoding="async" width="1405" height="1210"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ac00d7ca7d3e.webp">
+    <img src="/images/emergency/em-ac00d7ca7d3e.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：1.打开Tomcat日志 配图 10"
+         
+         loading="lazy" decoding="async" width="1405" height="1210"/>
+</a>
 </p>
 <p>（2）找到【localhost_access_log.2020-04-17.txt】这一日志文件，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-f55dd0799858.webp">
-        <img src="/images/emergency/em-f55dd0799858.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：1.打开Tomcat日志 配图 11"
-             
-             loading="lazy" decoding="async" width="1012" height="591"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f55dd0799858.webp">
+    <img src="/images/emergency/em-f55dd0799858.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：1.打开Tomcat日志 配图 11"
+         
+         loading="lazy" decoding="async" width="1012" height="591"/>
+</a>
 </p>
 <h3 id="2提取状态码为200的日志">2.提取状态码为“200”的日志</h3><p>（1）状态码200代表服务器已成功处理了请求。通常表示web服务器提供了请求的网页，需要提取出得到成功请求的日志。右键【localhost_access_log.2020-04-17.txt】单击【打开方式】→【notepad&ndash;】，用notepad&ndash;打开日志文件，如图所示。日志文件内容如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-73c0d71c9644.webp">
-        <img src="/images/emergency/em-73c0d71c9644.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：2.提取状态码为“200”的日志 配图 12"
-             
-             loading="lazy" decoding="async" width="1440" height="933"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-73c0d71c9644.webp">
+    <img src="/images/emergency/em-73c0d71c9644.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：2.提取状态码为“200”的日志 配图 12"
+         
+         loading="lazy" decoding="async" width="1440" height="933"/>
+</a>
 </p>
 <p>（2）notepad&ndash;打开日志文件后，按Ctrl+F键打开【查找与替换】对话框，单击【标记】，在【标记目标】栏中输入200，单击【标记加书签】提取出状态码是200的日志文件，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-b8ad679f4267.webp">
-        <img src="/images/emergency/em-b8ad679f4267.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：2.提取状态码为“200”的日志 配图 13"
-             
-             loading="lazy" decoding="async" width="1186" height="720"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b8ad679f4267.webp">
+    <img src="/images/emergency/em-b8ad679f4267.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：2.提取状态码为“200”的日志 配图 13"
+         
+         loading="lazy" decoding="async" width="1186" height="720"/>
+</a>
 </p>
 <p>（3）单击【标记加书签】后，会在用notepad&ndash;程序打开的日志文件的行首会出现小蓝点，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-5d6970ee5225.webp">
-        <img src="/images/emergency/em-5d6970ee5225.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：2.提取状态码为“200”的日志 配图 14"
-             
-             loading="lazy" decoding="async" width="976" height="1258"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5d6970ee5225.webp">
+    <img src="/images/emergency/em-5d6970ee5225.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：2.提取状态码为“200”的日志 配图 14"
+         
+         loading="lazy" decoding="async" width="976" height="1258"/>
+</a>
 </p>
 <p>（4）在notepad&ndash;程序菜单栏依次单击【查找】→【书签】→【复制书签行】，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-f3d860d1c847.webp">
-        <img src="/images/emergency/em-f3d860d1c847.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：2.提取状态码为“200”的日志 配图 15"
-             
-             loading="lazy" decoding="async" width="954" height="738"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f3d860d1c847.webp">
+    <img src="/images/emergency/em-f3d860d1c847.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：2.提取状态码为“200”的日志 配图 15"
+         
+         loading="lazy" decoding="async" width="954" height="738"/>
+</a>
 </p>
 <p>（5）在notepad&ndash;程序新建一个空文档【new 0】，菜单栏依次单击 按钮，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-93bac5fa0edb.webp">
-        <img src="/images/emergency/em-93bac5fa0edb.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：2.提取状态码为“200”的日志 配图 16"
-             
-             loading="lazy" decoding="async" width="1131" height="199"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-93bac5fa0edb.webp">
+    <img src="/images/emergency/em-93bac5fa0edb.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：2.提取状态码为“200”的日志 配图 16"
+         
+         loading="lazy" decoding="async" width="1131" height="199"/>
+</a>
 </p>
 <p>（6）将上述步骤复制书签行的内容按Ctrl+v粘贴new0文档中，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-ba4d2cf5100c.webp">
-        <img src="/images/emergency/em-ba4d2cf5100c.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：2.提取状态码为“200”的日志 配图 17"
-             
-             loading="lazy" decoding="async" width="1345" height="1261"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ba4d2cf5100c.webp">
+    <img src="/images/emergency/em-ba4d2cf5100c.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：2.提取状态码为“200”的日志 配图 17"
+         
+         loading="lazy" decoding="async" width="1345" height="1261"/>
+</a>
 </p>
 <h3 id="3-排查工具扫描服务器的记录">3. 排查工具扫描服务器的记录</h3><p>（1）若排查工具扫描服务器的记录，可以再次在【localhost_access_log.2020-04-17.txt】日志中查找状态码是404的日志，首先清除原本标记200的所有书签：在notepad&ndash;程序菜单栏依次单击【查找】→【书签】→【清除所有书签】。如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-404be06f5a27.webp">
-        <img src="/images/emergency/em-404be06f5a27.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：3. 排查工具扫描服务器的记录 配图 18"
-             
-             loading="lazy" decoding="async" width="916" height="728"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-404be06f5a27.webp">
+    <img src="/images/emergency/em-404be06f5a27.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：3. 排查工具扫描服务器的记录 配图 18"
+         
+         loading="lazy" decoding="async" width="916" height="728"/>
+</a>
 </p>
 <p>（2）其次按Ctrl+F键打开【查找与替换】对话框，单击【标记】，找到【清除所有标记】清除状态码是200的标记行，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-0c1593c47fbc.webp">
-        <img src="/images/emergency/em-0c1593c47fbc.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：3. 排查工具扫描服务器的记录 配图 19"
-             
-             loading="lazy" decoding="async" width="1186" height="712"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-0c1593c47fbc.webp">
+    <img src="/images/emergency/em-0c1593c47fbc.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：3. 排查工具扫描服务器的记录 配图 19"
+         
+         loading="lazy" decoding="async" width="1186" height="712"/>
+</a>
 </p>
 <p>（3）然后在【标记目标】中输入404状态码，并单击【标记加书签】，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-f67031453e1c.webp">
-        <img src="/images/emergency/em-f67031453e1c.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：3. 排查工具扫描服务器的记录 配图 20"
-             
-             loading="lazy" decoding="async" width="1440" height="752"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f67031453e1c.webp">
+    <img src="/images/emergency/em-f67031453e1c.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：3. 排查工具扫描服务器的记录 配图 20"
+         
+         loading="lazy" decoding="async" width="1440" height="752"/>
+</a>
 </p>
 <p>（4）创建新文档【new1】，将产生大量404的日志信息粘贴进去（步骤同上）。如果同一IP在“同一时间段”产生大量的404日志，极有可能存在工具扫描，此日志明显没有这样的情况，即无攻击者使用工具扫描服务器，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-a4032b90a348.webp">
-        <img src="/images/emergency/em-a4032b90a348.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：3. 排查工具扫描服务器的记录 配图 21"
-             
-             loading="lazy" decoding="async" width="1294" height="1030"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a4032b90a348.webp">
+    <img src="/images/emergency/em-a4032b90a348.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：3. 排查工具扫描服务器的记录 配图 21"
+         
+         loading="lazy" decoding="async" width="1294" height="1030"/>
+</a>
 </p>
 <h3 id="4-提取访问页面后缀为jsp的日志">4. 提取访问页面后缀为“jsp”的日志</h3><p>（1）使用同样的方法，提取出原日志中后缀名为.jsp的日志到【new2】文档中，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-7dac12425bbc.webp">
-        <img src="/images/emergency/em-7dac12425bbc.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：4. 提取访问页面后缀为“jsp”的日志 配图 22"
-             
-             loading="lazy" decoding="async" width="1440" height="633"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7dac12425bbc.webp">
+    <img src="/images/emergency/em-7dac12425bbc.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：4. 提取访问页面后缀为“jsp”的日志 配图 22"
+         
+         loading="lazy" decoding="async" width="1440" height="633"/>
+</a>
 </p>
 <p>（2）粘贴.jsp书签行</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-ce8b02601f17.webp">
-        <img src="/images/emergency/em-ce8b02601f17.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：4. 提取访问页面后缀为“jsp”的日志 配图 23"
-             
-             loading="lazy" decoding="async" width="1377" height="1062"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ce8b02601f17.webp">
+    <img src="/images/emergency/em-ce8b02601f17.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：4. 提取访问页面后缀为“jsp”的日志 配图 23"
+         
+         loading="lazy" decoding="async" width="1377" height="1062"/>
+</a>
 </p>
 <h3 id="5-提取访问登录页面日志">5. 提取访问登录页面日志</h3><p>（1）在上面提取的日志中，发现在同一时间段内有大量访问/bodgeit/login.jsp的日志，猜测攻击者在对后台用户名及密码进行暴力破解。按上述步骤通过notepad&ndash;程序在日志文件【localhost_access_log.2020-04-17.txt】中搜索POST /bodgeit/login.jsp字符串，并将此类日志提取出来保存到【new 3】文档，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-61c2feaba445.webp">
-        <img src="/images/emergency/em-61c2feaba445.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：5. 提取访问登录页面日志 配图 24"
-             
-             loading="lazy" decoding="async" width="1440" height="791"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-61c2feaba445.webp">
+    <img src="/images/emergency/em-61c2feaba445.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：5. 提取访问登录页面日志 配图 24"
+         
+         loading="lazy" decoding="async" width="1440" height="791"/>
+</a>
 </p>
 <p>（2）粘贴POST /bodgeit/login.jsp书签行。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-b9366399e65e.webp">
-        <img src="/images/emergency/em-b9366399e65e.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：5. 提取访问登录页面日志 配图 25"
-             
-             loading="lazy" decoding="async" width="1342" height="1062"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b9366399e65e.webp">
+    <img src="/images/emergency/em-b9366399e65e.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：5. 提取访问登录页面日志 配图 25"
+         
+         loading="lazy" decoding="async" width="1342" height="1062"/>
+</a>
 </p>
 <p>（3）在【new 3】文档中将最后发送字节数为2553和2538的日志全部标记出来，并删除。如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-e466b399b8d8.webp">
-        <img src="/images/emergency/em-e466b399b8d8.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：5. 提取访问登录页面日志 配图 26"
-             
-             loading="lazy" decoding="async" width="1440" height="923"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e466b399b8d8.webp">
+    <img src="/images/emergency/em-e466b399b8d8.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：5. 提取访问登录页面日志 配图 26"
+         
+         loading="lazy" decoding="async" width="1440" height="923"/>
+</a>
 </p>
 <p>（4）删除书签行</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-d3779b6306a9.webp">
-        <img src="/images/emergency/em-d3779b6306a9.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：5. 提取访问登录页面日志 配图 27"
-             
-             loading="lazy" decoding="async" width="918" height="720"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d3779b6306a9.webp">
+    <img src="/images/emergency/em-d3779b6306a9.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：5. 提取访问登录页面日志 配图 27"
+         
+         loading="lazy" decoding="async" width="918" height="720"/>
+</a>
 </p>
 <p>（5）经过删除，发现仅剩下1行，该行登录成功和登录失败返回的字节数不一样，表明攻击者暴力破解成功，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-2b31d12e561e.webp">
-        <img src="/images/emergency/em-2b31d12e561e.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：5. 提取访问登录页面日志 配图 28"
-             
-             loading="lazy" decoding="async" width="1350" height="289"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2b31d12e561e.webp">
+    <img src="/images/emergency/em-2b31d12e561e.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：5. 提取访问登录页面日志 配图 28"
+         
+         loading="lazy" decoding="async" width="1350" height="289"/>
+</a>
 </p>
 <h3 id="6-暴破日志信息">6. 暴破日志信息</h3><p>（1）URL解码，辨认攻击手段：在notepad&ndash;程序新建的【new 2】文档中查找POST /bodgeit/login.jsp字符串的日志并删除，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-78f1c31e56e6.webp">
-        <img src="/images/emergency/em-78f1c31e56e6.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 29"
-             
-             loading="lazy" decoding="async" width="1440" height="931"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-78f1c31e56e6.webp">
+    <img src="/images/emergency/em-78f1c31e56e6.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 29"
+         
+         loading="lazy" decoding="async" width="1440" height="931"/>
+</a>
 </p>
 <p>（2）删除书签行</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-a7bc6df0c1a7.webp">
-        <img src="/images/emergency/em-a7bc6df0c1a7.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 30"
-             
-             loading="lazy" decoding="async" width="1102" height="841"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a7bc6df0c1a7.webp">
+    <img src="/images/emergency/em-a7bc6df0c1a7.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 30"
+         
+         loading="lazy" decoding="async" width="1102" height="841"/>
+</a>
 </p>
 <p>（3）删除书签行内容后，进一步查看发现，当前的日志中很多内容是URL编码，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-7bad066e3ba9.webp">
-        <img src="/images/emergency/em-7bad066e3ba9.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 31"
-             
-             loading="lazy" decoding="async" width="1440" height="690"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7bad066e3ba9.webp">
+    <img src="/images/emergency/em-7bad066e3ba9.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 31"
+         
+         loading="lazy" decoding="async" width="1440" height="690"/>
+</a>
 </p>
 <p>（4）使用URL解码脚本，让日志清晰可见。对文档【new2】鼠标右键，选择【当前文件另存为】如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-a109759af0ce.webp">
-        <img src="/images/emergency/em-a109759af0ce.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 32"
-             
-             loading="lazy" decoding="async" width="1125" height="601"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a109759af0ce.webp">
+    <img src="/images/emergency/em-a109759af0ce.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 32"
+         
+         loading="lazy" decoding="async" width="1125" height="601"/>
+</a>
 </p>
 <p>（5）在另存为窗口中选择桌面，并命名文件名为new2，然后点击【保存】按钮，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-8f25d0ef362f.webp">
-        <img src="/images/emergency/em-8f25d0ef362f.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 33"
-             
-             loading="lazy" decoding="async" width="1141" height="814"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8f25d0ef362f.webp">
+    <img src="/images/emergency/em-8f25d0ef362f.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 33"
+         
+         loading="lazy" decoding="async" width="1141" height="814"/>
+</a>
 </p>
 <p>（6）在桌面可以发现new2文件已经保存，然后找到C盘下的Notepad&ndash;目录，在该目录打开cmd命令窗口，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-9eafaff6bcd2.webp">
-        <img src="/images/emergency/em-9eafaff6bcd2.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 34"
-             
-             loading="lazy" decoding="async" width="1440" height="973"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9eafaff6bcd2.webp">
+    <img src="/images/emergency/em-9eafaff6bcd2.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 34"
+         
+         loading="lazy" decoding="async" width="1440" height="973"/>
+</a>
 </p>
 <p>（7）执行python3 2.py进行解码。如图所示，桌面出现了new2-url.txt文件，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-6cd69b05aece.webp">
-        <img src="/images/emergency/em-6cd69b05aece.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 35"
-             
-             loading="lazy" decoding="async" width="858" height="574"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-6cd69b05aece.webp">
+    <img src="/images/emergency/em-6cd69b05aece.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 35"
+         
+         loading="lazy" decoding="async" width="858" height="574"/>
+</a>
 （8）解码后，查看日志信息发现攻击者输入了&lt;script&gt;alert(‘H@cker+A3S’)&lt;/script&gt;字符串，代表页面出现弹窗，攻击者进行了XSS攻击。如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-bf57c39dbf35.webp">
-        <img src="/images/emergency/em-bf57c39dbf35.webp"
-             alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 36"
-             
-             loading="lazy" decoding="async" width="1440" height="854"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-bf57c39dbf35.webp">
+    <img src="/images/emergency/em-bf57c39dbf35.webp"
+         alt="利用 Notepad&ndash; 分析 Tomcat 日志：6. 暴破日志信息 配图 36"
+         
+         loading="lazy" decoding="async" width="1440" height="854"/>
+</a>
 </p>
 <p>以上只是使用notepad&ndash;分析的一个简单案例。
 做Web日志分析，除了要具备识别常见攻击特征的能力外（如SQL注入、XSS等特征），还需具备对日志信息进行合理提取的能力，否则日志内容太多，会干扰对日志信息的分析。同时，在进行日志信息提取时，结合正则表达式，可以更快、更高效的对日志信息进行分析。</p>
@@ -584,14 +512,12 @@ Notepad&ndash;主要功能特性：
 <li>操作系统：CentOS 7 x64</li>
 <li>中间件：Tomcat 7</li>
 </ul>
-<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-1b99ebf4551a.webp">
-        <img src="/images/emergency/em-1b99ebf4551a.webp"
-             alt="Tomcat 中间件安全加固实验：【实验拓扑】 配图 1"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="801" height="279"/>
-    </a>
-</div>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1b99ebf4551a.webp">
+    <img src="/images/emergency/em-1b99ebf4551a.webp"
+         alt="Tomcat 中间件安全加固实验：【实验拓扑】 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="801" height="279"/>
+</a>
 </p>
 <h2 id="实验目标">【实验目标】</h2><p>对Tomcat进行安全加固。</p>
 <h2 id="实验步骤">【实验步骤】</h2><p>登录操作系统，用户名/口令：root/toor</p>
@@ -617,14 +543,12 @@ Notepad&ndash;主要功能特性：
 </span></span><span class="line"><span class="cl">vi org/apache/catalina/util/ServerInfo.properties  //修改配置文件
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-70650d7c6001.webp">
-        <img src="/images/emergency/em-70650d7c6001.webp"
-             alt="Tomcat 中间件安全加固实验：（1）隐藏Tomcat版本信息 配图 2"
-             
-             loading="lazy" decoding="async" width="847" height="222"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-70650d7c6001.webp">
+    <img src="/images/emergency/em-70650d7c6001.webp"
+         alt="Tomcat 中间件安全加固实验：（1）隐藏Tomcat版本信息 配图 2"
+         
+         loading="lazy" decoding="async" width="847" height="222"/>
+</a>
 </p>
 <p>清空以下参数值：</p>
 <div class="highlight"><div class="chroma">
@@ -643,14 +567,12 @@ Notepad&ndash;主要功能特性：
 </span></span><span class="line"><span class="cl">server.build=
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-a04e2261c25e.webp">
-        <img src="/images/emergency/em-a04e2261c25e.webp"
-             alt="Tomcat 中间件安全加固实验：（1）隐藏Tomcat版本信息 配图 3"
-             
-             loading="lazy" decoding="async" width="817" height="217"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a04e2261c25e.webp">
+    <img src="/images/emergency/em-a04e2261c25e.webp"
+         alt="Tomcat 中间件安全加固实验：（1）隐藏Tomcat版本信息 配图 3"
+         
+         loading="lazy" decoding="async" width="817" height="217"/>
+</a>
 </p>
 <p>保存退出。
 //将修改的版本信息保存到catalina.jar。</p>
@@ -662,14 +584,12 @@ Notepad&ndash;主要功能特性：
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">jar uvf catalina.jar org/apache/catalina/util/ServerInfo.properties
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-f5617a120f23.webp">
-        <img src="/images/emergency/em-f5617a120f23.webp"
-             alt="Tomcat 中间件安全加固实验：（1）隐藏Tomcat版本信息 配图 4"
-             
-             loading="lazy" decoding="async" width="1413" height="139"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f5617a120f23.webp">
+    <img src="/images/emergency/em-f5617a120f23.webp"
+         alt="Tomcat 中间件安全加固实验：（1）隐藏Tomcat版本信息 配图 4"
+         
+         loading="lazy" decoding="async" width="1413" height="139"/>
+</a>
 </p>
 <p>将修改的版本信息保存到catalina.jar</p>
 <div class="highlight"><div class="chroma">
@@ -680,25 +600,21 @@ Notepad&ndash;主要功能特性：
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">systemctl restart tomcat  //重启Tomcat服务
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-00af3753894c.webp">
-        <img src="/images/emergency/em-00af3753894c.webp"
-             alt="Tomcat 中间件安全加固实验：（1）隐藏Tomcat版本信息 配图 5"
-             
-             loading="lazy" decoding="async" width="1335" height="937"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-00af3753894c.webp">
+    <img src="/images/emergency/em-00af3753894c.webp"
+         alt="Tomcat 中间件安全加固实验：（1）隐藏Tomcat版本信息 配图 5"
+         
+         loading="lazy" decoding="async" width="1335" height="937"/>
+</a>
 </p>
 <p>tomcat版本信息被隐藏</p>
 <h4 id="2禁止显示目录列表">（2）禁止显示目录列表</h4><p>加固要求：Tomcat当前启用了目录浏览功能，允许用户查看服务器上Web目录中的文件列表，要求禁止该功能。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-77798ca49554.webp">
-        <img src="/images/emergency/em-77798ca49554.webp"
-             alt="Tomcat 中间件安全加固实验：（2）禁止显示目录列表 配图 6"
-             
-             loading="lazy" decoding="async" width="1333" height="508"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-77798ca49554.webp">
+    <img src="/images/emergency/em-77798ca49554.webp"
+         alt="Tomcat 中间件安全加固实验：（2）禁止显示目录列表 配图 6"
+         
+         loading="lazy" decoding="async" width="1333" height="508"/>
+</a>
 </p>
 <p>修改前可以进行目录浏览</p>
 <p>加固方法：</p>
@@ -727,14 +643,12 @@ Notepad&ndash;主要功能特性：
 </span></span><span class="line"><span class="cl">将true改为false：&lt;param-value&gt;false&lt;/param-value&gt;。
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-e802bd3462e3.webp">
-        <img src="/images/emergency/em-e802bd3462e3.webp"
-             alt="Tomcat 中间件安全加固实验：（2）禁止显示目录列表 配图 7"
-             
-             loading="lazy" decoding="async" width="1315" height="427"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e802bd3462e3.webp">
+    <img src="/images/emergency/em-e802bd3462e3.webp"
+         alt="Tomcat 中间件安全加固实验：（2）禁止显示目录列表 配图 7"
+         
+         loading="lazy" decoding="async" width="1315" height="427"/>
+</a>
 </p>
 <p>保存退出。</p>
 <div class="highlight"><div class="chroma">
@@ -745,25 +659,21 @@ Notepad&ndash;主要功能特性：
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">systemctl restart tomcat  //重启服务
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-968e03f57111.webp">
-        <img src="/images/emergency/em-968e03f57111.webp"
-             alt="Tomcat 中间件安全加固实验：（2）禁止显示目录列表 配图 8"
-             
-             loading="lazy" decoding="async" width="1332" height="505"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-968e03f57111.webp">
+    <img src="/images/emergency/em-968e03f57111.webp"
+         alt="Tomcat 中间件安全加固实验：（2）禁止显示目录列表 配图 8"
+         
+         loading="lazy" decoding="async" width="1332" height="505"/>
+</a>
 </p>
 <p>目录浏览被禁止</p>
 <h4 id="3自定义错误页面">（3）自定义错误页面</h4><p>加固要求：Tomcat默认的错误页面中暴露了服务器的相关信息，要求在发生403、404、500错误时，向浏览器返回自定义的错误消息。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-3dd869cdaf5f.webp">
-        <img src="/images/emergency/em-3dd869cdaf5f.webp"
-             alt="Tomcat 中间件安全加固实验：（3）自定义错误页面 配图 9"
-             
-             loading="lazy" decoding="async" width="1327" height="499"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-3dd869cdaf5f.webp">
+    <img src="/images/emergency/em-3dd869cdaf5f.webp"
+         alt="Tomcat 中间件安全加固实验：（3）自定义错误页面 配图 9"
+         
+         loading="lazy" decoding="async" width="1327" height="499"/>
+</a>
 </p>
 <p>tomcat默认的错误页面</p>
 <p>加固方法：</p>
@@ -787,14 +697,12 @@ Notepad&ndash;主要功能特性：
 </span></span><span class="line"><span class="cl">echo &#34;error finding resource&#34; &gt; error.html
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-15816f709454.webp">
-        <img src="/images/emergency/em-15816f709454.webp"
-             alt="Tomcat 中间件安全加固实验：（3）自定义错误页面 配图 10"
-             
-             loading="lazy" decoding="async" width="1078" height="97"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-15816f709454.webp">
+    <img src="/images/emergency/em-15816f709454.webp"
+         alt="Tomcat 中间件安全加固实验：（3）自定义错误页面 配图 10"
+         
+         loading="lazy" decoding="async" width="1078" height="97"/>
+</a>
 </p>
 <p>//在配置文件中指定错误页面文件</p>
 <div class="highlight"><div class="chroma">
@@ -859,24 +767,20 @@ Notepad&ndash;主要功能特性：
 </div>
 </div><p>按下大写字母&quot;G&quot;后，Vim 将立即定位到当前文件的最后一行。</p>
 </blockquote>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-39ac3f3a60e8.webp">
-        <img src="/images/emergency/em-39ac3f3a60e8.webp"
-             alt="Tomcat 中间件安全加固实验：（3）自定义错误页面 配图 11"
-             
-             loading="lazy" decoding="async" width="847" height="466"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-39ac3f3a60e8.webp">
+    <img src="/images/emergency/em-39ac3f3a60e8.webp"
+         alt="Tomcat 中间件安全加固实验：（3）自定义错误页面 配图 11"
+         
+         loading="lazy" decoding="async" width="847" height="466"/>
+</a>
 </p>
 <p>加固后显示自定义错误页面</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-995c3780bd3a.webp">
-        <img src="/images/emergency/em-995c3780bd3a.webp"
-             alt="Tomcat 中间件安全加固实验：（3）自定义错误页面 配图 12"
-             
-             loading="lazy" decoding="async" width="1324" height="310"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-995c3780bd3a.webp">
+    <img src="/images/emergency/em-995c3780bd3a.webp"
+         alt="Tomcat 中间件安全加固实验：（3）自定义错误页面 配图 12"
+         
+         loading="lazy" decoding="async" width="1324" height="310"/>
+</a>
 </p>
 <h3 id="2减小受攻击面">2.减小受攻击面</h3><h4 id="1删除示例程序和文档">（1）删除示例程序和文档</h4><p>加固要求：删除系统自带的示例程序和文档。</p>
 <p>加固方法：</p>
@@ -893,25 +797,21 @@ Notepad&ndash;主要功能特性：
 </span></span><span class="line"><span class="cl">rm -rf $CATALINA_HOME/webapps/examples
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-0f4357fe4710.webp">
-        <img src="/images/emergency/em-0f4357fe4710.webp"
-             alt="Tomcat 中间件安全加固实验：（1）删除示例程序和文档 配图 13"
-             
-             loading="lazy" decoding="async" width="1026" height="442"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-0f4357fe4710.webp">
+    <img src="/images/emergency/em-0f4357fe4710.webp"
+         alt="Tomcat 中间件安全加固实验：（1）删除示例程序和文档 配图 13"
+         
+         loading="lazy" decoding="async" width="1026" height="442"/>
+</a>
 </p>
 <p>系统自带的示例程序和文档</p>
 <h4 id="2删除tomcat的管理页面">（2）删除Tomcat的管理页面</h4><p>加固要求：删除Tomcat的后台管理页面。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-14d12c5312fe.webp">
-        <img src="/images/emergency/em-14d12c5312fe.webp"
-             alt="Tomcat 中间件安全加固实验：（2）删除Tomcat的管理页面 配图 14"
-             
-             loading="lazy" decoding="async" width="1060" height="319"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-14d12c5312fe.webp">
+    <img src="/images/emergency/em-14d12c5312fe.webp"
+         alt="Tomcat 中间件安全加固实验：（2）删除Tomcat的管理页面 配图 14"
+         
+         loading="lazy" decoding="async" width="1060" height="319"/>
+</a>
 </p>
 <p>tomcat后台管理页面</p>
 <p>加固方法：</p>
@@ -959,14 +859,12 @@ Notepad&ndash;主要功能特性：
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&lt;Server port=&#34;-1&#34; shutdown=&#34;SHUTDOWN&#34;&gt;
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-f2c567a7e071.webp">
-        <img src="/images/emergency/em-f2c567a7e071.webp"
-             alt="Tomcat 中间件安全加固实验：（3）禁用shutdown端口 配图 15"
-             
-             loading="lazy" decoding="async" width="789" height="160"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f2c567a7e071.webp">
+    <img src="/images/emergency/em-f2c567a7e071.webp"
+         alt="Tomcat 中间件安全加固实验：（3）禁用shutdown端口 配图 15"
+         
+         loading="lazy" decoding="async" width="789" height="160"/>
+</a>
 </p>
 <p>保存退出。</p>
 <div class="highlight"><div class="chroma">
@@ -977,14 +875,12 @@ Notepad&ndash;主要功能特性：
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">systemctl restart tomcat  //重启服务
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-4ac0efb2fc09.webp">
-        <img src="/images/emergency/em-4ac0efb2fc09.webp"
-             alt="Tomcat 中间件安全加固实验：（3）禁用shutdown端口 配图 16"
-             
-             loading="lazy" decoding="async" width="1036" height="117"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4ac0efb2fc09.webp">
+    <img src="/images/emergency/em-4ac0efb2fc09.webp"
+         alt="Tomcat 中间件安全加固实验：（3）禁用shutdown端口 配图 16"
+         
+         loading="lazy" decoding="async" width="1036" height="117"/>
+</a>
 </p>
 <p>8005端口监听已关闭</p>
 <h4 id="4禁用应用程序自动部署">（4）禁用应用程序自动部署</h4><p>加固要求：禁止在Tomcat运行时自动部署应用。</p>
@@ -1008,14 +904,12 @@ Notepad&ndash;主要功能特性：
 <p>在斜杠后面输入你想要搜索的文本，例如要搜索单词 &ldquo;example&rdquo;，输入 <code>/example</code>。</p>
 <p>按下回车键，Vim将跳转到文件中第一个匹配该模式的下一个位置。</p>
 </blockquote>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-c364025cc9dc.webp">
-        <img src="/images/emergency/em-c364025cc9dc.webp"
-             alt="Tomcat 中间件安全加固实验：（4）禁用应用程序自动部署 配图 17"
-             
-             loading="lazy" decoding="async" width="1065" height="335"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c364025cc9dc.webp">
+    <img src="/images/emergency/em-c364025cc9dc.webp"
+         alt="Tomcat 中间件安全加固实验：（4）禁用应用程序自动部署 配图 17"
+         
+         loading="lazy" decoding="async" width="1065" height="335"/>
+</a>
 </p>
 <p>保存退出。</p>
 <div class="highlight"><div class="chroma">
@@ -1086,14 +980,12 @@ Notepad&ndash;主要功能特性：
 </span></span><span class="line"><span class="cl"><span class="o">&lt;/</span><span class="n">security</span><span class="o">-</span><span class="n">constraint</span><span class="o">&gt;</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-a1f25065cb5d.webp">
-        <img src="/images/emergency/em-a1f25065cb5d.webp"
-             alt="Tomcat 中间件安全加固实验：（5）禁用不安全的HTTP方法 配图 18"
-             
-             loading="lazy" decoding="async" width="860" height="515"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a1f25065cb5d.webp">
+    <img src="/images/emergency/em-a1f25065cb5d.webp"
+         alt="Tomcat 中间件安全加固实验：（5）禁用不安全的HTTP方法 配图 18"
+         
+         loading="lazy" decoding="async" width="860" height="515"/>
+</a>
 </p>
 <p>保存退出。</p>
 <div class="highlight"><div class="chroma">
@@ -1110,14 +1002,12 @@ Notepad&ndash;主要功能特性：
 <p>将Connector port=“8080” protocol=“HTTP/1.1”</p>
 <p>改为</p>
 <p>Connector port=“57241” protocol=“HTTP/1.1”</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-9e83895a0e27.webp">
-        <img src="/images/emergency/em-9e83895a0e27.webp"
-             alt="Tomcat 中间件安全加固实验：（6）修改默认监听端口 配图 19"
-             
-             loading="lazy" decoding="async" width="923" height="204"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9e83895a0e27.webp">
+    <img src="/images/emergency/em-9e83895a0e27.webp"
+         alt="Tomcat 中间件安全加固实验：（6）修改默认监听端口 配图 19"
+         
+         loading="lazy" decoding="async" width="923" height="204"/>
+</a>
 </p>
 <p>保存退出。</p>
 <div class="highlight"><div class="chroma">
@@ -1128,14 +1018,12 @@ Notepad&ndash;主要功能特性：
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">systemctl restart tomcat  //重启服务
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-417a98e368fa.webp">
-        <img src="/images/emergency/em-417a98e368fa.webp"
-             alt="Tomcat 中间件安全加固实验：（6）修改默认监听端口 配图 20"
-             
-             loading="lazy" decoding="async" width="1399" height="102"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-417a98e368fa.webp">
+    <img src="/images/emergency/em-417a98e368fa.webp"
+         alt="Tomcat 中间件安全加固实验：（6）修改默认监听端口 配图 20"
+         
+         loading="lazy" decoding="async" width="1399" height="102"/>
+</a>
 </p>
 <p>配置文件中的端口配置</p>
 <h4 id="7限制客户端源地址">（7）限制客户端源地址</h4><p>加固要求：对访问Tomcat Web服务的客户端地址进行限制，只允许192.168.1.0/24网段访问。</p>
@@ -1159,25 +1047,21 @@ Notepad&ndash;主要功能特性：
 </span></span><span class="line"><span class="cl">&lt;Valve className=&#34;org.apache.catalina.valves.RemoteAddrValve&#34; allow=&#34;192.168.2.*&#34; deny=&#34;&#34;/&gt;
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-9e5e4618e962.webp">
-        <img src="/images/emergency/em-9e5e4618e962.webp"
-             alt="Tomcat 中间件安全加固实验：（7）限制客户端源地址 配图 21"
-             
-             loading="lazy" decoding="async" width="1430" height="186"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9e5e4618e962.webp">
+    <img src="/images/emergency/em-9e5e4618e962.webp"
+         alt="Tomcat 中间件安全加固实验：（7）限制客户端源地址 配图 21"
+         
+         loading="lazy" decoding="async" width="1430" height="186"/>
+</a>
 </p>
 <p>保存退出。</p>
 <p>systemctl restart tomcat //重启服务</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-68c7b41d39c1.webp">
-        <img src="/images/emergency/em-68c7b41d39c1.webp"
-             alt="Tomcat 中间件安全加固实验：（7）限制客户端源地址 配图 22"
-             
-             loading="lazy" decoding="async" width="1318" height="811"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-68c7b41d39c1.webp">
+    <img src="/images/emergency/em-68c7b41d39c1.webp"
+         alt="Tomcat 中间件安全加固实验：（7）限制客户端源地址 配图 22"
+         
+         loading="lazy" decoding="async" width="1318" height="811"/>
+</a>
 </p>
 <p>192.168.1.10无法访问</p>
 <h3 id="3启用安全功能">3.启用安全功能</h3><h4 id="1启用访问日志">（1）启用访问日志</h4><p>加固要求：启用Tomcat的访问日志。</p>
@@ -1198,14 +1082,12 @@ Notepad&ndash;主要功能特性：
 </span></span><span class="line"><span class="cl">&lt;Valve className=&#34;org.apache.catalina.valves.AccessLogValve&#34; directory=&#34;logs&#34; prefix=&#34;localhost_access_log.&#34; suffix=&#34;.txt&#34; pattern=&#34;%h %l %u %t %quot;%r&#34; %s %b&#34;/&gt;
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-1fd8aee68380.webp">
-        <img src="/images/emergency/em-1fd8aee68380.webp"
-             alt="Tomcat 中间件安全加固实验：（1）启用访问日志 配图 23"
-             
-             loading="lazy" decoding="async" width="1430" height="280"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1fd8aee68380.webp">
+    <img src="/images/emergency/em-1fd8aee68380.webp"
+         alt="Tomcat 中间件安全加固实验：（1）启用访问日志 配图 23"
+         
+         loading="lazy" decoding="async" width="1430" height="280"/>
+</a>
 </p>
 <p>保存退出。</p>
 <div class="highlight"><div class="chroma">
@@ -1216,14 +1098,12 @@ Notepad&ndash;主要功能特性：
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">systemctl restart tomcat  //重启服务
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-721921f2d776.webp">
-        <img src="/images/emergency/em-721921f2d776.webp"
-             alt="Tomcat 中间件安全加固实验：（1）启用访问日志 配图 24"
-             
-             loading="lazy" decoding="async" width="1440" height="182"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-721921f2d776.webp">
+    <img src="/images/emergency/em-721921f2d776.webp"
+         alt="Tomcat 中间件安全加固实验：（1）启用访问日志 配图 24"
+         
+         loading="lazy" decoding="async" width="1440" height="182"/>
+</a>
 </p>
 <p>访问日志文件</p>
 <h4 id="2为配置文件和日志文件设置严格的权限">（2）为配置文件和日志文件设置严格的权限</h4><p>加固要求：严格限制Tomcat配置文件和日志文件的权限，禁止这些文件的属主、属组之外的用户访问。</p>
@@ -1242,14 +1122,12 @@ Notepad&ndash;主要功能特性：
 </div>
 </div><p>$CATALINA_HOME/conf/*文件权限信息</p>
 <p>/var/log/tomcat/*文件权限信息</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-af50899e962c.webp">
-        <img src="/images/emergency/em-af50899e962c.webp"
-             alt="Tomcat 中间件安全加固实验：（2）为配置文件和日志文件设置严格的权限 配图 25"
-             
-             loading="lazy" decoding="async" width="1440" height="623"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-af50899e962c.webp">
+    <img src="/images/emergency/em-af50899e962c.webp"
+         alt="Tomcat 中间件安全加固实验：（2）为配置文件和日志文件设置严格的权限 配图 25"
+         
+         loading="lazy" decoding="async" width="1440" height="623"/>
+</a>
 </p>
 ]]></content:encoded>
     </item>

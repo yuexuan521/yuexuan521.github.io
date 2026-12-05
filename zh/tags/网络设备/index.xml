@@ -28,14 +28,12 @@
 <li>操作系统：win7</li>
 <li>网络设备：思科三层交换机</li>
 </ul>
-<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-4e7de011105d.webp">
-        <img src="/images/emergency/em-4e7de011105d.webp"
-             alt="实验拓扑"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="586" height="430"/>
-    </a>
-</div>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4e7de011105d.webp">
+    <img src="/images/emergency/em-4e7de011105d.webp"
+         alt="实验拓扑"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="586" height="430"/>
+</a>
 </p>
 <h2 id="实验目标">【实验目标】</h2><p>将路由器备份文件导出，并还原。</p>
 <h2 id="实验步骤">【实验步骤】</h2><h3 id="1远程telnet连接路由器">1.远程telnet连接路由器</h3><p>进入Cisco控制台，进入特权模式</p>
@@ -87,56 +85,46 @@
 </span></span><span class="line"><span class="cl">enable secret 123456
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-9b12b680fb60.webp">
-        <img src="/images/emergency/em-9b12b680fb60.webp"
-             alt="思科路由器交换机备份实验：1.远程telnet连接路由器 配图 2"
-             
-             loading="lazy" decoding="async" width="1440" height="581"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9b12b680fb60.webp">
+    <img src="/images/emergency/em-9b12b680fb60.webp"
+         alt="思科路由器交换机备份实验：1.远程telnet连接路由器 配图 2"
+         
+         loading="lazy" decoding="async" width="1440" height="581"/>
+</a>
 </p>
 <p>切换到win7操作机，远程连接路由器</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-53edd3413ca0.webp">
-        <img src="/images/emergency/em-53edd3413ca0.webp"
-             alt="远程连接路由器"
-             
-             loading="lazy" decoding="async" width="697" height="674"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-53edd3413ca0.webp">
+    <img src="/images/emergency/em-53edd3413ca0.webp"
+         alt="远程连接路由器"
+         
+         loading="lazy" decoding="async" width="697" height="674"/>
+</a>
 </p>
 <p>输入密码，连接成功</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-2d1351c0fcf8.webp">
-        <img src="/images/emergency/em-2d1351c0fcf8.webp"
-             alt="连接成功"
-             
-             loading="lazy" decoding="async" width="591" height="286"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2d1351c0fcf8.webp">
+    <img src="/images/emergency/em-2d1351c0fcf8.webp"
+         alt="连接成功"
+         
+         loading="lazy" decoding="async" width="591" height="286"/>
+</a>
 </p>
 <h3 id="2思科路由器本地保存配置文件">2.思科路由器本地保存配置文件</h3><p>思科设备中存放在内存中的配置文件为running-config，只有将配置保存到startup-config文件中配置在下一次重启的时候才不会丢失。</p>
 <p>查看running-config配置文件</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-a25a6990a7a3.webp">
-        <img src="/images/emergency/em-a25a6990a7a3.webp"
-             alt="查看配置文件"
-             
-             loading="lazy" decoding="async" width="681" height="648"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a25a6990a7a3.webp">
+    <img src="/images/emergency/em-a25a6990a7a3.webp"
+         alt="查看配置文件"
+         
+         loading="lazy" decoding="async" width="681" height="648"/>
+</a>
 </p>
 <p>通过命令在copy running-config、startup-config 或 write</p>
 <p>将配置文件running-config 保存到startup-config</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-e5484517675c.webp">
-        <img src="/images/emergency/em-e5484517675c.webp"
-             alt="复制文件"
-             
-             loading="lazy" decoding="async" width="559" height="136"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e5484517675c.webp">
+    <img src="/images/emergency/em-e5484517675c.webp"
+         alt="复制文件"
+         
+         loading="lazy" decoding="async" width="559" height="136"/>
+</a>
 </p>
 <p>查看保存好的文件</p>
 <div class="highlight"><div class="chroma">
@@ -147,14 +135,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">show startup-config
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-b97348aef41c.webp">
-        <img src="/images/emergency/em-b97348aef41c.webp"
-             alt="思科路由器交换机备份实验：2.思科路由器本地保存配置文件 配图 7"
-             
-             loading="lazy" decoding="async" width="613" height="535"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b97348aef41c.webp">
+    <img src="/images/emergency/em-b97348aef41c.webp"
+         alt="思科路由器交换机备份实验：2.思科路由器本地保存配置文件 配图 7"
+         
+         loading="lazy" decoding="async" width="613" height="535"/>
+</a>
 </p>
 <h3 id="3将思科路由器配置文件导入pc">3.将思科路由器配置文件导入pc</h3><p>进入特权模式</p>
 <div class="highlight"><div class="chroma">
@@ -190,23 +176,19 @@
 </span></span><span class="line"><span class="cl">1184 bytes copied in 0.372 secs (3183 bytes/sec)
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-b8bb769d9830.webp">
-        <img src="/images/emergency/em-b8bb769d9830.webp"
-             alt="文件导入pc"
-             
-             loading="lazy" decoding="async" width="643" height="154"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b8bb769d9830.webp">
+    <img src="/images/emergency/em-b8bb769d9830.webp"
+         alt="文件导入pc"
+         
+         loading="lazy" decoding="async" width="643" height="154"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-64eb760825f2.webp">
-        <img src="/images/emergency/em-64eb760825f2.webp"
-             alt="查看导入文件"
-             
-             loading="lazy" decoding="async" width="1263" height="944"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-64eb760825f2.webp">
+    <img src="/images/emergency/em-64eb760825f2.webp"
+         alt="查看导入文件"
+         
+         loading="lazy" decoding="async" width="1263" height="944"/>
+</a>
 </p>
 <p>将备份的配置文件导入到路由器</p>
 <p>进入特权模式</p>
@@ -227,14 +209,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">copy tftp:backupl
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-849630eaa792.webp">
-        <img src="/images/emergency/em-849630eaa792.webp"
-             alt="思科路由器交换机备份实验：3.将思科路由器配置文件导入pc 配图 10"
-             
-             loading="lazy" decoding="async" width="339" height="115"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-849630eaa792.webp">
+    <img src="/images/emergency/em-849630eaa792.webp"
+         alt="思科路由器交换机备份实验：3.将思科路由器配置文件导入pc 配图 10"
+         
+         loading="lazy" decoding="async" width="339" height="115"/>
+</a>
 </p>
 <p>还原到路由器</p>
 <p>重启路由器即可。</p>

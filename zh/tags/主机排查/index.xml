@@ -40,14 +40,12 @@
 <li>浏览器：谷歌浏览器</li>
 </ul>
 <h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-005e5fe40ded.webp">
-        <img src="/images/emergency/em-005e5fe40ded.webp"
-             alt="642147ba11c25"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1079" height="721"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-005e5fe40ded.webp">
+    <img src="/images/emergency/em-005e5fe40ded.webp"
+         alt="642147ba11c25"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1079" height="721"/>
+</a>
 </p>
 <p>挖矿木马应急场景拓扑图</p>
 <h2 id="实验目标">【实验目标】</h2><ol>
@@ -64,25 +62,21 @@
 <li>木马清除后，进行漏洞扫描发现隐藏风险点，并进行修复处理。</li>
 </ol>
 <h2 id="实验步骤">【实验步骤】</h2><h3 id="1判断遭遇的挖矿木马事件">1.判断遭遇的挖矿木马事件。</h3><p>登录拓扑图中的Admin_A设备。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-872141e41995.webp">
-        <img src="/images/emergency/em-872141e41995.webp"
-             alt="642148314817a"
-             
-             loading="lazy" decoding="async" width="1391" height="898"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-872141e41995.webp">
+    <img src="/images/emergency/em-872141e41995.webp"
+         alt="642148314817a"
+         
+         loading="lazy" decoding="async" width="1391" height="898"/>
+</a>
 </p>
 <p>Admin_A终端</p>
 <p>（如果天眼正常升级情报版本，则跳过此步骤）通过Admin_A终端，访问流量传感器https://10.1.1.197（以实际设备ip为准）输入账号admin密码!1fw@2soc#3vpn登录。单击【规则配置】→【自定义威胁情报】→【新增】，新增规则，单击【保存】按钮。单击【启用】按钮，启用规则。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-03e10e7cf183.webp">
-        <img src="/images/emergency/em-03e10e7cf183.webp"
-             alt="64e6c0a7dcd6c"
-             
-             loading="lazy" decoding="async" width="1264" height="447"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-03e10e7cf183.webp">
+    <img src="/images/emergency/em-03e10e7cf183.webp"
+         alt="64e6c0a7dcd6c"
+         
+         loading="lazy" decoding="async" width="1264" height="447"/>
+</a>
 </p>
 <p>自定义威胁情报</p>
 <p>新增挖矿威胁情报</p>
@@ -94,14 +88,12 @@
 <p>单击【失陷主机】模块，查看沦陷主机为172.16.12.3。</p>
 <p>查看沦陷主机</p>
 <p>根据天眼告警信息，了解到沦陷主机为OA终端。切换到OA_A终端，登录root账号，输入top命令未见异常进程，虽然CPU空闲率为100%，但安全人员通过鼠标移动/拖动窗口的情况明显感觉到机器运行迟缓。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-d49e545fb401.webp">
-        <img src="/images/emergency/em-d49e545fb401.webp"
-             alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 4"
-             
-             loading="lazy" decoding="async" width="1289" height="505"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d49e545fb401.webp">
+    <img src="/images/emergency/em-d49e545fb401.webp"
+         alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 4"
+         
+         loading="lazy" decoding="async" width="1289" height="505"/>
+</a>
 </p>
 <p>Top结果</p>
 <p>进一步通过vmstat命令进行确认，可以发现CPU使用率为50%左右，而进程参数r值超过了cpu真实数量，并且在此期间top命令中的id值一直为100%,，以此推断存在隐藏进程，并且hook了相关readdir等方法。</p>
@@ -121,14 +113,12 @@
 -w：显示交换内存使用情况。
 -n：抑制输出列头，当输出重定向到文件或与其他命令结合使用时很有用。</p>
 </blockquote>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-2995282ebac1.webp">
-        <img src="/images/emergency/em-2995282ebac1.webp"
-             alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 5"
-             
-             loading="lazy" decoding="async" width="1304" height="417"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2995282ebac1.webp">
+    <img src="/images/emergency/em-2995282ebac1.webp"
+         alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 5"
+         
+         loading="lazy" decoding="async" width="1304" height="417"/>
+</a>
 </p>
 <p>Vmstat 结果</p>
 <blockquote>
@@ -178,25 +168,21 @@
 </ol>
 </blockquote>
 <p>通过前面的结果确定主机已经沦陷，依据应急步骤，在系统入侵排查过程中，发现系统命令被删。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-4e2c9ab2dd38.webp">
-        <img src="/images/emergency/em-4e2c9ab2dd38.webp"
-             alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 6"
-             
-             loading="lazy" decoding="async" width="514" height="72"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4e2c9ab2dd38.webp">
+    <img src="/images/emergency/em-4e2c9ab2dd38.webp"
+         alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 6"
+         
+         loading="lazy" decoding="async" width="514" height="72"/>
+</a>
 </p>
 <p>系统命令被删</p>
 <p>【crontab -l】查看计划任务，存在定时任务，内容为每15分钟下载并运行sByq0rym脚本。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-6cc2b9c86196.webp">
-        <img src="/images/emergency/em-6cc2b9c86196.webp"
-             alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 7"
-             
-             loading="lazy" decoding="async" width="1440" height="86"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-6cc2b9c86196.webp">
+    <img src="/images/emergency/em-6cc2b9c86196.webp"
+         alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 7"
+         
+         loading="lazy" decoding="async" width="1440" height="86"/>
+</a>
 </p>
 <p>异常计划任务</p>
 <p>由于一些系统命令被删，并且挖矿木马在运行后会修改系统命令，又或者修改动态链接库从而隐藏可疑进程。如修改ps输出内容，此时直接使用ps命令时，会导致查询不准确。因此这里使用Linux命令集成工具busybox（/opt目录）进行排查。</p>
@@ -224,14 +210,12 @@
 <p><code>-a</code>: 显示所有连接（监听和非监听）。</p>
 <p><code>-p</code>: 显示建立连接的进程PID和名称。</p>
 </blockquote>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-8b10997d8ad3.webp">
-        <img src="/images/emergency/em-8b10997d8ad3.webp"
-             alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 8"
-             
-             loading="lazy" decoding="async" width="1440" height="646"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8b10997d8ad3.webp">
+    <img src="/images/emergency/em-8b10997d8ad3.webp"
+         alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 8"
+         
+         loading="lazy" decoding="async" width="1440" height="646"/>
+</a>
 </p>
 <p>端口链接</p>
 <p>依据可疑端口的进程，定位具体链接文件为watchdogs，通过ftp服务或其它方式将此文件移动到Admin_A终端。</p>
@@ -243,23 +227,19 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ls -l /proc/$PID/exe
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-2cadbe869ddd.webp">
-        <img src="/images/emergency/em-2cadbe869ddd.webp"
-             alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 9"
-             
-             loading="lazy" decoding="async" width="1209" height="70"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2cadbe869ddd.webp">
+    <img src="/images/emergency/em-2cadbe869ddd.webp"
+         alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 9"
+         
+         loading="lazy" decoding="async" width="1209" height="70"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-a308292ece8c.webp">
-        <img src="/images/emergency/em-a308292ece8c.webp"
-             alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 10"
-             
-             loading="lazy" decoding="async" width="918" height="100"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a308292ece8c.webp">
+    <img src="/images/emergency/em-a308292ece8c.webp"
+         alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 10"
+         
+         loading="lazy" decoding="async" width="918" height="100"/>
+</a>
 </p>
 <p>定位挖矿文件</p>
 <p>访问奇安信威胁情报中心(<a href="https://ti.qianxin.com"target="_blank" rel="noopener noreferrer">https://ti.qianxin.com</a>)，单击【文件】→【+】进行文件上传。（此步骤需联网）</p>
@@ -280,24 +260,20 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">stat /usr/sbin/watchdogs
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-b4c61f3ac264.webp">
-        <img src="/images/emergency/em-b4c61f3ac264.webp"
-             alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 11"
-             
-             loading="lazy" decoding="async" width="1125" height="355"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b4c61f3ac264.webp">
+    <img src="/images/emergency/em-b4c61f3ac264.webp"
+         alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 11"
+         
+         loading="lazy" decoding="async" width="1125" height="355"/>
+</a>
 </p>
 <p>挖矿文件修改时间</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-f87d117f3550.webp">
-        <img src="/images/emergency/em-f87d117f3550.webp"
-             alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 12"
-             
-             loading="lazy" decoding="async" width="1174" height="322"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f87d117f3550.webp">
+    <img src="/images/emergency/em-f87d117f3550.webp"
+         alt="挖矿木马应急实验：1.判断遭遇的挖矿木马事件。 配图 12"
+         
+         loading="lazy" decoding="async" width="1174" height="322"/>
+</a>
 </p>
 <p>计划任务文件修改时间</p>
 <p>通过连接矿池时间作为依据，切换到Admin终端，访问天眼并登录。单击【威胁感知】→【告警列表】菜单，时间范围可根据日常安全运维的工作安排进行设定，如企业日常排查一遍，发现问题并及时上报，可以将范围缩短到一个月或一周。设定受害ip为OA地址，告警类型全选，单击【查询】进行筛选。</p>
@@ -337,25 +313,21 @@
 </table>
 <p>通过网络拓扑了解，该主机存在于DMZ区，在此区域中另一台web服务器并未感染。根据防火墙规则，了解到DMZ区除外网环境外，仅能访问天擎控制中心，通过排查其并未感染。</p>
 <h3 id="2处置措施">2.处置措施。</h3><p>登录Admin_A终端，通过浏览器访问防火墙管理页面http://10.10.10.3（以实际设备ip为准），输入账户admin密码password登录。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-c562c6b35ea0.webp">
-        <img src="/images/emergency/em-c562c6b35ea0.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 13"
-             
-             loading="lazy" decoding="async" width="1440" height="912"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c562c6b35ea0.webp">
+    <img src="/images/emergency/em-c562c6b35ea0.webp"
+         alt="挖矿木马应急实验：2.处置措施。 配图 13"
+         
+         loading="lazy" decoding="async" width="1440" height="912"/>
+</a>
 </p>
 <p>登录防火墙管理页面</p>
 <p>通过配置对象的方式，阻断内网对恶意域名的访问，以及对其他主机的攻击请求（不同防火墙的设置不同，但原理类似）：单击【防火墙】→【别名管理】菜单，单击【添加】按钮。这个操作与之前的断网处理相同，封禁的都是客户端，若是主机存在重要任务，此方法欠妥，可以通过后续的对象配置进行封堵，因此这里仅做介绍。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-b19845d7f3b2.webp">
-        <img src="/images/emergency/em-b19845d7f3b2.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 14"
-             
-             loading="lazy" decoding="async" width="1440" height="514"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b19845d7f3b2.webp">
+    <img src="/images/emergency/em-b19845d7f3b2.webp"
+         alt="挖矿木马应急实验：2.处置措施。 配图 14"
+         
+         loading="lazy" decoding="async" width="1440" height="514"/>
+</a>
 </p>
 <p>打开防火墙别名配置页面</p>
 <p>在弹出的新页面，填写如下配置</p>
@@ -364,130 +336,106 @@
 <p>类型：主机</p>
 <p>IP或FQDN：172.16.12.3（填写失陷主机的IP或网段）</p>
 <p>点击【保存】按钮</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-80cbe86abbb1.webp">
-        <img src="/images/emergency/em-80cbe86abbb1.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 15"
-             
-             loading="lazy" decoding="async" width="1440" height="809"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-80cbe86abbb1.webp">
+    <img src="/images/emergency/em-80cbe86abbb1.webp"
+         alt="挖矿木马应急实验：2.处置措施。 配图 15"
+         
+         loading="lazy" decoding="async" width="1440" height="809"/>
+</a>
 </p>
 <p>新建一个别名</p>
 <p>完成配置后，点击【应用更改】按钮，使配置生效。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-4cf65e7e145b.webp">
-        <img src="/images/emergency/em-4cf65e7e145b.webp"
-             alt="64ed91065d42d"
-             
-             loading="lazy" decoding="async" width="1283" height="526"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4cf65e7e145b.webp">
+    <img src="/images/emergency/em-4cf65e7e145b.webp"
+         alt="64ed91065d42d"
+         
+         loading="lazy" decoding="async" width="1283" height="526"/>
+</a>
 </p>
 <p>应用更改使配置生效</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-2960770f3cc5.webp">
-        <img src="/images/emergency/em-2960770f3cc5.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 17"
-             
-             loading="lazy" decoding="async" width="1440" height="646"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2960770f3cc5.webp">
+    <img src="/images/emergency/em-2960770f3cc5.webp"
+         alt="挖矿木马应急实验：2.处置措施。 配图 17"
+         
+         loading="lazy" decoding="async" width="1440" height="646"/>
+</a>
 </p>
 <p>应用生效完成</p>
 <p>新建安全策略：单击【防火墙】→【规则策略】→【DMZ】菜单，点击【添加】按钮。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-c7cfb0bc047b.webp">
-        <img src="/images/emergency/em-c7cfb0bc047b.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 18"
-             
-             loading="lazy" decoding="async" width="1440" height="568"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c7cfb0bc047b.webp">
+    <img src="/images/emergency/em-c7cfb0bc047b.webp"
+         alt="挖矿木马应急实验：2.处置措施。 配图 18"
+         
+         loading="lazy" decoding="async" width="1440" height="568"/>
+</a>
 </p>
 <p>转到规则配置页面</p>
 <p>编辑安全策略：动作为阻止，协议选择any，源地址选择刚创建的地址表watchdogs，目的地址/地区为any。其规则为，当沦陷主机访问任意主机时，将被阻止通信。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-1fc902f00a7c.webp">
-        <img src="/images/emergency/em-1fc902f00a7c.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 19"
-             
-             loading="lazy" decoding="async" width="1440" height="804"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1fc902f00a7c.webp">
+    <img src="/images/emergency/em-1fc902f00a7c.webp"
+         alt="挖矿木马应急实验：2.处置措施。 配图 19"
+         
+         loading="lazy" decoding="async" width="1440" height="804"/>
+</a>
 </p>
 <p>新建防火墙规则</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-5a7e7e5a14fe.webp">
-        <img src="/images/emergency/em-5a7e7e5a14fe.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 20"
-             
-             loading="lazy" decoding="async" width="1440" height="707"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5a7e7e5a14fe.webp">
+    <img src="/images/emergency/em-5a7e7e5a14fe.webp"
+         alt="挖矿木马应急实验：2.处置措施。 配图 20"
+         
+         loading="lazy" decoding="async" width="1440" height="707"/>
+</a>
 </p>
 <p>新建防火墙规则</p>
 <p>点击【应用更改】，此时凡是watchdogs列表中包含的主机，均已被隔离，失陷主机若访问其它主机将会被阻断。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-58ffbd968d6f.webp">
-        <img src="/images/emergency/em-58ffbd968d6f.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 21"
-             
-             loading="lazy" decoding="async" width="1440" height="345"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-58ffbd968d6f.webp">
+    <img src="/images/emergency/em-58ffbd968d6f.webp"
+         alt="挖矿木马应急实验：2.处置措施。 配图 21"
+         
+         loading="lazy" decoding="async" width="1440" height="345"/>
+</a>
 </p>
 <p>应用更改使配置生效</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-1df6b1534cc8.webp">
-        <img src="/images/emergency/em-1df6b1534cc8.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 22"
-             
-             loading="lazy" decoding="async" width="1440" height="661"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1df6b1534cc8.webp">
+    <img src="/images/emergency/em-1df6b1534cc8.webp"
+         alt="挖矿木马应急实验：2.处置措施。 配图 22"
+         
+         loading="lazy" decoding="async" width="1440" height="661"/>
+</a>
 </p>
 <p>应用生效完成</p>
 <p>同上方法新建一条安全策略，动作为允许，协议选择any，源地址选择刚创建的地址表watchdogs，目的地址/地区选择LAN net。其规则为，允许失陷主机访问LAN区域中的任意主机。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-4259c6767597.webp">
-        <img src="/images/emergency/em-4259c6767597.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 23"
-             
-             loading="lazy" decoding="async" width="1440" height="809"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4259c6767597.webp">
+    <img src="/images/emergency/em-4259c6767597.webp"
+         alt="挖矿木马应急实验：2.处置措施。 配图 23"
+         
+         loading="lazy" decoding="async" width="1440" height="809"/>
+</a>
 </p>
 <p>新建防火墙规则</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-d90d925985cd.webp">
-        <img src="/images/emergency/em-d90d925985cd.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 24"
-             
-             loading="lazy" decoding="async" width="1440" height="704"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d90d925985cd.webp">
+    <img src="/images/emergency/em-d90d925985cd.webp"
+         alt="挖矿木马应急实验：2.处置措施。 配图 24"
+         
+         loading="lazy" decoding="async" width="1440" height="704"/>
+</a>
 </p>
 <p>新建防火墙规则</p>
 <p>点击【应用更改】使策略生效，以上两条策略配置完成后，失陷主机将被允许访问LAN区的主机，但无法访问其他主机。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-72dbd926745b.webp">
-        <img src="/images/emergency/em-72dbd926745b.webp"
-             alt="64ed92e8a5588"
-             
-             loading="lazy" decoding="async" width="1275" height="609"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-72dbd926745b.webp">
+    <img src="/images/emergency/em-72dbd926745b.webp"
+         alt="64ed92e8a5588"
+         
+         loading="lazy" decoding="async" width="1275" height="609"/>
+</a>
 </p>
 <p>应用更改使配置生效</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-52a3ef7f22b5.webp">
-        <img src="/images/emergency/em-52a3ef7f22b5.webp"
-             alt="挖矿木马应急实验：2.处置措施。 配图 26"
-             
-             loading="lazy" decoding="async" width="1440" height="776"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-52a3ef7f22b5.webp">
+    <img src="/images/emergency/em-52a3ef7f22b5.webp"
+         alt="挖矿木马应急实验：2.处置措施。 配图 26"
+         
+         loading="lazy" decoding="async" width="1440" height="776"/>
+</a>
 </p>
 <p>应用生效完成</p>
 <p>若主机存在重要对外业务，则可以根据挖矿木马的网络行为进行端口封堵，配置类似，这里不再多做介绍。</p>
@@ -534,153 +482,125 @@
 <p>获取客户端安装链接：单击【终端管理】→【终端部署】→【在线部署】→【预览】，根据弹出的新窗口，获取到下载客户端链接为：https://10.10.10.1:19345/about/download如下图所示。</p>
 <p>获取客户端安装链接</p>
 <p>登录OA_A(172.16.12.3)终端，单击【未列出？】，输入账户：root；密码：123456，鼠标右键【打开终端】，在命令行对话框中输入firefox命令，打开firefox浏览器。输入：https://10.10.10.1:19345/about/download下载链接，单击【LinuxServerDownload】下载安装脚本文件。如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-16b7e2492edd.webp">
-        <img src="/images/emergency/em-16b7e2492edd.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 27"
-             
-             loading="lazy" decoding="async" width="1440" height="839"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-16b7e2492edd.webp">
+    <img src="/images/emergency/em-16b7e2492edd.webp"
+         alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 27"
+         
+         loading="lazy" decoding="async" width="1440" height="839"/>
+</a>
 </p>
 <p>下载Linux安装脚本</p>
 <p>打开新的终端命令行窗口，进入【下载】目录，查看刚刚下载的安装脚本，然后使用chmod +x +文件名称，对安装脚本文件赋予可执行权限。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-8ceadcd5c98a.webp">
-        <img src="/images/emergency/em-8ceadcd5c98a.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 28"
-             
-             loading="lazy" decoding="async" width="1440" height="282"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8ceadcd5c98a.webp">
+    <img src="/images/emergency/em-8ceadcd5c98a.webp"
+         alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 28"
+         
+         loading="lazy" decoding="async" width="1440" height="282"/>
+</a>
 </p>
 <p>赋予安装脚本可执行权限</p>
 <p>由于此时OA_A终端已存在watchdogs挖矿木马程序，在安装天擎客户端之前需要将watchdogs和ksoftirqds进程结束掉，否则天擎客户端将无法启动。需要用到/opt/目录下的busybox工具，此时同样赋予busybox可执行权限。如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-08c53538df92.webp">
-        <img src="/images/emergency/em-08c53538df92.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 29"
-             
-             loading="lazy" decoding="async" width="796" height="136"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-08c53538df92.webp">
+    <img src="/images/emergency/em-08c53538df92.webp"
+         alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 29"
+         
+         loading="lazy" decoding="async" width="796" height="136"/>
+</a>
 </p>
 <p>赋予busybox可执行权限</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-eaac12c96182.webp">
-        <img src="/images/emergency/em-eaac12c96182.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 30"
-             
-             loading="lazy" decoding="async" width="943" height="292"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-eaac12c96182.webp">
+    <img src="/images/emergency/em-eaac12c96182.webp"
+         alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 30"
+         
+         loading="lazy" decoding="async" width="943" height="292"/>
+</a>
 </p>
 <p>使用busybox查看进程并使用kill结束进程</p>
 <p>进入【下载】目录，运行安装脚本，然后选择2，使用rpm安装包。如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-b7d4e58788f0.webp">
-        <img src="/images/emergency/em-b7d4e58788f0.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 31"
-             
-             loading="lazy" decoding="async" width="1440" height="112"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b7d4e58788f0.webp">
+    <img src="/images/emergency/em-b7d4e58788f0.webp"
+         alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 31"
+         
+         loading="lazy" decoding="async" width="1440" height="112"/>
+</a>
 </p>
 <p>运行安装脚本</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-7f38f53f1dad.webp">
-        <img src="/images/emergency/em-7f38f53f1dad.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 32"
-             
-             loading="lazy" decoding="async" width="1440" height="317"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7f38f53f1dad.webp">
+    <img src="/images/emergency/em-7f38f53f1dad.webp"
+         alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 32"
+         
+         loading="lazy" decoding="async" width="1440" height="317"/>
+</a>
 </p>
 <p>选择2rpm安装包</p>
 <p>预计5-10分钟，会出现安装完成提示，安装完成后，使用service serviceqaxsafe status命令对服务状态进行查看。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-fd4e006d9715.webp">
-        <img src="/images/emergency/em-fd4e006d9715.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 33"
-             
-             loading="lazy" decoding="async" width="1440" height="617"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-fd4e006d9715.webp">
+    <img src="/images/emergency/em-fd4e006d9715.webp"
+         alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 33"
+         
+         loading="lazy" decoding="async" width="1440" height="617"/>
+</a>
 </p>
 <p>安装完成</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-51c59f6f13e5.webp">
-        <img src="/images/emergency/em-51c59f6f13e5.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 34"
-             
-             loading="lazy" decoding="async" width="847" height="141"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-51c59f6f13e5.webp">
+    <img src="/images/emergency/em-51c59f6f13e5.webp"
+         alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 34"
+         
+         loading="lazy" decoding="async" width="847" height="141"/>
+</a>
 </p>
 <p>服务成功运行</p>
 <p>登录天擎_A(10.10.10.1)终端，开启天擎控制的【以太网4】,使得天擎控制中心能够连接互联网，因天擎对挖矿木马查杀是通过连接互联网使用云查杀的。</p>
 <p>开启控制中心联网</p>
 <p>登录Admin_A终端浏览器访问天擎控制中心https://10.10.10.1:28443，输入账户名admin密码Qwer@1234后登录。单击【业务中心】→【病毒防护】→【病毒概况】，勾选Linux客户端，单击【分发查杀任务】→【强力查杀】。如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-3dca5b811aa6.webp">
-        <img src="/images/emergency/em-3dca5b811aa6.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 35"
-             
-             loading="lazy" decoding="async" width="1440" height="638"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-3dca5b811aa6.webp">
+    <img src="/images/emergency/em-3dca5b811aa6.webp"
+         alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 35"
+         
+         loading="lazy" decoding="async" width="1440" height="638"/>
+</a>
 </p>
 <p>勾选Linux终端</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-d50ac3565e61.webp">
-        <img src="/images/emergency/em-d50ac3565e61.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 36"
-             
-             loading="lazy" decoding="async" width="1440" height="540"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d50ac3565e61.webp">
+    <img src="/images/emergency/em-d50ac3565e61.webp"
+         alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 36"
+         
+         loading="lazy" decoding="async" width="1440" height="540"/>
+</a>
 </p>
 <p>选择强力查杀</p>
 <p>输入任务名称【Linux病毒查杀】，单击扫描类型下拉选择中，选择【自定义扫描】，在自定义扫描路径框中输入：/usr/sbin/.其他选项默认。最后单击【确认】按钮，启动对Linux客户端的/usr/sbin/目录的病毒扫描任务，在检测引擎选择：当发现病毒时：选择【由程序自动处理】。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-6f11759cbd1a.webp">
-        <img src="/images/emergency/em-6f11759cbd1a.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 37"
-             
-             loading="lazy" decoding="async" width="1440" height="753"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-6f11759cbd1a.webp">
+    <img src="/images/emergency/em-6f11759cbd1a.webp"
+         alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 37"
+         
+         loading="lazy" decoding="async" width="1440" height="753"/>
+</a>
 </p>
 <p>对Linux目录进行病毒扫描</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-a9044e230391.webp">
-        <img src="/images/emergency/em-a9044e230391.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 38"
-             
-             loading="lazy" decoding="async" width="1371" height="475"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a9044e230391.webp">
+    <img src="/images/emergency/em-a9044e230391.webp"
+         alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 38"
+         
+         loading="lazy" decoding="async" width="1371" height="475"/>
+</a>
 </p>
 <p>程序自动处理</p>
 <p>单击【终端管理】→【终端任务】→【查看结果】，可以查看当前任务的执行状态。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-6288901f90ab.webp">
-        <img src="/images/emergency/em-6288901f90ab.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 39"
-             
-             loading="lazy" decoding="async" width="1440" height="392"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-6288901f90ab.webp">
+    <img src="/images/emergency/em-6288901f90ab.webp"
+         alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 39"
+         
+         loading="lazy" decoding="async" width="1440" height="392"/>
+</a>
 </p>
 <p>单击【查看结果】</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-4e7feba0e8ee.webp">
-        <img src="/images/emergency/em-4e7feba0e8ee.webp"
-             alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 40"
-             
-             loading="lazy" decoding="async" width="1440" height="337"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4e7feba0e8ee.webp">
+    <img src="/images/emergency/em-4e7feba0e8ee.webp"
+         alt="挖矿木马应急实验：4.使用天擎查杀挖矿木马(天擎控制中心需连接互联网) 配图 40"
+         
+         loading="lazy" decoding="async" width="1440" height="337"/>
+</a>
 </p>
 <p>查看任务情况</p>
 <p>当任务执行成功后，单击【业务中心】→【病毒防护】→【病毒概况】可查看到，在【发现病毒数】显示为1、【未处理病毒数】显示为0。说明通过病毒查杀的操作已发现挖矿木马并成功删除。如下图所示。</p>
@@ -719,14 +639,12 @@
 </span></span><span class="line"><span class="cl"><span class="n">cat</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="n">spool</span><span class="o">/</span><span class="n">cron</span><span class="o">/</span><span class="n">root</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-02ba63257988.webp">
-        <img src="/images/emergency/em-02ba63257988.webp"
-             alt="挖矿木马应急实验：5.手动清除木马文件。 配图 41"
-             
-             loading="lazy" decoding="async" width="1440" height="243"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-02ba63257988.webp">
+    <img src="/images/emergency/em-02ba63257988.webp"
+         alt="挖矿木马应急实验：5.手动清除木马文件。 配图 41"
+         
+         loading="lazy" decoding="async" width="1440" height="243"/>
+</a>
 </p>
 <p>计划任务</p>
 <p>恶意so库，执行如下命令查看。结果如下图所示。</p>

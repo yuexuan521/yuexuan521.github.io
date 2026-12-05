@@ -43,14 +43,12 @@
 <li>waf软件：phpwaf脚本</li>
 </ul>
 <h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-a22817b4ef96.webp">
-        <img src="/images/emergency/em-a22817b4ef96.webp"
-             alt="64268cd9ce802 (1)"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1079" height="721"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a22817b4ef96.webp">
+    <img src="/images/emergency/em-a22817b4ef96.webp"
+         alt="64268cd9ce802 (1)"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1079" height="721"/>
+</a>
 </p>
 <p>网页篡改拓扑图</p>
 <h2 id="实验目标">【实验目标】</h2><ol>
@@ -69,172 +67,142 @@
 <li>利用相关的安全设备对网站进行漏洞的扫描，安全的加固。</li>
 </ol>
 <h2 id="实验步骤">【实验步骤】</h2><h3 id="1判断网页篡改">1.判断网页篡改</h3><p>打开实验拓扑中A企业的Admin_A操作机，账号：Administrator密码：123456。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-675cf09ef6de.webp">
-        <img src="/images/emergency/em-675cf09ef6de.webp"
-             alt="6426914ab468f (1)"
-             
-             loading="lazy" decoding="async" width="1391" height="898"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-675cf09ef6de.webp">
+    <img src="/images/emergency/em-675cf09ef6de.webp"
+         alt="6426914ab468f (1)"
+         
+         loading="lazy" decoding="async" width="1391" height="898"/>
+</a>
 </p>
 <p>Admin_A操作机</p>
 <p>打开实验拓扑中A企业的Admin_A主机，登录管理员终端，双击并运行桌面上的chrome浏览器，输入URL 进行访问，发现页面自动加载了博彩界面。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-34a3a2eacd2a.webp">
-        <img src="/images/emergency/em-34a3a2eacd2a.webp"
-             alt="网页篡改实验：1.判断网页篡改 配图 3"
-             
-             loading="lazy" decoding="async" width="1440" height="887"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-34a3a2eacd2a.webp">
+    <img src="/images/emergency/em-34a3a2eacd2a.webp"
+         alt="网页篡改实验：1.判断网页篡改 配图 3"
+         
+         loading="lazy" decoding="async" width="1440" height="887"/>
+</a>
 </p>
 <p>博彩界面</p>
 <p>在Chrome浏览器界面键盘按键F12打开浏览器控制台→切换到【Network】标签页→刷新页面，发现页面一刷新很快就跳到了博彩界面，这里预先使用burpsuite抓包，尝试使该页面停留在正常首页上，然后通过控制台查看访问首页的时候浏览器加载的文件。但是这里发现，使用burpsuite还是不能直接是网页停留在原始界面，所以这里，直接使用burpsuite来分析（burpsuite位置在系统【文件管理】→【下载】→【j】→【-burp1.7】→Burpsuite_community_v1.7.30.jar。直接双击启动。使用burpsuite需要配置谷歌浏览器的代理。单击浏览器【设置】选项，在输入框中输入【代理】进行搜索。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-7547e7544fa3.webp">
-        <img src="/images/emergency/em-7547e7544fa3.webp"
-             alt="网页篡改实验：1.判断网页篡改 配图 4"
-             
-             loading="lazy" decoding="async" width="1440" height="436"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7547e7544fa3.webp">
+    <img src="/images/emergency/em-7547e7544fa3.webp"
+         alt="网页篡改实验：1.判断网页篡改 配图 4"
+         
+         loading="lazy" decoding="async" width="1440" height="436"/>
+</a>
 </p>
 <p>代理设置</p>
 <p>单击代理设置，进入【Internet属性】页面，单击选择【局域网设置】按钮。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-e146ebcf85e1.webp">
-        <img src="/images/emergency/em-e146ebcf85e1.webp"
-             alt="网页篡改实验：1.判断网页篡改 配图 5"
-             
-             loading="lazy" decoding="async" width="728" height="863"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e146ebcf85e1.webp">
+    <img src="/images/emergency/em-e146ebcf85e1.webp"
+         alt="网页篡改实验：1.判断网页篡改 配图 5"
+         
+         loading="lazy" decoding="async" width="728" height="863"/>
+</a>
 </p>
 <p>局域网设置</p>
 <p>然后勾选【为LAN使用代理服务器】，配置地址为127.0.0.1端口为8080的代理。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-f8a9ff66c2fa.webp">
-        <img src="/images/emergency/em-f8a9ff66c2fa.webp"
-             alt="网页篡改实验：1.判断网页篡改 配图 6"
-             
-             loading="lazy" decoding="async" width="724" height="544"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f8a9ff66c2fa.webp">
+    <img src="/images/emergency/em-f8a9ff66c2fa.webp"
+         alt="网页篡改实验：1.判断网页篡改 配图 6"
+         
+         loading="lazy" decoding="async" width="724" height="544"/>
+</a>
 </p>
 <p>配置代理</p>
 <p>然后单击【确定】保存，重新访问网站。运行burpsuite软件，进入抓包界面。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-3d591db6b0e5.webp">
-        <img src="/images/emergency/em-3d591db6b0e5.webp"
-             alt="网页篡改实验：1.判断网页篡改 配图 7"
-             
-             loading="lazy" decoding="async" width="1299" height="618"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-3d591db6b0e5.webp">
+    <img src="/images/emergency/em-3d591db6b0e5.webp"
+         alt="网页篡改实验：1.判断网页篡改 配图 7"
+         
+         loading="lazy" decoding="async" width="1299" height="618"/>
+</a>
 </p>
 <p>burpsuite的抓包</p>
 <p>单击【intercept is on/intercept is off】这个按钮使其保持intercept is on。然后重新访问网站，获得数据包。右击抓到的数据包，在快捷菜单中选择【Send to Repeater】命令，发送到Repeater模块。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-dd4bd76ac7e6.webp">
-        <img src="/images/emergency/em-dd4bd76ac7e6.webp"
-             alt="网页篡改实验：1.判断网页篡改 配图 8"
-             
-             loading="lazy" decoding="async" width="1389" height="812"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-dd4bd76ac7e6.webp">
+    <img src="/images/emergency/em-dd4bd76ac7e6.webp"
+         alt="网页篡改实验：1.判断网页篡改 配图 8"
+         
+         loading="lazy" decoding="async" width="1389" height="812"/>
+</a>
 </p>
 <p>数据包发送到Repeater模块</p>
 <p>在图中的模块中，单击go，等待web服务器的响应。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-5f208cc1308d.webp">
-        <img src="/images/emergency/em-5f208cc1308d.webp"
-             alt="网页篡改实验：1.判断网页篡改 配图 9"
-             
-             loading="lazy" decoding="async" width="1440" height="859"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5f208cc1308d.webp">
+    <img src="/images/emergency/em-5f208cc1308d.webp"
+         alt="网页篡改实验：1.判断网页篡改 配图 9"
+         
+         loading="lazy" decoding="async" width="1440" height="859"/>
+</a>
 </p>
 <p>发送数据包</p>
 <p>在相应的页面源代码中直接发现了嵌入网页的恶意源代码。如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-60218d6ce227.webp">
-        <img src="/images/emergency/em-60218d6ce227.webp"
-             alt="网页篡改实验：1.判断网页篡改 配图 10"
-             
-             loading="lazy" decoding="async" width="1440" height="1046"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-60218d6ce227.webp">
+    <img src="/images/emergency/em-60218d6ce227.webp"
+         alt="网页篡改实验：1.判断网页篡改 配图 10"
+         
+         loading="lazy" decoding="async" width="1440" height="1046"/>
+</a>
 </p>
 <p>嵌入网页的恶意源代码</p>
 <p>可疑文件
 通过burpsuite返回的源代码发现，浏览器自动加载了1.js，而在正常的网站开发中任何文件的命名都是规范的，而1.js的命名不规范，因此认为它为可疑文件。尝试查看这个可疑文件，使用浏览器直接访问这个可以文件，发现这个可疑文件的文件内容为自动加载web服务器下的1.png图片，而1.png的内容就是一开始打开网页自动跳转到的博彩界面。通过查看文件内容，确定为恶意文件，其功能为判断访问者浏览器信息，当HTTP请求头部信息内容不包含Android/IPhone/IPad等信息时页面将跳转到恶意站点。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-256803d76741.webp">
-        <img src="/images/emergency/em-256803d76741.webp"
-             alt="网页篡改实验：1.判断网页篡改 配图 11"
-             
-             loading="lazy" decoding="async" width="1354" height="444"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-256803d76741.webp">
+    <img src="/images/emergency/em-256803d76741.webp"
+         alt="网页篡改实验：1.判断网页篡改 配图 11"
+         
+         loading="lazy" decoding="async" width="1354" height="444"/>
+</a>
 </p>
 <p>1.js文件</p>
 <p>putty工具
 运行桌面的putty工具，输入服务器IP：172.16.12.233，端口号：33244，单击【Open】按钮，输入用户名和密码进行远程登录，用户名为sw，密码为Asxz!@#q。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-b40fec5382ea.webp">
-        <img src="/images/emergency/em-b40fec5382ea.webp"
-             alt="网页篡改实验：1.判断网页篡改 配图 12"
-             
-             loading="lazy" decoding="async" width="784" height="744"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b40fec5382ea.webp">
+    <img src="/images/emergency/em-b40fec5382ea.webp"
+         alt="网页篡改实验：1.判断网页篡改 配图 12"
+         
+         loading="lazy" decoding="async" width="784" height="744"/>
+</a>
 </p>
 <p>putty连接</p>
 <p>历史命令备份
 登录后，第一时间进行历史命令备份，因在排查过程中，会使用shell命令，所以先将历史命令信息备份，避免覆盖。执行cp .bash_history shell_sw备份sw用户历史命令；执行sudo -s回车并输入密码Asxz!@#q，切换root身份，执行cp /root/.bash_history /root/shell_root 备份root用户历史命令。这里需要注意，putty连接的是普通的用户，在执行root历史命令备份的时候需要切换到root权限。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-8579d37bd3f1.webp">
-        <img src="/images/emergency/em-8579d37bd3f1.webp"
-             alt="网页篡改实验：1.判断网页篡改 配图 13"
-             
-             loading="lazy" decoding="async" width="534" height="67"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8579d37bd3f1.webp">
+    <img src="/images/emergency/em-8579d37bd3f1.webp"
+         alt="网页篡改实验：1.判断网页篡改 配图 13"
+         
+         loading="lazy" decoding="async" width="534" height="67"/>
+</a>
 </p>
 <p>备份sw用户历史命令</p>
 <p>执行切换到root权限，需要执行sudo -s命令，执行完成之后会提示需要输入密码，这个密码为sw用户的密码。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-04d9ae16c50b.webp">
-        <img src="/images/emergency/em-04d9ae16c50b.webp"
-             alt="网页篡改实验：1.判断网页篡改 配图 14"
-             
-             loading="lazy" decoding="async" width="741" height="255"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-04d9ae16c50b.webp">
+    <img src="/images/emergency/em-04d9ae16c50b.webp"
+         alt="网页篡改实验：1.判断网页篡改 配图 14"
+         
+         loading="lazy" decoding="async" width="741" height="255"/>
+</a>
 </p>
 <p>切换到root权限并备份</p>
 <p>结果确认
 通过排查站点文件代码，确定恶意代码存在站点首页文件index.php中。（index.php文件路径/www/wwwroot/index.php）进行到这一步的时候，排查出恶意代码嵌入在正常的网站的文件中，需要使用vim等编辑器来对该文件进行编辑，删除恶意代码部分。如果是单独的一个恶意代码文件，直接删除就好。删除命令参考实验步骤3系统排查部分。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-b9d10ea4044f.webp">
-        <img src="/images/emergency/em-b9d10ea4044f.webp"
-             alt="网页篡改实验：1.判断网页篡改 配图 15"
-             
-             loading="lazy" decoding="async" width="1186" height="610"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b9d10ea4044f.webp">
+    <img src="/images/emergency/em-b9d10ea4044f.webp"
+         alt="网页篡改实验：1.判断网页篡改 配图 15"
+         
+         loading="lazy" decoding="async" width="1186" height="610"/>
+</a>
 </p>
 <p>首页文件中恶意代码</p>
 <p>删除上述的恶意代码之后，再次尝试访问网站首页，发现网站正常，初步的主页劫持篡改应急措施完成。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-5af46704edf1.webp">
-        <img src="/images/emergency/em-5af46704edf1.webp"
-             alt="网页篡改实验：1.判断网页篡改 配图 16"
-             
-             loading="lazy" decoding="async" width="1440" height="1002"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5af46704edf1.webp">
+    <img src="/images/emergency/em-5af46704edf1.webp"
+         alt="网页篡改实验：1.判断网页篡改 配图 16"
+         
+         loading="lazy" decoding="async" width="1440" height="1002"/>
+</a>
 </p>
 <p>正常网站首页</p>
 <h3 id="2webshell查杀">2.WebShell查杀</h3><p>在putty中执行cd /opt命令，选择本次用到的WebShell查杀工具，本次使用hm查杀工具。河马查杀工具已经放在被攻击的web服务器中了，只需要进入之后执行。
@@ -249,97 +217,81 @@
 </span></span><span class="line"><span class="cl">./hm scan /www/wwwroot/
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-8d70ed90d0af.webp">
-        <img src="/images/emergency/em-8d70ed90d0af.webp"
-             alt="网页篡改实验：2.WebShell查杀 配图 17"
-             
-             loading="lazy" decoding="async" width="1440" height="934"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8d70ed90d0af.webp">
+    <img src="/images/emergency/em-8d70ed90d0af.webp"
+         alt="网页篡改实验：2.WebShell查杀 配图 17"
+         
+         loading="lazy" decoding="async" width="1440" height="934"/>
+</a>
 </p>
 <p>WebShell查杀工具</p>
 <p>查杀WebShell
 扫描结果保存在result.csv文件中，通过cat命令查看扫描结果，并进行判断是否真实存在。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-1341e6bf59fe.webp">
-        <img src="/images/emergency/em-1341e6bf59fe.webp"
-             alt="网页篡改实验：2.WebShell查杀 配图 18"
-             
-             loading="lazy" decoding="async" width="1429" height="252"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1341e6bf59fe.webp">
+    <img src="/images/emergency/em-1341e6bf59fe.webp"
+         alt="网页篡改实验：2.WebShell查杀 配图 18"
+         
+         loading="lazy" decoding="async" width="1429" height="252"/>
+</a>
 </p>
 <p>查看扫描结果</p>
 <p>查杀结果
 根据扫描结果，最终确认/www/wwwroot/sqlgunadmin/shell.php存在后门。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-7e3e505b58e4.webp">
-        <img src="/images/emergency/em-7e3e505b58e4.webp"
-             alt="网页篡改实验：2.WebShell查杀 配图 19"
-             
-             loading="lazy" decoding="async" width="829" height="107"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7e3e505b58e4.webp">
+    <img src="/images/emergency/em-7e3e505b58e4.webp"
+         alt="网页篡改实验：2.WebShell查杀 配图 19"
+         
+         loading="lazy" decoding="async" width="829" height="107"/>
+</a>
 </p>
 <p>后门文件</p>
 <p>发现恶意代码，编辑相关的文件，删除文件中的恶意代码。如果文件内容全是恶意代码，直接删除文件，如果文件正常内容里面嵌入了恶意代码，直接编辑文件，删除相关的恶意代码。如index.php，如直接删除图20中的恶意代码（index.php）。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-6f8b4c8adea8.webp">
-        <img src="/images/emergency/em-6f8b4c8adea8.webp"
-             alt="网页篡改实验：2.WebShell查杀 配图 20"
-             
-             loading="lazy" decoding="async" width="1440" height="618"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-6f8b4c8adea8.webp">
+    <img src="/images/emergency/em-6f8b4c8adea8.webp"
+         alt="网页篡改实验：2.WebShell查杀 配图 20"
+         
+         loading="lazy" decoding="async" width="1440" height="618"/>
+</a>
 </p>
 <p>index.php文件</p>
 <p>这里需要注意一点，如图21的两个文件先不要删除，后面进行日志分析的时候需要使用到（实际生产环境中，一定记得要删除）。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-0b53cda5063f.webp">
-        <img src="/images/emergency/em-0b53cda5063f.webp"
-             alt="网页篡改实验：2.WebShell查杀 配图 21"
-             
-             loading="lazy" decoding="async" width="1435" height="227"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-0b53cda5063f.webp">
+    <img src="/images/emergency/em-0b53cda5063f.webp"
+         alt="网页篡改实验：2.WebShell查杀 配图 21"
+         
+         loading="lazy" decoding="async" width="1435" height="227"/>
+</a>
 </p>
 <p>日志文件</p>
 <p>清除相关恶意代码，WebShell排查结束。</p>
 <h3 id="3系统排查">3.系统排查</h3><p>排查网络连接及进程</p>
 <p>使用命令netstat -antp查看服务器网络连接情况，需要相关的安全人员来对执行之后的结果进行一个分析。本次应急的web服务器如下，根据执行的结果结合管理员自己开放的相关端口状态来对服务器上的一个网络连接情况进行一个比对，比对是否存在异常端口开放，如果存在管理员没有开放的端口开放了，假设发现系统存在陌生IP连接服务主机54780端口的情况，由于服务管理人员确定没有开启54780端口的行为，也确定没有相关的应用程序在使用这个端口，判断这个端口为可疑端口进行进一步的排查，需要去查看该服务是实际运行程序的符号链接。web服务的网络连接情况如图22。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-c811216ce079.webp">
-        <img src="/images/emergency/em-c811216ce079.webp"
-             alt="网页篡改实验：3.系统排查 配图 22"
-             
-             loading="lazy" decoding="async" width="1401" height="501"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c811216ce079.webp">
+    <img src="/images/emergency/em-c811216ce079.webp"
+         alt="网页篡改实验：3.系统排查 配图 22"
+         
+         loading="lazy" decoding="async" width="1401" height="501"/>
+</a>
 </p>
 <p>网络连接情况</p>
 <p>发现web服务器的网络连接情况并没有异常。现在假设该服务器上的sshd开放的端口为异常端口，该端口为33244，发现该异常端口的PID号为2863，而且程序名称为sshd. 22端口对外监听着所有的流量。</p>
 <p>发现该异常服务后，执行ls -l查看程序符号链接。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-79d3677d4c42.webp">
-        <img src="/images/emergency/em-79d3677d4c42.webp"
-             alt="网页篡改实验：3.系统排查 配图 23"
-             
-             loading="lazy" decoding="async" width="1009" height="85"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-79d3677d4c42.webp">
+    <img src="/images/emergency/em-79d3677d4c42.webp"
+         alt="网页篡改实验：3.系统排查 配图 23"
+         
+         loading="lazy" decoding="async" width="1009" height="85"/>
+</a>
 </p>
 <p>程序符号链接</p>
 <p>发现这个IP正在通过33244端口调用sshd服务，管理人员确定没有相关IP的使用人员在调用该服务，则确定为恶意用户在调用该bash。然后kill掉相关的进程（注意：这里是假设，假设该端口为异常端口，不用kill该端口，如果实际生产环境中，发现了异常端口则必须kill掉）。
 安全人员在登录服务器的时候感觉服务器有点卡顿，执行一下top命令，发现www这个用户使用cpu的资源比平时要高出很多，cpu资源占用。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-e929a001ddec.webp">
-        <img src="/images/emergency/em-e929a001ddec.webp"
-             alt="网页篡改实验：3.系统排查 配图 24"
-             
-             loading="lazy" decoding="async" width="1193" height="1028"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e929a001ddec.webp">
+    <img src="/images/emergency/em-e929a001ddec.webp"
+         alt="网页篡改实验：3.系统排查 配图 24"
+         
+         loading="lazy" decoding="async" width="1193" height="1028"/>
+</a>
 </p>
 <p>cpu资源占用</p>
 <p>www这个用户使用的cpu占用率特别高，然后尝试进一步排查。</p>
@@ -353,25 +305,21 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>发现如图内容。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-5de341ee0778.webp">
-        <img src="/images/emergency/em-5de341ee0778.webp"
-             alt="网页篡改实验：3.系统排查 配图 25"
-             
-             loading="lazy" decoding="async" width="1440" height="450"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5de341ee0778.webp">
+    <img src="/images/emergency/em-5de341ee0778.webp"
+         alt="网页篡改实验：3.系统排查 配图 25"
+         
+         loading="lazy" decoding="async" width="1440" height="450"/>
+</a>
 </p>
 <p>www用户CPU使用情况</p>
 <p>www这个用户一直在调用bash执行shell语句，这个shell语句当条件为真的时候，执行echo，向www/wwwroot/shell.php里面输入一句话木马。进入相关的目录下面，查看文件的内容是否写入成功。这里需要注意一点查看shell.php的内容，因为存在一个竞争条件写入，如果看不到文件内容，多执行几次cat shell.php就可以了。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-55335831e7ba.webp">
-        <img src="/images/emergency/em-55335831e7ba.webp"
-             alt="网页篡改实验：3.系统排查 配图 26"
-             
-             loading="lazy" decoding="async" width="627" height="253"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-55335831e7ba.webp">
+    <img src="/images/emergency/em-55335831e7ba.webp"
+         alt="网页篡改实验：3.系统排查 配图 26"
+         
+         loading="lazy" decoding="async" width="627" height="253"/>
+</a>
 </p>
 <p>shell.php文件内容</p>
 <p>发现这个写码操作，写入成功。删除了shell.php发现还有新的shell.php生成。这个是一个通过进程来执行的写码操作，也被叫做不死码，这种情况只能通过查杀进程来对这个文件进行删除。</p>
@@ -385,14 +333,12 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>发现相关进程。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-41e077a64ffa.webp">
-        <img src="/images/emergency/em-41e077a64ffa.webp"
-             alt="网页篡改实验：3.系统排查 配图 27"
-             
-             loading="lazy" decoding="async" width="1440" height="534"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-41e077a64ffa.webp">
+    <img src="/images/emergency/em-41e077a64ffa.webp"
+         alt="网页篡改实验：3.系统排查 配图 27"
+         
+         loading="lazy" decoding="async" width="1440" height="534"/>
+</a>
 </p>
 <p>shell.php相关进程</p>
 <p>尝试对这些进程进行kill，执行如下命令。</p>
@@ -414,26 +360,22 @@
 </blockquote>
 <p>执行完成之后没有回显。</p>
 <p>尝试查看shell.php确认是否kill掉了相关进程。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-3f3e41b481b6.webp">
-        <img src="/images/emergency/em-3f3e41b481b6.webp"
-             alt="网页篡改实验：3.系统排查 配图 28"
-             
-             loading="lazy" decoding="async" width="1288" height="165"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-3f3e41b481b6.webp">
+    <img src="/images/emergency/em-3f3e41b481b6.webp"
+         alt="网页篡改实验：3.系统排查 配图 28"
+         
+         loading="lazy" decoding="async" width="1288" height="165"/>
+</a>
 </p>
 <p>kill进程结果</p>
 <p>发现相关进程已经删除掉了。</p>
 <p>删除相关的生产的shell.php。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-5066fa5601d3.webp">
-        <img src="/images/emergency/em-5066fa5601d3.webp"
-             alt="网页篡改实验：3.系统排查 配图 29"
-             
-             loading="lazy" decoding="async" width="1440" height="141"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5066fa5601d3.webp">
+    <img src="/images/emergency/em-5066fa5601d3.webp"
+         alt="网页篡改实验：3.系统排查 配图 29"
+         
+         loading="lazy" decoding="async" width="1440" height="141"/>
+</a>
 </p>
 <p>删除shell.php文件</p>
 <p>发现可以正常删除。排查网络连接及进程的实验就结束了。</p>
@@ -447,14 +389,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">awk -F: &#39;$3==0{print $1}&#39; /etc/passwd
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-b731b0e1853a.webp">
-        <img src="/images/emergency/em-b731b0e1853a.webp"
-             alt="网页篡改实验：3.系统排查 配图 30"
-             
-             loading="lazy" decoding="async" width="769" height="82"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b731b0e1853a.webp">
+    <img src="/images/emergency/em-b731b0e1853a.webp"
+         alt="网页篡改实验：3.系统排查 配图 30"
+         
+         loading="lazy" decoding="async" width="769" height="82"/>
+</a>
 </p>
 <p>特权用户</p>
 <p>发现除了root之外没有相关的特权用户。</p>
@@ -469,14 +409,12 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>之后发现存在四个可以远程登录的用户。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-f050a6b61a77.webp">
-        <img src="/images/emergency/em-f050a6b61a77.webp"
-             alt="网页篡改实验：3.系统排查 配图 31"
-             
-             loading="lazy" decoding="async" width="1440" height="150"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f050a6b61a77.webp">
+    <img src="/images/emergency/em-f050a6b61a77.webp"
+         alt="网页篡改实验：3.系统排查 配图 31"
+         
+         loading="lazy" decoding="async" width="1440" height="150"/>
+</a>
 </p>
 <p>可以远程登录的用户</p>
 <p>和管理人员确认之后发现，h123，paddy用户不是管理员所设置的用户，这两个账户为可疑账户。</p>
@@ -515,14 +453,12 @@
 </li>
 </ul>
 </blockquote>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-212e4c9e4ecb.webp">
-        <img src="/images/emergency/em-212e4c9e4ecb.webp"
-             alt="网页篡改实验：3.系统排查 配图 32"
-             
-             loading="lazy" decoding="async" width="976" height="94"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-212e4c9e4ecb.webp">
+    <img src="/images/emergency/em-212e4c9e4ecb.webp"
+         alt="网页篡改实验：3.系统排查 配图 32"
+         
+         loading="lazy" decoding="async" width="976" height="94"/>
+</a>
 </p>
 <p>sudo权限的用户</p>
 <p>存在两个存在sudo权限的用户，其中一个为管理员自用账号，另一个为可疑账号。</p>
@@ -538,36 +474,30 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>执行完成之后查看/etc/shadow文件第二栏开头是否存在一个！，如果存在则说明该账号禁用成功。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-c106d8021c94.webp">
-        <img src="/images/emergency/em-c106d8021c94.webp"
-             alt="网页篡改实验：3.系统排查 配图 33"
-             
-             loading="lazy" decoding="async" width="1440" height="206"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c106d8021c94.webp">
+    <img src="/images/emergency/em-c106d8021c94.webp"
+         alt="网页篡改实验：3.系统排查 配图 33"
+         
+         loading="lazy" decoding="async" width="1440" height="206"/>
+</a>
 </p>
 <p>禁用结果</p>
 <p>查看/home目录下发现还有一个家目录。接下来连同家目录直接将账号删除。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-e0cfc92ec0f8.webp">
-        <img src="/images/emergency/em-e0cfc92ec0f8.webp"
-             alt="网页篡改实验：3.系统排查 配图 34"
-             
-             loading="lazy" decoding="async" width="508" height="84"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e0cfc92ec0f8.webp">
+    <img src="/images/emergency/em-e0cfc92ec0f8.webp"
+         alt="网页篡改实验：3.系统排查 配图 34"
+         
+         loading="lazy" decoding="async" width="508" height="84"/>
+</a>
 </p>
 <p>家目录</p>
 <p>执行userdel -r paddy 将paddy用户删除，并将home目录下的paddy目录一起删除。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-c9a19c0c1d42.webp">
-        <img src="/images/emergency/em-c9a19c0c1d42.webp"
-             alt="网页篡改实验：3.系统排查 配图 35"
-             
-             loading="lazy" decoding="async" width="769" height="193"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c9a19c0c1d42.webp">
+    <img src="/images/emergency/em-c9a19c0c1d42.webp"
+         alt="网页篡改实验：3.系统排查 配图 35"
+         
+         loading="lazy" decoding="async" width="769" height="193"/>
+</a>
 </p>
 <p>排查可疑文件</p>
 <p>首先查看相关的敏感目录，看看下面是否有相关的隐藏文件或者以“…”开头的文件夹。</p>
@@ -580,25 +510,21 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>执行ls -al 发现信息。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-0c0527c4b8a3.webp">
-        <img src="/images/emergency/em-0c0527c4b8a3.webp"
-             alt="网页篡改实验：3.系统排查 配图 36"
-             
-             loading="lazy" decoding="async" width="1440" height="505"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-0c0527c4b8a3.webp">
+    <img src="/images/emergency/em-0c0527c4b8a3.webp"
+         alt="网页篡改实验：3.系统排查 配图 36"
+         
+         loading="lazy" decoding="async" width="1440" height="505"/>
+</a>
 </p>
 <p>敏感目录信息</p>
 <p>发现在/tmp目录下存在一个隐藏文件.shell.php，以及一个…shell文件夹。查看.shell.php的文件内容。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-ee65f91808d3.webp">
-        <img src="/images/emergency/em-ee65f91808d3.webp"
-             alt="网页篡改实验：3.系统排查 配图 37"
-             
-             loading="lazy" decoding="async" width="562" height="82"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ee65f91808d3.webp">
+    <img src="/images/emergency/em-ee65f91808d3.webp"
+         alt="网页篡改实验：3.系统排查 配图 37"
+         
+         loading="lazy" decoding="async" width="562" height="82"/>
+</a>
 </p>
 <p>.shell.php的文件内容</p>
 <p>发现是一个一句话木马，直接删除该文件。执行如下命令。</p>
@@ -610,26 +536,22 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">rm .shell.php
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-b1d7db293dec.webp">
-        <img src="/images/emergency/em-b1d7db293dec.webp"
-             alt="网页篡改实验：3.系统排查 配图 38"
-             
-             loading="lazy" decoding="async" width="1440" height="210"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b1d7db293dec.webp">
+    <img src="/images/emergency/em-b1d7db293dec.webp"
+         alt="网页篡改实验：3.系统排查 配图 38"
+         
+         loading="lazy" decoding="async" width="1440" height="210"/>
+</a>
 </p>
 <p>.shell.php文件删除结果</p>
 <p>执行完成之后再次查看，看看是否已经删除了该文件，发现成功删除。</p>
 <p>接着进入…shell文件夹，发现里面有一个shell.php，查看文件内容，发现是一句话，直接删除该文件以及文件夹。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-9a21b5430450.webp">
-        <img src="/images/emergency/em-9a21b5430450.webp"
-             alt="网页篡改实验：3.系统排查 配图 39"
-             
-             loading="lazy" decoding="async" width="535" height="162"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9a21b5430450.webp">
+    <img src="/images/emergency/em-9a21b5430450.webp"
+         alt="网页篡改实验：3.系统排查 配图 39"
+         
+         loading="lazy" decoding="async" width="535" height="162"/>
+</a>
 </p>
 <p>…shell文件夹内容</p>
 <p>执行</p>
@@ -642,14 +564,12 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>执行完之后再次确认一下是否删除完成。发现删除完成。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-498a7cc5122d.webp">
-        <img src="/images/emergency/em-498a7cc5122d.webp"
-             alt="网页篡改实验：3.系统排查 配图 40"
-             
-             loading="lazy" decoding="async" width="1440" height="462"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-498a7cc5122d.webp">
+    <img src="/images/emergency/em-498a7cc5122d.webp"
+         alt="网页篡改实验：3.系统排查 配图 40"
+         
+         loading="lazy" decoding="async" width="1440" height="462"/>
+</a>
 </p>
 <p>…shell删除结果</p>
 <p>根据上面排查出来的shell木马的创建时间为Mar 20 08:03，也就是在3月20号早上8点30该木马被创建成功，顺着这个时间，尝试寻找一下，/opt目录下最近一天之内的范围内访问过的文件。</p>
@@ -662,14 +582,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">find /opt -iname &#34;*&#34; -atime 1 -type f
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-e47266ceecea.webp">
-        <img src="/images/emergency/em-e47266ceecea.webp"
-             alt="网页篡改实验：3.系统排查 配图 41"
-             
-             loading="lazy" decoding="async" width="736" height="51"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e47266ceecea.webp">
+    <img src="/images/emergency/em-e47266ceecea.webp"
+         alt="网页篡改实验：3.系统排查 配图 41"
+         
+         loading="lazy" decoding="async" width="736" height="51"/>
+</a>
 </p>
 <p>查看范围内文件</p>
 <p>发现并无异常文件。</p>
@@ -686,36 +604,30 @@
 </div><p>等等。</p>
 <p>排查开机启动项</p>
 <p>执行runlevel，查看系统运行级别，发现为5，这是正常的。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-4a4c36d069de.webp">
-        <img src="/images/emergency/em-4a4c36d069de.webp"
-             alt="网页篡改实验：3.系统排查 配图 42"
-             
-             loading="lazy" decoding="async" width="466" height="88"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4a4c36d069de.webp">
+    <img src="/images/emergency/em-4a4c36d069de.webp"
+         alt="网页篡改实验：3.系统排查 配图 42"
+         
+         loading="lazy" decoding="async" width="466" height="88"/>
+</a>
 </p>
 <p>系统运行级别</p>
 <p>查看/etc/rc.local配置文件发现没有相关的启动程序。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-0c2f46d3c42e.webp">
-        <img src="/images/emergency/em-0c2f46d3c42e.webp"
-             alt="网页篡改实验：3.系统排查 配图 43"
-             
-             loading="lazy" decoding="async" width="985" height="496"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-0c2f46d3c42e.webp">
+    <img src="/images/emergency/em-0c2f46d3c42e.webp"
+         alt="网页篡改实验：3.系统排查 配图 43"
+         
+         loading="lazy" decoding="async" width="985" height="496"/>
+</a>
 </p>
 <p>图表 1</p>
 <p>然后进入rc5.d查看是否存在可疑程序的开启启动。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-445843afabde.webp">
-        <img src="/images/emergency/em-445843afabde.webp"
-             alt="网页篡改实验：3.系统排查 配图 44"
-             
-             loading="lazy" decoding="async" width="1440" height="158"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-445843afabde.webp">
+    <img src="/images/emergency/em-445843afabde.webp"
+         alt="网页篡改实验：3.系统排查 配图 44"
+         
+         loading="lazy" decoding="async" width="1440" height="158"/>
+</a>
 </p>
 <p>rc5.d文件夹</p>
 <p>经过查看发现除了管理人员规定的开启启动项，还发现了S666shell启动项。</p>
@@ -729,14 +641,12 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>查看该启动项的连接文件。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-dfd42c789b89.webp">
-        <img src="/images/emergency/em-dfd42c789b89.webp"
-             alt="网页篡改实验：3.系统排查 配图 45"
-             
-             loading="lazy" decoding="async" width="1192" height="84"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-dfd42c789b89.webp">
+    <img src="/images/emergency/em-dfd42c789b89.webp"
+         alt="网页篡改实验：3.系统排查 配图 45"
+         
+         loading="lazy" decoding="async" width="1192" height="84"/>
+</a>
 </p>
 <p>可疑启动项的连接文件</p>
 <p>发现指向/etc/init.d/shell.sh文件，进入到该文件所在目录，查看文件内容。执行如下命令。</p>
@@ -749,25 +659,21 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>然后查看该路径下的文件，查看该文件内容cat shell.sh 发现为入侵者预留的后门。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-5b4dcf4cea23.webp">
-        <img src="/images/emergency/em-5b4dcf4cea23.webp"
-             alt="网页篡改实验：3.系统排查 配图 46"
-             
-             loading="lazy" decoding="async" width="1440" height="465"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5b4dcf4cea23.webp">
+    <img src="/images/emergency/em-5b4dcf4cea23.webp"
+         alt="网页篡改实验：3.系统排查 配图 46"
+         
+         loading="lazy" decoding="async" width="1440" height="465"/>
+</a>
 </p>
 <p>后门文件</p>
 <p>直接执行rm shell.sh 删除该文件，然后再到/etc/rc5.d 下面执行rm S666shell 删除该文件。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-9131edaf5857.webp">
-        <img src="/images/emergency/em-9131edaf5857.webp"
-             alt="网页篡改实验：3.系统排查 配图 47"
-             
-             loading="lazy" decoding="async" width="1440" height="230"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9131edaf5857.webp">
+    <img src="/images/emergency/em-9131edaf5857.webp"
+         alt="网页篡改实验：3.系统排查 配图 47"
+         
+         loading="lazy" decoding="async" width="1440" height="230"/>
+</a>
 </p>
 <p>删除后门</p>
 <p>排查计划任务</p>
@@ -787,14 +693,12 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>发现的计划任务。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-8687ca9254c5.webp">
-        <img src="/images/emergency/em-8687ca9254c5.webp"
-             alt="网页篡改实验：3.系统排查 配图 48"
-             
-             loading="lazy" decoding="async" width="1440" height="810"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8687ca9254c5.webp">
+    <img src="/images/emergency/em-8687ca9254c5.webp"
+         alt="网页篡改实验：3.系统排查 配图 48"
+         
+         loading="lazy" decoding="async" width="1440" height="810"/>
+</a>
 </p>
 <p>计划任务</p>
 <p>发现该用户一直在定时执行shell脚本，向服务器的网站目录下不断的写入一个shell，写入一个php一句话。</p>
@@ -817,14 +721,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">crontab -r -u 用户名
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-7dabb2a8c816.webp">
-        <img src="/images/emergency/em-7dabb2a8c816.webp"
-             alt="网页篡改实验：3.系统排查 配图 49"
-             
-             loading="lazy" decoding="async" width="640" height="192"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7dabb2a8c816.webp">
+    <img src="/images/emergency/em-7dabb2a8c816.webp"
+         alt="网页篡改实验：3.系统排查 配图 49"
+         
+         loading="lazy" decoding="async" width="640" height="192"/>
+</a>
 </p>
 <p>删除计划任务</p>
 <p>如果存在将计划任务直接写在正常用户的计划任务中，按照上面的删除计划任务会全部清空该用户的所有的计划任务。删除特定的可以使用crontab -e -u 用户名 来编辑计划任务，然后直接删除不需要的计划任务。</p>
@@ -833,27 +735,23 @@
 <p>第一种：通过包管理方式来，不同的操作系统版本对应着不同的包管理方式，这里以Ubuntu和CentOS举例。根据实际的操作环境来选取相应的查看软件包的命令。</p>
 <p>CentOS系统：</p>
 <p>直接执行rpm -qa查看已经安装的软件包，查看已安装的软件包中是否存在非管理人员安装的软件包。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-a2e29caa51c6.webp">
-        <img src="/images/emergency/em-a2e29caa51c6.webp"
-             alt="6409b1a26afa8"
-             
-             loading="lazy" decoding="async" width="720" height="919"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a2e29caa51c6.webp">
+    <img src="/images/emergency/em-a2e29caa51c6.webp"
+         alt="6409b1a26afa8"
+         
+         loading="lazy" decoding="async" width="720" height="919"/>
+</a>
 </p>
 <p>centos查看软件包</p>
 <p>执行完成之后发现，都是管理人员正常的安装包。</p>
 <p>Ubuntu:</p>
 <p>直接执行dpkg -l查看已经安装的软件包，查看已安装的软件包中是否存在非管理人员安装的软件包。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-c1e5b9be09e3.webp">
-        <img src="/images/emergency/em-c1e5b9be09e3.webp"
-             alt="网页篡改实验：3.系统排查 配图 51"
-             
-             loading="lazy" decoding="async" width="1440" height="572"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c1e5b9be09e3.webp">
+    <img src="/images/emergency/em-c1e5b9be09e3.webp"
+         alt="网页篡改实验：3.系统排查 配图 51"
+         
+         loading="lazy" decoding="async" width="1440" height="572"/>
+</a>
 </p>
 <p>ubuntu查看软件包</p>
 <p>发现没有异常的软件安装包。</p>
@@ -867,14 +765,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">systemctl list-unit-files 
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-89a372663bcf.webp">
-        <img src="/images/emergency/em-89a372663bcf.webp"
-             alt="网页篡改实验：3.系统排查 配图 52"
-             
-             loading="lazy" decoding="async" width="850" height="550"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-89a372663bcf.webp">
+    <img src="/images/emergency/em-89a372663bcf.webp"
+         alt="网页篡改实验：3.系统排查 配图 52"
+         
+         loading="lazy" decoding="async" width="850" height="550"/>
+</a>
 </p>
 <p>自启服务</p>
 <p>由于相关的自启服务太多，这里直接进行筛选，筛选相关的enable的服务，从上图的界面退出去重新执行命令，直接键盘按q键，可以退出服务。执行如下命令。</p>
@@ -886,26 +782,22 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">systemctl list-unit-files | grep enabled
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-72c00e41e7c6.webp">
-        <img src="/images/emergency/em-72c00e41e7c6.webp"
-             alt="网页篡改实验：3.系统排查 配图 53"
-             
-             loading="lazy" decoding="async" width="1084" height="577"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-72c00e41e7c6.webp">
+    <img src="/images/emergency/em-72c00e41e7c6.webp"
+         alt="网页篡改实验：3.系统排查 配图 53"
+         
+         loading="lazy" decoding="async" width="1084" height="577"/>
+</a>
 </p>
 <p>筛选自启服务</p>
 <p>经过相关任务的排查，并和管理员进行确认发现并没有异常进程。假设sshd.service(实际上该服务为正常ssd连接服务，假设为异常服务)为异常服务sshd.service 不是管理人员启动的服务，开始对相关服务进行排查。</p>
 <p>发现了sshd.service服务为异常服务，执行cd /etc/systemd/system 进入相关的目录下，查看sshd.service服务的内容，执行cat sshd.service 查看服务内容。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-8b5deee1b4e3.webp">
-        <img src="/images/emergency/em-8b5deee1b4e3.webp"
-             alt="网页篡改实验：3.系统排查 配图 54"
-             
-             loading="lazy" decoding="async" width="763" height="613"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8b5deee1b4e3.webp">
+    <img src="/images/emergency/em-8b5deee1b4e3.webp"
+         alt="网页篡改实验：3.系统排查 配图 54"
+         
+         loading="lazy" decoding="async" width="763" height="613"/>
+</a>
 </p>
 <p>查看服务内容</p>
 <p>查找相关进程信息。</p>
@@ -917,14 +809,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ps aux | grep sshd
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-bb33e0cb7e4b.webp">
-        <img src="/images/emergency/em-bb33e0cb7e4b.webp"
-             alt="网页篡改实验：3.系统排查 配图 55"
-             
-             loading="lazy" decoding="async" width="1219" height="162"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-bb33e0cb7e4b.webp">
+    <img src="/images/emergency/em-bb33e0cb7e4b.webp"
+         alt="网页篡改实验：3.系统排查 配图 55"
+         
+         loading="lazy" decoding="async" width="1219" height="162"/>
+</a>
 </p>
 <p>相关进程信息</p>
 <p>找到相关的进程信息直接执行如下命令kill掉。</p>
@@ -967,14 +857,12 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>执行完发现，同一个IP一直在访问网站不同的界面，而且很多界面是网站所没有的。而且这里根据日志记录的访问者的指纹信息，可以看出，攻击者在使用dirbuster对网站进行扫描。这里可以认为是攻击者发起攻击的前奏，攻击者在收集网站的目录信息。认定该IP为异常IP，对该IP进行进一步的排查。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-ed79e2ab7acc.webp">
-        <img src="/images/emergency/em-ed79e2ab7acc.webp"
-             alt="网页篡改实验：4.日志排查 配图 56"
-             
-             loading="lazy" decoding="async" width="1440" height="438"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ed79e2ab7acc.webp">
+    <img src="/images/emergency/em-ed79e2ab7acc.webp"
+         alt="网页篡改实验：4.日志排查 配图 56"
+         
+         loading="lazy" decoding="async" width="1440" height="438"/>
+</a>
 </p>
 <p>日志信息</p>
 <p>执行如下命令, 将日志复制重新命名，</p>
@@ -987,223 +875,183 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>再将access.log文件保存到本地，使用桌面上WinSCP工具将log文件传输到本地桌面，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-14953cb978dc.webp">
-        <img src="/images/emergency/em-14953cb978dc.webp"
-             alt="网页篡改实验：4.日志排查 配图 57"
-             
-             loading="lazy" decoding="async" width="1440" height="538"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-14953cb978dc.webp">
+    <img src="/images/emergency/em-14953cb978dc.webp"
+         alt="网页篡改实验：4.日志排查 配图 57"
+         
+         loading="lazy" decoding="async" width="1440" height="538"/>
+</a>
 </p>
 <p>保存日志</p>
 <p>等待日志传输完毕，再使用桌面上的sublime打开，搜索上述找到的异常IP。
 发现这个IP一直在对网站进行目录扫描，通过查看日志发现，在扫描结束之后，该攻击者在使用sqlmap对网站的同一个界面一直进行扫描。而且响应的状态码都为200，这里可以确定sqlgunsearch.php页面可能存在SQL注入漏洞由于默认的apache日志系统不记录POST数据，没有办法直接看到提交的参数信息。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-43a079719476.webp">
-        <img src="/images/emergency/em-43a079719476.webp"
-             alt="网页篡改实验：4.日志排查 配图 58"
-             
-             loading="lazy" decoding="async" width="1440" height="825"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-43a079719476.webp">
+    <img src="/images/emergency/em-43a079719476.webp"
+         alt="网页篡改实验：4.日志排查 配图 58"
+         
+         loading="lazy" decoding="async" width="1440" height="825"/>
+</a>
 </p>
 <p>日志信息1</p>
 <p>接着往下看日志，发现sqlmap跑了一会，该入侵者使用浏览器对这个界面进行了访问，访问之后立马去了sqlgunadmin界面，这个admin界面为该网站的后台管理界面。这里根据该攻击者的行为可以推断，是否攻击者通过search界面的SQL注入漏洞，注入了网站的后台账号密码，然后去登录的后台。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-7c62cafdac34.webp">
-        <img src="/images/emergency/em-7c62cafdac34.webp"
-             alt="网页篡改实验：4.日志排查 配图 59"
-             
-             loading="lazy" decoding="async" width="1440" height="614"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7c62cafdac34.webp">
+    <img src="/images/emergency/em-7c62cafdac34.webp"
+         alt="网页篡改实验：4.日志排查 配图 59"
+         
+         loading="lazy" decoding="async" width="1440" height="614"/>
+</a>
 </p>
 <p>日志信息2</p>
 <p>接着往下看日志，发现该入侵者直接在访问后台的addnews，这里直接确定该入侵者已经进入了该网站的后台。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-5e1af24c5929.webp">
-        <img src="/images/emergency/em-5e1af24c5929.webp"
-             alt="网页篡改实验：4.日志排查 配图 60"
-             
-             loading="lazy" decoding="async" width="1440" height="294"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5e1af24c5929.webp">
+    <img src="/images/emergency/em-5e1af24c5929.webp"
+         alt="网页篡改实验：4.日志排查 配图 60"
+         
+         loading="lazy" decoding="async" width="1440" height="294"/>
+</a>
 </p>
 <p>日志信息3</p>
 <p>入侵者进入后台之后，对网站的各个目录进行查看，猜测可能在寻找相关的可以getshell（通俗理解为拿到网站的操作权限）的地方。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-afe3b427c769.webp">
-        <img src="/images/emergency/em-afe3b427c769.webp"
-             alt="网页篡改实验：4.日志排查 配图 61"
-             
-             loading="lazy" decoding="async" width="1440" height="619"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-afe3b427c769.webp">
+    <img src="/images/emergency/em-afe3b427c769.webp"
+         alt="网页篡改实验：4.日志排查 配图 61"
+         
+         loading="lazy" decoding="async" width="1440" height="619"/>
+</a>
 </p>
 <p>日志信息4</p>
 <p>接着看日志，发现该入侵者在访问网站的后台上传界面，根据该网站使用的cms，搜索相关的安全漏洞，发现后台上传界面上是有一文件上传的漏洞。这里猜想，是不是这个入侵者使用了这个漏洞。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-ab414adeefa0.webp">
-        <img src="/images/emergency/em-ab414adeefa0.webp"
-             alt="网页篡改实验：4.日志排查 配图 62"
-             
-             loading="lazy" decoding="async" width="1440" height="209"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ab414adeefa0.webp">
+    <img src="/images/emergency/em-ab414adeefa0.webp"
+         alt="网页篡改实验：4.日志排查 配图 62"
+         
+         loading="lazy" decoding="async" width="1440" height="209"/>
+</a>
 </p>
 <p>日志信息5</p>
 <p>接着往下看日志，发现该入侵者通过这个文件上传，上传了相关文件。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-cccfe89352ad.webp">
-        <img src="/images/emergency/em-cccfe89352ad.webp"
-             alt="网页篡改实验：4.日志排查 配图 63"
-             
-             loading="lazy" decoding="async" width="1440" height="209"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-cccfe89352ad.webp">
+    <img src="/images/emergency/em-cccfe89352ad.webp"
+         alt="网页篡改实验：4.日志排查 配图 63"
+         
+         loading="lazy" decoding="async" width="1440" height="209"/>
+</a>
 </p>
 <p>日志信息6</p>
 <p>进一步看日志，发现该入侵者直接使用蚁剑，从日志记录的来访者的设备信息可以看出。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-767ad97ab520.webp">
-        <img src="/images/emergency/em-767ad97ab520.webp"
-             alt="网页篡改实验：4.日志排查 配图 64"
-             
-             loading="lazy" decoding="async" width="1440" height="503"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-767ad97ab520.webp">
+    <img src="/images/emergency/em-767ad97ab520.webp"
+         alt="网页篡改实验：4.日志排查 配图 64"
+         
+         loading="lazy" decoding="async" width="1440" height="503"/>
+</a>
 </p>
 <p>日志信息7</p>
 <p>分析到最后，发现很长一段时间，该用户一直都在使用蚁剑。这里猜测入侵者是不是直接从这个上传到地方进入的网站。去到相关的目录下面，发现内容。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-f85df9aed024.webp">
-        <img src="/images/emergency/em-f85df9aed024.webp"
-             alt="网页篡改实验：4.日志排查 配图 65"
-             
-             loading="lazy" decoding="async" width="1333" height="97"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f85df9aed024.webp">
+    <img src="/images/emergency/em-f85df9aed024.webp"
+         alt="网页篡改实验：4.日志排查 配图 65"
+         
+         loading="lazy" decoding="async" width="1333" height="97"/>
+</a>
 </p>
 <p>后门文件</p>
 <p>发现一句话木马，确定了入侵者是从这个文件上传的地方，使用了文件上传漏洞，直接getshell的。后面的日志很多都是正常用户的一个访问。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-fa94caaada0e.webp">
-        <img src="/images/emergency/em-fa94caaada0e.webp"
-             alt="网页篡改实验：4.日志排查 配图 66"
-             
-             loading="lazy" decoding="async" width="1440" height="406"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-fa94caaada0e.webp">
+    <img src="/images/emergency/em-fa94caaada0e.webp"
+         alt="网页篡改实验：4.日志排查 配图 66"
+         
+         loading="lazy" decoding="async" width="1440" height="406"/>
+</a>
 </p>
 <p>日志信息8</p>
 <p>天眼日志排查
 在登录天眼之前需要将操作机的网络进行修改，点击如下图的电脑图标，打开网络和共享中心，更改适配器设置，然后将本地连接4启用。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-1f3b678e50b5.webp">
-        <img src="/images/emergency/em-1f3b678e50b5.webp"
-             alt="网页篡改实验：4.日志排查 配图 67"
-             
-             loading="lazy" decoding="async" width="492" height="370"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1f3b678e50b5.webp">
+    <img src="/images/emergency/em-1f3b678e50b5.webp"
+         alt="网页篡改实验：4.日志排查 配图 67"
+         
+         loading="lazy" decoding="async" width="492" height="370"/>
+</a>
 </p>
 <p>网络设置</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-fee0a0ce0a36.webp">
-        <img src="/images/emergency/em-fee0a0ce0a36.webp"
-             alt="网页篡改实验：4.日志排查 配图 68"
-             
-             loading="lazy" decoding="async" width="1440" height="496"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-fee0a0ce0a36.webp">
+    <img src="/images/emergency/em-fee0a0ce0a36.webp"
+         alt="网页篡改实验：4.日志排查 配图 68"
+         
+         loading="lazy" decoding="async" width="1440" height="496"/>
+</a>
 </p>
 <p>更改适配器设置</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-54903bd7b848.webp">
-        <img src="/images/emergency/em-54903bd7b848.webp"
-             alt="网页篡改实验：4.日志排查 配图 69"
-             
-             loading="lazy" decoding="async" width="706" height="420"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-54903bd7b848.webp">
+    <img src="/images/emergency/em-54903bd7b848.webp"
+         alt="网页篡改实验：4.日志排查 配图 69"
+         
+         loading="lazy" decoding="async" width="706" height="420"/>
+</a>
 </p>
 <p>启用本地连接4</p>
 <p>然后打开桌面上的的谷歌浏览器，输入https://172.24.106.47/（以实际设备ip为准）登录天眼分析系统，进入之后出现如图。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-9df78edb0123.webp">
-        <img src="/images/emergency/em-9df78edb0123.webp"
-             alt="6409b6166b1c9"
-             
-             loading="lazy" decoding="async" width="1262" height="720"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9df78edb0123.webp">
+    <img src="/images/emergency/em-9df78edb0123.webp"
+         alt="6409b6166b1c9"
+         
+         loading="lazy" decoding="async" width="1262" height="720"/>
+</a>
 </p>
 <p>隐私设置错误界面</p>
 <p>直接鼠标点击浏览器，然后直接盲打键盘，thisisunsafe，输入结束之后，会自动跳转到登录界面。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-dab675d1a316.webp">
-        <img src="/images/emergency/em-dab675d1a316.webp"
-             alt="6409b625ea96e"
-             
-             loading="lazy" decoding="async" width="720" height="745"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-dab675d1a316.webp">
+    <img src="/images/emergency/em-dab675d1a316.webp"
+         alt="6409b625ea96e"
+         
+         loading="lazy" decoding="async" width="720" height="745"/>
+</a>
 </p>
 <p>登录界面</p>
 <p>在登录界面输入天眼账号：tapadmin 密码：!1fw@2soc#3vpn，单击【立即登录】按钮成功登录。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-5a2d92e8ae5f.webp">
-        <img src="/images/emergency/em-5a2d92e8ae5f.webp"
-             alt="6409b6305eeb8"
-             
-             loading="lazy" decoding="async" width="1262" height="720"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5a2d92e8ae5f.webp">
+    <img src="/images/emergency/em-5a2d92e8ae5f.webp"
+         alt="6409b6305eeb8"
+         
+         loading="lazy" decoding="async" width="1262" height="720"/>
+</a>
 </p>
 <p>天眼界面</p>
 <p>单击【监测中心】→【总警告数量】，进入监控界面。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-5859d841c20c.webp">
-        <img src="/images/emergency/em-5859d841c20c.webp"
-             alt="6409b63d041a6"
-             
-             loading="lazy" decoding="async" width="1267" height="720"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5859d841c20c.webp">
+    <img src="/images/emergency/em-5859d841c20c.webp"
+         alt="6409b63d041a6"
+         
+         loading="lazy" decoding="async" width="1267" height="720"/>
+</a>
 </p>
 <p>进入监控界面</p>
 <p>进入之后根据需要在【时间】下拉列表选择相应的排查时间。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-69ee6257c5a8.webp">
-        <img src="/images/emergency/em-69ee6257c5a8.webp"
-             alt="6409b6ecb31fb"
-             
-             loading="lazy" decoding="async" width="949" height="720"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-69ee6257c5a8.webp">
+    <img src="/images/emergency/em-69ee6257c5a8.webp"
+         alt="6409b6ecb31fb"
+         
+         loading="lazy" decoding="async" width="949" height="720"/>
+</a>
 </p>
 <p>排查时间</p>
 <p>选择完之后可以看到天眼的监控日志，发现记录下的最近的入侵者的一个攻击行为。攻击者利用了其他恶意软件漏洞，目录扫描等等的一个行为。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-aca3a81d5e31.webp">
-        <img src="/images/emergency/em-aca3a81d5e31.webp"
-             alt="6409b6febf9e8"
-             
-             loading="lazy" decoding="async" width="1280" height="682"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-aca3a81d5e31.webp">
+    <img src="/images/emergency/em-aca3a81d5e31.webp"
+         alt="6409b6febf9e8"
+         
+         loading="lazy" decoding="async" width="1280" height="682"/>
+</a>
 </p>
 <p>监控日志</p>
 <p>在实际生产环境中，发现了以下的攻击行为可以利用天眼的行为阻断，直接断绝攻击者的一个攻击行为，即使网站有漏洞，攻击者也无法利用。阻断界面。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-fe62693a6093.webp">
-        <img src="/images/emergency/em-fe62693a6093.webp"
-             alt="6409b70c37e54"
-             
-             loading="lazy" decoding="async" width="1280" height="603"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-fe62693a6093.webp">
+    <img src="/images/emergency/em-fe62693a6093.webp"
+         alt="6409b70c37e54"
+         
+         loading="lazy" decoding="async" width="1280" height="603"/>
+</a>
 </p>
 <p>阻断界面</p>
 <p>使用shell命令对linux日志进行排查</p>
@@ -1216,14 +1064,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">cut -d- -f 1 access.log|uniq -c | sort -rn | head -2
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-5ea00f582e75.webp">
-        <img src="/images/emergency/em-5ea00f582e75.webp"
-             alt="网页篡改实验：4.日志排查 配图 77"
-             
-             loading="lazy" decoding="async" width="1102" height="120"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5ea00f582e75.webp">
+    <img src="/images/emergency/em-5ea00f582e75.webp"
+         alt="网页篡改实验：4.日志排查 配图 77"
+         
+         loading="lazy" decoding="async" width="1102" height="120"/>
+</a>
 </p>
 <p>次数最多IP统计</p>
 <p>发现一个ip访问了9000多次，这个是绝对不正常的。</p>
@@ -1236,14 +1082,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">awk &#39;{print $1}&#39; access.log|sort|uniq|wc -l
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-21849454c8ca.webp">
-        <img src="/images/emergency/em-21849454c8ca.webp"
-             alt="网页篡改实验：4.日志排查 配图 78"
-             
-             loading="lazy" decoding="async" width="1023" height="99"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-21849454c8ca.webp">
+    <img src="/images/emergency/em-21849454c8ca.webp"
+         alt="网页篡改实验：4.日志排查 配图 78"
+         
+         loading="lazy" decoding="async" width="1023" height="99"/>
+</a>
 </p>
 <p>IP数量统计</p>
 <p>发现有5个访问。</p>
@@ -1256,14 +1100,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">awk &#39;{++S[$1]} END {for (a in S) print a,S[a]}&#39; access.log
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-1352c78d2c52.webp">
-        <img src="/images/emergency/em-1352c78d2c52.webp"
-             alt="网页篡改实验：4.日志排查 配图 79"
-             
-             loading="lazy" decoding="async" width="1188" height="226"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1352c78d2c52.webp">
+    <img src="/images/emergency/em-1352c78d2c52.webp"
+         alt="网页篡改实验：4.日志排查 配图 79"
+         
+         loading="lazy" decoding="async" width="1188" height="226"/>
+</a>
 </p>
 <p>IP访问统计</p>
 <p>按IP访问的页面数进行排序，执行以下命令：</p>
@@ -1275,14 +1117,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">awk &#39;{++S[$1]} END {for (a in S) print S[a],a}&#39; access.log | sort -n
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-d2f706770709.webp">
-        <img src="/images/emergency/em-d2f706770709.webp"
-             alt="网页篡改实验：4.日志排查 配图 80"
-             
-             loading="lazy" decoding="async" width="1287" height="229"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d2f706770709.webp">
+    <img src="/images/emergency/em-d2f706770709.webp"
+         alt="网页篡改实验：4.日志排查 配图 80"
+         
+         loading="lazy" decoding="async" width="1287" height="229"/>
+</a>
 </p>
 <p>IP访问排序</p>
 <p>查看特定IP访问了哪些页面，执行以下命令：</p>
@@ -1294,14 +1134,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">grep ^203.107.32.162 access.log| awk &#39;{print $1,$7}&#39; | more
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-0aaac7bd5bf6.webp">
-        <img src="/images/emergency/em-0aaac7bd5bf6.webp"
-             alt="网页篡改实验：4.日志排查 配图 81"
-             
-             loading="lazy" decoding="async" width="1177" height="1057"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-0aaac7bd5bf6.webp">
+    <img src="/images/emergency/em-0aaac7bd5bf6.webp"
+         alt="网页篡改实验：4.日志排查 配图 81"
+         
+         loading="lazy" decoding="async" width="1177" height="1057"/>
+</a>
 </p>
 <p>IP访问页面</p>
 <p>统计2021年3月27日07 08 09时时间段内的IP访问量。执行以下命令：</p>
@@ -1313,14 +1151,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">awk &#39;{print $4,$1}&#39; access.log | grep 27/Mar/2021:07 | awk &#39;{print $2}&#39;| sort | uniq | wc –l
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-03aee5571e4a.webp">
-        <img src="/images/emergency/em-03aee5571e4a.webp"
-             alt="网页篡改实验：4.日志排查 配图 82"
-             
-             loading="lazy" decoding="async" width="1440" height="168"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-03aee5571e4a.webp">
+    <img src="/images/emergency/em-03aee5571e4a.webp"
+         alt="网页篡改实验：4.日志排查 配图 82"
+         
+         loading="lazy" decoding="async" width="1440" height="168"/>
+</a>
 </p>
 <p>IP访问量统计</p>
 <p>统计http响应状态码，执行以下命令：</p>
@@ -1332,148 +1168,122 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">cat access.log |awk &#39;{print $9}&#39;|sort|uniq -c|sort -rn | more
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-089eefb233db.webp">
-        <img src="/images/emergency/em-089eefb233db.webp"
-             alt="网页篡改实验：4.日志排查 配图 83"
-             
-             loading="lazy" decoding="async" width="1299" height="220"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-089eefb233db.webp">
+    <img src="/images/emergency/em-089eefb233db.webp"
+         alt="网页篡改实验：4.日志排查 配图 83"
+         
+         loading="lazy" decoding="async" width="1299" height="220"/>
+</a>
 </p>
 <p>http响应状态码统计</p>
 <p>发现404报错过多，需要去查看是否网站存在异常。</p>
 <h3 id="5利用openvas进行漏洞扫描">5.利用openvas进行漏洞扫描</h3><p>输入https://10.10.10.4:9392访问openvas漏动扫描。出现如下界面时，输入如下账号密码：</p>
 <p>账号：admin 密码：admin</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-24edac70fb29.webp">
-        <img src="/images/emergency/em-24edac70fb29.webp"
-             alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 84"
-             
-             loading="lazy" decoding="async" width="1440" height="1008"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-24edac70fb29.webp">
+    <img src="/images/emergency/em-24edac70fb29.webp"
+         alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 84"
+         
+         loading="lazy" decoding="async" width="1440" height="1008"/>
+</a>
 </p>
 <p>登录界面</p>
 <p>依次点击【Configuration】–【targets】。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-2119906a8dbe.webp">
-        <img src="/images/emergency/em-2119906a8dbe.webp"
-             alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 85"
-             
-             loading="lazy" decoding="async" width="1440" height="1013"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2119906a8dbe.webp">
+    <img src="/images/emergency/em-2119906a8dbe.webp"
+         alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 85"
+         
+         loading="lazy" decoding="async" width="1440" height="1013"/>
+</a>
 </p>
 <p>打开Targets</p>
 <p>点击左上角的图标，新建目标站点，弹出如下窗口。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-ce5feedd8fd0.webp">
-        <img src="/images/emergency/em-ce5feedd8fd0.webp"
-             alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 86"
-             
-             loading="lazy" decoding="async" width="1440" height="1015"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ce5feedd8fd0.webp">
+    <img src="/images/emergency/em-ce5feedd8fd0.webp"
+         alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 86"
+         
+         loading="lazy" decoding="async" width="1440" height="1015"/>
+</a>
 </p>
 <p>新建Target</p>
 <p>然后配置需要扫描的目标服务器的信息，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-84834566d92d.webp">
-        <img src="/images/emergency/em-84834566d92d.webp"
-             alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 87"
-             
-             loading="lazy" decoding="async" width="1370" height="884"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-84834566d92d.webp">
+    <img src="/images/emergency/em-84834566d92d.webp"
+         alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 87"
+         
+         loading="lazy" decoding="async" width="1370" height="884"/>
+</a>
 </p>
 <p>配置</p>
 <p>点击右下角的【Save】按钮，进行保存。保存成功出现如下目标信息。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-d1dccd9b0906.webp">
-        <img src="/images/emergency/em-d1dccd9b0906.webp"
-             alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 88"
-             
-             loading="lazy" decoding="async" width="1440" height="1015"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d1dccd9b0906.webp">
+    <img src="/images/emergency/em-d1dccd9b0906.webp"
+         alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 88"
+         
+         loading="lazy" decoding="async" width="1440" height="1015"/>
+</a>
 </p>
 <p>保存</p>
 <p>依次点击下图【Scans】–【Tasks】–【左上角的新建图标】。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-a9239aecd4a8.webp">
-        <img src="/images/emergency/em-a9239aecd4a8.webp"
-             alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 89"
-             
-             loading="lazy" decoding="async" width="1440" height="826"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a9239aecd4a8.webp">
+    <img src="/images/emergency/em-a9239aecd4a8.webp"
+         alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 89"
+         
+         loading="lazy" decoding="async" width="1440" height="826"/>
+</a>
 </p>
 <p>扫描</p>
 <p>在弹出来的窗口中按照如下图的配置进行配置。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-3957f465506d.webp">
-        <img src="/images/emergency/em-3957f465506d.webp"
-             alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 90"
-             
-             loading="lazy" decoding="async" width="1366" height="864"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-3957f465506d.webp">
+    <img src="/images/emergency/em-3957f465506d.webp"
+         alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 90"
+         
+         loading="lazy" decoding="async" width="1366" height="864"/>
+</a>
 </p>
 <p>新建任务</p>
 <p>配置完成后点击Save进行保存。保存完毕之后点击下图的图标开始扫描。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-bf6aad8d4dd8.webp">
-        <img src="/images/emergency/em-bf6aad8d4dd8.webp"
-             alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 91"
-             
-             loading="lazy" decoding="async" width="1440" height="250"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-bf6aad8d4dd8.webp">
+    <img src="/images/emergency/em-bf6aad8d4dd8.webp"
+         alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 91"
+         
+         loading="lazy" decoding="async" width="1440" height="250"/>
+</a>
 </p>
 <p>开始扫描</p>
 <p>等待扫描完毕。出现如下图标则代表着扫描完成。点击【Done】如下图的位置进行相关漏洞的查看</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-ae2ae35b1396.webp">
-        <img src="/images/emergency/em-ae2ae35b1396.webp"
-             alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 92"
-             
-             loading="lazy" decoding="async" width="1440" height="256"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ae2ae35b1396.webp">
+    <img src="/images/emergency/em-ae2ae35b1396.webp"
+         alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 92"
+         
+         loading="lazy" decoding="async" width="1440" height="256"/>
+</a>
 </p>
 <p>查看</p>
 <p>在漏洞报告界面按照如下图的顺序点击，进行相关配置，显示出全部的漏洞信息。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-ac2c55a59500.webp">
-        <img src="/images/emergency/em-ac2c55a59500.webp"
-             alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 93"
-             
-             loading="lazy" decoding="async" width="1440" height="897"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ac2c55a59500.webp">
+    <img src="/images/emergency/em-ac2c55a59500.webp"
+         alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 93"
+         
+         loading="lazy" decoding="async" width="1440" height="897"/>
+</a>
 </p>
 <p>配置</p>
 <p>配置完毕之后点Update进行更新。然后点击【Results】进行相关的漏洞信息进行查看</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-f3e2329a9a0f.webp">
-        <img src="/images/emergency/em-f3e2329a9a0f.webp"
-             alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 94"
-             
-             loading="lazy" decoding="async" width="1440" height="724"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f3e2329a9a0f.webp">
+    <img src="/images/emergency/em-f3e2329a9a0f.webp"
+         alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 94"
+         
+         loading="lazy" decoding="async" width="1440" height="724"/>
+</a>
 </p>
 <p>结果查看</p>
 <p>共扫描出38个漏洞。然后点击相关漏洞详情进行相关的漏洞信息查看。对漏扫给出的信息进行相关的漏洞修补或者进行相关的安全加固。如下图为FTP未加密明文登录，可以通过设置相关强口令，或者关闭不必要的服务进行安全加固，如存在相关0day漏洞及时更新版本。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-cae8db07b5ed.webp">
-        <img src="/images/emergency/em-cae8db07b5ed.webp"
-             alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 95"
-             
-             loading="lazy" decoding="async" width="1440" height="760"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-cae8db07b5ed.webp">
+    <img src="/images/emergency/em-cae8db07b5ed.webp"
+         alt="网页篡改实验：5.利用openvas进行漏洞扫描 配图 95"
+         
+         loading="lazy" decoding="async" width="1440" height="760"/>
+</a>
 </p>
 <p>查看漏洞详情</p>
 <p>依次对扫出来的每个漏洞进行相关的查看，及时联系相关管理人员做好安全加固。</p>
@@ -1488,14 +1298,12 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>如下图</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-2039a05db275.webp">
-        <img src="/images/emergency/em-2039a05db275.webp"
-             alt="网页篡改实验：6.安全加固 配图 96"
-             
-             loading="lazy" decoding="async" width="694" height="85"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2039a05db275.webp">
+    <img src="/images/emergency/em-2039a05db275.webp"
+         alt="网页篡改实验：6.安全加固 配图 96"
+         
+         loading="lazy" decoding="async" width="694" height="85"/>
+</a>
 </p>
 <p>复制</p>
 <p>找到存在漏洞的界面，这里拿sqlgunsearch.php举例。使用vim编辑器，直接编辑sqlgunsearch.php 这个文件，在文件的第二行直接加上</p>
@@ -1508,59 +1316,49 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>如下图</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-6fcacc81110c.webp">
-        <img src="/images/emergency/em-6fcacc81110c.webp"
-             alt="网页篡改实验：6.安全加固 配图 97"
-             
-             loading="lazy" decoding="async" width="549" height="359"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-6fcacc81110c.webp">
+    <img src="/images/emergency/em-6fcacc81110c.webp"
+         alt="网页篡改实验：6.安全加固 配图 97"
+         
+         loading="lazy" decoding="async" width="549" height="359"/>
+</a>
 </p>
 <p>添加代码</p>
 <p>然后保存退出。再次使用浏览器，打开相关界面，判断是否waf在生效。</p>
 <p>先正常对网站界面进行搜索，尝试搜索一个1，可以正常返回相关的内容，这是正常的搜索功能。如下图</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-cd96bee247f0.webp">
-        <img src="/images/emergency/em-cd96bee247f0.webp"
-             alt="网页篡改实验：6.安全加固 配图 98"
-             
-             loading="lazy" decoding="async" width="1440" height="654"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-cd96bee247f0.webp">
+    <img src="/images/emergency/em-cd96bee247f0.webp"
+         alt="网页篡改实验：6.安全加固 配图 98"
+         
+         loading="lazy" decoding="async" width="1440" height="654"/>
+</a>
 </p>
 <p>搜索结果1</p>
 <p>然后执行恶意语句的攻击。执行sql语句的查询-1%‘ union select 1,2,3#</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-71c7c26a9bdd.webp">
-        <img src="/images/emergency/em-71c7c26a9bdd.webp"
-             alt="网页篡改实验：6.安全加固 配图 99"
-             
-             loading="lazy" decoding="async" width="565" height="153"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-71c7c26a9bdd.webp">
+    <img src="/images/emergency/em-71c7c26a9bdd.webp"
+         alt="网页篡改实验：6.安全加固 配图 99"
+         
+         loading="lazy" decoding="async" width="565" height="153"/>
+</a>
 </p>
 <p>搜索</p>
 <p>网页直接进行拦截，阻止相关黑客的攻击行为。如下图所示</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-a9ae8e01a9b4.webp">
-        <img src="/images/emergency/em-a9ae8e01a9b4.webp"
-             alt="网页篡改实验：6.安全加固 配图 100"
-             
-             loading="lazy" decoding="async" width="925" height="241"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a9ae8e01a9b4.webp">
+    <img src="/images/emergency/em-a9ae8e01a9b4.webp"
+         alt="网页篡改实验：6.安全加固 配图 100"
+         
+         loading="lazy" decoding="async" width="925" height="241"/>
+</a>
 </p>
 <p>搜索结果</p>
 <p>如果存在相关的恶意攻击，可以在/www/wwwroot/ 目录下的hazel.txt文件中查看相关的恶意攻击行为的日志，执行cat hazel.txt查看日志，如下图所示。下图日志标注了相关恶意用户的攻击类型，以及相关的payload。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-846719bee4c7.webp">
-        <img src="/images/emergency/em-846719bee4c7.webp"
-             alt="网页篡改实验：6.安全加固 配图 101"
-             
-             loading="lazy" decoding="async" width="1440" height="406"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-846719bee4c7.webp">
+    <img src="/images/emergency/em-846719bee4c7.webp"
+         alt="网页篡改实验：6.安全加固 配图 101"
+         
+         loading="lazy" decoding="async" width="1440" height="406"/>
+</a>
 </p>
 <p>查看日志</p>
 <p>恶意用户的攻击防御完成。在实际生产中，可以通过这种方式来做相关的安全加固，如果部署了相关厂商的安全产品，可以通过联系相关的安全厂商来对相关的安全产品进行后续产品的更新维护。</p>

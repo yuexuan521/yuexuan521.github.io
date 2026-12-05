@@ -576,119 +576,95 @@ Log Parser Lizard使用SQL语言作为查询语言，管理员利用Log Parser L
 <p>以下查询出来的日志条数以实际为准</p>
 </blockquote>
 <p>（1）打开Windows2016，用户名administrator，密码为com.1234登录到系统，桌面双击【Log Parser Lizard】程序，打开日志分析工具，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-9d2d04844ae1.webp">
-        <img src="/images/emergency/em-9d2d04844ae1.webp"
-             alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 1"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1440" height="900"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9d2d04844ae1.webp">
+    <img src="/images/emergency/em-9d2d04844ae1.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1440" height="900"/>
+</a>
 </p>
 <p>（2）在【Home】菜单栏下单击【New Query】创建新的查询，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-fbb29c73d7f1.webp">
-        <img src="/images/emergency/em-fbb29c73d7f1.webp"
-             alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 2"
-             
-             loading="lazy" decoding="async" width="1440" height="495"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-fbb29c73d7f1.webp">
+    <img src="/images/emergency/em-fbb29c73d7f1.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 2"
+         
+         loading="lazy" decoding="async" width="1440" height="495"/>
+</a>
 </p>
-<p>（3）输入select top 100 * from system语句，表示从系统日志中列出前100条日志信息，然后单击<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-12165ef79c27.webp">
-        <img src="/images/emergency/em-12165ef79c27.webp"
-             alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 3"
-             
-             loading="lazy" decoding="async" width="42" height="51"/>
-    </a>
-</div>
+<p>（3）输入select top 100 * from system语句，表示从系统日志中列出前100条日志信息，然后单击<a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-12165ef79c27.webp">
+    <img src="/images/emergency/em-12165ef79c27.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 3"
+         
+         loading="lazy" decoding="async" width="42" height="51"/>
+</a>
 按钮或单击F5按钮进行查询，然后就得到系统top 100日志信息，如图所示。</p>
 <blockquote>
 <p>在 SELECT 语句中，星号 * 表示选择所有列，而不需要将每个列名写出来</p>
 </blockquote>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-bd47de708374.webp">
-        <img src="/images/emergency/em-bd47de708374.webp"
-             alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 4"
-             
-             loading="lazy" decoding="async" width="1440" height="989"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-bd47de708374.webp">
+    <img src="/images/emergency/em-bd47de708374.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 4"
+         
+         loading="lazy" decoding="async" width="1440" height="989"/>
+</a>
 </p>
 <p>（4）输入select * from security语句，按F5查询所有安全日志，共查询出1017条记录，耗时11s，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-8a662eaaab8f.webp">
-        <img src="/images/emergency/em-8a662eaaab8f.webp"
-             alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 5"
-             
-             loading="lazy" decoding="async" width="1392" height="834"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8a662eaaab8f.webp">
+    <img src="/images/emergency/em-8a662eaaab8f.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 5"
+         
+         loading="lazy" decoding="async" width="1392" height="834"/>
+</a>
 </p>
-<p>（5）使用sql字段where过滤出事件ID为4624的事件来查询安全事件中的所有登录成功的事件，命令为：select * from security where eventid = 4624语句，然后单击<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-12165ef79c27.webp">
-        <img src="/images/emergency/em-12165ef79c27.webp"
-             alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 6"
-             
-             loading="lazy" decoding="async" width="42" height="51"/>
-    </a>
-</div>
+<p>（5）使用sql字段where过滤出事件ID为4624的事件来查询安全事件中的所有登录成功的事件，命令为：select * from security where eventid = 4624语句，然后单击<a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-12165ef79c27.webp">
+    <img src="/images/emergency/em-12165ef79c27.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 6"
+         
+         loading="lazy" decoding="async" width="42" height="51"/>
+</a>
  按钮或单击F5按钮进行查询登录成功事件，共查询出136条登录成功事件，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-c022bc7b3042.webp">
-        <img src="/images/emergency/em-c022bc7b3042.webp"
-             alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 7"
-             
-             loading="lazy" decoding="async" width="1387" height="820"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c022bc7b3042.webp">
+    <img src="/images/emergency/em-c022bc7b3042.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 7"
+         
+         loading="lazy" decoding="async" width="1387" height="820"/>
+</a>
 </p>
-<p>（6）输入select * from security where eventid = 4672语句，然后单击<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-12165ef79c27.webp">
-        <img src="/images/emergency/em-12165ef79c27.webp"
-             alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 8"
-             
-             loading="lazy" decoding="async" width="42" height="51"/>
-    </a>
-</div>
+<p>（6）输入select * from security where eventid = 4672语句，然后单击<a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-12165ef79c27.webp">
+    <img src="/images/emergency/em-12165ef79c27.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 8"
+         
+         loading="lazy" decoding="async" width="42" height="51"/>
+</a>
  按钮或单击F5按钮进行查询使用超级管理员进行操作的记录，共查询出120条记录事件，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-f8713d7ba70a.webp">
-        <img src="/images/emergency/em-f8713d7ba70a.webp"
-             alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 9"
-             
-             loading="lazy" decoding="async" width="1390" height="822"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f8713d7ba70a.webp">
+    <img src="/images/emergency/em-f8713d7ba70a.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 9"
+         
+         loading="lazy" decoding="async" width="1390" height="822"/>
+</a>
 </p>
-<p>（7）输入select * from security where eventid = 4720语句，然后单击<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-12165ef79c27.webp">
-        <img src="/images/emergency/em-12165ef79c27.webp"
-             alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 10"
-             
-             loading="lazy" decoding="async" width="42" height="51"/>
-    </a>
-</div>
+<p>（7）输入select * from security where eventid = 4720语句，然后单击<a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-12165ef79c27.webp">
+    <img src="/images/emergency/em-12165ef79c27.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 10"
+         
+         loading="lazy" decoding="async" width="42" height="51"/>
+</a>
 按钮或单击F5按钮进行查询是否有创建用户事件，如图所示，筛查出一个创建用户的事件。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-946697643867.webp">
-        <img src="/images/emergency/em-946697643867.webp"
-             alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 11"
-             
-             loading="lazy" decoding="async" width="1387" height="817"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-946697643867.webp">
+    <img src="/images/emergency/em-946697643867.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 11"
+         
+         loading="lazy" decoding="async" width="1387" height="817"/>
+</a>
 </p>
 <h3 id="2-分析用户行为">2. 分析用户行为</h3><p>（1）在上步骤中发现有一个创建用户的事件，接下来分析创建用户事件，在筛选出的事件中发现系统创建了administrator$账号，创建时间为2023-06-01 10:45:00，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-0eece876ff5b.webp">
-        <img src="/images/emergency/em-0eece876ff5b.webp"
-             alt="使用 Log Parser Lizard 进行 Windows 日志分析：2. 分析用户行为 配图 12"
-             
-             loading="lazy" decoding="async" width="1384" height="822"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-0eece876ff5b.webp">
+    <img src="/images/emergency/em-0eece876ff5b.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：2. 分析用户行为 配图 12"
+         
+         loading="lazy" decoding="async" width="1384" height="822"/>
+</a>
 </p>
 <p>（2）接下来需要查询在创建时间之后是否有该用户登录的操作，输入以下查询语句：</p>
 <div class="highlight"><div class="chroma">
@@ -708,64 +684,52 @@ EventID字段的值等于 4624
 该查询语句的目的是获取 2023 年 6 月 01 日在计算机上成功登录的用户的用户名、IP 地址和事件生成时间等信息。其中，EXTRACT_TOKEN() 函数用于处理 Strings 字段中以管道符号分隔的字段，以提取出所需信息。</p>
 </blockquote>
 <p>（3）查询结果，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-5322d2d3d0b0.webp">
-        <img src="/images/emergency/em-5322d2d3d0b0.webp"
-             alt="使用 Log Parser Lizard 进行 Windows 日志分析：2. 分析用户行为 配图 13"
-             
-             loading="lazy" decoding="async" width="1402" height="822"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5322d2d3d0b0.webp">
+    <img src="/images/emergency/em-5322d2d3d0b0.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：2. 分析用户行为 配图 13"
+         
+         loading="lazy" decoding="async" width="1402" height="822"/>
+</a>
 </p>
 <p>（4）通过分析发现administrator$账户分别在2023-06-01 11:12:28和2023-06-01 11:11:27进行了登录操作，然后继续查询账户是否进行了注销操作，输入select extract_token(Strings,1,’|’) AS username ,timegenerated FROM security WHERE TimeGenerated &gt; ‘2023-06-01 00:00:01’ and TimeGenerated &lt; ‘2023-06-01 23:59:59’ and EventID=4634查询注销事件，发现分别在2023-06-01 11:12:29和2023-06-01 11:11:28进行了注销，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-8df9da2d047c.webp">
-        <img src="/images/emergency/em-8df9da2d047c.webp"
-             alt="使用 Log Parser Lizard 进行 Windows 日志分析：2. 分析用户行为 配图 14"
-             
-             loading="lazy" decoding="async" width="1375" height="823"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8df9da2d047c.webp">
+    <img src="/images/emergency/em-8df9da2d047c.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：2. 分析用户行为 配图 14"
+         
+         loading="lazy" decoding="async" width="1375" height="823"/>
+</a>
 </p>
 <p>（5）这时就需要对系统进行全面分析，查看该用户在登录时间内，进行的操作，输入select * from application where timegenerated &gt; ‘2023-06-01 00:00:01’ and timegenerated &lt; ‘2023-06-01 23:59:59’查询语句，通过分析，发现在登录时间内有142条记录，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-bd1ed14f744d.webp">
-        <img src="/images/emergency/em-bd1ed14f744d.webp"
-             alt="使用 Log Parser Lizard 进行 Windows 日志分析：2. 分析用户行为 配图 15"
-             
-             loading="lazy" decoding="async" width="1386" height="819"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-bd1ed14f744d.webp">
+    <img src="/images/emergency/em-bd1ed14f744d.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：2. 分析用户行为 配图 15"
+         
+         loading="lazy" decoding="async" width="1386" height="819"/>
+</a>
 </p>
 <p>（6）输入select * from application where eventid = 1033 and timegenerated &gt; ‘2023-06-01 00:00:01’ and timegenerated &lt; ‘2023-06-01 23:59:59’语句，查询登录时间内的程序安装成功事件，分析出在登录期间，安装了LogParserLizard7.8.0和LogParser2.2两个程序；未发现黑客工具，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-8645a5df49f8.webp">
-        <img src="/images/emergency/em-8645a5df49f8.webp"
-             alt="使用 Log Parser Lizard 进行 Windows 日志分析：2. 分析用户行为 配图 16"
-             
-             loading="lazy" decoding="async" width="1368" height="757"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8645a5df49f8.webp">
+    <img src="/images/emergency/em-8645a5df49f8.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：2. 分析用户行为 配图 16"
+         
+         loading="lazy" decoding="async" width="1368" height="757"/>
+</a>
 </p>
 <h3 id="3-处理恶意账户">3. 处理恶意账户</h3><p>（1）依次单击【开始菜单】→【Windows管理工具】找到【计算机管理】并单击，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-98a98cd4acba.webp">
-        <img src="/images/emergency/em-98a98cd4acba.webp"
-             alt="使用 Log Parser Lizard 进行 Windows 日志分析：3. 处理恶意账户 配图 17"
-             
-             loading="lazy" decoding="async" width="1078" height="1141"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-98a98cd4acba.webp">
+    <img src="/images/emergency/em-98a98cd4acba.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：3. 处理恶意账户 配图 17"
+         
+         loading="lazy" decoding="async" width="1078" height="1141"/>
+</a>
 </p>
 <p>（2）在【计算机管理】界面中找到【系统工具】→【本地用户和组】→【用户】查看是否存在administrator$账户，发现该用户存在，鼠标右键单击【删除】用户，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-c606db8f675d.webp">
-        <img src="/images/emergency/em-c606db8f675d.webp"
-             alt="使用 Log Parser Lizard 进行 Windows 日志分析：3. 处理恶意账户 配图 18"
-             
-             loading="lazy" decoding="async" width="1440" height="570"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c606db8f675d.webp">
+    <img src="/images/emergency/em-c606db8f675d.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：3. 处理恶意账户 配图 18"
+         
+         loading="lazy" decoding="async" width="1440" height="570"/>
+</a>
 </p>
 <h2 id="实验结果">【实验结果】</h2><p>通过借助Log Parser Lizard工具对Windows服务器产生的大量系统日志进行分析、事件统计及事件归档。</p>
 <h2 id="实验思考">【实验思考】</h2><p>如何利用 Log Parser Lizard 分析一段时间内某个用户的登录历史？</p>

@@ -58,24 +58,20 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">systemctl restart httpd  //重启服务
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-eff87611b3db.webp">
-        <img src="/images/emergency/em-eff87611b3db.webp"
-             alt="Apache 中间件安全加固实验：（1）隐藏Apache版本信息 配图 1"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1321" height="199"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-eff87611b3db.webp">
+    <img src="/images/emergency/em-eff87611b3db.webp"
+         alt="Apache 中间件安全加固实验：（1）隐藏Apache版本信息 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1321" height="199"/>
+</a>
 </p>
 <p>隐藏Apache版本信息</p>
-<h4 id="2禁止显示目录列表">（2）禁止显示目录列表</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-247ba698dbf9.webp">
-        <img src="/images/emergency/em-247ba698dbf9.webp"
-             alt="Apache 中间件安全加固实验：（2）禁止显示目录列表 配图 2"
-             
-             loading="lazy" decoding="async" width="1144" height="550"/>
-    </a>
-</div>
+<h4 id="2禁止显示目录列表">（2）禁止显示目录列表</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-247ba698dbf9.webp">
+    <img src="/images/emergency/em-247ba698dbf9.webp"
+         alt="Apache 中间件安全加固实验：（2）禁止显示目录列表 配图 2"
+         
+         loading="lazy" decoding="async" width="1144" height="550"/>
+</a>
 </p>
 <p>加固要求：Apache当前启用了目录浏览功能，允许用户查看服务器上Web目录中的文件列表，要求禁止该功能。</p>
 <p>加固方法：</p>
@@ -91,14 +87,12 @@
 </span></span><span class="line"><span class="cl">找到Options Indexes FollowSymLinks，删除Indexes。
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-4519a62993c7.webp">
-        <img src="/images/emergency/em-4519a62993c7.webp"
-             alt="Apache 中间件安全加固实验：（2）禁止显示目录列表 配图 3"
-             
-             loading="lazy" decoding="async" width="1234" height="204"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4519a62993c7.webp">
+    <img src="/images/emergency/em-4519a62993c7.webp"
+         alt="Apache 中间件安全加固实验：（2）禁止显示目录列表 配图 3"
+         
+         loading="lazy" decoding="async" width="1234" height="204"/>
+</a>
 </p>
 <p>保存退出。</p>
 <div class="highlight"><div class="chroma">
@@ -109,14 +103,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">systemctl restart httpd  //重启服务
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-457c153934a0.webp">
-        <img src="/images/emergency/em-457c153934a0.webp"
-             alt="Apache 中间件安全加固实验：（2）禁止显示目录列表 配图 4"
-             
-             loading="lazy" decoding="async" width="1180" height="391"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-457c153934a0.webp">
+    <img src="/images/emergency/em-457c153934a0.webp"
+         alt="Apache 中间件安全加固实验：（2）禁止显示目录列表 配图 4"
+         
+         loading="lazy" decoding="async" width="1180" height="391"/>
+</a>
 </p>
 <p>无法访问Web应用的某个确定存在的目录</p>
 <h4 id="3自定义错误页面">（3）自定义错误页面</h4><p>加固要求：Apache默认的错误页面中暴露了服务器的相关信息，要求在发生403、404、500错误时，向浏览器返回自定义的错误消息。</p>
@@ -145,14 +137,12 @@
 </span></span><span class="line"><span class="cl">ErrorDocument 500 &#34;/error.html&#34;
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-280b4e8c95f5.webp">
-        <img src="/images/emergency/em-280b4e8c95f5.webp"
-             alt="Apache 中间件安全加固实验：（3）自定义错误页面 配图 5"
-             
-             loading="lazy" decoding="async" width="1039" height="292"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-280b4e8c95f5.webp">
+    <img src="/images/emergency/em-280b4e8c95f5.webp"
+         alt="Apache 中间件安全加固实验：（3）自定义错误页面 配图 5"
+         
+         loading="lazy" decoding="async" width="1039" height="292"/>
+</a>
 </p>
 <p>保存退出。</p>
 <div class="highlight"><div class="chroma">
@@ -171,14 +161,12 @@
 </span></span><span class="line"><span class="cl"><span class="n">systemctl</span> <span class="n">restart</span> <span class="n">httpd</span>  <span class="o">//</span><span class="err">重启服务</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-6a68d2e968a1.webp">
-        <img src="/images/emergency/em-6a68d2e968a1.webp"
-             alt="Apache 中间件安全加固实验：（3）自定义错误页面 配图 6"
-             
-             loading="lazy" decoding="async" width="817" height="124"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-6a68d2e968a1.webp">
+    <img src="/images/emergency/em-6a68d2e968a1.webp"
+         alt="Apache 中间件安全加固实验：（3）自定义错误页面 配图 6"
+         
+         loading="lazy" decoding="async" width="817" height="124"/>
+</a>
 </p>
 <p>访问不存在的页面</p>
 <h3 id="2减小受攻击面">2.减小受攻击面</h3><h4 id="1删除无用的文件">（1）删除无用的文件</h4><p>加固要求：删除Apache自带的手册和cgi程序。</p>
@@ -195,14 +183,12 @@
 </span></span><span class="line"><span class="cl"><span class="n">rm</span> <span class="o">-</span><span class="n">rf</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="n">www</span><span class="o">/</span><span class="n">cgi</span><span class="o">-</span><span class="n">bin</span><span class="o">/*</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-bd5e51f501df.webp">
-        <img src="/images/emergency/em-bd5e51f501df.webp"
-             alt="Apache 中间件安全加固实验：（1）删除无用的文件 配图 7"
-             
-             loading="lazy" decoding="async" width="879" height="292"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-bd5e51f501df.webp">
+    <img src="/images/emergency/em-bd5e51f501df.webp"
+         alt="Apache 中间件安全加固实验：（1）删除无用的文件 配图 7"
+         
+         loading="lazy" decoding="async" width="879" height="292"/>
+</a>
 </p>
 <p>确认资源是否存在</p>
 <h4 id="2禁用trace方法">（2）禁用TRACE方法</h4><p>加固要求：禁用TRACE方法。</p>
@@ -216,14 +202,12 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>在文件末尾加入TraceEnable Off。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-e5e1ba11f650.webp">
-        <img src="/images/emergency/em-e5e1ba11f650.webp"
-             alt="Apache 中间件安全加固实验：（2）禁用TRACE方法 配图 8"
-             
-             loading="lazy" decoding="async" width="600" height="199"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e5e1ba11f650.webp">
+    <img src="/images/emergency/em-e5e1ba11f650.webp"
+         alt="Apache 中间件安全加固实验：（2）禁用TRACE方法 配图 8"
+         
+         loading="lazy" decoding="async" width="600" height="199"/>
+</a>
 </p>
 <p>保存退出。</p>
 <div class="highlight"><div class="chroma">
@@ -234,14 +218,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">systemctl restart httpd  //重启服务
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-5fcd82a89e25.webp">
-        <img src="/images/emergency/em-5fcd82a89e25.webp"
-             alt="Apache 中间件安全加固实验：（2）禁用TRACE方法 配图 9"
-             
-             loading="lazy" decoding="async" width="910" height="565"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5fcd82a89e25.webp">
+    <img src="/images/emergency/em-5fcd82a89e25.webp"
+         alt="Apache 中间件安全加固实验：（2）禁用TRACE方法 配图 9"
+         
+         loading="lazy" decoding="async" width="910" height="565"/>
+</a>
 </p>
 <p>查看允许的HTTP 方法</p>
 <h4 id="3修改监听端口">（3）修改监听端口</h4><p>加固要求：将Apache默认监听的80端口修改为38926。</p>
@@ -255,14 +237,12 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>将Listen 80改为Listen 38926。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-85acb73cc230.webp">
-        <img src="/images/emergency/em-85acb73cc230.webp"
-             alt="Apache 中间件安全加固实验：（3）修改监听端口 配图 10"
-             
-             loading="lazy" decoding="async" width="499" height="136"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-85acb73cc230.webp">
+    <img src="/images/emergency/em-85acb73cc230.webp"
+         alt="Apache 中间件安全加固实验：（3）修改监听端口 配图 10"
+         
+         loading="lazy" decoding="async" width="499" height="136"/>
+</a>
 </p>
 <p>保存退出。</p>
 <div class="highlight"><div class="chroma">
@@ -273,14 +253,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">systemctl restart httpd  //重启服务
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-8420e785ab0b.webp">
-        <img src="/images/emergency/em-8420e785ab0b.webp"
-             alt="Apache 中间件安全加固实验：（3）修改监听端口 配图 11"
-             
-             loading="lazy" decoding="async" width="1440" height="166"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8420e785ab0b.webp">
+    <img src="/images/emergency/em-8420e785ab0b.webp"
+         alt="Apache 中间件安全加固实验：（3）修改监听端口 配图 11"
+         
+         loading="lazy" decoding="async" width="1440" height="166"/>
+</a>
 </p>
 <p>查看httpd进程监听的端口</p>
 <h4 id="4限制客户端源地址">（4）限制客户端源地址</h4><p>加固要求：对访问Apache Web服务的客户端地址进行限制，只允许192.168.1.0/24网段访问。</p>
@@ -322,14 +300,12 @@
 </span></span><span class="line"><span class="cl"><span class="o">&lt;/</span><span class="ne">Directory</span><span class="o">&gt;</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-8e459ef58ecd.webp">
-        <img src="/images/emergency/em-8e459ef58ecd.webp"
-             alt="Apache 中间件安全加固实验：（4）限制客户端源地址 配图 12"
-             
-             loading="lazy" decoding="async" width="685" height="286"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8e459ef58ecd.webp">
+    <img src="/images/emergency/em-8e459ef58ecd.webp"
+         alt="Apache 中间件安全加固实验：（4）限制客户端源地址 配图 12"
+         
+         loading="lazy" decoding="async" width="685" height="286"/>
+</a>
 </p>
 <p>保存退出。</p>
 <p>注意：Order Deny,Allow指令在这里必须是先拒绝后允许。</p>
@@ -356,33 +332,27 @@
 </span></span><span class="line"><span class="cl">ErrorLog &#34;logs/error_log&#34;
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-46d7cc821bd1.webp">
-        <img src="/images/emergency/em-46d7cc821bd1.webp"
-             alt="Apache 中间件安全加固实验：（1）启用访问日志和错误日志 配图 13"
-             
-             loading="lazy" decoding="async" width="751" height="145"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-46d7cc821bd1.webp">
+    <img src="/images/emergency/em-46d7cc821bd1.webp"
+         alt="Apache 中间件安全加固实验：（1）启用访问日志和错误日志 配图 13"
+         
+         loading="lazy" decoding="async" width="751" height="145"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-975332363c2d.webp">
-        <img src="/images/emergency/em-975332363c2d.webp"
-             alt="Apache 中间件安全加固实验：（1）启用访问日志和错误日志 配图 14"
-             
-             loading="lazy" decoding="async" width="606" height="175"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-975332363c2d.webp">
+    <img src="/images/emergency/em-975332363c2d.webp"
+         alt="Apache 中间件安全加固实验：（1）启用访问日志和错误日志 配图 14"
+         
+         loading="lazy" decoding="async" width="606" height="175"/>
+</a>
 </p>
 <p>保存退出。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-3eba44e5c117.webp">
-        <img src="/images/emergency/em-3eba44e5c117.webp"
-             alt="Apache 中间件安全加固实验：（1）启用访问日志和错误日志 配图 15"
-             
-             loading="lazy" decoding="async" width="985" height="199"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-3eba44e5c117.webp">
+    <img src="/images/emergency/em-3eba44e5c117.webp"
+         alt="Apache 中间件安全加固实验：（1）启用访问日志和错误日志 配图 15"
+         
+         loading="lazy" decoding="async" width="985" height="199"/>
+</a>
 </p>
 <p>查看是否存在访问日志文件和错误日志文件</p>
 <h4 id="2为配置文件和日志文件设置严格的权限">（2）为配置文件和日志文件设置严格的权限</h4><p>加固要求：严格限制Apache主配置文件和日志文件的权限，禁止这些文件的属主、属组之外的用户访问。</p>
@@ -399,14 +369,12 @@
 </span></span><span class="line"><span class="cl"><span class="n">chmod</span> <span class="n">o</span><span class="o">-</span><span class="n">rwx</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="nb">log</span><span class="o">/</span><span class="n">httpd</span><span class="o">/*</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-9257b9d29e7e.webp">
-        <img src="/images/emergency/em-9257b9d29e7e.webp"
-             alt="Apache 中间件安全加固实验：（2）为配置文件和日志文件设置严格的权限 配图 16"
-             
-             loading="lazy" decoding="async" width="1126" height="256"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9257b9d29e7e.webp">
+    <img src="/images/emergency/em-9257b9d29e7e.webp"
+         alt="Apache 中间件安全加固实验：（2）为配置文件和日志文件设置严格的权限 配图 16"
+         
+         loading="lazy" decoding="async" width="1126" height="256"/>
+</a>
 </p>
 <p>查看文件权限</p>
 ]]></content:encoded>

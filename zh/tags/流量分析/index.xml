@@ -129,27 +129,23 @@
 <h3 id="4-wireshark分析http协议">4. Wireshark分析HTTP协议</h3><p>Wireshark是一款功能强大的网络协议分析工具，可以对HTTP协议的数据包进行捕获和分析。通过Wireshark，用户可以了解HTTP协议的具体实现和使用方式。同时，Wireshark提供了过滤器功能，可以对HTTP数据包进行过滤，只显示符合条件的数据包，方便用户进行进一步的分析和挖掘。此外，Wireshark还支持对HTTP请求和响应的报文进行解码，并展示其具体的内容和格式，让用户能够深入分析和理解HTTP通信过程。通过利用Wireshark进行HTTP数据包的分析，可以帮助用户识别潜在的安全风险、优化网络性能以及调试Web应用程序等。</p>
 <h3 id="5-arp攻击流量分析">5. ARP攻击流量分析</h3><h4 id="1arp地址解析协议目的是实现ip地址到mac地址的转换">（1）ARP地址解析协议，目的是实现IP地址到MAC地址的转换。</h4><p>在计算机间通信的时候，计算机要知道目的计算机是谁（就像人交流一样，要知道对方是谁），这中间需要涉及到MAC地址，而MAC是真正的电脑的唯一标识符。</p>
 <h4 id="2为什么需要arp协议呢">（2）为什么需要ARP协议呢？</h4><p>因为在OSI七层模型中，数据在源端从高层向低层逐层完成封装，到目的端数据从低层向高层逐层进行解封装，但是网络层完成IP封装，数据链路层完成MAC帧的封装，这个时候就需要映射IP和MAC。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-05fb0664cbc2.webp">
-        <img src="/images/emergency/em-05fb0664cbc2.webp"
-             alt="64a2354124e5f"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="553" height="241"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-05fb0664cbc2.webp">
+    <img src="/images/emergency/em-05fb0664cbc2.webp"
+         alt="64a2354124e5f"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="553" height="241"/>
+</a>
 </p>
 <p>PC1依据OSI模型依次从上至下对数据进行封装，包括对ICMP Date加IP包头的封装，但是到了封装MAC地址的时候，PC1首先查询自己的ARP缓存表，发现没有IP2和他的MAC地址的映射，这个时候MAC数据帧封装失败。使用ping命令的时候，是指定PC2的IP2的，计算机是知道目的主机的IP地址，能够完成网络层的数据封装，因为设备通信还需要对方的MAC地址，但是PC1的缓存表里没有，所以在MAC封装的时候填入不了目的MAC地址。
 那么PC1为了获取PC2的MAC地址，PC1要发送询问信息，询问PC2的MAC地址，询问信息包括PC1的IP和MAC地址、PC2的IP地址，这里想到一个问题，即使是询问信息，也是需要进行MAC数据帧的封装，那这个询问信息的目的MAC地址填什么呢，规定当目的MAC地址为ff-ff-ff-ff-ff-ff时，就代表这是一个询问信息，也就是后面要说的广播。
 PC2收到这个询问信息后，将这里面的IP1和MAC1（PC1的IP和MAC）添加到本地的ARP缓存表中，然后PC2发送应答信息，对数据进行IP和MAC的封装，发送给PC1，因为缓存表里已经有PC1的IP和MAC的映射了呢。这个应答信息包含PC2的IP2和MAC2。PC1收到这个应答信息，理所应当的就获取了PC2的MAC地址，并添加到自己的缓存表中。
 经过这样交互式的一问一答，PC1和PC2都获得了对方的MAC地址，值得注意的是，目的主机先完成ARP缓存，然后才是源主机完成ARP缓存。之后PC1和PC2就可以真正交流了。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-38fb77969872.webp">
-        <img src="/images/emergency/em-38fb77969872.webp"
-             alt="64a23552cc006"
-             
-             loading="lazy" decoding="async" width="524" height="306"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-38fb77969872.webp">
+    <img src="/images/emergency/em-38fb77969872.webp"
+         alt="64a23552cc006"
+         
+         loading="lazy" decoding="async" width="524" height="306"/>
+</a>
 </p>
 <p>和上面的一样，刚开始PC1并不知道PC2的MAC地址，同样需要发送ARP请求，但是这个局域网里主机很多，怎么唯独获取PC2的MAC呢，想到和一群陌生人交流一样，可以挨着询问一遍，这就是要说的广播，首先PC1广播发送询问信息（信息和上一张图介绍的一样），在这个普通交换机上连接的设备都会受到这个PC1发送的询问信息。
 接下来需要做的是，所有在这个交换机上的设备需要判断此询问信息，如果各自的IP和要询问的IP不一致，则丢弃，如图PC3、Route均丢弃该询问信息，而对于PC2判断该询问信息发现满足一致的要求，则接受，同样的写入PC1的IP和MAC到自己的ARP映射表中。
@@ -160,14 +156,12 @@ PC2收到这个询问信息后，将这里面的IP1和MAC1（PC1的IP和MAC）�
 勒索病毒文件一旦进入本地，就会自动运行，然后利用本地的互联网访问权限连接至黑客的C&amp;C服务器，上传受感染主机信息并下载加密私钥和公钥，利用私钥和公钥对文件进行加密；加密完成后，会在桌面等明显位置生成勒索提示文件，指导用户缴纳赎金。
 勒索信会在漏洞攻击成功后下载到被攻击主机上，主要用于告知用户系统出现的状况以及勒索的条件等信息。
 在判断是否感染勒索病毒时就可以根据勒索病毒的工作方式进行排查。</p>
-<h4 id="2wannacry勒索病毒流程图">（2）Wannacry勒索病毒流程图</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-a2b2d92b50eb.webp">
-        <img src="/images/emergency/em-a2b2d92b50eb.webp"
-             alt="64a2356859f9e"
-             
-             loading="lazy" decoding="async" width="293" height="329"/>
-    </a>
-</div>
+<h4 id="2wannacry勒索病毒流程图">（2）Wannacry勒索病毒流程图</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a2b2d92b50eb.webp">
+    <img src="/images/emergency/em-a2b2d92b50eb.webp"
+         alt="64a2356859f9e"
+         
+         loading="lazy" decoding="async" width="293" height="329"/>
+</a>
 </p>
 <blockquote>
 <p>初始判定：勒索病毒在网络上设置了一个开关，以便控制病毒的传播范围，当本地计算机能够成功访问其固定地址时，立即退出进程不再进行传播感染。
@@ -211,267 +205,215 @@ Spring Data Commons远程代码执行漏洞(CVE-2018-1273)
 </ul>
 <h2 id="实验目标">【实验目标】</h2><p>通过wireshark工具，对网络数据包进行分析，找出攻击的数据以及攻击手段等。</p>
 <h2 id="实验步骤">【实验步骤】</h2><h3 id="1-分析web攻击">1. 分析web攻击</h3><p>（1）打开Windows2016，用户名administrator，密码com.1234登录系统。在桌面双击【实验工具】文件夹，找到【web1.pcapng】文件，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-9f89eb167d8d.webp">
-        <img src="/images/emergency/em-9f89eb167d8d.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 4"
-             
-             loading="lazy" decoding="async" width="1105" height="332"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9f89eb167d8d.webp">
+    <img src="/images/emergency/em-9f89eb167d8d.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 4"
+         
+         loading="lazy" decoding="async" width="1105" height="332"/>
+</a>
 </p>
 <p>（2）双击【web1.pcapng】文件进行打开，首先，过滤出所有的HTTP请求内容，再针对过滤出的内容进行分析，在【应用显示过滤器…】使用http.request.method语句（利用该筛选语句可以筛选出HTTP协议）敲回车键显示如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-5eb0d6cf2929.webp">
-        <img src="/images/emergency/em-5eb0d6cf2929.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 5"
-             
-             loading="lazy" decoding="async" width="1273" height="473"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5eb0d6cf2929.webp">
+    <img src="/images/emergency/em-5eb0d6cf2929.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 5"
+         
+         loading="lazy" decoding="async" width="1273" height="473"/>
+</a>
 </p>
 <p>（3）实际环境中通过wireshark捕获的数据较多，通过过滤出的内容也较多，此种情况下，重点关注过滤数据中最后几条流量信息，以及向服务器提交信息的记录。如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-3532176b08e0.webp">
-        <img src="/images/emergency/em-3532176b08e0.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 6"
-             
-             loading="lazy" decoding="async" width="1440" height="443"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-3532176b08e0.webp">
+    <img src="/images/emergency/em-3532176b08e0.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 6"
+         
+         loading="lazy" decoding="async" width="1440" height="443"/>
+</a>
 </p>
 <p>（4）跨站脚本漏洞(XSS)分析。在【Info】列，能看到一些敏感的关键字符串，比如“script、cookie”，鼠标选中序号为28的捕获包，右键选择【追踪流】→【HTTP流】。如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-96c132a4da18.webp">
-        <img src="/images/emergency/em-96c132a4da18.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 7"
-             
-             loading="lazy" decoding="async" width="1372" height="701"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-96c132a4da18.webp">
+    <img src="/images/emergency/em-96c132a4da18.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 7"
+         
+         loading="lazy" decoding="async" width="1372" height="701"/>
+</a>
 </p>
 <p>（5）单击【HTTP流】查看数据包内容，发现经URL编码name字段后敏感语句。选中敏感语句后右键单击【Copy】进行复制，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-cd59210ff9f8.webp">
-        <img src="/images/emergency/em-cd59210ff9f8.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 8"
-             
-             loading="lazy" decoding="async" width="1053" height="732"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-cd59210ff9f8.webp">
+    <img src="/images/emergency/em-cd59210ff9f8.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 8"
+         
+         loading="lazy" decoding="async" width="1053" height="732"/>
+</a>
 </p>
 <p>（6）在桌面按住【shift】然后鼠标右键，在桌面打开终端窗口，然后执行桌面上的1.py来进行对刚才复制的URL编码进行解码，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-54b2aec4c176.webp">
-        <img src="/images/emergency/em-54b2aec4c176.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 9"
-             
-             loading="lazy" decoding="async" width="629" height="229"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-54b2aec4c176.webp">
+    <img src="/images/emergency/em-54b2aec4c176.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 9"
+         
+         loading="lazy" decoding="async" width="629" height="229"/>
+</a>
 </p>
 <p>（7）执行了1.py脚本后，把复制的URL编码粘贴上去然后回车，可以看到如下解码后的URL。发现是一条XSS攻击语句，并且数据包中状态码是200，说明服务端主机遭受到XSS攻击，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-1483dc4686cc.webp">
-        <img src="/images/emergency/em-1483dc4686cc.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 10"
-             
-             loading="lazy" decoding="async" width="591" height="156"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1483dc4686cc.webp">
+    <img src="/images/emergency/em-1483dc4686cc.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 10"
+         
+         loading="lazy" decoding="async" width="591" height="156"/>
+</a>
 </p>
 <p>（8）再分析上图中在第53个数据包中出现敏感词字符串cookie，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-8ca35a975a03.webp">
-        <img src="/images/emergency/em-8ca35a975a03.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 11"
-             
-             loading="lazy" decoding="async" width="1440" height="316"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8ca35a975a03.webp">
+    <img src="/images/emergency/em-8ca35a975a03.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 11"
+         
+         loading="lazy" decoding="async" width="1440" height="316"/>
+</a>
 </p>
 <p>（9）选中第53个数据包右键选择【追踪流】→【HTTP流】。查看HTTP流，并对于name=之后的字符串右键单击【Copy】进行复制。如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-33d655bbb041.webp">
-        <img src="/images/emergency/em-33d655bbb041.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 12"
-             
-             loading="lazy" decoding="async" width="1050" height="727"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-33d655bbb041.webp">
+    <img src="/images/emergency/em-33d655bbb041.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 12"
+         
+         loading="lazy" decoding="async" width="1050" height="727"/>
+</a>
 </p>
 <p>（10）按照上述URL解码步骤将URL字符串进行解码，解码后结果如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-c650d727f4a2.webp">
-        <img src="/images/emergency/em-c650d727f4a2.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 13"
-             
-             loading="lazy" decoding="async" width="686" height="73"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c650d727f4a2.webp">
+    <img src="/images/emergency/em-c650d727f4a2.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 13"
+         
+         loading="lazy" decoding="async" width="686" height="73"/>
+</a>
 </p>
 <p>通过上述URL解码发现攻击者是获取用户cookie的语句，状态码为200，判断服务器遭受了XSS攻击，并且攻击者也获取了cookie信息。
 （11）文件上传分析。使用wireshark对【web1.pcapng】文件进行分析，在【应用显示过滤器…】使用http.request.method语句，在捕获的数据包中，发现序号为77的数据包出现POST参数，并且出现有upload字符串。如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-b7357faa1143.webp">
-        <img src="/images/emergency/em-b7357faa1143.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 14"
-             
-             loading="lazy" decoding="async" width="1398" height="570"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b7357faa1143.webp">
+    <img src="/images/emergency/em-b7357faa1143.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 14"
+         
+         loading="lazy" decoding="async" width="1398" height="570"/>
+</a>
 </p>
 <p>（12）选中序号为77的数据包右键【追踪流】【HTTP流】，出现【追踪HTTP流】对话框，查看HTTP流，发现上传了一个【1.php】文件，并且文件内容为php一句话木马，状态码显示200，说明上传成功，且一句话木马被成功解析。如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-aa49eab05c9d.webp">
-        <img src="/images/emergency/em-aa49eab05c9d.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 15"
-             
-             loading="lazy" decoding="async" width="1052" height="729"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-aa49eab05c9d.webp">
+    <img src="/images/emergency/em-aa49eab05c9d.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 15"
+         
+         loading="lazy" decoding="async" width="1052" height="729"/>
+</a>
 </p>
 <p>（13）一句话木马成功解析后，作为攻击者会通过小马创建用户进行权限维持。分别查看数据包序号为168、182、239、255的数据包，发现攻击者通过一句话木马与服务器进行连接，成功执行了创建用户并提升至管理员权限的操作。查看数据包序号为168的TCP流，选中序号为168的数据包，右键【追踪流】【TCP流】。发现攻击者执行了net user命令查看被攻击主机的当前用户，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-9f8a99e1bd0b.webp">
-        <img src="/images/emergency/em-9f8a99e1bd0b.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 16"
-             
-             loading="lazy" decoding="async" width="1037" height="728"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9f8a99e1bd0b.webp">
+    <img src="/images/emergency/em-9f8a99e1bd0b.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 16"
+         
+         loading="lazy" decoding="async" width="1037" height="728"/>
+</a>
 </p>
 <p>（14）查看数据包序号为182的TCP流，选中序号为182的数据包，右键【追踪流】【TCP流】，发现增添了新用户qqq，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-793b2c0e56b7.webp">
-        <img src="/images/emergency/em-793b2c0e56b7.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 17"
-             
-             loading="lazy" decoding="async" width="1035" height="723"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-793b2c0e56b7.webp">
+    <img src="/images/emergency/em-793b2c0e56b7.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 17"
+         
+         loading="lazy" decoding="async" width="1035" height="723"/>
+</a>
 </p>
 <p>（15）查看数据包序号为239的TCP流，选中序号为239的数据包，右键【追踪流】【TCP流】，发现攻击者查看了qqq用户的权限以及所属组，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-f0429d2b316d.webp">
-        <img src="/images/emergency/em-f0429d2b316d.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 18"
-             
-             loading="lazy" decoding="async" width="1059" height="727"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f0429d2b316d.webp">
+    <img src="/images/emergency/em-f0429d2b316d.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 18"
+         
+         loading="lazy" decoding="async" width="1059" height="727"/>
+</a>
 </p>
 <p>（16）查看数据包序号为255的TCP流，选中序号为255的数据包，右键【追踪流】【TCP流】，发现攻击者通过执行命令将qqq用户加入到Administrators组，使得普通用户具备了管理员权限，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-c928066a9e5c.webp">
-        <img src="/images/emergency/em-c928066a9e5c.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 19"
-             
-             loading="lazy" decoding="async" width="1054" height="727"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c928066a9e5c.webp">
+    <img src="/images/emergency/em-c928066a9e5c.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 19"
+         
+         loading="lazy" decoding="async" width="1054" height="727"/>
+</a>
 </p>
 <h3 id="2-分析arp攻击">2. 分析ARP攻击</h3><p>（1）在桌面双击【实验工具】文件夹，找到【arp.pcapng】文件，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-978bfdf239f2.webp">
-        <img src="/images/emergency/em-978bfdf239f2.webp"
-             alt="利用 Wireshark 分析各类攻击：2. 分析ARP攻击 配图 20"
-             
-             loading="lazy" decoding="async" width="1055" height="372"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-978bfdf239f2.webp">
+    <img src="/images/emergency/em-978bfdf239f2.webp"
+         alt="利用 Wireshark 分析各类攻击：2. 分析ARP攻击 配图 20"
+         
+         loading="lazy" decoding="async" width="1055" height="372"/>
+</a>
 </p>
 <p>（2）双击【arp.pacapng】文件。默认使用wireshark程序打开。打开后，整个抓取的数据包有三百多个分组报文。在wireshark菜单栏单击【统计】【端点】中查看端点分组。对arp报文进行统计分析，方便确定问题主机信息。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-d78a4c4f0187.webp">
-        <img src="/images/emergency/em-d78a4c4f0187.webp"
-             alt="利用 Wireshark 分析各类攻击：2. 分析ARP攻击 配图 21"
-             
-             loading="lazy" decoding="async" width="1209" height="507"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d78a4c4f0187.webp">
+    <img src="/images/emergency/em-d78a4c4f0187.webp"
+         alt="利用 Wireshark 分析各类攻击：2. 分析ARP攻击 配图 21"
+         
+         loading="lazy" decoding="async" width="1209" height="507"/>
+</a>
 </p>
 <p>（3）在打开的【端点】分析对话框中单击【Ethernet.9】可以看到有一个MAC地址为02:9a:a8:b1:50:97的主机较为异常，发送了216个arp报文。发送的数据为9058Bytes。在所捕获的数据中心是发送量最多的，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-21d08f76f01c.webp">
-        <img src="/images/emergency/em-21d08f76f01c.webp"
-             alt="利用 Wireshark 分析各类攻击：2. 分析ARP攻击 配图 22"
-             
-             loading="lazy" decoding="async" width="1440" height="281"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-21d08f76f01c.webp">
+    <img src="/images/emergency/em-21d08f76f01c.webp"
+         alt="利用 Wireshark 分析各类攻击：2. 分析ARP攻击 配图 22"
+         
+         loading="lazy" decoding="async" width="1440" height="281"/>
+</a>
 </p>
 <p>（4）利用wireshark对【arp.pacapng】文件进行筛选mac 地址为02:9a:a8:b1:50:97的数据，在【Apply a display filter…】输入eth.addr == 02:9a:a8:b1:50:97语句筛选该mac地址的arp报文，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-452e81ab3f5c.webp">
-        <img src="/images/emergency/em-452e81ab3f5c.webp"
-             alt="利用 Wireshark 分析各类攻击：2. 分析ARP攻击 配图 23"
-             
-             loading="lazy" decoding="async" width="1382" height="508"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-452e81ab3f5c.webp">
+    <img src="/images/emergency/em-452e81ab3f5c.webp"
+         alt="利用 Wireshark 分析各类攻击：2. 分析ARP攻击 配图 23"
+         
+         loading="lazy" decoding="async" width="1382" height="508"/>
+</a>
 </p>
 <p>（5）为方便数据分析，添加arp过滤条件用来过滤arp报文，在【Apply a display filter…】输入eth.addr == 02:9a:a8:b1:50:97&amp;&amp;arp语句，经过分析，发现异常报文，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-3d6c7d2d06fc.webp">
-        <img src="/images/emergency/em-3d6c7d2d06fc.webp"
-             alt="利用 Wireshark 分析各类攻击：2. 分析ARP攻击 配图 24"
-             
-             loading="lazy" decoding="async" width="1412" height="539"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-3d6c7d2d06fc.webp">
+    <img src="/images/emergency/em-3d6c7d2d06fc.webp"
+         alt="利用 Wireshark 分析各类攻击：2. 分析ARP攻击 配图 24"
+         
+         loading="lazy" decoding="async" width="1412" height="539"/>
+</a>
 </p>
 <p>通过对上述ARP筛选结果分析，发现IP地址为192.168.1.22的主机，是ARP攻击的发起者。</p>
 <h3 id="3-分析病毒攻击">3. 分析病毒攻击</h3><p>利用wireshark分析主机已经存在的ms17_010漏洞。
 （1）打开Windows2016，用户名administrator，密码com.1234登录系统，桌面上双击【实验工具】【bingdu.pcapng】文件，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-68a2949fba5a.webp">
-        <img src="/images/emergency/em-68a2949fba5a.webp"
-             alt="利用 Wireshark 分析各类攻击：3. 分析病毒攻击 配图 25"
-             
-             loading="lazy" decoding="async" width="1045" height="352"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-68a2949fba5a.webp">
+    <img src="/images/emergency/em-68a2949fba5a.webp"
+         alt="利用 Wireshark 分析各类攻击：3. 分析病毒攻击 配图 25"
+         
+         loading="lazy" decoding="async" width="1045" height="352"/>
+</a>
 </p>
 <p>（2）双击【bingdu.pcapng】文件，在wireshark使用ip.dst_host eq 192.168.1.10 and tcp.port eq 445语句进行筛选（筛选目的地址为192.168.1.10经过445端口的数据包），通过过滤发现大量访问服务端主机445端口的请求数据包，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-21eda08dbbe6.webp">
-        <img src="/images/emergency/em-21eda08dbbe6.webp"
-             alt="利用 Wireshark 分析各类攻击：3. 分析病毒攻击 配图 26"
-             
-             loading="lazy" decoding="async" width="1440" height="509"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-21eda08dbbe6.webp">
+    <img src="/images/emergency/em-21eda08dbbe6.webp"
+         alt="利用 Wireshark 分析各类攻击：3. 分析病毒攻击 配图 26"
+         
+         loading="lazy" decoding="async" width="1440" height="509"/>
+</a>
 </p>
 <p>（3）在wireshark中输入ip.src == 192.168.1.10语句后，分析过滤结果发现有大量从服务端主机445端口发出复位比特RST标志位的TCP包，随后的流量包中出现了49215→4444端口的连接，表明服务端主机TCP 连接中出现严重差错（如由于主机崩溃或其他原因），必须释放连接，然后再重新建立运输连接。如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-27078beb2e22.webp">
-        <img src="/images/emergency/em-27078beb2e22.webp"
-             alt="利用 Wireshark 分析各类攻击：3. 分析病毒攻击 配图 27"
-             
-             loading="lazy" decoding="async" width="1391" height="558"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-27078beb2e22.webp">
+    <img src="/images/emergency/em-27078beb2e22.webp"
+         alt="利用 Wireshark 分析各类攻击：3. 分析病毒攻击 配图 27"
+         
+         loading="lazy" decoding="async" width="1391" height="558"/>
+</a>
 </p>
 <p>（4）选择服务端主机在复位比特后的第一个会话连接，即数据包序号为390，右键【追踪流】-【TCP流】，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-929b8cd0c093.webp">
-        <img src="/images/emergency/em-929b8cd0c093.webp"
-             alt="屏幕截图 2024-07-01 195851"
-             
-             loading="lazy" decoding="async" width="905" height="801"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-929b8cd0c093.webp">
+    <img src="/images/emergency/em-929b8cd0c093.webp"
+         alt="屏幕截图 2024-07-01 195851"
+         
+         loading="lazy" decoding="async" width="905" height="801"/>
+</a>
 </p>
 <p>（5）发现这是攻击者对服务端主机执行cmd命令数据包，攻击者使用net user查看当前用户、新建用户及普通用户加入管理员组等命令，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-ab4e003d89d2.webp">
-        <img src="/images/emergency/em-ab4e003d89d2.webp"
-             alt="利用 Wireshark 分析各类攻击：3. 分析病毒攻击 配图 29"
-             
-             loading="lazy" decoding="async" width="1053" height="724"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ab4e003d89d2.webp">
+    <img src="/images/emergency/em-ab4e003d89d2.webp"
+         alt="利用 Wireshark 分析各类攻击：3. 分析病毒攻击 配图 29"
+         
+         loading="lazy" decoding="async" width="1053" height="724"/>
+</a>
 </p>
 <p>通过wireshark发现攻击者通过病毒攻击并反弹shell来执行系统命令提权。</p>
 <h2 id="实验结果">【实验结果】</h2><p>通过wireshark工具，对网络数据包进行分析，找出攻击的数据以及攻击手段等。</p>
@@ -541,25 +483,21 @@ Spring Data Commons远程代码执行漏洞(CVE-2018-1273)
 <li>了解应用程序的带宽使用情况。</li>
 </ul>
 <h3 id="5-tcp介绍">5. TCP介绍</h3><p>TCP，提供面向连接的服务，在传送数据之前必须先建立连接，数据传送完成后要释放连接。因此 TCP 是一种可靠的运输服务，但是正因为这样，不可避免的增加了许多的开销，比如确认，流量控制等。对应的应用层的协议主要有 SMTP,TELNET,HTTP,FTP 等。</p>
-<h3 id="6-tcp-三次握手与四次断开">6. TCP 三次握手与四次断开</h3><h4 id="1tcp-三次握手原理">（1）TCP 三次握手原理</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-f71cf86c8120.webp">
-        <img src="/images/emergency/em-f71cf86c8120.webp"
-             alt="64a22c6632b2c"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="375" height="202"/>
-    </a>
-</div>
+<h3 id="6-tcp-三次握手与四次断开">6. TCP 三次握手与四次断开</h3><h4 id="1tcp-三次握手原理">（1）TCP 三次握手原理</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f71cf86c8120.webp">
+    <img src="/images/emergency/em-f71cf86c8120.webp"
+         alt="64a22c6632b2c"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="375" height="202"/>
+</a>
 </p>
 <p>起初 A 和 B 都处于 CLOSED 状态——B 创建 TCB，处于 LISTEN 状态，等待 A 请 求——A 创建 TCB，发送连接请求（SYN=1，seq=x），进入 SYN-SENT（同步已发送）状态——B 收到连接请求，向 A 发送确认（SYN=ACK=1，确认号 ack=x+1，初始序号 seq=y），进入 SYN-RCVD（同步收到）状态——A 收到 B 的确认后，给 B 发出确认（ACK=1，ack=y+1，seq=x+1），A 进入 ESTABLISHED（已建立连接）状态——B 收到 A 的确认后，进入 ESTABLISHED 状态。
 TCB 传输控制块 Transmission Control Block，存储每一个连接中的重要信息，如 TCP 连接表，指向发送和接收缓存的指针，指向重传队列的指针，当前的发送和接收序号。</p>
-<h4 id="2tcp-四次断开原理">（2）TCP 四次断开原理</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-dca42d79feb2.webp">
-        <img src="/images/emergency/em-dca42d79feb2.webp"
-             alt="64a22c764f927"
-             
-             loading="lazy" decoding="async" width="449" height="267"/>
-    </a>
-</div>
+<h4 id="2tcp-四次断开原理">（2）TCP 四次断开原理</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-dca42d79feb2.webp">
+    <img src="/images/emergency/em-dca42d79feb2.webp"
+         alt="64a22c764f927"
+         
+         loading="lazy" decoding="async" width="449" height="267"/>
+</a>
 </p>
 <p>起初 A 和 B 处于 ESTABLISHED 状态——A 发出连接释放报文段并处于 FIN-WAIT-1（终止等待 1）状态——B 发出确认报文段且进入 CLOSE-WAIT（关闭等待）状态——A 收到确认后，进入 FIN-WAIT-2（终止等待 2）状态，等待 B 的连接释放报文段——B 没有要向 A 发出的数据，B 发出连接释放报文段且进入 LAST-ACK（最后确认）状态——A 发出确认报文段且进入 TIME-WAIT（时间等待）状态——B 收到确认报文段后进入 CLOSED 状态——A 经过等待计时器时间 2MSL 后，进入 CLOSED 状态。</p>
 <h2 id="实验原理">【实验原理】</h2><p>Wireshark是一种网络协议分析器，可以实时捕捉和查看网络数据包，并将其展示为人们可以理解的形式。本次实验主要是对Wireshark工具的初步认识即对Wireshark工具的安装和配置，并利用Wireshark工具对TCP三次握手与四次断开数据包进行分析。</p>
@@ -567,14 +505,12 @@ TCB 传输控制块 Transmission Control Block，存储每一个连接中的重�
 <li>服务器：Windows server 2016一台；</li>
 <li>软件：Wireshark工具。</li>
 </ul>
-<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-6ea9f71a8382.webp">
-        <img src="/images/emergency/em-6ea9f71a8382.webp"
-             alt="64a22ccbbc381"
-             
-             loading="lazy" decoding="async" width="601" height="178"/>
-    </a>
-</div>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-6ea9f71a8382.webp">
+    <img src="/images/emergency/em-6ea9f71a8382.webp"
+         alt="64a22ccbbc381"
+         
+         loading="lazy" decoding="async" width="601" height="178"/>
+</a>
 </p>
 <h2 id="实验目标">【实验目标】</h2><ul>
 <li>完成Wireshark安装</li>
@@ -584,279 +520,225 @@ TCB 传输控制块 Transmission Control Block，存储每一个连接中的重�
 </ul>
 <h2 id="实验步骤">【实验步骤】</h2><h3 id="1-wireshark安装">1. Wireshark安装</h3><p>（1）启动client（A），并登录实验设备，登录用户名/密码为administrator
 /com.1234，双击桌面【Wireshark-win64-2.4.3.exe】，运行安装程序，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-2eda670f6cf6.webp">
-        <img src="/images/emergency/em-2eda670f6cf6.webp"
-             alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 4"
-             
-             loading="lazy" decoding="async" width="216" height="688"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2eda670f6cf6.webp">
+    <img src="/images/emergency/em-2eda670f6cf6.webp"
+         alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 4"
+         
+         loading="lazy" decoding="async" width="216" height="688"/>
+</a>
 </p>
 <p>（2）单击安装程序中【Next】按钮开始安装Wireshark，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-a5e79b2918cf.webp">
-        <img src="/images/emergency/em-a5e79b2918cf.webp"
-             alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 5"
-             
-             loading="lazy" decoding="async" width="861" height="661"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a5e79b2918cf.webp">
+    <img src="/images/emergency/em-a5e79b2918cf.webp"
+         alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 5"
+         
+         loading="lazy" decoding="async" width="861" height="661"/>
+</a>
 </p>
 <p>（3）在【LicenseAgreement】页面单击【IAgree】按钮进入下一步，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-869d32ff0e83.webp">
-        <img src="/images/emergency/em-869d32ff0e83.webp"
-             alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 6"
-             
-             loading="lazy" decoding="async" width="862" height="667"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-869d32ff0e83.webp">
+    <img src="/images/emergency/em-869d32ff0e83.webp"
+         alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 6"
+         
+         loading="lazy" decoding="async" width="862" height="667"/>
+</a>
 </p>
 <p>（4）【ChooseComponents】页面是选择要安装的组件，这里选择默认，单击【Next】按钮，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-ce77f5f1a418.webp">
-        <img src="/images/emergency/em-ce77f5f1a418.webp"
-             alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 7"
-             
-             loading="lazy" decoding="async" width="855" height="664"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ce77f5f1a418.webp">
+    <img src="/images/emergency/em-ce77f5f1a418.webp"
+         alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 7"
+         
+         loading="lazy" decoding="async" width="855" height="664"/>
+</a>
 </p>
 <p>（5）在【SelectAdditionalTasks】页面选择默认即可，单击【Next】按钮进入下一步，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-d592c430f810.webp">
-        <img src="/images/emergency/em-d592c430f810.webp"
-             alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 8"
-             
-             loading="lazy" decoding="async" width="856" height="670"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d592c430f810.webp">
+    <img src="/images/emergency/em-d592c430f810.webp"
+         alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 8"
+         
+         loading="lazy" decoding="async" width="856" height="670"/>
+</a>
 </p>
 <p>（6）【Choose install Location】页面配置安装目录，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-9b321248e763.webp">
-        <img src="/images/emergency/em-9b321248e763.webp"
-             alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 9"
-             
-             loading="lazy" decoding="async" width="847" height="660"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9b321248e763.webp">
+    <img src="/images/emergency/em-9b321248e763.webp"
+         alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 9"
+         
+         loading="lazy" decoding="async" width="847" height="660"/>
+</a>
 </p>
 <p>（7）【Install WinPcap?】页面要根据系统WinPcap安装情况进行安装，因为这是抓包的核心程序，client(A)没有安装该程序，所以选择默认即可，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-5f10f4add220.webp">
-        <img src="/images/emergency/em-5f10f4add220.webp"
-             alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 10"
-             
-             loading="lazy" decoding="async" width="849" height="666"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5f10f4add220.webp">
+    <img src="/images/emergency/em-5f10f4add220.webp"
+         alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 10"
+         
+         loading="lazy" decoding="async" width="849" height="666"/>
+</a>
 </p>
 <p>（8）【Install USBPcap?】这里也需要根据工作需要选择是否安装，本次实验不涉及此功能，所以不需要安装。单击【Install】按钮开始安装，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-c0bcd3abc420.webp">
-        <img src="/images/emergency/em-c0bcd3abc420.webp"
-             alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 11"
-             
-             loading="lazy" decoding="async" width="853" height="670"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c0bcd3abc420.webp">
+    <img src="/images/emergency/em-c0bcd3abc420.webp"
+         alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 11"
+         
+         loading="lazy" decoding="async" width="853" height="670"/>
+</a>
 </p>
 <p>（9）安装</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-d41667b22c3d.webp">
-        <img src="/images/emergency/em-d41667b22c3d.webp"
-             alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 12"
-             
-             loading="lazy" decoding="async" width="856" height="666"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d41667b22c3d.webp">
+    <img src="/images/emergency/em-d41667b22c3d.webp"
+         alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 12"
+         
+         loading="lazy" decoding="async" width="856" height="666"/>
+</a>
 </p>
 <p>（10）因为前面勾选了【InstallWinPcap】选项，所以会在安装Wireshark过程中弹出WinPcap安装程序，单击【Next】按钮开始安装WinPcap，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-2b3ae4ce70d3.webp">
-        <img src="/images/emergency/em-2b3ae4ce70d3.webp"
-             alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 13"
-             
-             loading="lazy" decoding="async" width="859" height="663"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2b3ae4ce70d3.webp">
+    <img src="/images/emergency/em-2b3ae4ce70d3.webp"
+         alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 13"
+         
+         loading="lazy" decoding="async" width="859" height="663"/>
+</a>
 </p>
 <p>（11）单击【IAgree】按钮，进入下一步，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-b40a32f168f1.webp">
-        <img src="/images/emergency/em-b40a32f168f1.webp"
-             alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 14"
-             
-             loading="lazy" decoding="async" width="849" height="670"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b40a32f168f1.webp">
+    <img src="/images/emergency/em-b40a32f168f1.webp"
+         alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 14"
+         
+         loading="lazy" decoding="async" width="849" height="670"/>
+</a>
 </p>
 <p>（12）单击【Install】按钮开始安装，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-decf0d0c4f40.webp">
-        <img src="/images/emergency/em-decf0d0c4f40.webp"
-             alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 15"
-             
-             loading="lazy" decoding="async" width="856" height="669"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-decf0d0c4f40.webp">
+    <img src="/images/emergency/em-decf0d0c4f40.webp"
+         alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 15"
+         
+         loading="lazy" decoding="async" width="856" height="669"/>
+</a>
 </p>
 <p>（13）单击【Finish】按钮完成WinPcap安装程序，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-19a51e8ae466.webp">
-        <img src="/images/emergency/em-19a51e8ae466.webp"
-             alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 16"
-             
-             loading="lazy" decoding="async" width="853" height="661"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-19a51e8ae466.webp">
+    <img src="/images/emergency/em-19a51e8ae466.webp"
+         alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 16"
+         
+         loading="lazy" decoding="async" width="853" height="661"/>
+</a>
 </p>
 <p>（14）完成WinPcap程序后，Wireshark程序安装进度会继续，等待进度到100%之后单击【Next】按钮进入下一步，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-e4079e298bc5.webp">
-        <img src="/images/emergency/em-e4079e298bc5.webp"
-             alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 17"
-             
-             loading="lazy" decoding="async" width="853" height="670"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e4079e298bc5.webp">
+    <img src="/images/emergency/em-e4079e298bc5.webp"
+         alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 17"
+         
+         loading="lazy" decoding="async" width="853" height="670"/>
+</a>
 </p>
 <p>（15）单击【Finish】按钮，完成安装，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-2f497c904821.webp">
-        <img src="/images/emergency/em-2f497c904821.webp"
-             alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 18"
-             
-             loading="lazy" decoding="async" width="856" height="669"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2f497c904821.webp">
+    <img src="/images/emergency/em-2f497c904821.webp"
+         alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 18"
+         
+         loading="lazy" decoding="async" width="856" height="669"/>
+</a>
 </p>
 <p>（16）单击【开始】菜单可以看到Wireshark快捷方式，单击即可打开Wireshark程序，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-bff945addf96.webp">
-        <img src="/images/emergency/em-bff945addf96.webp"
-             alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 19"
-             
-             loading="lazy" decoding="async" width="559" height="1182"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-bff945addf96.webp">
+    <img src="/images/emergency/em-bff945addf96.webp"
+         alt="Wireshark 工具安装和基本使用：1. Wireshark安装 配图 19"
+         
+         loading="lazy" decoding="async" width="559" height="1182"/>
+</a>
 </p>
 <h3 id="2-tcp三次握手过程抓包分析">2. TCP三次握手过程抓包分析</h3><p>（1）用client(A) ping <a href="https://www.any.com"target="_blank" rel="noopener noreferrer">www.any.com</a> 可以 ping 通，说明解析与连通性正常，如下图所示：</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-81fc0b1c479f.webp">
-        <img src="/images/emergency/em-81fc0b1c479f.webp"
-             alt="Wireshark 工具安装和基本使用：2. TCP三次握手过程抓包分析 配图 20"
-             
-             loading="lazy" decoding="async" width="828" height="574"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-81fc0b1c479f.webp">
+    <img src="/images/emergency/em-81fc0b1c479f.webp"
+         alt="Wireshark 工具安装和基本使用：2. TCP三次握手过程抓包分析 配图 20"
+         
+         loading="lazy" decoding="async" width="828" height="574"/>
+</a>
 </p>
 <p>（2）打开 wireshark 双击抓取【以太网】网卡数据，同时打开谷歌浏览器输入 <a href="http://www.any.com"target="_blank" rel="noopener noreferrer">http://www.any.com</a>，如下图所示</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-abbb0b7b1810.webp">
-        <img src="/images/emergency/em-abbb0b7b1810.webp"
-             alt="Wireshark 工具安装和基本使用：2. TCP三次握手过程抓包分析 配图 21"
-             
-             loading="lazy" decoding="async" width="1440" height="1109"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-abbb0b7b1810.webp">
+    <img src="/images/emergency/em-abbb0b7b1810.webp"
+         alt="Wireshark 工具安装和基本使用：2. TCP三次握手过程抓包分析 配图 21"
+         
+         loading="lazy" decoding="async" width="1440" height="1109"/>
+</a>
 </p>
 <p>（3）抓取数据包。（以实际抓包为准）</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-f5d0f1cd0e70.webp">
-        <img src="/images/emergency/em-f5d0f1cd0e70.webp"
-             alt="Wireshark 工具安装和基本使用：2. TCP三次握手过程抓包分析 配图 22"
-             
-             loading="lazy" decoding="async" width="1440" height="473"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f5d0f1cd0e70.webp">
+    <img src="/images/emergency/em-f5d0f1cd0e70.webp"
+         alt="Wireshark 工具安装和基本使用：2. TCP三次握手过程抓包分析 配图 22"
+         
+         loading="lazy" decoding="async" width="1440" height="473"/>
+</a>
 </p>
 <p>（4）图中可以看到 wireshark 截获到了三次握手的三个数据包。第7个包才是 HTTP 的，这说明 HTTP 的确是使用 TCP 建立连接的。接下来对 TCP 三次握手中的每个数据包进行分析。
 在 wireshark 中显示过滤器中输入 tcp.stream eq 0 过滤 tcp 流，这样做的目的是为了得到与浏览器打开网站建立连接相关的数据包，将得到如下图。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-ef0f74632096.webp">
-        <img src="/images/emergency/em-ef0f74632096.webp"
-             alt="Wireshark 工具安装和基本使用：2. TCP三次握手过程抓包分析 配图 23"
-             
-             loading="lazy" decoding="async" width="1440" height="315"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ef0f74632096.webp">
+    <img src="/images/emergency/em-ef0f74632096.webp"
+         alt="Wireshark 工具安装和基本使用：2. TCP三次握手过程抓包分析 配图 23"
+         
+         loading="lazy" decoding="async" width="1440" height="315"/>
+</a>
 </p>
 <p>（5）第一次握手数据包
 client(A)发送一个TCP，标志位为 SYN，序列号为 0，代表client(A)请求建立连接。如下图。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-e70c5ba98f2b.webp">
-        <img src="/images/emergency/em-e70c5ba98f2b.webp"
-             alt="Wireshark 工具安装和基本使用：2. TCP三次握手过程抓包分析 配图 24"
-             
-             loading="lazy" decoding="async" width="1440" height="737"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e70c5ba98f2b.webp">
+    <img src="/images/emergency/em-e70c5ba98f2b.webp"
+         alt="Wireshark 工具安装和基本使用：2. TCP三次握手过程抓包分析 配图 24"
+         
+         loading="lazy" decoding="async" width="1440" height="737"/>
+</a>
 </p>
 <p>（6）第二次握手的数据包
 server(B)发回确认包，标志位为 SYN，ACK。将确认序号(Acknowledgement Number) 设置为 1，即 0+1=1, 如下图。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-378ecb183bc4.webp">
-        <img src="/images/emergency/em-378ecb183bc4.webp"
-             alt="Wireshark 工具安装和基本使用：2. TCP三次握手过程抓包分析 配图 25"
-             
-             loading="lazy" decoding="async" width="1440" height="707"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-378ecb183bc4.webp">
+    <img src="/images/emergency/em-378ecb183bc4.webp"
+         alt="Wireshark 工具安装和基本使用：2. TCP三次握手过程抓包分析 配图 25"
+         
+         loading="lazy" decoding="async" width="1440" height="707"/>
+</a>
 </p>
 <p>（7）第三次握手的数据包
 client(A)再次发送确认包(ACK) SYN 标志位为 0，ACK 标志位为 1，并且把server(B)发来 ACK 的序号字段+1，放在确定字段中发送给对方。如下图。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-d7a4dd604beb.webp">
-        <img src="/images/emergency/em-d7a4dd604beb.webp"
-             alt="Wireshark 工具安装和基本使用：2. TCP三次握手过程抓包分析 配图 26"
-             
-             loading="lazy" decoding="async" width="1440" height="910"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d7a4dd604beb.webp">
+    <img src="/images/emergency/em-d7a4dd604beb.webp"
+         alt="Wireshark 工具安装和基本使用：2. TCP三次握手过程抓包分析 配图 26"
+         
+         loading="lazy" decoding="async" width="1440" height="910"/>
+</a>
 </p>
 <h3 id="3-tcp-四次挥手过程抓包分析">3. TCP 四次挥手过程抓包分析</h3><p>（1）在client(A) 打开 wireshark 进行抓取主机释放连接的包，捕获到包后停止 wireshark 抓包，之后按 Ctrl+F 打开搜索框，选【字符串】输入 FIN，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-a4c31c0d4533.webp">
-        <img src="/images/emergency/em-a4c31c0d4533.webp"
-             alt="Wireshark 工具安装和基本使用：3. TCP 四次挥手过程抓包分析 配图 27"
-             
-             loading="lazy" decoding="async" width="1440" height="816"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a4c31c0d4533.webp">
+    <img src="/images/emergency/em-a4c31c0d4533.webp"
+         alt="Wireshark 工具安装和基本使用：3. TCP 四次挥手过程抓包分析 配图 27"
+         
+         loading="lazy" decoding="async" width="1440" height="816"/>
+</a>
 </p>
 <p>（2）从图中可以看出，client(A) 主动断开连接(IP:192.168.74.1)，server(B) 被动断开连接 (IP: 192.168.74.100)。client(A) 进程发出连接释放报文，并且停止发送数据。释放数据报文 首部，FIN=1，其序列号为 seq=1（等于前面已经传送过来的数据的最后一个字节的序号加 1），此时，client(A) 进入 FIN-WAIT-1（终止等待 1）状态。 TCP 规定，FIN 报 文段即使不携带数据，也要消耗一个序号。
 server(B) 收到连接释放报文，发出确认报文，ACK=1，ack=2，并且带上自己的序列号 seq=1，此时，server(B)就进入了 CLOSE-WAIT（关闭等待）状态。server(B) 中 TCP 通知高层的应用进程，client(A) 向server(B) 的方向就释放了，这时候处于半关闭状态，即client(A) 已经没有数据要发送了，但是server(B) 若发送数据，client(A) 依然要接受。这个状态还要持续一段时间，也就是整个 CLOSE-WAIT 状态持续的时间。如下所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-51e8ce66fa15.webp">
-        <img src="/images/emergency/em-51e8ce66fa15.webp"
-             alt="Wireshark 工具安装和基本使用：3. TCP 四次挥手过程抓包分析 配图 28"
-             
-             loading="lazy" decoding="async" width="1440" height="834"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-51e8ce66fa15.webp">
+    <img src="/images/emergency/em-51e8ce66fa15.webp"
+         alt="Wireshark 工具安装和基本使用：3. TCP 四次挥手过程抓包分析 配图 28"
+         
+         loading="lazy" decoding="async" width="1440" height="834"/>
+</a>
 </p>
 <p>（3）client(A) 收到server(B) 的确认请求后，此时，client(A) 就进入 FIN-WAIT-2（终止等待 2）状态，等待server(B) 发送连接释放报文（在这之前还需要接受server(B) 发送的最后的数据）。 server(B)将最后的数据发送完毕后，就向client(A)发送连接释放报文 ，FIN=1，ack=1，由于在半关闭状态，client(A) 很可能又发送了一些数据，假定此时的序列号为 seq=1，此时，server(B) 就进入了 LAST-ACK（最后确认）状态，等待client(A) 的确认。如下所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-e7dacc117e4c.webp">
-        <img src="/images/emergency/em-e7dacc117e4c.webp"
-             alt="Wireshark 工具安装和基本使用：3. TCP 四次挥手过程抓包分析 配图 29"
-             
-             loading="lazy" decoding="async" width="1440" height="848"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e7dacc117e4c.webp">
+    <img src="/images/emergency/em-e7dacc117e4c.webp"
+         alt="Wireshark 工具安装和基本使用：3. TCP 四次挥手过程抓包分析 配图 29"
+         
+         loading="lazy" decoding="async" width="1440" height="848"/>
+</a>
 </p>
 <p>（4）client(A) 收到server(B) 的连接释放报文后，必须发出确认，ACK=1，ack=2，而自己的序列号是 seq=2，此时，client(A) 就进入了 TIME-WAIT（时间等待）状态。注意此时 TCP 连接还没有释放，必须经过 2MSL（最长报文段寿命）的时间后，当client(A) 撤销相应的 TCB 后，才进入 CLOSED 状态。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-635b3acff84a.webp">
-        <img src="/images/emergency/em-635b3acff84a.webp"
-             alt="Wireshark 工具安装和基本使用：3. TCP 四次挥手过程抓包分析 配图 30"
-             
-             loading="lazy" decoding="async" width="1440" height="842"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-635b3acff84a.webp">
+    <img src="/images/emergency/em-635b3acff84a.webp"
+         alt="Wireshark 工具安装和基本使用：3. TCP 四次挥手过程抓包分析 配图 30"
+         
+         loading="lazy" decoding="async" width="1440" height="842"/>
+</a>
 </p>
 <p>（5）server(B) 只要收到了client(A) 发出的确认，立即进入 CLOSED 状态。同样，撤销 TCB 后，就结束了这次的 TCP 连接。可以看到，server(B) 结束 TCP 连接的时间要比client(A) 早一些。</p>
 <h2 id="实验结果">【实验结果】</h2><ol>
@@ -873,14 +755,12 @@ server(B) 收到连接释放报文，发出确认报文，ACK=1，ack=2，并且
       <pubDate>Mon, 20 Oct 2025 08:00:00 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-bsidessf2019zippy-1/</guid>
       <description>BUUCTF [BSidesSF2019]zippy 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
-      <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
-        <img src="/images/blog/blog-073f6c8f928d.webp"
-             alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a>
 </p>
 <p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
 <hr>
@@ -888,28 +768,24 @@ server(B) 收到连接释放报文，发出确认报文，ACK=1，ack=2，并且
 <ul>
 <li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
 </ul>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-818a34aff393.webp">
-        <img src="/images/blog/blog-818a34aff393.webp"
-             alt="题目页「［BSidesSF2019］zippy 1」，附件 attachment.p…"
-             
-             loading="lazy" decoding="async" width="744" height="562"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-818a34aff393.webp">
+    <img src="/images/blog/blog-818a34aff393.webp"
+         alt="题目页「［BSidesSF2019］zippy 1」，附件 attachment.p…"
+         
+         loading="lazy" decoding="async" width="744" height="562"/>
+</a>
 </p>
-<h3 id="题目描述">题目描述：</h3><p>得到的 flag 请包上 flag{} 提交。</p>
-<h3 id="密文">密文：</h3><p>下载附件，得到attachment.pcapng文件</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-40fbaf0b2eba.webp">
-        <img src="/images/blog/blog-40fbaf0b2eba.webp"
-             alt="attachment.pcapng，大小 4 KB，显示为 Wireshark capture"
-             
-             loading="lazy" decoding="async" width="1027" height="37"/>
-    </a>
-</div>
+<h2 id="题目描述">题目描述：</h2><p>得到的 flag 请包上 flag{} 提交。</p>
+<h2 id="密文">密文：</h2><p>下载附件，得到attachment.pcapng文件</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-40fbaf0b2eba.webp">
+    <img src="/images/blog/blog-40fbaf0b2eba.webp"
+         alt="attachment.pcapng，大小 4 KB，显示为 Wireshark capture"
+         
+         loading="lazy" decoding="async" width="1027" height="37"/>
+</a>
 </p>
 <hr>
-<h3 id="解题思路">解题思路：</h3><p>1、打开attachment.pcapng文件，流量很少，简单浏览发现执行了两条命令。</p>
+<h2 id="解题思路">解题思路：</h2><p>1、打开attachment.pcapng文件，流量很少，简单浏览发现执行了两条命令。</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -924,46 +800,38 @@ server(B) 收到连接释放报文，发出确认报文，ACK=1，ack=2，并且
 </span></span><span class="line"><span class="cl">使用 unzip 工具来解压 flag.zip 文件。-P 选项后面跟的是解压密码 supercomplexpassword。
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-59b41d774088.webp">
-        <img src="/images/blog/blog-59b41d774088.webp"
-             alt="跟踪 TCP 流，可见 nc -lp 4445 &gt; flag.zip 与 unzip -P supercomplexpassword flag.zip，inflating: flag.txt"
-             
-             loading="lazy" decoding="async" width="1600" height="328"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-59b41d774088.webp">
+    <img src="/images/blog/blog-59b41d774088.webp"
+         alt="跟踪 TCP 流，可见 nc -lp 4445 &gt; flag.zip 与 unzip -P supercomplexpassword flag.zip，inflating: flag.txt"
+         
+         loading="lazy" decoding="async" width="1600" height="328"/>
+</a>
 </p>
 <p>其中，保存下来的flag.zip文件是解题的关键，解压密码 <code>supercomplexpassword</code> 也有用。</p>
 <p>2、在Kali中，使用foremost工具分离流量包中的flag.zip文件</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-abf3f2103af2.webp">
-        <img src="/images/blog/blog-abf3f2103af2.webp"
-             alt="kali 里跑 foremost attachment.pcapng，输出 |foundat=flag.txtUT"
-             
-             loading="lazy" decoding="async" width="595" height="214"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-abf3f2103af2.webp">
+    <img src="/images/blog/blog-abf3f2103af2.webp"
+         alt="kali 里跑 foremost attachment.pcapng，输出 |foundat=flag.txtUT"
+         
+         loading="lazy" decoding="async" width="595" height="214"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-4785bb81321d.webp">
-        <img src="/images/blog/blog-4785bb81321d.webp"
-             alt="cd output/zip 后 ls，得到 00000002.zip"
-             
-             loading="lazy" decoding="async" width="552" height="142"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-4785bb81321d.webp">
+    <img src="/images/blog/blog-4785bb81321d.webp"
+         alt="cd output/zip 后 ls，得到 00000002.zip"
+         
+         loading="lazy" decoding="async" width="552" height="142"/>
+</a>
 </p>
 <p>使用解压密码 <code>supercomplexpassword</code> 解压flag.zip文件，得到flag.txt文件，得到flag</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-d692f94fde92.webp">
-        <img src="/images/blog/blog-d692f94fde92.webp"
-             alt="记事本打开 flag.txt，内容是 CTF{this flag is your flag}"
-             
-             loading="lazy" decoding="async" width="669" height="241"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-d692f94fde92.webp">
+    <img src="/images/blog/blog-d692f94fde92.webp"
+         alt="记事本打开 flag.txt，内容是 CTF{this flag is your flag}"
+         
+         loading="lazy" decoding="async" width="669" height="241"/>
+</a>
 </p>
-<h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
@@ -981,14 +849,12 @@ server(B) 收到连接释放报文，发出确认报文，ACK=1，ack=2，并且
       <pubDate>Mon, 06 Oct 2025 12:09:55 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-usb-1/</guid>
       <description>BUUCTF USB 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
-      <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
-        <img src="/images/blog/blog-073f6c8f928d.webp"
-             alt="文章题图：蓝发动漫少女，配文「刷题嘛~？一起呀」"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章题图：蓝发动漫少女，配文「刷题嘛~？一起呀」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a>
 </p>
 <p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
 <hr>
@@ -999,141 +865,115 @@ server(B) 收到连接释放报文，发出确认报文，ACK=1，ack=2，并且
 <li><a href="https://blog.csdn.net/mochu7777777/article/details/109632626"target="_blank" rel="noopener noreferrer">BUUCTF：USB</a></li>
 <li><a href="https://www.cnblogs.com/Dreamerwd/p/15159027.html#:~:text=%E5%85%88%E6%8A%8A%E5%8E%8B%E7%BC%A9%E5%8C%85%E6%8F%90"target="_blank" rel="noopener noreferrer">(usb键盘隐写)buuctf:USB</a></li>
 </ul>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-0e35bad8e0cb.webp">
-        <img src="/images/blog/blog-0e35bad8e0cb.webp"
-             alt="BUUCTF 题目「USB 1」页面，提示 Do your konw usb??，附件为 8c90b141-7….zip"
-             
-             loading="lazy" decoding="async" width="738" height="553"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-0e35bad8e0cb.webp">
+    <img src="/images/blog/blog-0e35bad8e0cb.webp"
+         alt="BUUCTF 题目「USB 1」页面，提示 Do your konw usb??，附件为 8c90b141-7….zip"
+         
+         loading="lazy" decoding="async" width="738" height="553"/>
+</a>
 </p>
-<h3 id="题目描述">题目描述：</h3><p>Do your konw usb?? 注意：得到的 flag 请包上 flag{} 提交</p>
-<h3 id="密文">密文：</h3><p>下载附件解压，得到233.rar和key.ftm文件</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-da2483d7943d.webp">
-        <img src="/images/blog/blog-da2483d7943d.webp"
-             alt="解压得到 233.rar、key.ftm 与一个同名文件夹"
-             
-             loading="lazy" decoding="async" width="1033" height="144"/>
-    </a>
-</div>
+<h2 id="题目描述">题目描述：</h2><p>Do your konw usb?? 注意：得到的 flag 请包上 flag{} 提交</p>
+<h2 id="密文">密文：</h2><p>下载附件解压，得到233.rar和key.ftm文件</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-da2483d7943d.webp">
+    <img src="/images/blog/blog-da2483d7943d.webp"
+         alt="解压得到 233.rar、key.ftm 与一个同名文件夹"
+         
+         loading="lazy" decoding="async" width="1033" height="144"/>
+</a>
 </p>
 <hr>
-<h3 id="解题思路">解题思路：</h3><p>1、解压233.rar，发现文件损坏，233.png没有解压出来，flag.txt文件中没有flag。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-527b2037c397.webp">
-        <img src="/images/blog/blog-527b2037c397.webp"
-             alt="WinRAR 诊断信息：文件头已损坏，233.png 无法解压"
-             
-             loading="lazy" decoding="async" width="655" height="517"/>
-    </a>
-</div>
+<h2 id="解题思路">解题思路：</h2><p>1、解压233.rar，发现文件损坏，233.png没有解压出来，flag.txt文件中没有flag。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-527b2037c397.webp">
+    <img src="/images/blog/blog-527b2037c397.webp"
+         alt="WinRAR 诊断信息：文件头已损坏，233.png 无法解压"
+         
+         loading="lazy" decoding="async" width="655" height="517"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-d324a8af13bf.webp">
-        <img src="/images/blog/blog-d324a8af13bf.webp"
-             alt="flag.txt 内容只有一句「想要flag??????」"
-             
-             loading="lazy" decoding="async" width="531" height="259"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-d324a8af13bf.webp">
+    <img src="/images/blog/blog-d324a8af13bf.webp"
+         alt="flag.txt 内容只有一句「想要flag??????」"
+         
+         loading="lazy" decoding="async" width="531" height="259"/>
+</a>
 </p>
 <p>用010Editor打开，提示文件的第三个块CRC报错，也就是233.rar的文件块。</p>
 <blockquote>
 <p>RAR是有四个文件块组成的，分别是分别是 <code>标记块</code> 、 <code>归档头部块</code> 、 <code>文件块</code> 、 <code>结束块</code> 。</p>
 </blockquote>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-ef02fd684d16.webp">
-        <img src="/images/blog/blog-ef02fd684d16.webp"
-             alt="010 Editor 打开 233.rar，文件头是 Rar!，底部报 Header CRC mismatch in block #3"
-             
-             loading="lazy" decoding="async" width="1600" height="1239"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-ef02fd684d16.webp">
+    <img src="/images/blog/blog-ef02fd684d16.webp"
+         alt="010 Editor 打开 233.rar，文件头是 Rar!，底部报 Header CRC mismatch in block #3"
+         
+         loading="lazy" decoding="async" width="1600" height="1239"/>
+</a>
 </p>
 <p>检查发现是文件块的HEAD_TYPE出错，原数值应为0x74，而非0x7A。修改后即可成功解压。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-575d59d97675.webp">
-        <img src="/images/blog/blog-575d59d97675.webp"
-             alt="把偏移处的 CF 改成 00 修正文件头"
-             
-             loading="lazy" decoding="async" width="1378" height="310"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-575d59d97675.webp">
+    <img src="/images/blog/blog-575d59d97675.webp"
+         alt="把偏移处的 CF 改成 00 修正文件头"
+         
+         loading="lazy" decoding="async" width="1378" height="310"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-2826f7b229b4.webp">
-        <img src="/images/blog/blog-2826f7b229b4.webp"
-             alt="另一处 62 也改成 00，修正后 RAR 可正常识别"
-             
-             loading="lazy" decoding="async" width="1369" height="307"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-2826f7b229b4.webp">
+    <img src="/images/blog/blog-2826f7b229b4.webp"
+         alt="另一处 62 也改成 00，修正后 RAR 可正常识别"
+         
+         loading="lazy" decoding="async" width="1369" height="307"/>
+</a>
 </p>
 <p>2、解压已修改后的文件，得到233.png</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-f7a156875e30.webp">
-        <img src="/images/blog/blog-f7a156875e30.webp"
-             alt="修复后解出的 233.png，是一张湖边长椅与女子背影的风景照"
-             
-             loading="lazy" decoding="async" width="951" height="951"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-f7a156875e30.webp">
+    <img src="/images/blog/blog-f7a156875e30.webp"
+         alt="修复后解出的 233.png，是一张湖边长椅与女子背影的风景照"
+         
+         loading="lazy" decoding="async" width="951" height="951"/>
+</a>
 </p>
 <p>使用StegSolve打开图片，在Blue plane 0通道发现一个二维码</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-1b6f74b56b0f.webp">
-        <img src="/images/blog/blog-1b6f74b56b0f.webp"
-             alt="StegSolve 查看 Blue plane 0，浮现出一个二维码"
-             
-             loading="lazy" decoding="async" width="1443" height="1527"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-1b6f74b56b0f.webp">
+    <img src="/images/blog/blog-1b6f74b56b0f.webp"
+         alt="StegSolve 查看 Blue plane 0，浮现出一个二维码"
+         
+         loading="lazy" decoding="async" width="1443" height="1527"/>
+</a>
 </p>
 <p>扫描二维码得到疑似flag的密文： <code>ci{v3erf_0tygidv2_fc0}</code> ，猜测为维吉尼亚密码。但缺少key值（密钥），暂时无法解密</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-649c6a5490f8.webp">
-        <img src="/images/blog/blog-649c6a5490f8.webp"
-             alt="QR Research 解码得到 c［V3erf_0tygidv2_fc0}"
-             
-             loading="lazy" decoding="async" width="796" height="880"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-649c6a5490f8.webp">
+    <img src="/images/blog/blog-649c6a5490f8.webp"
+         alt="QR Research 解码得到 c［V3erf_0tygidv2_fc0}"
+         
+         loading="lazy" decoding="async" width="796" height="880"/>
+</a>
 </p>
 <p>3、回过头，key.ftm中应该就有我们要的key值</p>
 <blockquote>
 <p><strong>FTM</strong> 是FamiTracker，用于生产任天堂（NES）系统的音乐的音频节目创建的音频跟踪器模块。 它包括短的音频样本和一系列包含旋律音符。</p>
 </blockquote>
 <p>在010 Editor中搜索“key”关键字，发现隐藏zip压缩包，内部有key.pcap</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-b20a5511dea4.webp">
-        <img src="/images/blog/blog-b20a5511dea4.webp"
-             alt="十六进制里 50 4B 03 04 处发现 key.pcap，查找结果中多处命中 KEY"
-             
-             loading="lazy" decoding="async" width="1384" height="935"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-b20a5511dea4.webp">
+    <img src="/images/blog/blog-b20a5511dea4.webp"
+         alt="十六进制里 50 4B 03 04 处发现 key.pcap，查找结果中多处命中 KEY"
+         
+         loading="lazy" decoding="async" width="1384" height="935"/>
+</a>
 </p>
 <p>将zip的数据另存为一个单独的zip文件，解压得到key.pcap。（或者使用WinRAR直接打开key.ftm）</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-bab34358f88c.webp">
-        <img src="/images/blog/blog-bab34358f88c.webp"
-             alt="解包得到的 key.pcap，37 KB"
-             
-             loading="lazy" decoding="async" width="1024" height="46"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-bab34358f88c.webp">
+    <img src="/images/blog/blog-bab34358f88c.webp"
+         alt="解包得到的 key.pcap，37 KB"
+         
+         loading="lazy" decoding="async" width="1024" height="46"/>
+</a>
 </p>
 <p>打开发现全部为USB的流量</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-b38eda786b05.webp">
-        <img src="/images/blog/blog-b38eda786b05.webp"
-             alt="Wireshark 打开 key.pcap，全是 USB URB_INTERRUPT in 包，底部显示 Leftover Capture Data"
-             
-             loading="lazy" decoding="async" width="1600" height="646"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-b38eda786b05.webp">
+    <img src="/images/blog/blog-b38eda786b05.webp"
+         alt="Wireshark 打开 key.pcap，全是 USB URB_INTERRUPT in 包，底部显示 Leftover Capture Data"
+         
+         loading="lazy" decoding="async" width="1600" height="646"/>
+</a>
 </p>
 <p>使用隐写脚本USBUsbKeyboardDataHacker.py，得到内容 <code>aababacbbdbdccccdcdcdbbcccbcbbcbbaababaaaaaaaaaaaaaaaaaakey{xinan}</code> ，key值为 <code>xinan</code></p>
 <p><a href="https://github.com/WangYihang/UsbKeyboardDataHacker"target="_blank" rel="noopener noreferrer">https://github.com/WangYihang/UsbKeyboardDataHacker
@@ -1146,38 +986,32 @@ server(B) 收到连接释放报文，发出确认报文，ACK=1，ack=2，并且
 <pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">python UsbKeyboardDataHacker.py /root/key.pcap
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-1ba8842d30f3.webp">
-        <img src="/images/blog/blog-1ba8842d30f3.webp"
-             alt="Kali 运行 UsbKeyboardDataHacker.py，还原出按键串并以 akey{xinan} 结尾（红框）"
-             
-             loading="lazy" decoding="async" width="1428" height="244"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-1ba8842d30f3.webp">
+    <img src="/images/blog/blog-1ba8842d30f3.webp"
+         alt="Kali 运行 UsbKeyboardDataHacker.py，还原出按键串并以 akey{xinan} 结尾（红框）"
+         
+         loading="lazy" decoding="async" width="1428" height="244"/>
+</a>
 </p>
 <p>4、使用得到的key值，解密维吉尼亚密码，得到 <code>fa{i3eei_0llgvgn2_sc0}</code>
 <a href="https://www.qqxiuzi.cn/bianma/weijiniyamima.php"target="_blank" rel="noopener noreferrer">维吉尼亚密码加密解密</a></p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-31dc8423c9c2.webp">
-        <img src="/images/blog/blog-31dc8423c9c2.webp"
-             alt="维吉尼亚密码工具：ci{v3erf_0tygidv2_fc0} 配密钥 xinan，解出 fa{i3eei_0llgvgn2_sc0}"
-             
-             loading="lazy" decoding="async" width="1501" height="685"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-31dc8423c9c2.webp">
+    <img src="/images/blog/blog-31dc8423c9c2.webp"
+         alt="维吉尼亚密码工具：ci{v3erf_0tygidv2_fc0} 配密钥 xinan，解出 fa{i3eei_0llgvgn2_sc0}"
+         
+         loading="lazy" decoding="async" width="1501" height="685"/>
+</a>
 </p>
 <p>猜测明文又经过栅栏加密，解密得到 <code>flag{vig3ne2e_is_c00l}</code>
 <a href="https://www.qqxiuzi.cn/bianma/zhalanmima.php"target="_blank" rel="noopener noreferrer">栅栏密码加密解密</a></p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-5004873c1f2e.webp">
-        <img src="/images/blog/blog-5004873c1f2e.webp"
-             alt="栅栏密码工具：每组 2 字，把上一步结果还原为 flag{vig3ne2e_is_c00l}"
-             
-             loading="lazy" decoding="async" width="1497" height="685"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-5004873c1f2e.webp">
+    <img src="/images/blog/blog-5004873c1f2e.webp"
+         alt="栅栏密码工具：每组 2 字，把上一步结果还原为 flag{vig3ne2e_is_c00l}"
+         
+         loading="lazy" decoding="async" width="1497" height="685"/>
+</a>
 </p>
-<h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
@@ -1193,14 +1027,12 @@ server(B) 收到连接释放报文，发出确认报文，ACK=1，ack=2，并且
       <pubDate>Mon, 07 Jul 2025 08:00:00 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-cfi-ctf-2018weblogon-capture-1/</guid>
       <description>BUUCTF [CFI-CTF 2018]webLogon capture 1 Writeup，围绕Web 漏洞分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
-      <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
-        <img src="/images/blog/blog-073f6c8f928d.webp"
-             alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a>
 </p>
 <p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
 <hr>
@@ -1208,46 +1040,38 @@ server(B) 收到连接释放报文，发出确认报文，ACK=1，ack=2，并且
 <ul>
 <li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
 </ul>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-cd6e2f70987a.webp">
-        <img src="/images/blog/blog-cd6e2f70987a.webp"
-             alt="题目页「［CFI-CTF 2018］webLogon capture 1」，附件 attachment.tar"
-             
-             loading="lazy" decoding="async" width="738" height="613"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-cd6e2f70987a.webp">
+    <img src="/images/blog/blog-cd6e2f70987a.webp"
+         alt="题目页「［CFI-CTF 2018］webLogon capture 1」，附件 attachment.tar"
+         
+         loading="lazy" decoding="async" width="738" height="613"/>
+</a>
 </p>
-<h3 id="题目描述">题目描述：</h3><p>得到的 flag 请包上 flag{} 提交。</p>
-<h3 id="密文">密文：</h3><p>保存附件，解压得到tmp文件夹，内有logon.pcapng。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-c1fe0fd00cfd.webp">
-        <img src="/images/blog/blog-c1fe0fd00cfd.webp"
-             alt="解压出 ._logon.pcapng（1 KB）与 logon.pcapng（6 KB）"
-             
-             loading="lazy" decoding="async" width="1048" height="97"/>
-    </a>
-</div>
+<h2 id="题目描述">题目描述：</h2><p>得到的 flag 请包上 flag{} 提交。</p>
+<h2 id="密文">密文：</h2><p>保存附件，解压得到tmp文件夹，内有logon.pcapng。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-c1fe0fd00cfd.webp">
+    <img src="/images/blog/blog-c1fe0fd00cfd.webp"
+         alt="解压出 ._logon.pcapng（1 KB）与 logon.pcapng（6 KB）"
+         
+         loading="lazy" decoding="async" width="1048" height="97"/>
+</a>
 </p>
 <hr>
-<h3 id="解题思路">解题思路：</h3><p>1、没想到这道题这么简单。双击logon.pcapng文件，在Wireshark中打开，流量很少。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-9296c09e6ba6.webp">
-        <img src="/images/blog/blog-9296c09e6ba6.webp"
-             alt="Wireshark 里共 10 个包，POST /auth/login/ 与 401 UNAUTHORIZED 交替出现"
-             
-             loading="lazy" decoding="async" width="1600" height="396"/>
-    </a>
-</div>
+<h2 id="解题思路">解题思路：</h2><p>1、没想到这道题这么简单。双击logon.pcapng文件，在Wireshark中打开，流量很少。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-9296c09e6ba6.webp">
+    <img src="/images/blog/blog-9296c09e6ba6.webp"
+         alt="Wireshark 里共 10 个包，POST /auth/login/ 与 401 UNAUTHORIZED 交替出现"
+         
+         loading="lazy" decoding="async" width="1600" height="396"/>
+</a>
 </p>
 <p>直接追踪HTTP流，看一下内容。发现是登录流量，尝试登录三次，都失败了。但用户名和密码并没有变化，只是尝试登录了三次。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-f1fe54ddc9e5.webp">
-        <img src="/images/blog/blog-f1fe54ddc9e5.webp"
-             alt="跟踪 TCP 流，红框标出 {&ldquo;email&rdquo;:&ldquo;test@example&rdquo;,&ldquo;password&rdquo;:&quot;%20%43%46…&quot;} 与 401 响应"
-             
-             loading="lazy" decoding="async" width="1600" height="1256"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-f1fe54ddc9e5.webp">
+    <img src="/images/blog/blog-f1fe54ddc9e5.webp"
+         alt="跟踪 TCP 流，红框标出 {&ldquo;email&rdquo;:&ldquo;test@example&rdquo;,&ldquo;password&rdquo;:&quot;%20%43%46…&quot;} 与 401 响应"
+         
+         loading="lazy" decoding="async" width="1600" height="1256"/>
+</a>
 </p>
 <p>登录所使用的 <code>password</code> ，使用URL编码。使用在线网站进行解码，得到flag： <code>CFI{1ns3cur3_l0g0n}</code> 。</p>
 <p><a href="http://web.chacuo.net/charseturlencode"target="_blank" rel="noopener noreferrer">在线urlencode编码、urldecode解码、url编码解码、百分号编码</a></p>
@@ -1259,16 +1083,14 @@ server(B) 收到连接释放报文，发出确认报文，ACK=1，ack=2，并且
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">%20%43%46%49%7b%31%6e%73%33%63%75%72%33%5f%6c%30%67%30%6e%7d%20
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-2319c070bec0.webp">
-        <img src="/images/blog/blog-2319c070bec0.webp"
-             alt="URL 解码工具把 %20%43%46%49%7b… 解成 CFI{1ns3cur3_10g0n}"
-             
-             loading="lazy" decoding="async" width="1303" height="399"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-2319c070bec0.webp">
+    <img src="/images/blog/blog-2319c070bec0.webp"
+         alt="URL 解码工具把 %20%43%46%49%7b… 解成 CFI{1ns3cur3_10g0n}"
+         
+         loading="lazy" decoding="async" width="1303" height="399"/>
+</a>
 </p>
-<h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
@@ -1284,14 +1106,12 @@ server(B) 收到连接释放报文，发出确认报文，ACK=1，ack=2，并且
       <pubDate>Tue, 13 May 2025 09:00:00 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-%E5%A4%A7%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90%E4%B8%89-1/</guid>
       <description>BUUCTF 大流量分析（三） 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
-      <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
-        <img src="/images/blog/blog-073f6c8f928d.webp"
-             alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a>
 </p>
 <p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
 <hr>
@@ -1300,28 +1120,24 @@ server(B) 收到连接释放报文，发出确认报文，ACK=1，ack=2，并且
 <li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
 <li><a href="https://www.cnblogs.com/yunqian2017/p/14298416.html"target="_blank" rel="noopener noreferrer">BUUCTF | 大流量分析 （一）（二）（三）</a></li>
 </ul>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-daf1cd2df7e7.webp">
-        <img src="/images/blog/blog-daf1cd2df7e7.webp"
-             alt="题目页「大流量分析（三）1」，问后门文件名，附网盘链接与提取码 9jva"
-             
-             loading="lazy" decoding="async" width="736" height="637"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-daf1cd2df7e7.webp">
+    <img src="/images/blog/blog-daf1cd2df7e7.webp"
+         alt="题目页「大流量分析（三）1」，问后门文件名，附网盘链接与提取码 9jva"
+         
+         loading="lazy" decoding="async" width="736" height="637"/>
+</a>
 </p>
-<h3 id="题目描述">题目描述：</h3><p>某黑客对A公司发动了攻击，以下是一段时间内我们获取到的流量包，那黑客预留的后门的文件名是什么？（答案加上flag{}）附件链接: <a href="https://pan.baidu.com/s/1EgLI37y6m9btzwIWZYDL9g"target="_blank" rel="noopener noreferrer">https://pan.baidu.com/s/1EgLI37y6m9btzwIWZYDL9g</a> 提取码: 9jva 注意：得到的 flag 请包上 flag{} 提交</p>
-<h3 id="密文">密文：</h3><p>下载附件，有很多pcap流量包。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-94ea45dcf43a.webp">
-        <img src="/images/blog/blog-94ea45dcf43a.webp"
-             alt="解压目录里 10 个 pcap 文件，每个约 488 MB"
-             
-             loading="lazy" decoding="async" width="1072" height="453"/>
-    </a>
-</div>
+<h2 id="题目描述">题目描述：</h2><p>某黑客对A公司发动了攻击，以下是一段时间内我们获取到的流量包，那黑客预留的后门的文件名是什么？（答案加上flag{}）附件链接: <a href="https://pan.baidu.com/s/1EgLI37y6m9btzwIWZYDL9g"target="_blank" rel="noopener noreferrer">https://pan.baidu.com/s/1EgLI37y6m9btzwIWZYDL9g</a> 提取码: 9jva 注意：得到的 flag 请包上 flag{} 提交</p>
+<h2 id="密文">密文：</h2><p>下载附件，有很多pcap流量包。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-94ea45dcf43a.webp">
+    <img src="/images/blog/blog-94ea45dcf43a.webp"
+         alt="解压目录里 10 个 pcap 文件，每个约 488 MB"
+         
+         loading="lazy" decoding="async" width="1072" height="453"/>
+</a>
 </p>
 <hr>
-<h3 id="解题思路">解题思路：</h3><p>1、寻找黑客留下的后门文件，对于php站点，通常成功上传木马后，会测试 <code>phpinfo()</code> 返回。</p>
+<h2 id="解题思路">解题思路：</h2><p>1、寻找黑客留下的后门文件，对于php站点，通常成功上传木马后，会测试 <code>phpinfo()</code> 返回。</p>
 <p>所以，在流量包中搜索 <code>phpinfo()</code> ，过滤语句如下：</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -1332,24 +1148,20 @@ server(B) 收到连接释放报文，发出确认报文，ACK=1，ack=2，并且
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>最终，在该流量包 <code>数据采集D_eth0_NS_20160809_172831.pcap</code> 发现 <code>phpinfo()</code> 。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-a5c64986fbaf.webp">
-        <img src="/images/blog/blog-a5c64986fbaf.webp"
-             alt="同目录下，红框圈出 数据采集D_eth0_NS_20160809_172831.pcap"
-             
-             loading="lazy" decoding="async" width="1051" height="447"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-a5c64986fbaf.webp">
+    <img src="/images/blog/blog-a5c64986fbaf.webp"
+         alt="同目录下，红框圈出 数据采集D_eth0_NS_20160809_172831.pcap"
+         
+         loading="lazy" decoding="async" width="1051" height="447"/>
+</a>
 </p>
 <p>执行 <code>phpinfo()</code> 的文件是admin.bak.php，黑客预留的后门的文件名是 <code>admin.bak.php</code> 。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-b12d19516545.webp">
-        <img src="/images/blog/blog-b12d19516545.webp"
-             alt="Wireshark 过滤 tcp contains &ldquo;phpinfo()&quot;，红框行是 GET /admin.bak.php?a=assert&amp;b=phpinfo()"
-             
-             loading="lazy" decoding="async" width="1600" height="430"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-b12d19516545.webp">
+    <img src="/images/blog/blog-b12d19516545.webp"
+         alt="Wireshark 过滤 tcp contains &ldquo;phpinfo()&quot;，红框行是 GET /admin.bak.php?a=assert&amp;b=phpinfo()"
+         
+         loading="lazy" decoding="async" width="1600" height="430"/>
+</a>
 </p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -1359,7 +1171,7 @@ server(B) 收到连接释放报文，发出确认报文，ACK=1，ack=2，并且
 <pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">GET</span> <span class="o">/</span><span class="n">admin</span><span class="o">.</span><span class="n">bak</span><span class="o">.</span><span class="n">php</span><span class="err">?</span><span class="n">a</span><span class="o">=</span><span class="k">assert</span><span class="o">&amp;</span><span class="n">b</span><span class="o">=</span><span class="n">phpinfo</span><span class="p">()</span> <span class="n">HTTP</span><span class="o">/</span><span class="mf">1.1</span>\<span class="n">r</span>\<span class="n">n</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+</div><h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
@@ -1375,14 +1187,12 @@ server(B) 收到连接释放报文，发出确认报文，ACK=1，ack=2，并且
       <pubDate>Mon, 12 May 2025 08:30:00 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-%E5%A4%A7%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90%E4%BA%8C-1/</guid>
       <description>BUUCTF 大流量分析（二） 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
-      <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
-        <img src="/images/blog/blog-073f6c8f928d.webp"
-             alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a>
 </p>
 <p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
 <hr>
@@ -1391,59 +1201,49 @@ server(B) 收到连接释放报文，发出确认报文，ACK=1，ack=2，并且
 <li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
 <li><a href="https://blog.csdn.net/mochu7777777/article/details/110494041"target="_blank" rel="noopener noreferrer">BUUCTF：大流量分析（二）</a></li>
 </ul>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-e8aa45b0237d.webp">
-        <img src="/images/blog/blog-e8aa45b0237d.webp"
-             alt="题目页「大流量分析（二）1」：问黑客用哪个邮箱给员工发钓鱼邮件，附网盘链接与提取码 9jva"
-             
-             loading="lazy" decoding="async" width="735" height="631"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-e8aa45b0237d.webp">
+    <img src="/images/blog/blog-e8aa45b0237d.webp"
+         alt="题目页「大流量分析（二）1」：问黑客用哪个邮箱给员工发钓鱼邮件，附网盘链接与提取码 9jva"
+         
+         loading="lazy" decoding="async" width="735" height="631"/>
+</a>
 </p>
-<h3 id="题目描述">题目描述：</h3><p>黑客对A公司发动了攻击，以下是一段时间内获取到的流量包，那黑客使用了哪个邮箱给员工发送了钓鱼邮件?（答案加上flag{}）附件链接: <a href="https://pan.baidu.com/s/1EgLI37y6m9btzwIWZYDL9g"target="_blank" rel="noopener noreferrer">https://pan.baidu.com/s/1EgLI37y6m9btzwIWZYDL9g</a> 提取码: 9jva 注意：得到的 flag 请包上 flag{} 提交</p>
-<h3 id="密文">密文：</h3><p>下载附件，有很多pcap流量包。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-94ea45dcf43a.webp">
-        <img src="/images/blog/blog-94ea45dcf43a.webp"
-             alt="解压目录里 10 个 pcap 文件，每个约 488 MB"
-             
-             loading="lazy" decoding="async" width="1072" height="453"/>
-    </a>
-</div>
+<h2 id="题目描述">题目描述：</h2><p>黑客对A公司发动了攻击，以下是一段时间内获取到的流量包，那黑客使用了哪个邮箱给员工发送了钓鱼邮件?（答案加上flag{}）附件链接: <a href="https://pan.baidu.com/s/1EgLI37y6m9btzwIWZYDL9g"target="_blank" rel="noopener noreferrer">https://pan.baidu.com/s/1EgLI37y6m9btzwIWZYDL9g</a> 提取码: 9jva 注意：得到的 flag 请包上 flag{} 提交</p>
+<h2 id="密文">密文：</h2><p>下载附件，有很多pcap流量包。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-94ea45dcf43a.webp">
+    <img src="/images/blog/blog-94ea45dcf43a.webp"
+         alt="解压目录里 10 个 pcap 文件，每个约 488 MB"
+         
+         loading="lazy" decoding="async" width="1072" height="453"/>
+</a>
 </p>
 <hr>
-<h3 id="解题思路">解题思路：</h3><p>1、看第一个流量包，钓鱼邮件一般出现在攻击前期，寻找SMTP流量。</p>
+<h2 id="解题思路">解题思路：</h2><p>1、看第一个流量包，钓鱼邮件一般出现在攻击前期，寻找SMTP流量。</p>
 <blockquote>
 <p>邮件协议：POP、SMTP、IMAP</p>
 </blockquote>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-17147e9fd5e6.webp">
-        <img src="/images/blog/blog-17147e9fd5e6.webp"
-             alt="Wireshark 包列表经 smtp 过滤，可见 EHLO BAY004-OMC1S5.hotmail.com 与 MAIL FROM、RCPT TO"
-             
-             loading="lazy" decoding="async" width="1600" height="595"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-17147e9fd5e6.webp">
+    <img src="/images/blog/blog-17147e9fd5e6.webp"
+         alt="Wireshark 包列表经 smtp 过滤，可见 EHLO BAY004-OMC1S5.hotmail.com 与 MAIL FROM、RCPT TO"
+         
+         loading="lazy" decoding="async" width="1600" height="595"/>
+</a>
 </p>
 <p>追踪TCP流，发现几个邮箱。（拥有同样后缀@t3sec.cc的邮箱，应该是公司员工的邮箱）</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-97f689fd7da2.webp">
-        <img src="/images/blog/blog-97f689fd7da2.webp"
-             alt="跟踪 TCP 流，红框 MAIL FROM:xsser@live.cn 与两个 RCPT TO 收件人"
-             
-             loading="lazy" decoding="async" width="1492" height="1023"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-97f689fd7da2.webp">
+    <img src="/images/blog/blog-97f689fd7da2.webp"
+         alt="跟踪 TCP 流，红框 MAIL FROM:xsser@live.cn 与两个 RCPT TO 收件人"
+         
+         loading="lazy" decoding="async" width="1492" height="1023"/>
+</a>
 </p>
 <p>往下查看流量，发现一段Base64编码的数据。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-f65faef3fb75.webp">
-        <img src="/images/blog/blog-f65faef3fb75.webp"
-             alt="邮件头部 MIME 信息，红框 Return-Path: xsser@live.cn，下面是 base64 正文"
-             
-             loading="lazy" decoding="async" width="1387" height="901"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-f65faef3fb75.webp">
+    <img src="/images/blog/blog-f65faef3fb75.webp"
+         alt="邮件头部 MIME 信息，红框 Return-Path: xsser@live.cn，下面是 base64 正文"
+         
+         loading="lazy" decoding="async" width="1387" height="901"/>
+</a>
 </p>
 <p>解码后，发现疑似钓鱼邮件，确认黑客使用的邮箱是： <code>xsser@live.cn</code> 。</p>
 <div class="highlight"><div class="chroma">
@@ -1472,16 +1272,14 @@ server(B) 收到连接释放报文，发出确认报文，ACK=1，ack=2，并且
 </span></span><span class="line"><span class="cl">    <span class="n">谢谢大家</span><span class="err">！</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-12e88a4a03f7.webp">
-        <img src="/images/blog/blog-12e88a4a03f7.webp"
-             alt="同一条 TCP 流顶部，红框 FROM:xsser@live.cn"
-             
-             loading="lazy" decoding="async" width="1485" height="754"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-12e88a4a03f7.webp">
+    <img src="/images/blog/blog-12e88a4a03f7.webp"
+         alt="同一条 TCP 流顶部，红框 FROM:xsser@live.cn"
+         
+         loading="lazy" decoding="async" width="1485" height="754"/>
+</a>
 </p>
-<h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
@@ -1497,14 +1295,12 @@ server(B) 收到连接释放报文，发出确认报文，ACK=1，ack=2，并且
       <pubDate>Mon, 05 May 2025 08:30:00 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-%E5%A4%A7%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90%E4%B8%80-1/</guid>
       <description>BUUCTF 大流量分析（一） 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
-      <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
-        <img src="/images/blog/blog-073f6c8f928d.webp"
-             alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a>
 </p>
 <p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
 <hr>
@@ -1513,37 +1309,31 @@ server(B) 收到连接释放报文，发出确认报文，ACK=1，ack=2，并且
 <li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
 <li><a href="https://blog.csdn.net/wangjin7356/article/details/122525900"target="_blank" rel="noopener noreferrer">BUUCTF:大流量分析（一）</a></li>
 </ul>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-2025cc8ed746.webp">
-        <img src="/images/blog/blog-2025cc8ed746.webp"
-             alt="题目页「大流量分析（一）1」：问黑客攻击 IP，附网盘链接与提取码 9jva"
-             
-             loading="lazy" decoding="async" width="742" height="601"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-2025cc8ed746.webp">
+    <img src="/images/blog/blog-2025cc8ed746.webp"
+         alt="题目页「大流量分析（一）1」：问黑客攻击 IP，附网盘链接与提取码 9jva"
+         
+         loading="lazy" decoding="async" width="742" height="601"/>
+</a>
 </p>
-<h3 id="题目描述">题目描述：</h3><p>某黑客对A公司发动了攻击，以下是一段时间内我们获取到的流量包，那黑客的攻击ip是多少？（答案加上flag{}）附件链接: <a href="https://pan.baidu.com/s/1EgLI37y6m9btzwIWZYDL9g"target="_blank" rel="noopener noreferrer">https://pan.baidu.com/s/1EgLI37y6m9btzwIWZYDL9g</a> 提取码: 9jva 注意：得到的 flag 请包上 flag{} 提交</p>
-<h3 id="密文">密文：</h3><p>下载附件，有很多pcap流量包</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-94ea45dcf43a.webp">
-        <img src="/images/blog/blog-94ea45dcf43a.webp"
-             alt="解压目录里 10 个 pcap 文件，每个约 488 MB"
-             
-             loading="lazy" decoding="async" width="1072" height="453"/>
-    </a>
-</div>
+<h2 id="题目描述">题目描述：</h2><p>某黑客对A公司发动了攻击，以下是一段时间内我们获取到的流量包，那黑客的攻击ip是多少？（答案加上flag{}）附件链接: <a href="https://pan.baidu.com/s/1EgLI37y6m9btzwIWZYDL9g"target="_blank" rel="noopener noreferrer">https://pan.baidu.com/s/1EgLI37y6m9btzwIWZYDL9g</a> 提取码: 9jva 注意：得到的 flag 请包上 flag{} 提交</p>
+<h2 id="密文">密文：</h2><p>下载附件，有很多pcap流量包</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-94ea45dcf43a.webp">
+    <img src="/images/blog/blog-94ea45dcf43a.webp"
+         alt="解压目录里 10 个 pcap 文件，每个约 488 MB"
+         
+         loading="lazy" decoding="async" width="1072" height="453"/>
+</a>
 </p>
 <hr>
-<h3 id="解题思路">解题思路：</h3><p>1、随便打开一个，一般黑客的攻击流量会很多，需要使用Wireshark统计功能。</p>
+<h2 id="解题思路">解题思路：</h2><p>1、随便打开一个，一般黑客的攻击流量会很多，需要使用Wireshark统计功能。</p>
 <p>先统计IP，统计 → IPv4 Statistics → All Addresses</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-21c012ea0222.webp">
-        <img src="/images/blog/blog-21c012ea0222.webp"
-             alt="统计 → IPv4 Statistics → All Addresses，红框 183.129.152.140，共 196601 个包"
-             
-             loading="lazy" decoding="async" width="1600" height="1104"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-21c012ea0222.webp">
+    <img src="/images/blog/blog-21c012ea0222.webp"
+         alt="统计 → IPv4 Statistics → All Addresses，红框 183.129.152.140，共 196601 个包"
+         
+         loading="lazy" decoding="async" width="1600" height="1104"/>
+</a>
 </p>
 <p>将IP出现数量Count进行排序，发现除了 <code>183.129.152.140</code> ，其它全部是内网IP。</p>
 <blockquote>
@@ -1552,47 +1342,39 @@ server(B) 收到连接释放报文，发出确认报文，ACK=1，ack=2，并且
 172.16.0.0 – 172.31.255.255
 192.168.0.0 – 192.168.255.255</p>
 </blockquote>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-0e24fb053d47.webp">
-        <img src="/images/blog/blog-0e24fb053d47.webp"
-             alt="统计菜单里红框标出「会话(C)」与「端点(E)」"
-             
-             loading="lazy" decoding="async" width="1587" height="949"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-0e24fb053d47.webp">
+    <img src="/images/blog/blog-0e24fb053d47.webp"
+         alt="统计菜单里红框标出「会话(C)」与「端点(E)」"
+         
+         loading="lazy" decoding="async" width="1587" height="949"/>
+</a>
 </p>
 <p>2、统计会话和端点，发现 <code>183.129.152.140</code> 的分组数，是除内网IP最多的。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-3352c0bd28a9.webp">
-        <img src="/images/blog/blog-3352c0bd28a9.webp"
-             alt="统计 → Conversations → IPv4，红框 183.129.152.140 与 172.16.61.206、.199 的大量会话"
-             
-             loading="lazy" decoding="async" width="1495" height="1249"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-3352c0bd28a9.webp">
+    <img src="/images/blog/blog-3352c0bd28a9.webp"
+         alt="统计 → Conversations → IPv4，红框 183.129.152.140 与 172.16.61.206、.199 的大量会话"
+         
+         loading="lazy" decoding="async" width="1495" height="1249"/>
+</a>
 </p>
 <p>会话</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-1206cd945c8b.webp">
-        <img src="/images/blog/blog-1206cd945c8b.webp"
-             alt="同一会话窗口，A→B 与 B→A 的包数、字节数对比"
-             
-             loading="lazy" decoding="async" width="1600" height="1090"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-1206cd945c8b.webp">
+    <img src="/images/blog/blog-1206cd945c8b.webp"
+         alt="同一会话窗口，A→B 与 B→A 的包数、字节数对比"
+         
+         loading="lazy" decoding="async" width="1600" height="1090"/>
+</a>
 </p>
 <p>端点</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-7a1509ae19bf.webp">
-        <img src="/images/blog/blog-7a1509ae19bf.webp"
-             alt="端点窗口里红框同样是 183.129.152.140"
-             
-             loading="lazy" decoding="async" width="1600" height="1063"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-7a1509ae19bf.webp">
+    <img src="/images/blog/blog-7a1509ae19bf.webp"
+         alt="端点窗口里红框同样是 183.129.152.140"
+         
+         loading="lazy" decoding="async" width="1600" height="1063"/>
+</a>
 </p>
 <p>最后，确认黑客的攻击ip是 <code>183.129.152.140</code> 。</p>
-<h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
@@ -1608,14 +1390,12 @@ server(B) 收到连接释放报文，发出确认报文，ACK=1，ack=2，并且
       <pubDate>Mon, 24 Mar 2025 08:30:00 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-voip-1/</guid>
       <description>BUUCTF voip 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
-      <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
-        <img src="/images/blog/blog-073f6c8f928d.webp"
-             alt="题图同样是那位蓝发女孩"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="题图同样是那位蓝发女孩"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a>
 </p>
 <p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
 <hr>
@@ -1624,28 +1404,24 @@ server(B) 收到连接释放报文，发出确认报文，ACK=1，ack=2，并且
 <li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
 <li><a href="https://blog.csdn.net/weixin_34979095/article/details/142429105"target="_blank" rel="noopener noreferrer">buuctf-voip两种解题思路酷软BUZZ再现</a></li>
 </ul>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-18d4d6a727ab.webp">
-        <img src="/images/blog/blog-18d4d6a727ab.webp"
-             alt="题目页「voip 1」：得到的 flag 请包上 flag{} 提交，附件 9ab66277-ed…"
-             
-             loading="lazy" decoding="async" width="742" height="562"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-18d4d6a727ab.webp">
+    <img src="/images/blog/blog-18d4d6a727ab.webp"
+         alt="题目页「voip 1」：得到的 flag 请包上 flag{} 提交，附件 9ab66277-ed…"
+         
+         loading="lazy" decoding="async" width="742" height="562"/>
+</a>
 </p>
-<h3 id="题目描述">题目描述：</h3><p>注意：得到的 flag 请包上 flag{} 提交</p>
-<h3 id="密文">密文：</h3><p>下载附件，解压得到voip.pcap</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-272b2457fe98.webp">
-        <img src="/images/blog/blog-272b2457fe98.webp"
-             alt="voip.pcap，2017/11/14，521 KB"
-             
-             loading="lazy" decoding="async" width="1018" height="40"/>
-    </a>
-</div>
+<h2 id="题目描述">题目描述：</h2><p>注意：得到的 flag 请包上 flag{} 提交</p>
+<h2 id="密文">密文：</h2><p>下载附件，解压得到voip.pcap</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-272b2457fe98.webp">
+    <img src="/images/blog/blog-272b2457fe98.webp"
+         alt="voip.pcap，2017/11/14，521 KB"
+         
+         loading="lazy" decoding="async" width="1018" height="40"/>
+</a>
 </p>
 <hr>
-<h3 id="解题思路">解题思路：</h3><p>1、根据题目得知，本题与VoIP有关。</p>
+<h2 id="解题思路">解题思路：</h2><p>1、根据题目得知，本题与VoIP有关。</p>
 <blockquote>
 <p><strong>基于IP的语音传输</strong> （英语：Voice over Internet Protocol，缩写为 <strong>VoIP</strong> ）是一种语音通话技术，经由网际协议（IP）来达成语音通话与多媒体会议，也就是经由互联网来进行通信。其他非正式的名称有IP电话（IP telephony）、互联网电话（Internet telephony）、宽带电话（broadband telephony）以及宽带电话服务（broadband phone service）。
 VoIP可用于包括VoIP电话、智能手机、个人计算机在内的诸多互联网接入设备，通过蜂窝网络、Wi-Fi进行通话及发送短信。</p>
@@ -1654,77 +1430,63 @@ VoIP可用于包括VoIP电话、智能手机、个人计算机在内的诸多互
 <blockquote>
 <p><strong>RTP定义</strong> ：Real-time Transport Protocol，是由IETF的多媒体传输工作小组于1996年在RFC 1889中公布的。RTP为IP上的语音、图像等需要实时传输的多媒体数据提供端对端的传输服务，但本身无法保证服务质量（QoS），因此，需要配合实时传输控制协议（RTCP）一起使用。</p>
 </blockquote>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-9d21f3add9b3.webp">
-        <img src="/images/blog/blog-9d21f3add9b3.webp"
-             alt="包列表里 SIP 的 INVITE、401、ACK、200 OK 之后，紧跟一串 RTP PT=ITU-T G.711 PCMU"
-             
-             loading="lazy" decoding="async" width="1600" height="760"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-9d21f3add9b3.webp">
+    <img src="/images/blog/blog-9d21f3add9b3.webp"
+         alt="包列表里 SIP 的 INVITE、401、ACK、200 OK 之后，紧跟一串 RTP PT=ITU-T G.711 PCMU"
+         
+         loading="lazy" decoding="async" width="1600" height="760"/>
+</a>
 </p>
 <p>WireShark可以播放VoIP通话流量，选择 <code>主菜单-&gt;电话-&gt;VoIP通话</code></p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-52c3458be986.webp">
-        <img src="/images/blog/blog-52c3458be986.webp"
-             alt="电话菜单展开，红框标出「VoIP 通话」"
-             
-             loading="lazy" decoding="async" width="1015" height="727"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-52c3458be986.webp">
+    <img src="/images/blog/blog-52c3458be986.webp"
+         alt="电话菜单展开，红框标出「VoIP 通话」"
+         
+         loading="lazy" decoding="async" width="1015" height="727"/>
+</a>
 </p>
 <p>选择VoIP呼叫，点击 <code>Play Streams</code></p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-0df60c28510c.webp">
-        <img src="/images/blog/blog-0df60c28510c.webp"
-             alt="VoIP 通话窗口只有一条会话（INVITE、401、200、200），底部红框「Play Streams」"
-             
-             loading="lazy" decoding="async" width="1600" height="809"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-0df60c28510c.webp">
+    <img src="/images/blog/blog-0df60c28510c.webp"
+         alt="VoIP 通话窗口只有一条会话（INVITE、401、200、200），底部红框「Play Streams」"
+         
+         loading="lazy" decoding="async" width="1600" height="809"/>
+</a>
 </p>
 <p>右键选择 <code>Play/Pause</code> ，播放音频。听英语听力，获得flag。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-44d82830d807.webp">
-        <img src="/images/blog/blog-44d82830d807.webp"
-             alt="RTP Player 波形窗口，右键菜单里红框 Play"
-             
-             loading="lazy" decoding="async" width="1001" height="1039"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-44d82830d807.webp">
+    <img src="/images/blog/blog-44d82830d807.webp"
+         alt="RTP Player 波形窗口，右键菜单里红框 Play"
+         
+         loading="lazy" decoding="async" width="1001" height="1039"/>
+</a>
 </p>
 <p>2、也可以直接选择 <code>主菜单-&gt;电话-&gt;RTP-&gt;RTP流</code> ，来播放音频，步骤相同。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-50712c6dd76c.webp">
-        <img src="/images/blog/blog-50712c6dd76c.webp"
-             alt="另一条路径：电话 → RTP → RTP 播放器"
-             
-             loading="lazy" decoding="async" width="1102" height="713"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-50712c6dd76c.webp">
+    <img src="/images/blog/blog-50712c6dd76c.webp"
+         alt="另一条路径：电话 → RTP → RTP 播放器"
+         
+         loading="lazy" decoding="async" width="1102" height="713"/>
+</a>
 </p>
 <p>因为我实在听不出来，音频的内容是是什么。所以，我使用Buzz工具将音频转换为文本，得到flag。</p>
 <p>Buzz下载地址： <a href="https://github.com/chidiwilliams/buzz/releases"target="_blank" rel="noopener noreferrer">https://github.com/chidiwilliams/buzz/releases</a></p>
 <p>流程如下：</p>
 <p>导出wav音频文件</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-6b92e6296b2f.webp">
-        <img src="/images/blog/blog-6b92e6296b2f.webp"
-             alt="Wireshark-RTP 播放器，红框「Stream Synchronized Audio」，画面里还有一行红字提示"
-             
-             loading="lazy" decoding="async" width="1600" height="957"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-6b92e6296b2f.webp">
+    <img src="/images/blog/blog-6b92e6296b2f.webp"
+         alt="Wireshark-RTP 播放器，红框「Stream Synchronized Audio」，画面里还有一行红字提示"
+         
+         loading="lazy" decoding="async" width="1600" height="957"/>
+</a>
 </p>
 <p>将导出的wav音频文件，拖入Buzz中，选择中型语音库 <code>Medium</code> ，开始执行。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-64cf44ac2674.webp">
-        <img src="/images/blog/blog-64cf44ac2674.webp"
-             alt="Buzz 转写窗口：模型 Whisper、尺寸 Medium、任务 Transcribe、语言 English"
-             
-             loading="lazy" decoding="async" width="427" height="453"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-64cf44ac2674.webp">
+    <img src="/images/blog/blog-64cf44ac2674.webp"
+         alt="Buzz 转写窗口：模型 Whisper、尺寸 Medium、任务 Transcribe、语言 English"
+         
+         loading="lazy" decoding="async" width="427" height="453"/>
+</a>
 </p>
 <p>得到文本如下：</p>
 <div class="highlight"><div class="chroma">
@@ -1737,16 +1499,14 @@ VoIP可用于包括VoIP电话、智能手机、个人计算机在内的诸多互
 </span></span><span class="line"><span class="cl">The flag is S-E-C-C-O-N-OPEN-BRACE-900-1-I-V-R-CLOSE-BRACE. Only capital letters, no spaces are used. Thank you.
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-04e11f0f0496.webp">
-        <img src="/images/blog/blog-04e11f0f0496.webp"
-             alt="转写结果：please press 1 to listen to the flag，以及 The flag is S-E-C-C-O-N-OPEN-BRACE-900-1-1-V-R-CLOSE-BRACE. Only capital letters, no spaces are used."
-             
-             loading="lazy" decoding="async" width="1600" height="808"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-04e11f0f0496.webp">
+    <img src="/images/blog/blog-04e11f0f0496.webp"
+         alt="转写结果：please press 1 to listen to the flag，以及 The flag is S-E-C-C-O-N-OPEN-BRACE-900-1-1-V-R-CLOSE-BRACE. Only capital letters, no spaces are used."
+         
+         loading="lazy" decoding="async" width="1600" height="808"/>
+</a>
 </p>
-<h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
@@ -1762,14 +1522,12 @@ VoIP可用于包括VoIP电话、智能手机、个人计算机在内的诸多互
       <pubDate>Sun, 20 Oct 2024 22:49:54 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-%E8%A2%AB%E5%8A%AB%E6%8C%81%E7%9A%84%E7%A5%9E%E7%A7%98%E7%A4%BC%E7%89%A9-1/</guid>
       <description>BUUCTF 被劫持的神秘礼物 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
-      <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
-        <img src="/images/blog/blog-073f6c8f928d.webp"
-             alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a>
 </p>
 <p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
 <hr>
@@ -1777,56 +1535,46 @@ VoIP可用于包括VoIP电话、智能手机、个人计算机在内的诸多互
 <ul>
 <li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
 </ul>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-6f525dc98ca4.webp">
-        <img src="/images/blog/blog-6f525dc98ca4.webp"
-             alt="题目页「被劫持的神秘礼物 1」：找出账号密码串起来做 32 位小写 MD5，附网盘链接与提取码 31vk"
-             
-             loading="lazy" decoding="async" width="757" height="721"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-6f525dc98ca4.webp">
+    <img src="/images/blog/blog-6f525dc98ca4.webp"
+         alt="题目页「被劫持的神秘礼物 1」：找出账号密码串起来做 32 位小写 MD5，附网盘链接与提取码 31vk"
+         
+         loading="lazy" decoding="async" width="757" height="721"/>
+</a>
 </p>
-<h3 id="题目描述">题目描述：</h3><p>某天小明收到了一件很特别的礼物，有奇怪的后缀，奇怪的名字和格式。小明找到了知心姐姐度娘，度娘好像知道这是啥，但是度娘也不知道里面是啥。。。你帮帮小明？找到帐号密码，串在一起，用32位小写MD5哈希一下得到的就是答案。 链接: <a href="https://pan.baidu.com/s/1pwVVpA5_WWY8Og6dhCcWRw"target="_blank" rel="noopener noreferrer">https://pan.baidu.com/s/1pwVVpA5_WWY8Og6dhCcWRw</a> 提取码: 31vk</p>
-<h3 id="密文">密文：</h3><p>下载附件，得到一个名为gift.pcapng的wireshark流量包。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-934fd851cc1d.webp">
-        <img src="/images/blog/blog-934fd851cc1d.webp"
-             alt="gift.pcapng，30.4 KB，显示为 Wireshark capture"
-             
-             loading="lazy" decoding="async" width="349" height="104"/>
-    </a>
-</div>
+<h2 id="题目描述">题目描述：</h2><p>某天小明收到了一件很特别的礼物，有奇怪的后缀，奇怪的名字和格式。小明找到了知心姐姐度娘，度娘好像知道这是啥，但是度娘也不知道里面是啥。。。你帮帮小明？找到帐号密码，串在一起，用32位小写MD5哈希一下得到的就是答案。 链接: <a href="https://pan.baidu.com/s/1pwVVpA5_WWY8Og6dhCcWRw"target="_blank" rel="noopener noreferrer">https://pan.baidu.com/s/1pwVVpA5_WWY8Og6dhCcWRw</a> 提取码: 31vk</p>
+<h2 id="密文">密文：</h2><p>下载附件，得到一个名为gift.pcapng的wireshark流量包。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-934fd851cc1d.webp">
+    <img src="/images/blog/blog-934fd851cc1d.webp"
+         alt="gift.pcapng，30.4 KB，显示为 Wireshark capture"
+         
+         loading="lazy" decoding="async" width="349" height="104"/>
+</a>
 </p>
 <hr>
-<h3 id="解题思路">解题思路：</h3><p>1、双击gift.pcapng文件，进入Wireshark中。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-8a60cd444173.webp">
-        <img src="/images/blog/blog-8a60cd444173.webp"
-             alt="Wireshark 包列表，可见 POST /index.php?r=member/index/login HTTP/1.1"
-             
-             loading="lazy" decoding="async" width="1600" height="333"/>
-    </a>
-</div>
+<h2 id="解题思路">解题思路：</h2><p>1、双击gift.pcapng文件，进入Wireshark中。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-8a60cd444173.webp">
+    <img src="/images/blog/blog-8a60cd444173.webp"
+         alt="Wireshark 包列表，可见 POST /index.php?r=member/index/login HTTP/1.1"
+         
+         loading="lazy" decoding="async" width="1600" height="333"/>
+</a>
 </p>
 <p>题目要求找到帐号密码，我们先将HTTP流量过滤出来看一下。
-<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-d35631d1a114.webp">
-        <img src="/images/blog/blog-d35631d1a114.webp"
-             alt="过滤 http 后共 5 条请求，登录 POST 之后紧跟 302 Found"
-             
-             loading="lazy" decoding="async" width="1600" height="212"/>
-    </a>
-</div>
+<a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-d35631d1a114.webp">
+    <img src="/images/blog/blog-d35631d1a114.webp"
+         alt="过滤 http 后共 5 条请求，登录 POST 之后紧跟 302 Found"
+         
+         loading="lazy" decoding="async" width="1600" height="212"/>
+</a>
 </p>
 <p>看到一个POST方法和两个GET方法，直奔POST方法的那条流量，追踪它的HTTP流，找到账号和密码。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-ec9fe2b5e9d8.webp">
-        <img src="/images/blog/blog-ec9fe2b5e9d8.webp"
-             alt="请求详情里红框标出 name=admin&amp;word=adminb&amp;cookie…&amp;checkcode=5129"
-             
-             loading="lazy" decoding="async" width="1600" height="487"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-ec9fe2b5e9d8.webp">
+    <img src="/images/blog/blog-ec9fe2b5e9d8.webp"
+         alt="请求详情里红框标出 name=admin&amp;word=adminb&amp;cookie…&amp;checkcode=5129"
+         
+         loading="lazy" decoding="async" width="1600" height="487"/>
+</a>
 </p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -1838,16 +1586,14 @@ VoIP可用于包括VoIP电话、智能手机、个人计算机在内的诸多互
 </div>
 </div><p>2、将帐号密码串在一起，使用在线网站对字符串进行32位小写MD5哈希加密，得到flag值。
 <a href="https://www.sojson.com/md5/"target="_blank" rel="noopener noreferrer">MD5加密解密工具</a>
-<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-20b64b4edd53.webp">
-        <img src="/images/blog/blog-20b64b4edd53.webp"
-             alt="MD5 工具：adminaadminb → 1d240aafe21a86afc11f38a45b541a49"
-             
-             loading="lazy" decoding="async" width="1480" height="328"/>
-    </a>
-</div>
+<a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-20b64b4edd53.webp">
+    <img src="/images/blog/blog-20b64b4edd53.webp"
+         alt="MD5 工具：adminaadminb → 1d240aafe21a86afc11f38a45b541a49"
+         
+         loading="lazy" decoding="async" width="1480" height="328"/>
+</a>
 </p>
-<h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>

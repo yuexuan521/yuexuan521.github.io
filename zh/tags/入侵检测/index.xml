@@ -34,117 +34,95 @@
 <li>操作系统：Windows7、Centos7</li>
 <li>其他：Snort</li>
 </ul>
-<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-6f220413b8bf.webp">
-        <img src="/images/ids/ids-6f220413b8bf.webp"
-             alt="入侵行为检测：【实验拓扑】 配图 1"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="616" height="214"/>
-    </a>
-</div>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-6f220413b8bf.webp">
+    <img src="/images/ids/ids-6f220413b8bf.webp"
+         alt="入侵行为检测：【实验拓扑】 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="616" height="214"/>
+</a>
 </p>
 <h2 id="实验目标">【实验目标】</h2><p>了解snort的网络入侵检测模式，通过使用入侵检测模式来对网卡系统进行监测。</p>
 <h2 id="实验步骤">【实验步骤】</h2><p>登录centos7机器，输入命令startx启动桌面，然后在桌面上启动一个新的终端，输入命令snort-vde-l/var/log/snort/-h192.168.12.0/24-c/etc/snort/snort.conf，启动snort，这条命令会将数据包输出到/var/log/snort目录下。ctrl+c结束掉该进程。</p>
 <p>-h192.168.1.0/24参数作用为只对本地网络进行日志分析。</p>
 <p>-c/etc/snort/snort.conf参数作用为加载/etc/snort/snort.conf该配置文件。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-71334ea8ec21.webp">
-        <img src="/images/ids/ids-71334ea8ec21.webp"
-             alt="入侵行为检测：【实验步骤】 配图 2"
-             
-             loading="lazy" decoding="async" width="1440" height="897"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-71334ea8ec21.webp">
+    <img src="/images/ids/ids-71334ea8ec21.webp"
+         alt="入侵行为检测：【实验步骤】 配图 2"
+         
+         loading="lazy" decoding="async" width="1440" height="897"/>
+</a>
 </p>
 <p>使用vim命令查看snort.conf文件中的具体内容。命令为vim/etc/snort/snort.conf。该文件中包含了许多入侵检测的规则文件。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-e258953bb0f1.webp">
-        <img src="/images/ids/ids-e258953bb0f1.webp"
-             alt="入侵行为检测：【实验步骤】 配图 3"
-             
-             loading="lazy" decoding="async" width="1440" height="900"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-e258953bb0f1.webp">
+    <img src="/images/ids/ids-e258953bb0f1.webp"
+         alt="入侵行为检测：【实验步骤】 配图 3"
+         
+         loading="lazy" decoding="async" width="1440" height="900"/>
+</a>
 </p>
 <p>-l参数可以指定日志文件存放的位置。如果在-l参数后没有指定具体位置。系统自动将日志保存在/var/log/snort目录下，因为在《snort安装与配置》实验中，已经修改过snort.conf文件，其中日志文件保存/var/log/snort文件夹。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-f7ced5c15ea8.webp">
-        <img src="/images/ids/ids-f7ced5c15ea8.webp"
-             alt="入侵行为检测：【实验步骤】 配图 4"
-             
-             loading="lazy" decoding="async" width="1182" height="445"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-f7ced5c15ea8.webp">
+    <img src="/images/ids/ids-f7ced5c15ea8.webp"
+         alt="入侵行为检测：【实验步骤】 配图 4"
+         
+         loading="lazy" decoding="async" width="1182" height="445"/>
+</a>
 </p>
 <p>首先ls查看/var/log/snort下的日志文件，有日志文件可以将其删除，命令为rm–rf/var/log/snort/snort.log.*。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-1530fef7c6eb.webp">
-        <img src="/images/ids/ids-1530fef7c6eb.webp"
-             alt="入侵行为检测：【实验步骤】 配图 5"
-             
-             loading="lazy" decoding="async" width="1089" height="142"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-1530fef7c6eb.webp">
+    <img src="/images/ids/ids-1530fef7c6eb.webp"
+         alt="入侵行为检测：【实验步骤】 配图 5"
+         
+         loading="lazy" decoding="async" width="1089" height="142"/>
+</a>
 </p>
 <p>执行命令snort-c/etc/snort/snort.conf，等待snort初始化完成。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-88fdeb706add.webp">
-        <img src="/images/ids/ids-88fdeb706add.webp"
-             alt="入侵行为检测：【实验步骤】 配图 6"
-             
-             loading="lazy" decoding="async" width="1440" height="905"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-88fdeb706add.webp">
+    <img src="/images/ids/ids-88fdeb706add.webp"
+         alt="入侵行为检测：【实验步骤】 配图 6"
+         
+         loading="lazy" decoding="async" width="1440" height="905"/>
+</a>
 </p>
 <p>然后重新打开一个终端，进入/var/log/snort的目录，使用ls命令查看该目录下的文件。发现以snort.log.命名的日志文件，已经再次生成。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-24fb13574791.webp">
-        <img src="/images/ids/ids-24fb13574791.webp"
-             alt="入侵行为检测：【实验步骤】 配图 7"
-             
-             loading="lazy" decoding="async" width="973" height="223"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-24fb13574791.webp">
+    <img src="/images/ids/ids-24fb13574791.webp"
+         alt="入侵行为检测：【实验步骤】 配图 7"
+         
+         loading="lazy" decoding="async" width="973" height="223"/>
+</a>
 </p>
 <p>在启动snort的终端输入Ctrl+c结束snort进程。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-1ed3d28ffb15.webp">
-        <img src="/images/ids/ids-1ed3d28ffb15.webp"
-             alt="入侵行为检测：【实验步骤】 配图 8"
-             
-             loading="lazy" decoding="async" width="1099" height="606"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-1ed3d28ffb15.webp">
+    <img src="/images/ids/ids-1ed3d28ffb15.webp"
+         alt="入侵行为检测：【实验步骤】 配图 8"
+         
+         loading="lazy" decoding="async" width="1099" height="606"/>
+</a>
 </p>
 <p>在终端中切换目录为/home，查看该目录下的文件。并没有snort.log.开头的文件。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-19cccb7e9259.webp">
-        <img src="/images/ids/ids-19cccb7e9259.webp"
-             alt="入侵行为检测：【实验步骤】 配图 9"
-             
-             loading="lazy" decoding="async" width="660" height="85"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-19cccb7e9259.webp">
+    <img src="/images/ids/ids-19cccb7e9259.webp"
+         alt="入侵行为检测：【实验步骤】 配图 9"
+         
+         loading="lazy" decoding="async" width="660" height="85"/>
+</a>
 </p>
 <p>执行命令snort-l/home/-c/etc/snort/snort.conf。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-4247027b1308.webp">
-        <img src="/images/ids/ids-4247027b1308.webp"
-             alt="入侵行为检测：【实验步骤】 配图 10"
-             
-             loading="lazy" decoding="async" width="1440" height="710"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-4247027b1308.webp">
+    <img src="/images/ids/ids-4247027b1308.webp"
+         alt="入侵行为检测：【实验步骤】 配图 10"
+         
+         loading="lazy" decoding="async" width="1440" height="710"/>
+</a>
 </p>
 <p>使用ctrl+c的组合键结束掉snort的进程。将目录切换到/home目录下。使用ls-l命令查看/home下的文件。在home目录下输出日志文件成功（注意：如果没有看到相关日志文件，可重新打开一个新终端进行查看）。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-df86f146e94c.webp">
-        <img src="/images/ids/ids-df86f146e94c.webp"
-             alt="入侵行为检测：【实验步骤】 配图 11"
-             
-             loading="lazy" decoding="async" width="643" height="142"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-df86f146e94c.webp">
+    <img src="/images/ids/ids-df86f146e94c.webp"
+         alt="入侵行为检测：【实验步骤】 配图 11"
+         
+         loading="lazy" decoding="async" width="643" height="142"/>
+</a>
 </p>
 <p>输出插件的作用是将报警数据输出到显示器或转储到文件。所以对于Snort而言输出插件就是系统的主要瓶颈，Snort本身能对封包进行快速读取和分析处理，但是试图将其显示输出，或者存储到数据库中时却有些力不从心。如何将Snort日志记录到一个指定文件呢？我们通过执行命令（假设/var/log/snort/yourfile文件存在）来记录。这里我们对4个输出插件进行简单介绍。</p>
 <p>在入侵检测模式中alert-mode有fast、full、unsock和none四种模式。</p>
@@ -152,34 +130,28 @@
 <p>full：对每个产生警报的IP将其解码后的包记录下来。与fast不同的是，它记录地更全面。这也是它的预设告警模式。</p>
 <p>unsock：这个插件的作用是建立一个UNIX域管道并向它发送警报。当然其它进程也可对该管道进行监听，目的是实时接收Snort警报数据。注意一点这个功能和Windows系统无法配合使用。</p>
 <p>none：这个插件作用是关闭警报。这里只需要掌握-A参数后面跟的四个参数的含义，了解这四个参数只是让Snort能以不同的方式报警。以fast为例进行简单操作，执行命令snort-Afast。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-abce5e10d328.webp">
-        <img src="/images/ids/ids-abce5e10d328.webp"
-             alt="入侵行为检测：【实验步骤】 配图 12"
-             
-             loading="lazy" decoding="async" width="1440" height="551"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-abce5e10d328.webp">
+    <img src="/images/ids/ids-abce5e10d328.webp"
+         alt="入侵行为检测：【实验步骤】 配图 12"
+         
+         loading="lazy" decoding="async" width="1440" height="551"/>
+</a>
 </p>
 <p>在windows7虚拟机中ping访问192.168.12.133，执行命令ping192.168.12.133。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-4887160a5f9a.webp">
-        <img src="/images/ids/ids-4887160a5f9a.webp"
-             alt="入侵行为检测：【实验步骤】 配图 13"
-             
-             loading="lazy" decoding="async" width="910" height="568"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-4887160a5f9a.webp">
+    <img src="/images/ids/ids-4887160a5f9a.webp"
+         alt="入侵行为检测：【实验步骤】 配图 13"
+         
+         loading="lazy" decoding="async" width="910" height="568"/>
+</a>
 </p>
 <p>ping访问后回到centos7虚拟机中查看记录输出的数据包，Ctrl+C可结束程序。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-a7a7f51c80e5.webp">
-        <img src="/images/ids/ids-a7a7f51c80e5.webp"
-             alt="入侵行为检测：【实验步骤】 配图 14"
-             
-             loading="lazy" decoding="async" width="1440" height="885"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-a7a7f51c80e5.webp">
+    <img src="/images/ids/ids-a7a7f51c80e5.webp"
+         alt="入侵行为检测：【实验步骤】 配图 14"
+         
+         loading="lazy" decoding="async" width="1440" height="885"/>
+</a>
 </p>
 ]]></content:encoded>
     </item>

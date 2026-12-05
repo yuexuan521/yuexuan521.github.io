@@ -101,215 +101,175 @@
 <li>操作系统：Windows7、Centos7</li>
 <li>其他：Snort</li>
 </ul>
-<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-6f220413b8bf.webp">
-        <img src="/images/ids/ids-6f220413b8bf.webp"
-             alt="入侵检测规则编写 配图 1"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="616" height="214"/>
-    </a>
-</div>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-6f220413b8bf.webp">
+    <img src="/images/ids/ids-6f220413b8bf.webp"
+         alt="入侵检测规则编写 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="616" height="214"/>
+</a>
 </p>
 <h2 id="实验目标">【实验目标】</h2><p>对snort在full报警模式下进行入侵检测规则编写，并进行访问验证。</p>
 <h2 id="实验步骤">【实验步骤】</h2><p>进入centos7虚拟机后，输入startx命令打开桌面，然后打开一个终端，规则文件默认存放在/etc/snort/rules目录下，使用cd命令切换到目录下，ls命令进行查看。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-9549e7de89dc.webp">
-        <img src="/images/ids/ids-9549e7de89dc.webp"
-             alt="入侵检测规则编写 配图 2"
-             
-             loading="lazy" decoding="async" width="1260" height="628"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-9549e7de89dc.webp">
+    <img src="/images/ids/ids-9549e7de89dc.webp"
+         alt="入侵检测规则编写 配图 2"
+         
+         loading="lazy" decoding="async" width="1260" height="628"/>
+</a>
 </p>
 <p>一个规则文件中可以存放多条规则，每条规则由规则头和规则内容两部分组成。</p>
 <p>使用vim查看rules目录下的local.rules，添加一条对icmp数据包进行设置的规则。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-1879c38f6e04.webp">
-        <img src="/images/ids/ids-1879c38f6e04.webp"
-             alt="入侵检测规则编写 配图 3"
-             
-             loading="lazy" decoding="async" width="1327" height="204"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-1879c38f6e04.webp">
+    <img src="/images/ids/ids-1879c38f6e04.webp"
+         alt="入侵检测规则编写 配图 3"
+         
+         loading="lazy" decoding="async" width="1327" height="204"/>
+</a>
 </p>
 <p>alert icmp any any -&gt; any any (msg:&ldquo;icmp packet detected&rdquo;;sid:1000001;)，该命令中，alert为动作，icmp为协议，anyany为源地址及端口，–&gt;为方向，anyany为目的地址与端口。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-de150589824b.webp">
-        <img src="/images/ids/ids-de150589824b.webp"
-             alt="入侵检测规则编写 配图 4"
-             
-             loading="lazy" decoding="async" width="943" height="151"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-de150589824b.webp">
+    <img src="/images/ids/ids-de150589824b.webp"
+         alt="入侵检测规则编写 配图 4"
+         
+         loading="lazy" decoding="async" width="943" height="151"/>
+</a>
 </p>
 <p>snort检测数据链路层包的头部来确定包的类型，如果协议类型是其他任何一种，snort检测IP头部来确定协议类型。协议部分仅仅在规则头部的条件中起作用。规则中的选项部分可以附加与协议无关的条件。</p>
 <p>比如添加一条新规则：</p>
 <p>alert icmp any any -&gt; any any (msg:&ldquo;ping with TTL:65&rdquo;;ttl:65;sid:1000002;)</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-790ea481696c.webp">
-        <img src="/images/ids/ids-790ea481696c.webp"
-             alt="入侵检测规则编写 配图 5"
-             
-             loading="lazy" decoding="async" width="1405" height="205"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-790ea481696c.webp">
+    <img src="/images/ids/ids-790ea481696c.webp"
+         alt="入侵检测规则编写 配图 5"
+         
+         loading="lazy" decoding="async" width="1405" height="205"/>
+</a>
 </p>
 <p>上面规则的含义是，ttl为规则体，匹配数据包中包含的ttl值，如果匹配则会发出报警信息msg。snort规则端口号段设置。</p>
 <p>编写规则对来自1024~2048端口的所有UDP包报警。</p>
 <p>alert udp any 1024:2048 -&gt; any any (msg:&ldquo;some udp ports&rdquo;;sid:1000003;)</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-cd1a15edd1a3.webp">
-        <img src="/images/ids/ids-cd1a15edd1a3.webp"
-             alt="入侵检测规则编写 配图 6"
-             
-             loading="lazy" decoding="async" width="1411" height="288"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-cd1a15edd1a3.webp">
+    <img src="/images/ids/ids-cd1a15edd1a3.webp"
+         alt="入侵检测规则编写 配图 6"
+         
+         loading="lazy" decoding="async" width="1411" height="288"/>
+</a>
 </p>
 <p>非运算符举例：“logudp！53–&gt;anyanylogudp”，该规则将记录除了53端口外的其他所有UDP通信。当想检测不包括本网络的数据包时，非运算符很有用，这也意味着信任自己所在网络的所有人。也可以在snort规则中指定一个地址列表，比如，网络中包含2个C类网络：192.168.1.0和192.168.2.0，要对除了这两个网络之外的其他地址应用规则，可以用以下的规则。</p>
-<p>alerticmp<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-ac5bf75d842b.webp">
-        <img src="/images/ids/ids-ac5bf75d842b.webp"
-             alt="入侵检测规则编写 配图 7"
-             
-             loading="lazy" decoding="async" width="1440" height="338"/>
-    </a>
-</div>
+<p>alerticmp<a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-ac5bf75d842b.webp">
+    <img src="/images/ids/ids-ac5bf75d842b.webp"
+         alt="入侵检测规则编写 配图 7"
+         
+         loading="lazy" decoding="async" width="1440" height="338"/>
+</a>
 </p>
 <p>snort规则中有两个地址段，其中一个是源地址，另一个是目的地址。在规则头中，源和目的之间的方向操作符十分重要，它指明哪一边的地址和端口是源，哪一边的是目的。可以用以下规则使到web服务器192.168.12.10/32的80端口的TTL为64的数据包触发报警。</p>
 <p>alerttcpanyany-&gt;192.168.12.10/3280(msg:&ldquo;TTL:64&rdquo;;ttl:64;sid:1000005;)</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-278431e863ec.webp">
-        <img src="/images/ids/ids-278431e863ec.webp"
-             alt="入侵检测规则编写 配图 8"
-             
-             loading="lazy" decoding="async" width="1438" height="370"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-278431e863ec.webp">
+    <img src="/images/ids/ids-278431e863ec.webp"
+         alt="入侵检测规则编写 配图 8"
+         
+         loading="lazy" decoding="async" width="1438" height="370"/>
+</a>
 </p>
 <p>编写规则检测来自C类网络192.168.86.0/24中的telnet服务器（端口23），并包含字符串kali的数据包。</p>
 <p>alerttcp192.168.86.0/2423-&gt;anyany(content:&ldquo;kali&rdquo;;msg:&ldquo;Detectedkali&rdquo;;sid:1000006;)</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-f1835d9ece1b.webp">
-        <img src="/images/ids/ids-f1835d9ece1b.webp"
-             alt="入侵检测规则编写 配图 9"
-             
-             loading="lazy" decoding="async" width="1440" height="419"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-f1835d9ece1b.webp">
+    <img src="/images/ids/ids-f1835d9ece1b.webp"
+         alt="入侵检测规则编写 配图 9"
+         
+         loading="lazy" decoding="async" width="1440" height="419"/>
+</a>
 </p>
 <p>同类规则也可以用于在该网络中检测来自或者去向任何telnet服务器的包，需要将方向段改为双向。</p>
 <p>alerttcp192.168.86.0/2423&lt;&gt;anyany(content:&ldquo;kali&rdquo;;msg:&ldquo;Detectedkali&rdquo;;sid:1000007;)</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-8876ed03a0e1.webp">
-        <img src="/images/ids/ids-8876ed03a0e1.webp"
-             alt="入侵检测规则编写 配图 10"
-             
-             loading="lazy" decoding="async" width="1440" height="456"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-8876ed03a0e1.webp">
+    <img src="/images/ids/ids-8876ed03a0e1.webp"
+         alt="入侵检测规则编写 配图 10"
+         
+         loading="lazy" decoding="async" width="1440" height="456"/>
+</a>
 </p>
 <p>snort规则体在规则头后面的一对圆括号里面，属于可选内容，作用是供检测引擎在规则头信息的基础上进一步的分析。规则体中包含多个选项，选项之间用“;”隔开。只有当选项里的条件都满足的时候，规则动作才会被执行。选项都是由关键词来定义的，一些选项中还会包含变量值。一个选项包含关键字和变量值两个主要部分，他们之间用“:”分隔。上面编写的规则中就定义了关键字为msg，字符串“kali”为变量。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-b20a5e7984bc.webp">
-        <img src="/images/ids/ids-b20a5e7984bc.webp"
-             alt="入侵检测规则编写 配图 11"
-             
-             loading="lazy" decoding="async" width="1440" height="539"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-b20a5e7984bc.webp">
+    <img src="/images/ids/ids-b20a5e7984bc.webp"
+         alt="入侵检测规则编写 配图 11"
+         
+         loading="lazy" decoding="async" width="1440" height="539"/>
+</a>
 </p>
 <p>snort中的content关键字介绍：</p>
 <p>content关键字是snort中比较重要的一个，它允许用户设置规则，在数据包载荷中搜索指定的内容并触发响应。进行content选项模式匹配时，调用BM模式匹配算法对包内容进行检查，检查时区分大小写。格式为“content:[!]”””;content关键字的选项数据比较复杂，可以包含混合的文本和二进制数据。二进制数据一般包含在管道符号（“|”）中，表示为十六进制字节码。alerttcpanyany-&gt;192.168.12.0/24143(content:&quot;|90C8C0FFFFFF|/bin/sh&rdquo;;msg:“IMAPbufferoverflow!”;sid:1000008;)</p>
 <p>根据上面的操作，在local.rules文件中已经添加了一些内容，下面在full报警模式下，ping访问记录警告。首先再次编辑local.rules文件，最终效果如下。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-ca3a54515aa7.webp">
-        <img src="/images/ids/ids-ca3a54515aa7.webp"
-             alt="入侵检测规则编写 配图 12"
-             
-             loading="lazy" decoding="async" width="1440" height="546"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-ca3a54515aa7.webp">
+    <img src="/images/ids/ids-ca3a54515aa7.webp"
+         alt="入侵检测规则编写 配图 12"
+         
+         loading="lazy" decoding="async" width="1440" height="546"/>
+</a>
 </p>
 <p>新打开一个终端执行命令cd/var/log/snort切换路径，ls查看路径并无任何文件。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-056188ace3b1.webp">
-        <img src="/images/ids/ids-056188ace3b1.webp"
-             alt="入侵检测规则编写 配图 13"
-             
-             loading="lazy" decoding="async" width="838" height="111"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-056188ace3b1.webp">
+    <img src="/images/ids/ids-056188ace3b1.webp"
+         alt="入侵检测规则编写 配图 13"
+         
+         loading="lazy" decoding="async" width="838" height="111"/>
+</a>
 </p>
 <p>输入命令snort-c/etc/snort/snort.conf-Afull。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-e3ed0dc7b0ed.webp">
-        <img src="/images/ids/ids-e3ed0dc7b0ed.webp"
-             alt="入侵检测规则编写 配图 14"
-             
-             loading="lazy" decoding="async" width="1440" height="788"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-e3ed0dc7b0ed.webp">
+    <img src="/images/ids/ids-e3ed0dc7b0ed.webp"
+         alt="入侵检测规则编写 配图 14"
+         
+         loading="lazy" decoding="async" width="1440" height="788"/>
+</a>
 </p>
 <p>重新打开一个终端再次查看/var/log/snort文件夹下的内容，已经生成了alert文件和snort.log文件。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-bb66befd785a.webp">
-        <img src="/images/ids/ids-bb66befd785a.webp"
-             alt="入侵检测规则编写 配图 15"
-             
-             loading="lazy" decoding="async" width="757" height="106"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-bb66befd785a.webp">
+    <img src="/images/ids/ids-bb66befd785a.webp"
+         alt="入侵检测规则编写 配图 15"
+         
+         loading="lazy" decoding="async" width="757" height="106"/>
+</a>
 </p>
 <p>alert文件中的内容就是在full报警模式下，配置规则进行验证所产生的警告记录。然后输入命令tail-f/var/log/snort/alert等待查看alert文件中的内容。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-892864a3fbd8.webp">
-        <img src="/images/ids/ids-892864a3fbd8.webp"
-             alt="入侵检测规则编写 配图 16"
-             
-             loading="lazy" decoding="async" width="981" height="76"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-892864a3fbd8.webp">
+    <img src="/images/ids/ids-892864a3fbd8.webp"
+         alt="入侵检测规则编写 配图 16"
+         
+         loading="lazy" decoding="async" width="981" height="76"/>
+</a>
 </p>
 <p>切换到windows7虚拟机中，打开cmd命令窗口。执行普通命令ping192.168.12.133。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-995dcc47e365.webp">
-        <img src="/images/ids/ids-995dcc47e365.webp"
-             alt="入侵检测规则编写 配图 17"
-             
-             loading="lazy" decoding="async" width="886" height="513"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-995dcc47e365.webp">
+    <img src="/images/ids/ids-995dcc47e365.webp"
+         alt="入侵检测规则编写 配图 17"
+         
+         loading="lazy" decoding="async" width="886" height="513"/>
+</a>
 </p>
 <p>切换回centos中，查看tail-f/var/log/snort/alert窗口并没有新数据产生。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-892864a3fbd8.webp">
-        <img src="/images/ids/ids-892864a3fbd8.webp"
-             alt="入侵检测规则编写 配图 18"
-             
-             loading="lazy" decoding="async" width="981" height="76"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-892864a3fbd8.webp">
+    <img src="/images/ids/ids-892864a3fbd8.webp"
+         alt="入侵检测规则编写 配图 18"
+         
+         loading="lazy" decoding="async" width="981" height="76"/>
+</a>
 </p>
 <p>再次切换回windows机器中，输入ping-i65192.168.12.133。-i可以指定生存时间字段值。-i必须指定为65，要与在rules规则配置的ttl值相同。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-d154d229778a.webp">
-        <img src="/images/ids/ids-d154d229778a.webp"
-             alt="入侵检测规则编写 配图 19"
-             
-             loading="lazy" decoding="async" width="874" height="397"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-d154d229778a.webp">
+    <img src="/images/ids/ids-d154d229778a.webp"
+         alt="入侵检测规则编写 配图 19"
+         
+         loading="lazy" decoding="async" width="874" height="397"/>
+</a>
 </p>
 <p>切换centos7虚拟机。再次查看tail-f/var/log/snort/alert的窗口，可以看到产生了报警数据，包含了sid（规则编号)，报警信息等，就是上面规则中的设置信息。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/ids/ids-eaa83859c7af.webp">
-        <img src="/images/ids/ids-eaa83859c7af.webp"
-             alt="入侵检测规则编写 配图 20"
-             
-             loading="lazy" decoding="async" width="1102" height="658"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ids/ids-eaa83859c7af.webp">
+    <img src="/images/ids/ids-eaa83859c7af.webp"
+         alt="入侵检测规则编写 配图 20"
+         
+         loading="lazy" decoding="async" width="1102" height="658"/>
+</a>
 </p>
 ]]></content:encoded>
     </item>

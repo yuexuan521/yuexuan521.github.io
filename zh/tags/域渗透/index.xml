@@ -216,14 +216,12 @@ Impacket是用于处理网络协议的Python类的集合。Impacket专注于提�
 <li>交换机/路由：交换机 4台；路由器 1台；</li>
 <li>软件：frp；SocksCap64；mimikatz；fscan；Pstools；WmicExec；</li>
 </ul>
-<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-7d7c51a3ddaf.webp">
-        <img src="/images/security/sec-7d7c51a3ddaf.webp"
-             alt="横向渗透：【实验拓扑】 配图 1"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1098" height="712"/>
-    </a>
-</div>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-7d7c51a3ddaf.webp">
+    <img src="/images/security/sec-7d7c51a3ddaf.webp"
+         alt="横向渗透：【实验拓扑】 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1098" height="712"/>
+</a>
 </p>
 <h2 id="实验预期">【实验预期】</h2><p>1.利用frp代理建立二级隧道
 2.利用mimikatz破解本地RDP保存凭据
@@ -231,25 +229,21 @@ Impacket是用于处理网络协议的Python类的集合。Impacket专注于提�
 4.利用WMI横向渗透
 5.利用PsExec工具横向渗透</p>
 <h2 id="实验步骤">【实验步骤】</h2><h3 id="1利用frp代理建立二级隧道">1.利用frp代理建立二级隧道</h3><p>单击上方菜单栏中的【环境申请】按钮启动实验拓扑，选择拓扑图中左下方的【攻击机2-Windows】，按右键，在弹出的菜单中选择【控制台】，登录【攻击机2-Windows】界面。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-7d7c51a3ddaf.webp">
-        <img src="/images/security/sec-7d7c51a3ddaf.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 2"
-             
-             loading="lazy" decoding="async" width="1098" height="712"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-7d7c51a3ddaf.webp">
+    <img src="/images/security/sec-7d7c51a3ddaf.webp"
+         alt="横向渗透：1.利用frp代理建立二级隧道 配图 2"
+         
+         loading="lazy" decoding="async" width="1098" height="712"/>
+</a>
 </p>
 <p>4.使用frp隧道远程连接10.0.18.22
 双击打开攻击机2-windows桌面【工具】的【frp】文件夹，在该文件夹空白处，右键弹出菜单，选择【在此处打开命令提示符】。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-b3e6193db724.webp">
-        <img src="/images/security/sec-b3e6193db724.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 3"
-             
-             loading="lazy" decoding="async" width="325" height="364"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-b3e6193db724.webp">
+    <img src="/images/security/sec-b3e6193db724.webp"
+         alt="横向渗透：1.利用frp代理建立二级隧道 配图 3"
+         
+         loading="lazy" decoding="async" width="325" height="364"/>
+</a>
 </p>
 <p>在命令提示符窗口中，输入以下命令，开启本地服务端代理监听7000端口。</p>
 <div class="highlight"><div class="chroma">
@@ -260,14 +254,12 @@ Impacket是用于处理网络协议的Python类的集合。Impacket专注于提�
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">frps -c frps.ini
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-73f95cc78600.webp">
-        <img src="/images/security/sec-73f95cc78600.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 4"
-             
-             loading="lazy" decoding="async" width="1124" height="128"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-73f95cc78600.webp">
+    <img src="/images/security/sec-73f95cc78600.webp"
+         alt="横向渗透：1.利用frp代理建立二级隧道 配图 4"
+         
+         loading="lazy" decoding="async" width="1124" height="128"/>
+</a>
 </p>
 <p>输入以下命令并按下回车，远程连接目标服务器的SSH202.1.10.57服务器，ssh用户名为【test】，密码为【Com.1234】。如下图所示。</p>
 <div class="highlight"><div class="chroma">
@@ -278,14 +270,12 @@ Impacket是用于处理网络协议的Python类的集合。Impacket专注于提�
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ssh test@202.1.10.57
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-49c8c4419fac.webp">
-        <img src="/images/security/sec-49c8c4419fac.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 5"
-             
-             loading="lazy" decoding="async" width="568" height="93"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-49c8c4419fac.webp">
+    <img src="/images/security/sec-49c8c4419fac.webp"
+         alt="横向渗透：1.利用frp代理建立二级隧道 配图 5"
+         
+         loading="lazy" decoding="async" width="568" height="93"/>
+</a>
 </p>
 <p>输入以下命令并按多次回车，执行frpc客户端与服务端连接。</p>
 <div class="highlight"><div class="chroma">
@@ -296,14 +286,12 @@ Impacket是用于处理网络协议的Python类的集合。Impacket专注于提�
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">frpc -c /tmp/frpc.ini &amp;
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-cbde391a68cf.webp">
-        <img src="/images/security/sec-cbde391a68cf.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 6"
-             
-             loading="lazy" decoding="async" width="1121" height="191"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-cbde391a68cf.webp">
+    <img src="/images/security/sec-cbde391a68cf.webp"
+         alt="横向渗透：1.利用frp代理建立二级隧道 配图 6"
+         
+         loading="lazy" decoding="async" width="1121" height="191"/>
+</a>
 </p>
 <p>输入以下命令并按多次回车，在网站门户2中开启frp服务端程序。</p>
 <div class="highlight"><div class="chroma">
@@ -314,34 +302,28 @@ Impacket是用于处理网络协议的Python类的集合。Impacket专注于提�
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">frps -c /tmp/frps.ini &amp;
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-f3f6dabcb638.webp">
-        <img src="/images/security/sec-f3f6dabcb638.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 7"
-             
-             loading="lazy" decoding="async" width="1122" height="154"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-f3f6dabcb638.webp">
+    <img src="/images/security/sec-f3f6dabcb638.webp"
+         alt="横向渗透：1.利用frp代理建立二级隧道 配图 7"
+         
+         loading="lazy" decoding="async" width="1122" height="154"/>
+</a>
 </p>
 <p>双击打开桌面上的远程桌面，下拉【计算机】，选择【202.1.10.34】，单击【连接】按钮，连接目标202.1.10.34服务器。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-b68d441331c2.webp">
-        <img src="/images/security/sec-b68d441331c2.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 8"
-             
-             loading="lazy" decoding="async" width="550" height="373"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-b68d441331c2.webp">
+    <img src="/images/security/sec-b68d441331c2.webp"
+         alt="横向渗透：1.利用frp代理建立二级隧道 配图 8"
+         
+         loading="lazy" decoding="async" width="550" height="373"/>
+</a>
 </p>
 <p>进入远程桌面窗口，关闭服务器管理器窗口，在桌面shift+右键弹出菜单，选择【在此处打开命令提示符】。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-f9b6c63f952f.webp">
-        <img src="/images/security/sec-f9b6c63f952f.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 9"
-             
-             loading="lazy" decoding="async" width="198" height="207"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-f9b6c63f952f.webp">
+    <img src="/images/security/sec-f9b6c63f952f.webp"
+         alt="横向渗透：1.利用frp代理建立二级隧道 配图 9"
+         
+         loading="lazy" decoding="async" width="198" height="207"/>
+</a>
 </p>
 <p>输入命令并按回车，在网站门户1中开启frp客户端程序。</p>
 <div class="highlight"><div class="chroma">
@@ -352,120 +334,98 @@ Impacket是用于处理网络协议的Python类的集合。Impacket专注于提�
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">frpc -c frpc.ini
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-a5aa4998e6d9.webp">
-        <img src="/images/security/sec-a5aa4998e6d9.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 10"
-             
-             loading="lazy" decoding="async" width="750" height="306"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-a5aa4998e6d9.webp">
+    <img src="/images/security/sec-a5aa4998e6d9.webp"
+         alt="横向渗透：1.利用frp代理建立二级隧道 配图 10"
+         
+         loading="lazy" decoding="async" width="750" height="306"/>
+</a>
 </p>
 <p>依次双击打开桌面上的【工具】→【SocksCap64-4.7】文件夹，并双击打开【SocksCap64.exe】socks代理客户端软件。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-55ffc173cb08.webp">
-        <img src="/images/security/sec-55ffc173cb08.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 11"
-             
-             loading="lazy" decoding="async" width="1205" height="624"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-55ffc173cb08.webp">
+    <img src="/images/security/sec-55ffc173cb08.webp"
+         alt="横向渗透：1.利用frp代理建立二级隧道 配图 11"
+         
+         loading="lazy" decoding="async" width="1205" height="624"/>
+</a>
 </p>
 <blockquote>
 <p>注：打开SocksCap64.exe会有些慢。</p>
 </blockquote>
 <p>在socks代理客户端软件窗口中，双击【远程桌面连接*32】图标。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-65cf6acdd773.webp">
-        <img src="/images/security/sec-65cf6acdd773.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 12"
-             
-             loading="lazy" decoding="async" width="1198" height="859"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-65cf6acdd773.webp">
+    <img src="/images/security/sec-65cf6acdd773.webp"
+         alt="横向渗透：1.利用frp代理建立二级隧道 配图 12"
+         
+         loading="lazy" decoding="async" width="1198" height="859"/>
+</a>
 </p>
 <p>弹出远程桌面连接窗口，单击【显示选项】按钮。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-493c5671df5e.webp">
-        <img src="/images/security/sec-493c5671df5e.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 13"
-             
-             loading="lazy" decoding="async" width="546" height="367"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-493c5671df5e.webp">
+    <img src="/images/security/sec-493c5671df5e.webp"
+         alt="横向渗透：1.利用frp代理建立二级隧道 配图 13"
+         
+         loading="lazy" decoding="async" width="546" height="367"/>
+</a>
 </p>
 <p>分别在计算机配置【10.0.18.22:1111】,用户名为【xiaowang@zhida.com】，并勾选【允许我保存凭据】，完成后按回车，进入输入密码窗口。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-7618248b10a4.webp">
-        <img src="/images/security/sec-7618248b10a4.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 14"
-             
-             loading="lazy" decoding="async" width="549" height="711"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-7618248b10a4.webp">
+    <img src="/images/security/sec-7618248b10a4.webp"
+         alt="横向渗透：1.利用frp代理建立二级隧道 配图 14"
+         
+         loading="lazy" decoding="async" width="549" height="711"/>
+</a>
 </p>
 <blockquote>
 <p>注：在第八单元的8.2子任务中将LCX添加注册表启动项，由本地3389端口转发本地1111端口，绕过防火墙限制。</p>
 </blockquote>
 <p>弹出密码窗口，输入【Xw@A0107.】并按回车。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-e102e2c9f14e.webp">
-        <img src="/images/security/sec-e102e2c9f14e.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 15"
-             
-             loading="lazy" decoding="async" width="523" height="390"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-e102e2c9f14e.webp">
+    <img src="/images/security/sec-e102e2c9f14e.webp"
+         alt="横向渗透：1.利用frp代理建立二级隧道 配图 15"
+         
+         loading="lazy" decoding="async" width="523" height="390"/>
+</a>
 </p>
 <p>等待目标远程连接。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-af67cde47f51.webp">
-        <img src="/images/security/sec-af67cde47f51.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 16"
-             
-             loading="lazy" decoding="async" width="563" height="200"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-af67cde47f51.webp">
+    <img src="/images/security/sec-af67cde47f51.webp"
+         alt="横向渗透：1.利用frp代理建立二级隧道 配图 16"
+         
+         loading="lazy" decoding="async" width="563" height="200"/>
+</a>
 </p>
 <p>勾选【不再询问我是否连接到此计算机】，最后单击【是】按钮。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-3f4b24d4d2f9.webp">
-        <img src="/images/security/sec-3f4b24d4d2f9.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 17"
-             
-             loading="lazy" decoding="async" width="531" height="600"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-3f4b24d4d2f9.webp">
+    <img src="/images/security/sec-3f4b24d4d2f9.webp"
+         alt="横向渗透：1.利用frp代理建立二级隧道 配图 17"
+         
+         loading="lazy" decoding="async" width="531" height="600"/>
+</a>
 </p>
 <p>弹出内网10.0.18.22窗口界面，。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-8c727b152d4e.webp">
-        <img src="/images/security/sec-8c727b152d4e.webp"
-             alt="横向渗透：1.利用frp代理建立二级隧道 配图 18"
-             
-             loading="lazy" decoding="async" width="266" height="643"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-8c727b152d4e.webp">
+    <img src="/images/security/sec-8c727b152d4e.webp"
+         alt="横向渗透：1.利用frp代理建立二级隧道 配图 18"
+         
+         loading="lazy" decoding="async" width="266" height="643"/>
+</a>
 </p>
 <h3 id="2利用mimikatz破解本地rdp保存凭据">2.利用mimikatz破解本地RDP保存凭据</h3><p>单击目标内网机器10.0.18.22的开始菜单按钮。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-48409db26c03.webp">
-        <img src="/images/security/sec-48409db26c03.webp"
-             alt="横向渗透：2.利用mimikatz破解本地RDP保存凭据 配图 19"
-             
-             loading="lazy" decoding="async" width="367" height="321"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-48409db26c03.webp">
+    <img src="/images/security/sec-48409db26c03.webp"
+         alt="横向渗透：2.利用mimikatz破解本地RDP保存凭据 配图 19"
+         
+         loading="lazy" decoding="async" width="367" height="321"/>
+</a>
 </p>
 <p>直接输入cmd，弹出【命令提示符】图标，右键【命令提示符】图标并选择【以管理员身份运行】。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-35162d115a9e.webp">
-        <img src="/images/security/sec-35162d115a9e.webp"
-             alt="横向渗透：2.利用mimikatz破解本地RDP保存凭据 配图 20"
-             
-             loading="lazy" decoding="async" width="375" height="645"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-35162d115a9e.webp">
+    <img src="/images/security/sec-35162d115a9e.webp"
+         alt="横向渗透：2.利用mimikatz破解本地RDP保存凭据 配图 20"
+         
+         loading="lazy" decoding="async" width="375" height="645"/>
+</a>
 </p>
 <p>输入以下命令并按回车，查询注册表中的Windows自带的远程桌面登录成功并选择保存凭据时，结果显示为10.0.18.54。</p>
 <div class="highlight"><div class="chroma">
@@ -476,14 +436,12 @@ Impacket是用于处理网络协议的Python类的集合。Impacket专注于提�
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">reg query &#34;HKEY_CURRENT_USER\Software\Microsoft\Terminal Server Client\Servers&#34;
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-948168a18b2a.webp">
-        <img src="/images/security/sec-948168a18b2a.webp"
-             alt="横向渗透：2.利用mimikatz破解本地RDP保存凭据 配图 21"
-             
-             loading="lazy" decoding="async" width="893" height="96"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-948168a18b2a.webp">
+    <img src="/images/security/sec-948168a18b2a.webp"
+         alt="横向渗透：2.利用mimikatz破解本地RDP保存凭据 配图 21"
+         
+         loading="lazy" decoding="async" width="893" height="96"/>
+</a>
 </p>
 <p>输入以下命令并按回车，获取10.0.18.54的Credentials的值，鼠标选中该值并复制。</p>
 <div class="highlight"><div class="chroma">

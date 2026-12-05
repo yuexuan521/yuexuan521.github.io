@@ -20,14 +20,12 @@
       <pubDate>Sun, 22 Sep 2024 12:21:39 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8-dvwa%E9%80%9A%E5%85%B3%E6%8C%87%E5%8D%97-dvwa-stored-cross-site-scripting-%E5%AD%98%E5%82%A8%E5%9E%8B-xss/</guid>
       <description>DVWA Stored Cross Site Scripting (存储型 XSS) 的通关记录，包含漏洞原理、利用步骤、Payload 说明与防御要点。</description>
-      <content:encoded><![CDATA[<h2 id="dvwastored-cross-site-scripting-存储型-xss">DVWAStored Cross Site Scripting (存储型 XSS)</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
-        <img src="/images/blog/blog-232c9d97d5fd.webp"
-             alt="DVWA 标志（文章封面）"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<h2 id="dvwastored-cross-site-scripting-存储型-xss">DVWAStored Cross Site Scripting (存储型 XSS)</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
+    <img src="/images/blog/blog-232c9d97d5fd.webp"
+         alt="DVWA 标志（文章封面）"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
+</a>
 </p>
 <hr>
 <p>参考文献</p>
@@ -107,42 +105,34 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&lt;script&gt;alert(/XSS/)&lt;/script&gt;
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-1c0766d1db86.webp">
-        <img src="/images/blog/blog-1c0766d1db86.webp"
-             alt="Stored XSS 页面，Name 填 12、Message 填 "
-             
-             loading="lazy" decoding="async" width="1351" height="1033"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-1c0766d1db86.webp">
+    <img src="/images/blog/blog-1c0766d1db86.webp"
+         alt="Stored XSS 页面，Name 填 12、Message 填 "
+         
+         loading="lazy" decoding="async" width="1351" height="1033"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-cd714dda34e4.webp">
-        <img src="/images/blog/blog-cd714dda34e4.webp"
-             alt="提交后立即弹出 /XSS/"
-             
-             loading="lazy" decoding="async" width="1378" height="268"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-cd714dda34e4.webp">
+    <img src="/images/blog/blog-cd714dda34e4.webp"
+         alt="提交后立即弹出 /XSS/"
+         
+         loading="lazy" decoding="async" width="1378" height="268"/>
+</a>
 </p>
 <p>进入Home标签页，再回到XSS（Stored）页面，仍然可以成功，证明存储型XSS攻击成功</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-021b2b46e3bb.webp">
-        <img src="/images/blog/blog-021b2b46e3bb.webp"
-             alt="左侧菜单的 Home 与 XSS (Stored) 被红框标出"
-             
-             loading="lazy" decoding="async" width="914" height="831"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-021b2b46e3bb.webp">
+    <img src="/images/blog/blog-021b2b46e3bb.webp"
+         alt="左侧菜单的 Home 与 XSS (Stored) 被红框标出"
+         
+         loading="lazy" decoding="async" width="914" height="831"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-25ca6601ee61.webp">
-        <img src="/images/blog/blog-25ca6601ee61.webp"
-             alt="重新打开页面，弹窗依旧触发，说明脚本已经存进数据库"
-             
-             loading="lazy" decoding="async" width="1368" height="279"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-25ca6601ee61.webp">
+    <img src="/images/blog/blog-25ca6601ee61.webp"
+         alt="重新打开页面，弹窗依旧触发，说明脚本已经存进数据库"
+         
+         loading="lazy" decoding="async" width="1368" height="279"/>
+</a>
 </p>
 <p>（如果需要删除数据库中存在的XSS代码，进入dvwa数据库中guestbook表，选择性删除数据。）</p>
 <div class="highlight"><div class="chroma">
@@ -256,14 +246,12 @@
 </span></span><span class="line"><span class="cl">//双写绕过
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-d36fe484bf08.webp">
-        <img src="/images/blog/blog-d36fe484bf08.webp"
-             alt="开发者工具里 input 的 maxlength=100（红框），下方留言列表显示 alert(/XSS/)"
-             
-             loading="lazy" decoding="async" width="1520" height="695"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-d36fe484bf08.webp">
+    <img src="/images/blog/blog-d36fe484bf08.webp"
+         alt="开发者工具里 input 的 maxlength=100（红框），下方留言列表显示 alert(/XSS/)"
+         
+         loading="lazy" decoding="async" width="1520" height="695"/>
+</a>
 </p>
 <h3 id="high">High</h3><p>1、分析网页源代码</p>
 <div class="highlight"><div class="chroma">
@@ -333,14 +321,12 @@
 </span></span><span class="line"><span class="cl"><span class="o">&lt;</span><span class="n">svg</span> <span class="n">onload</span><span class="o">=</span><span class="n">alert</span><span class="p">(</span><span class="o">/</span><span class="n">XSS</span><span class="o">/</span><span class="p">)</span><span class="o">&gt;</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-8294d88d31bc.webp">
-        <img src="/images/blog/blog-8294d88d31bc.webp"
-             alt="改用  绕过长度限制，红框仍标着 maxlength"
-             
-             loading="lazy" decoding="async" width="1600" height="516"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-8294d88d31bc.webp">
+    <img src="/images/blog/blog-8294d88d31bc.webp"
+         alt="改用  绕过长度限制，红框仍标着 maxlength"
+         
+         loading="lazy" decoding="async" width="1600" height="516"/>
+</a>
 </p>
 <h3 id="impossible">Impossible</h3><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">

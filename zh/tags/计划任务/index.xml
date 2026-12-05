@@ -33,210 +33,170 @@
 <li>交换机/路由：交换机 1台；路由器 1台；</li>
 <li>软件：火狐浏览器，蚁剑</li>
 </ul>
-<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-bfbd41febc1a.webp">
-        <img src="/images/security/sec-bfbd41febc1a.webp"
-             alt="利用 Windows 计划任务进行提权：【实验拓扑】 配图 1"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
-    </a>
-</div>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-bfbd41febc1a.webp">
+    <img src="/images/security/sec-bfbd41febc1a.webp"
+         alt="利用 Windows 计划任务进行提权：【实验拓扑】 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+</a>
 </p>
 <h2 id="实验预期">【实验预期】</h2><p>1.上传aspx木马文件</p>
 <p>2.利用Windows计划任务进行提权</p>
 <h2 id="实验步骤">【实验步骤】</h2><h3 id="1上传aspx木马文件">1.上传aspx木马文件</h3><h4 id="1登录攻击机2-windows">（1）登录攻击机2-Windows</h4><p>登录实验拓扑图左下方的【攻击机2-Windows】，选择并打开虚拟机桌面中的火狐浏览器，在地址栏中输入URL地址：<code>http://202.1.10.34/dede</code>，访问DedeCms管理后台登录页面，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-cb66dc9ad6e1.webp">
-        <img src="/images/security/sec-cb66dc9ad6e1.webp"
-             alt="利用 Windows 计划任务进行提权：（1）登录攻击机2-Windows 配图 2"
-             
-             loading="lazy" decoding="async" width="1396" height="1036"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-cb66dc9ad6e1.webp">
+    <img src="/images/security/sec-cb66dc9ad6e1.webp"
+         alt="利用 Windows 计划任务进行提权：（1）登录攻击机2-Windows 配图 2"
+         
+         loading="lazy" decoding="async" width="1396" height="1036"/>
+</a>
 </p>
 <p>输入用户名【admin】，密码【12345678】，以及填写验证码，最后单击【登录】按钮，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-06c354990283.webp">
-        <img src="/images/security/sec-06c354990283.webp"
-             alt="利用 Windows 计划任务进行提权：（1）登录攻击机2-Windows 配图 3"
-             
-             loading="lazy" decoding="async" width="1075" height="556"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-06c354990283.webp">
+    <img src="/images/security/sec-06c354990283.webp"
+         alt="利用 Windows 计划任务进行提权：（1）登录攻击机2-Windows 配图 3"
+         
+         loading="lazy" decoding="async" width="1075" height="556"/>
+</a>
 </p>
 <blockquote>
 <p>注：通过由第五单元的DedeCMS漏洞利用，修改了admin的密码。</p>
 </blockquote>
 <p>依次单击菜单【系统】→【系统基本参数】，进入【Dede系统配置参数】配置页面，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-dda2528d0121.webp">
-        <img src="/images/security/sec-dda2528d0121.webp"
-             alt="利用 Windows 计划任务进行提权：（1）登录攻击机2-Windows 配图 4"
-             
-             loading="lazy" decoding="async" width="1440" height="833"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-dda2528d0121.webp">
+    <img src="/images/security/sec-dda2528d0121.webp"
+         alt="利用 Windows 计划任务进行提权：（1）登录攻击机2-Windows 配图 4"
+         
+         loading="lazy" decoding="async" width="1440" height="833"/>
+</a>
 </p>
 <h4 id="2更改上传文件类型">（2）更改上传文件类型</h4><p>单击【Dede系统配置参数】配置页面的【附件设置】菜单按钮，在【允许上传的软件类型】，填写【|aspx】，添加aspx文件上传类型，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-bef14fed1a6e.webp">
-        <img src="/images/security/sec-bef14fed1a6e.webp"
-             alt="利用 Windows 计划任务进行提权：（2）更改上传文件类型 配图 5"
-             
-             loading="lazy" decoding="async" width="1440" height="569"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-bef14fed1a6e.webp">
+    <img src="/images/security/sec-bef14fed1a6e.webp"
+         alt="利用 Windows 计划任务进行提权：（2）更改上传文件类型 配图 5"
+         
+         loading="lazy" decoding="async" width="1440" height="569"/>
+</a>
 </p>
 <p>完成之后下拉页面，单击【确定】按钮，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-fac77fc029fa.webp">
-        <img src="/images/security/sec-fac77fc029fa.webp"
-             alt="利用 Windows 计划任务进行提权：（2）更改上传文件类型 配图 6"
-             
-             loading="lazy" decoding="async" width="1420" height="565"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-fac77fc029fa.webp">
+    <img src="/images/security/sec-fac77fc029fa.webp"
+         alt="利用 Windows 计划任务进行提权：（2）更改上传文件类型 配图 6"
+         
+         loading="lazy" decoding="async" width="1420" height="565"/>
+</a>
 </p>
 <p>跳转页面提示【成功更改站点配置】，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-a2d43b60da6b.webp">
-        <img src="/images/security/sec-a2d43b60da6b.webp"
-             alt="利用 Windows 计划任务进行提权：（2）更改上传文件类型 配图 7"
-             
-             loading="lazy" decoding="async" width="853" height="351"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-a2d43b60da6b.webp">
+    <img src="/images/security/sec-a2d43b60da6b.webp"
+         alt="利用 Windows 计划任务进行提权：（2）更改上传文件类型 配图 7"
+         
+         loading="lazy" decoding="async" width="853" height="351"/>
+</a>
 </p>
 <h4 id="3上传aspx木马文件">（3）上传aspx木马文件</h4><p>回到浏览器依次单击【核心】→【上传新文件】，进入上传新文件配置页面，在【说明标题】内容框中填入“aspx_file”，然后点击下方的【浏览…】按钮，选择攻击机本地“C:\Users\Administrator\Desktop\工具\Behinder\server”路径下名为“shell.aspx”的木马文件，最后点击【打开】按钮，完成所上传文件选择，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-1915d580074d.webp">
-        <img src="/images/security/sec-1915d580074d.webp"
-             alt="利用 Windows 计划任务进行提权：（3）上传aspx木马文件 配图 8"
-             
-             loading="lazy" decoding="async" width="1440" height="764"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-1915d580074d.webp">
+    <img src="/images/security/sec-1915d580074d.webp"
+         alt="利用 Windows 计划任务进行提权：（3）上传aspx木马文件 配图 8"
+         
+         loading="lazy" decoding="async" width="1440" height="764"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-d3d4595d5781.webp">
-        <img src="/images/security/sec-d3d4595d5781.webp"
-             alt="利用 Windows 计划任务进行提权：（3）上传aspx木马文件 配图 9"
-             
-             loading="lazy" decoding="async" width="1144" height="808"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-d3d4595d5781.webp">
+    <img src="/images/security/sec-d3d4595d5781.webp"
+         alt="利用 Windows 计划任务进行提权：（3）上传aspx木马文件 配图 9"
+         
+         loading="lazy" decoding="async" width="1144" height="808"/>
+</a>
 </p>
 <p>选择所需上传的木马文件后，点击【保存】按钮提交文件上传请求，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-6b0975be4ef8.webp">
-        <img src="/images/security/sec-6b0975be4ef8.webp"
-             alt="利用 Windows 计划任务进行提权：（3）上传aspx木马文件 配图 10"
-             
-             loading="lazy" decoding="async" width="1132" height="769"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-6b0975be4ef8.webp">
+    <img src="/images/security/sec-6b0975be4ef8.webp"
+         alt="利用 Windows 计划任务进行提权：（3）上传aspx木马文件 配图 10"
+         
+         loading="lazy" decoding="async" width="1132" height="769"/>
+</a>
 </p>
 <p>当木马文件被成功上传时，网站页面发生跳转，页面内容中显示【成功上传了1个文件！】，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-958d3990e6b0.webp">
-        <img src="/images/security/sec-958d3990e6b0.webp"
-             alt="利用 Windows 计划任务进行提权：（3）上传aspx木马文件 配图 11"
-             
-             loading="lazy" decoding="async" width="829" height="310"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-958d3990e6b0.webp">
+    <img src="/images/security/sec-958d3990e6b0.webp"
+         alt="利用 Windows 计划任务进行提权：（3）上传aspx木马文件 配图 11"
+         
+         loading="lazy" decoding="async" width="829" height="310"/>
+</a>
 </p>
 <p>跳转页面进入附近数据管理配置页面，单击【更改】按钮，</p>
 <p>进入更改媒体页面，在【原文件】显示上传文件的相对路径，复制下图红框处的URL，如下图所示。</p>
 <p>如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-28a187f29246.webp">
-        <img src="/images/security/sec-28a187f29246.webp"
-             alt="利用 Windows 计划任务进行提权：（3）上传aspx木马文件 配图 12"
-             
-             loading="lazy" decoding="async" width="1440" height="342"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-28a187f29246.webp">
+    <img src="/images/security/sec-28a187f29246.webp"
+         alt="利用 Windows 计划任务进行提权：（3）上传aspx木马文件 配图 12"
+         
+         loading="lazy" decoding="async" width="1440" height="342"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-169617105cd5.webp">
-        <img src="/images/security/sec-169617105cd5.webp"
-             alt="利用 Windows 计划任务进行提权：（3）上传aspx木马文件 配图 13"
-             
-             loading="lazy" decoding="async" width="1440" height="511"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-169617105cd5.webp">
+    <img src="/images/security/sec-169617105cd5.webp"
+         alt="利用 Windows 计划任务进行提权：（3）上传aspx木马文件 配图 13"
+         
+         loading="lazy" decoding="async" width="1440" height="511"/>
+</a>
 </p>
 <blockquote>
 <p>注：此处的URL以实际上传的为准。</p>
 </blockquote>
 <h3 id="2利用windows计划任务进行提权">2.利用Windows计划任务进行提权</h3><p>双击攻击机本地“C:\Users\Administrator\Desktop\工具\Behinder”路径下的“Behinder.bat”文件，打开冰蝎工具，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-29aae4acb5e3.webp">
-        <img src="/images/security/sec-29aae4acb5e3.webp"
-             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 14"
-             
-             loading="lazy" decoding="async" width="1405" height="559"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-29aae4acb5e3.webp">
+    <img src="/images/security/sec-29aae4acb5e3.webp"
+         alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 14"
+         
+         loading="lazy" decoding="async" width="1405" height="559"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-b64fac41712d.webp">
-        <img src="/images/security/sec-b64fac41712d.webp"
-             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 15"
-             
-             loading="lazy" decoding="async" width="916" height="322"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-b64fac41712d.webp">
+    <img src="/images/security/sec-b64fac41712d.webp"
+         alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 15"
+         
+         loading="lazy" decoding="async" width="916" height="322"/>
+</a>
 </p>
 <p>在冰蝎工具窗口中，右键单击空白处，在所弹出快捷菜单中选择【新增】选项，创建一条URL地址为“http://202.1.10.34/uploads/soft/231010/1_1048211511.aspx”，密码为“pass”，类型为“aspx”的Shell链接。如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-1f517ede9b40.webp">
-        <img src="/images/security/sec-1f517ede9b40.webp"
-             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 16"
-             
-             loading="lazy" decoding="async" width="935" height="455"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-1f517ede9b40.webp">
+    <img src="/images/security/sec-1f517ede9b40.webp"
+         alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 16"
+         
+         loading="lazy" decoding="async" width="935" height="455"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-8da880bf1284.webp">
-        <img src="/images/security/sec-8da880bf1284.webp"
-             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 17"
-             
-             loading="lazy" decoding="async" width="1036" height="598"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-8da880bf1284.webp">
+    <img src="/images/security/sec-8da880bf1284.webp"
+         alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 17"
+         
+         loading="lazy" decoding="async" width="1036" height="598"/>
+</a>
 </p>
 <p>完成Shell链接创建后，即可在工具窗口中查看到相关Shell链接条目，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-5e131203bb2c.webp">
-        <img src="/images/security/sec-5e131203bb2c.webp"
-             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 18"
-             
-             loading="lazy" decoding="async" width="1440" height="287"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-5e131203bb2c.webp">
+    <img src="/images/security/sec-5e131203bb2c.webp"
+         alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 18"
+         
+         loading="lazy" decoding="async" width="1440" height="287"/>
+</a>
 </p>
 <p>双击已创建的Shell链接条目，即可对目标服务器进行Shell连接。连接成功后，工具会自动跳转至【环境变量】模块，详细列出目标服务器的环境变量信息，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-ea4c945c9541.webp">
-        <img src="/images/security/sec-ea4c945c9541.webp"
-             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 19"
-             
-             loading="lazy" decoding="async" width="1378" height="871"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-ea4c945c9541.webp">
+    <img src="/images/security/sec-ea4c945c9541.webp"
+         alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 19"
+         
+         loading="lazy" decoding="async" width="1378" height="871"/>
+</a>
 </p>
 <p>由于本实验主要依靠任务计划进行普通用户权限提升，所示首先需要对目标服务器所配置的任务计划信息进行查询。点击【虚拟终端】按钮，切换至【虚拟终端】模块，然后继续点击模块窗口右上方的【启动】按钮，打开命令提示符窗口，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-2cd83f9a88b1.webp">
-        <img src="/images/security/sec-2cd83f9a88b1.webp"
-             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 20"
-             
-             loading="lazy" decoding="async" width="1375" height="394"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-2cd83f9a88b1.webp">
+    <img src="/images/security/sec-2cd83f9a88b1.webp"
+         alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 20"
+         
+         loading="lazy" decoding="async" width="1375" height="394"/>
+</a>
 </p>
 <p>执行下方所给出命令，查看目标服务器计划任务详情。执行命令后，得知当前目标信息查询可能存在编码问题，系统提示“错误：无法加载列资源信息”。如下图所示。</p>
 <div class="highlight"><div class="chroma">
@@ -247,24 +207,20 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">schtasks /query /fo LIST
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-bbc30cb35c6b.webp">
-        <img src="/images/security/sec-bbc30cb35c6b.webp"
-             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 21"
-             
-             loading="lazy" decoding="async" width="1377" height="367"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-bbc30cb35c6b.webp">
+    <img src="/images/security/sec-bbc30cb35c6b.webp"
+         alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 21"
+         
+         loading="lazy" decoding="async" width="1377" height="367"/>
+</a>
 </p>
 <p>此处可以通过chcp命令调整编码格式，执行命令：<code>chcp 437</code>，将编码格式修改为437，也就是美国英语，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-68c3e258388c.webp">
-        <img src="/images/security/sec-68c3e258388c.webp"
-             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 22"
-             
-             loading="lazy" decoding="async" width="607" height="162"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-68c3e258388c.webp">
+    <img src="/images/security/sec-68c3e258388c.webp"
+         alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 22"
+         
+         loading="lazy" decoding="async" width="607" height="162"/>
+</a>
 </p>
 <p>再次执行下述查询命令，查看目标服务器计划任务详情，在回显结果中可以发现目标服务器网站根目录下存在一个名为“restart”的任务计划，如下图所示。</p>
 <div class="highlight"><div class="chroma">
@@ -275,54 +231,44 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">schtasks /query /fo LIST
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-d827a28a2eb5.webp">
-        <img src="/images/security/sec-d827a28a2eb5.webp"
-             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 23"
-             
-             loading="lazy" decoding="async" width="1051" height="640"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-d827a28a2eb5.webp">
+    <img src="/images/security/sec-d827a28a2eb5.webp"
+         alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 23"
+         
+         loading="lazy" decoding="async" width="1051" height="640"/>
+</a>
 </p>
 <p>接下来尝试在目标网站根目录中查找与“restart”任务计划相关的可执行文件。点击【文件管理】按钮，切换至【文件管理】模块，单击模块窗口右上方的【打开路径】按钮，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-c98f06777dde.webp">
-        <img src="/images/security/sec-c98f06777dde.webp"
-             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 24"
-             
-             loading="lazy" decoding="async" width="1366" height="361"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-c98f06777dde.webp">
+    <img src="/images/security/sec-c98f06777dde.webp"
+         alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 24"
+         
+         loading="lazy" decoding="async" width="1366" height="361"/>
+</a>
 </p>
 <p>通过不断查找，发现在“C:/inetpub/wwwroot/”路径下存在一个名为“restart.bat”的可执行程序，该执行程序大概率为“restart”任务计划所调用执行程序，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-caff43c2236b.webp">
-        <img src="/images/security/sec-caff43c2236b.webp"
-             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 25"
-             
-             loading="lazy" decoding="async" width="1380" height="600"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-caff43c2236b.webp">
+    <img src="/images/security/sec-caff43c2236b.webp"
+         alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 25"
+         
+         loading="lazy" decoding="async" width="1380" height="600"/>
+</a>
 </p>
 <p>选择并右键单击“restart.bat”文件，在所弹出快捷菜单中选择【打开】选项，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-54236259a87b.webp">
-        <img src="/images/security/sec-54236259a87b.webp"
-             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 26"
-             
-             loading="lazy" decoding="async" width="1021" height="337"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-54236259a87b.webp">
+    <img src="/images/security/sec-54236259a87b.webp"
+         alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 26"
+         
+         loading="lazy" decoding="async" width="1021" height="337"/>
+</a>
 </p>
 <p>打开执行程序后，直接单击【保存】按钮，测试目标文件是否拥有编辑权限。根据操作结果可以发现【保存成功】字样，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-3f0a0a756cd5.webp">
-        <img src="/images/security/sec-3f0a0a756cd5.webp"
-             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 27"
-             
-             loading="lazy" decoding="async" width="1375" height="871"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-3f0a0a756cd5.webp">
+    <img src="/images/security/sec-3f0a0a756cd5.webp"
+         alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 27"
+         
+         loading="lazy" decoding="async" width="1375" height="871"/>
+</a>
 </p>
 <p>执行下方所给出命令，在目标服务器中创建一个名称为“test”，密码为“Admin@123.”的用户，并将该用户加入本地administrators管理员组中。完成修改后，单击【保存】按钮，如下图所示。</p>
 <div class="highlight"><div class="chroma">
@@ -333,37 +279,31 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">net user test Admin@123. /add &amp; net localgroup administrators test /add
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-bb1d39c6be9b.webp">
-        <img src="/images/security/sec-bb1d39c6be9b.webp"
-             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 28"
-             
-             loading="lazy" decoding="async" width="1378" height="868"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-bb1d39c6be9b.webp">
+    <img src="/images/security/sec-bb1d39c6be9b.webp"
+         alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 28"
+         
+         loading="lazy" decoding="async" width="1378" height="868"/>
+</a>
 </p>
 <p>切换至【虚拟终端】模块，在命令提示符窗口中执行命令：net user，查询目标服务器中所存在的用户，发现test用户已被成功创建，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-5608a5d1a8f4.webp">
-        <img src="/images/security/sec-5608a5d1a8f4.webp"
-             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 29"
-             
-             loading="lazy" decoding="async" width="724" height="313"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-5608a5d1a8f4.webp">
+    <img src="/images/security/sec-5608a5d1a8f4.webp"
+         alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 29"
+         
+         loading="lazy" decoding="async" width="724" height="313"/>
+</a>
 </p>
 <blockquote>
 <p>注：任务计划执行程序内容修改完成后，需要等待该任务计划再次执行。等待一分钟后，任务计划重新执行，修改后程序语句生效。</p>
 </blockquote>
 <p>继续执行命令：net localgroup administrators，查询所创建的test用户是否成功被加入administrators管理组中。根据执行结果可以发现，test用户已被成功加入管理员组中，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-477bc6c51729.webp">
-        <img src="/images/security/sec-477bc6c51729.webp"
-             alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 30"
-             
-             loading="lazy" decoding="async" width="715" height="391"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-477bc6c51729.webp">
+    <img src="/images/security/sec-477bc6c51729.webp"
+         alt="利用 Windows 计划任务进行提权：2.利用Windows计划任务进行提权 配图 30"
+         
+         loading="lazy" decoding="async" width="715" height="391"/>
+</a>
 </p>
 <h2 id="实验结论">【实验结论】</h2><p>通过上述实验操作，利用通过由第五单元的DedeCMS漏洞利用，上传aspx文件，利用Windows任务计划进行提权，了解并掌握Windows任务计划进行提权原理，符合实验预期。</p>
 ]]></content:encoded>
@@ -382,27 +322,23 @@
 <li>交换机/路由：路由器 1台；</li>
 <li>软件：ssh</li>
 </ul>
-<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-a708a900fd2a.webp">
-        <img src="/images/security/sec-a708a900fd2a.webp"
-             alt="利用 Linux 计划任务提权：【实验拓扑】 配图 1"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
-    </a>
-</div>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-a708a900fd2a.webp">
+    <img src="/images/security/sec-a708a900fd2a.webp"
+         alt="利用 Linux 计划任务提权：【实验拓扑】 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+</a>
 </p>
 <h2 id="实验预期">【实验预期】</h2><p>能够通过Linux计划任务对目标网站服务器进行权限提升。</p>
 <h2 id="实验思路">【实验思路】</h2><p>1.查看Linux计划任务</p>
 <p>2.利用Linux计划任务进行提权</p>
-<h2 id="实验步骤">【实验步骤】</h2><h4 id="1查看linux计划任务">1.查看Linux计划任务</h4><p>登录实验拓扑图左上方的【攻击机1-kali Linux】，用户名/密码：root/com.1234。右键单击虚拟机桌面空白处，在所弹出的快捷菜单中选择【Open Terminal Here】选项，在【攻击机1-kali Linux】中打开终端窗口，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
-        <img src="/images/security/sec-6beac2af503f.webp"
-             alt="利用 Linux 计划任务提权：1.查看Linux计划任务 配图 2"
-             
-             loading="lazy" decoding="async" width="326" height="584"/>
-    </a>
-</div>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1查看linux计划任务">1.查看Linux计划任务</h3><p>登录实验拓扑图左上方的【攻击机1-kali Linux】，用户名/密码：root/com.1234。右键单击虚拟机桌面空白处，在所弹出的快捷菜单中选择【Open Terminal Here】选项，在【攻击机1-kali Linux】中打开终端窗口，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+    <img src="/images/security/sec-6beac2af503f.webp"
+         alt="利用 Linux 计划任务提权：1.查看Linux计划任务 配图 2"
+         
+         loading="lazy" decoding="async" width="326" height="584"/>
+</a>
 </p>
 <p>在攻击机1-kali Linux终端中以下命令并按下回车，远程连接目标服务器的SSH，202.1.10.57服务器ssh用户名为【admin】，密码为【admin@123】。如下图所示。</p>
 <div class="highlight"><div class="chroma">
@@ -413,14 +349,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ssh admin@202.1.10.57
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-7669787e38b0.webp">
-        <img src="/images/security/sec-7669787e38b0.webp"
-             alt="利用 Linux 计划任务提权：1.查看Linux计划任务 配图 3"
-             
-             loading="lazy" decoding="async" width="1096" height="288"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-7669787e38b0.webp">
+    <img src="/images/security/sec-7669787e38b0.webp"
+         alt="利用 Linux 计划任务提权：1.查看Linux计划任务 配图 3"
+         
+         loading="lazy" decoding="async" width="1096" height="288"/>
+</a>
 </p>
 <blockquote>
 <p>注：由单元4中的子任务4.2.2实验中得知202.1.10.57服务器ssh用户名为【admin】，密码为【admin@123】。</p>
@@ -434,14 +368,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">cat /etc/crontab
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-6513128d2d05.webp">
-        <img src="/images/security/sec-6513128d2d05.webp"
-             alt="利用 Linux 计划任务提权：（3）查看Linux计划任务 配图 4"
-             
-             loading="lazy" decoding="async" width="1219" height="495"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-6513128d2d05.webp">
+    <img src="/images/security/sec-6513128d2d05.webp"
+         alt="利用 Linux 计划任务提权：（3）查看Linux计划任务 配图 4"
+         
+         loading="lazy" decoding="async" width="1219" height="495"/>
+</a>
 </p>
 <p>输入以下命令并按回车，查看/tmp/del_file.py文件权限，发现当前脚本文件无SUID权限，但拥有777权限，任何人都可以对其进行编辑修改，如下图所示。</p>
 <div class="highlight"><div class="chroma">
@@ -452,54 +384,44 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ls -al /tmp/del_file.py
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-b98ed63fef8d.webp">
-        <img src="/images/security/sec-b98ed63fef8d.webp"
-             alt="利用 Linux 计划任务提权：（3）查看Linux计划任务 配图 5"
-             
-             loading="lazy" decoding="async" width="826" height="64"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-b98ed63fef8d.webp">
+    <img src="/images/security/sec-b98ed63fef8d.webp"
+         alt="利用 Linux 计划任务提权：（3）查看Linux计划任务 配图 5"
+         
+         loading="lazy" decoding="async" width="826" height="64"/>
+</a>
 </p>
 <h4 id="2利用linux计划任务进行提权">2.利用Linux计划任务进行提权</h4><p>使用cat命令查看/tmp/del_file.py文件，发现会调用rm系统指令，删除/home/backups_old目录下的所有文件，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-6f373c254ead.webp">
-        <img src="/images/security/sec-6f373c254ead.webp"
-             alt="利用 Linux 计划任务提权：2.利用Linux计划任务进行提权 配图 6"
-             
-             loading="lazy" decoding="async" width="610" height="279"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-6f373c254ead.webp">
+    <img src="/images/security/sec-6f373c254ead.webp"
+         alt="利用 Linux 计划任务提权：2.利用Linux计划任务进行提权 配图 6"
+         
+         loading="lazy" decoding="async" width="610" height="279"/>
+</a>
 </p>
 <p>输入以下命令并按回车，使用vim命令编辑/tmp/del_file.py文件，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-508219a31d2b.webp">
-        <img src="/images/security/sec-508219a31d2b.webp"
-             alt="利用 Linux 计划任务提权：2.利用Linux计划任务进行提权 配图 7"
-             
-             loading="lazy" decoding="async" width="567" height="79"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-508219a31d2b.webp">
+    <img src="/images/security/sec-508219a31d2b.webp"
+         alt="利用 Linux 计划任务提权：2.利用Linux计划任务进行提权 配图 7"
+         
+         loading="lazy" decoding="async" width="567" height="79"/>
+</a>
 </p>
 <p>按【i】键启用编辑模式，并将【os.system(&lsquo;rm -r /home/backups_old &lsquo;)】代码中修改为【os.system(‘chmod u+s /bin/bash’)】，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-8695075dffe0.webp">
-        <img src="/images/security/sec-8695075dffe0.webp"
-             alt="利用 Linux 计划任务提权：2.利用Linux计划任务进行提权 配图 8"
-             
-             loading="lazy" decoding="async" width="565" height="253"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-8695075dffe0.webp">
+    <img src="/images/security/sec-8695075dffe0.webp"
+         alt="利用 Linux 计划任务提权：2.利用Linux计划任务进行提权 配图 8"
+         
+         loading="lazy" decoding="async" width="565" height="253"/>
+</a>
 </p>
 <p>编辑完成后，按下【Esc】键，退出编辑模式，输入 【:wq!】 命令并按下回车键，保存并退出文件编辑模式，如下图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-89653d65c43f.webp">
-        <img src="/images/security/sec-89653d65c43f.webp"
-             alt="利用 Linux 计划任务提权：2.利用Linux计划任务进行提权 配图 9"
-             
-             loading="lazy" decoding="async" width="145" height="67"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-89653d65c43f.webp">
+    <img src="/images/security/sec-89653d65c43f.webp"
+         alt="利用 Linux 计划任务提权：2.利用Linux计划任务进行提权 配图 9"
+         
+         loading="lazy" decoding="async" width="145" height="67"/>
+</a>
 </p>
 <p>完成计划任务内容变更，等待1分钟后，变更后的del_file.py脚本程序被执行，/bin/bash目录拥有SUID权限。输入以下命令并按回车，验证计划任务运行状态，可以发现修改后的脚本程序被成功执行，如下图所示。</p>
 <div class="highlight"><div class="chroma">
@@ -510,23 +432,19 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ls -al /bin/bash
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-768c9e89ea92.webp">
-        <img src="/images/security/sec-768c9e89ea92.webp"
-             alt="利用 Linux 计划任务提权：2.利用Linux计划任务进行提权 配图 10"
-             
-             loading="lazy" decoding="async" width="760" height="70"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-768c9e89ea92.webp">
+    <img src="/images/security/sec-768c9e89ea92.webp"
+         alt="利用 Linux 计划任务提权：2.利用Linux计划任务进行提权 配图 10"
+         
+         loading="lazy" decoding="async" width="760" height="70"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-8b16dad904bc.webp">
-        <img src="/images/security/sec-8b16dad904bc.webp"
-             alt="利用 Linux 计划任务提权：2.利用Linux计划任务进行提权 配图 11"
-             
-             loading="lazy" decoding="async" width="756" height="67"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-8b16dad904bc.webp">
+    <img src="/images/security/sec-8b16dad904bc.webp"
+         alt="利用 Linux 计划任务提权：2.利用Linux计划任务进行提权 配图 11"
+         
+         loading="lazy" decoding="async" width="756" height="67"/>
+</a>
 </p>
 <p>输入以下命令并按回车，输入admin用户密码“admin@123”，即可以root权限打开一个bash shell，在新开的Shell中执行whoami，发现当前用户权限为root，，如下图所示。</p>
 <div class="highlight"><div class="chroma">
@@ -537,14 +455,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo bash -p
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/security/sec-74d10b8177fe.webp">
-        <img src="/images/security/sec-74d10b8177fe.webp"
-             alt="利用 Linux 计划任务提权：2.利用Linux计划任务进行提权 配图 12"
-             
-             loading="lazy" decoding="async" width="517" height="162"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-74d10b8177fe.webp">
+    <img src="/images/security/sec-74d10b8177fe.webp"
+         alt="利用 Linux 计划任务提权：2.利用Linux计划任务进行提权 配图 12"
+         
+         loading="lazy" decoding="async" width="517" height="162"/>
+</a>
 </p>
 <h2 id="实验结论">【实验结论】</h2><p>通过上述实验操作，查看计划任务发现每分钟使用root权限执行一次/tmp目录下的del_file.py脚本文件，通过修改计划任务中的文件进行提权，满足实验预期。</p>
 ]]></content:encoded>

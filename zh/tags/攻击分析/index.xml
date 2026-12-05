@@ -129,27 +129,23 @@
 <h3 id="4-wireshark分析http协议">4. Wireshark分析HTTP协议</h3><p>Wireshark是一款功能强大的网络协议分析工具，可以对HTTP协议的数据包进行捕获和分析。通过Wireshark，用户可以了解HTTP协议的具体实现和使用方式。同时，Wireshark提供了过滤器功能，可以对HTTP数据包进行过滤，只显示符合条件的数据包，方便用户进行进一步的分析和挖掘。此外，Wireshark还支持对HTTP请求和响应的报文进行解码，并展示其具体的内容和格式，让用户能够深入分析和理解HTTP通信过程。通过利用Wireshark进行HTTP数据包的分析，可以帮助用户识别潜在的安全风险、优化网络性能以及调试Web应用程序等。</p>
 <h3 id="5-arp攻击流量分析">5. ARP攻击流量分析</h3><h4 id="1arp地址解析协议目的是实现ip地址到mac地址的转换">（1）ARP地址解析协议，目的是实现IP地址到MAC地址的转换。</h4><p>在计算机间通信的时候，计算机要知道目的计算机是谁（就像人交流一样，要知道对方是谁），这中间需要涉及到MAC地址，而MAC是真正的电脑的唯一标识符。</p>
 <h4 id="2为什么需要arp协议呢">（2）为什么需要ARP协议呢？</h4><p>因为在OSI七层模型中，数据在源端从高层向低层逐层完成封装，到目的端数据从低层向高层逐层进行解封装，但是网络层完成IP封装，数据链路层完成MAC帧的封装，这个时候就需要映射IP和MAC。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-05fb0664cbc2.webp">
-        <img src="/images/emergency/em-05fb0664cbc2.webp"
-             alt="64a2354124e5f"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="553" height="241"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-05fb0664cbc2.webp">
+    <img src="/images/emergency/em-05fb0664cbc2.webp"
+         alt="64a2354124e5f"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="553" height="241"/>
+</a>
 </p>
 <p>PC1依据OSI模型依次从上至下对数据进行封装，包括对ICMP Date加IP包头的封装，但是到了封装MAC地址的时候，PC1首先查询自己的ARP缓存表，发现没有IP2和他的MAC地址的映射，这个时候MAC数据帧封装失败。使用ping命令的时候，是指定PC2的IP2的，计算机是知道目的主机的IP地址，能够完成网络层的数据封装，因为设备通信还需要对方的MAC地址，但是PC1的缓存表里没有，所以在MAC封装的时候填入不了目的MAC地址。
 那么PC1为了获取PC2的MAC地址，PC1要发送询问信息，询问PC2的MAC地址，询问信息包括PC1的IP和MAC地址、PC2的IP地址，这里想到一个问题，即使是询问信息，也是需要进行MAC数据帧的封装，那这个询问信息的目的MAC地址填什么呢，规定当目的MAC地址为ff-ff-ff-ff-ff-ff时，就代表这是一个询问信息，也就是后面要说的广播。
 PC2收到这个询问信息后，将这里面的IP1和MAC1（PC1的IP和MAC）添加到本地的ARP缓存表中，然后PC2发送应答信息，对数据进行IP和MAC的封装，发送给PC1，因为缓存表里已经有PC1的IP和MAC的映射了呢。这个应答信息包含PC2的IP2和MAC2。PC1收到这个应答信息，理所应当的就获取了PC2的MAC地址，并添加到自己的缓存表中。
 经过这样交互式的一问一答，PC1和PC2都获得了对方的MAC地址，值得注意的是，目的主机先完成ARP缓存，然后才是源主机完成ARP缓存。之后PC1和PC2就可以真正交流了。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-38fb77969872.webp">
-        <img src="/images/emergency/em-38fb77969872.webp"
-             alt="64a23552cc006"
-             
-             loading="lazy" decoding="async" width="524" height="306"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-38fb77969872.webp">
+    <img src="/images/emergency/em-38fb77969872.webp"
+         alt="64a23552cc006"
+         
+         loading="lazy" decoding="async" width="524" height="306"/>
+</a>
 </p>
 <p>和上面的一样，刚开始PC1并不知道PC2的MAC地址，同样需要发送ARP请求，但是这个局域网里主机很多，怎么唯独获取PC2的MAC呢，想到和一群陌生人交流一样，可以挨着询问一遍，这就是要说的广播，首先PC1广播发送询问信息（信息和上一张图介绍的一样），在这个普通交换机上连接的设备都会受到这个PC1发送的询问信息。
 接下来需要做的是，所有在这个交换机上的设备需要判断此询问信息，如果各自的IP和要询问的IP不一致，则丢弃，如图PC3、Route均丢弃该询问信息，而对于PC2判断该询问信息发现满足一致的要求，则接受，同样的写入PC1的IP和MAC到自己的ARP映射表中。
@@ -160,14 +156,12 @@ PC2收到这个询问信息后，将这里面的IP1和MAC1（PC1的IP和MAC）�
 勒索病毒文件一旦进入本地，就会自动运行，然后利用本地的互联网访问权限连接至黑客的C&amp;C服务器，上传受感染主机信息并下载加密私钥和公钥，利用私钥和公钥对文件进行加密；加密完成后，会在桌面等明显位置生成勒索提示文件，指导用户缴纳赎金。
 勒索信会在漏洞攻击成功后下载到被攻击主机上，主要用于告知用户系统出现的状况以及勒索的条件等信息。
 在判断是否感染勒索病毒时就可以根据勒索病毒的工作方式进行排查。</p>
-<h4 id="2wannacry勒索病毒流程图">（2）Wannacry勒索病毒流程图</h4><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-a2b2d92b50eb.webp">
-        <img src="/images/emergency/em-a2b2d92b50eb.webp"
-             alt="64a2356859f9e"
-             
-             loading="lazy" decoding="async" width="293" height="329"/>
-    </a>
-</div>
+<h4 id="2wannacry勒索病毒流程图">（2）Wannacry勒索病毒流程图</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a2b2d92b50eb.webp">
+    <img src="/images/emergency/em-a2b2d92b50eb.webp"
+         alt="64a2356859f9e"
+         
+         loading="lazy" decoding="async" width="293" height="329"/>
+</a>
 </p>
 <blockquote>
 <p>初始判定：勒索病毒在网络上设置了一个开关，以便控制病毒的传播范围，当本地计算机能够成功访问其固定地址时，立即退出进程不再进行传播感染。
@@ -211,267 +205,215 @@ Spring Data Commons远程代码执行漏洞(CVE-2018-1273)
 </ul>
 <h2 id="实验目标">【实验目标】</h2><p>通过wireshark工具，对网络数据包进行分析，找出攻击的数据以及攻击手段等。</p>
 <h2 id="实验步骤">【实验步骤】</h2><h3 id="1-分析web攻击">1. 分析web攻击</h3><p>（1）打开Windows2016，用户名administrator，密码com.1234登录系统。在桌面双击【实验工具】文件夹，找到【web1.pcapng】文件，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-9f89eb167d8d.webp">
-        <img src="/images/emergency/em-9f89eb167d8d.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 4"
-             
-             loading="lazy" decoding="async" width="1105" height="332"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9f89eb167d8d.webp">
+    <img src="/images/emergency/em-9f89eb167d8d.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 4"
+         
+         loading="lazy" decoding="async" width="1105" height="332"/>
+</a>
 </p>
 <p>（2）双击【web1.pcapng】文件进行打开，首先，过滤出所有的HTTP请求内容，再针对过滤出的内容进行分析，在【应用显示过滤器…】使用http.request.method语句（利用该筛选语句可以筛选出HTTP协议）敲回车键显示如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-5eb0d6cf2929.webp">
-        <img src="/images/emergency/em-5eb0d6cf2929.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 5"
-             
-             loading="lazy" decoding="async" width="1273" height="473"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5eb0d6cf2929.webp">
+    <img src="/images/emergency/em-5eb0d6cf2929.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 5"
+         
+         loading="lazy" decoding="async" width="1273" height="473"/>
+</a>
 </p>
 <p>（3）实际环境中通过wireshark捕获的数据较多，通过过滤出的内容也较多，此种情况下，重点关注过滤数据中最后几条流量信息，以及向服务器提交信息的记录。如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-3532176b08e0.webp">
-        <img src="/images/emergency/em-3532176b08e0.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 6"
-             
-             loading="lazy" decoding="async" width="1440" height="443"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-3532176b08e0.webp">
+    <img src="/images/emergency/em-3532176b08e0.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 6"
+         
+         loading="lazy" decoding="async" width="1440" height="443"/>
+</a>
 </p>
 <p>（4）跨站脚本漏洞(XSS)分析。在【Info】列，能看到一些敏感的关键字符串，比如“script、cookie”，鼠标选中序号为28的捕获包，右键选择【追踪流】→【HTTP流】。如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-96c132a4da18.webp">
-        <img src="/images/emergency/em-96c132a4da18.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 7"
-             
-             loading="lazy" decoding="async" width="1372" height="701"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-96c132a4da18.webp">
+    <img src="/images/emergency/em-96c132a4da18.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 7"
+         
+         loading="lazy" decoding="async" width="1372" height="701"/>
+</a>
 </p>
 <p>（5）单击【HTTP流】查看数据包内容，发现经URL编码name字段后敏感语句。选中敏感语句后右键单击【Copy】进行复制，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-cd59210ff9f8.webp">
-        <img src="/images/emergency/em-cd59210ff9f8.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 8"
-             
-             loading="lazy" decoding="async" width="1053" height="732"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-cd59210ff9f8.webp">
+    <img src="/images/emergency/em-cd59210ff9f8.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 8"
+         
+         loading="lazy" decoding="async" width="1053" height="732"/>
+</a>
 </p>
 <p>（6）在桌面按住【shift】然后鼠标右键，在桌面打开终端窗口，然后执行桌面上的1.py来进行对刚才复制的URL编码进行解码，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-54b2aec4c176.webp">
-        <img src="/images/emergency/em-54b2aec4c176.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 9"
-             
-             loading="lazy" decoding="async" width="629" height="229"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-54b2aec4c176.webp">
+    <img src="/images/emergency/em-54b2aec4c176.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 9"
+         
+         loading="lazy" decoding="async" width="629" height="229"/>
+</a>
 </p>
 <p>（7）执行了1.py脚本后，把复制的URL编码粘贴上去然后回车，可以看到如下解码后的URL。发现是一条XSS攻击语句，并且数据包中状态码是200，说明服务端主机遭受到XSS攻击，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-1483dc4686cc.webp">
-        <img src="/images/emergency/em-1483dc4686cc.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 10"
-             
-             loading="lazy" decoding="async" width="591" height="156"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1483dc4686cc.webp">
+    <img src="/images/emergency/em-1483dc4686cc.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 10"
+         
+         loading="lazy" decoding="async" width="591" height="156"/>
+</a>
 </p>
 <p>（8）再分析上图中在第53个数据包中出现敏感词字符串cookie，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-8ca35a975a03.webp">
-        <img src="/images/emergency/em-8ca35a975a03.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 11"
-             
-             loading="lazy" decoding="async" width="1440" height="316"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8ca35a975a03.webp">
+    <img src="/images/emergency/em-8ca35a975a03.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 11"
+         
+         loading="lazy" decoding="async" width="1440" height="316"/>
+</a>
 </p>
 <p>（9）选中第53个数据包右键选择【追踪流】→【HTTP流】。查看HTTP流，并对于name=之后的字符串右键单击【Copy】进行复制。如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-33d655bbb041.webp">
-        <img src="/images/emergency/em-33d655bbb041.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 12"
-             
-             loading="lazy" decoding="async" width="1050" height="727"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-33d655bbb041.webp">
+    <img src="/images/emergency/em-33d655bbb041.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 12"
+         
+         loading="lazy" decoding="async" width="1050" height="727"/>
+</a>
 </p>
 <p>（10）按照上述URL解码步骤将URL字符串进行解码，解码后结果如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-c650d727f4a2.webp">
-        <img src="/images/emergency/em-c650d727f4a2.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 13"
-             
-             loading="lazy" decoding="async" width="686" height="73"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c650d727f4a2.webp">
+    <img src="/images/emergency/em-c650d727f4a2.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 13"
+         
+         loading="lazy" decoding="async" width="686" height="73"/>
+</a>
 </p>
 <p>通过上述URL解码发现攻击者是获取用户cookie的语句，状态码为200，判断服务器遭受了XSS攻击，并且攻击者也获取了cookie信息。
 （11）文件上传分析。使用wireshark对【web1.pcapng】文件进行分析，在【应用显示过滤器…】使用http.request.method语句，在捕获的数据包中，发现序号为77的数据包出现POST参数，并且出现有upload字符串。如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-b7357faa1143.webp">
-        <img src="/images/emergency/em-b7357faa1143.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 14"
-             
-             loading="lazy" decoding="async" width="1398" height="570"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b7357faa1143.webp">
+    <img src="/images/emergency/em-b7357faa1143.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 14"
+         
+         loading="lazy" decoding="async" width="1398" height="570"/>
+</a>
 </p>
 <p>（12）选中序号为77的数据包右键【追踪流】【HTTP流】，出现【追踪HTTP流】对话框，查看HTTP流，发现上传了一个【1.php】文件，并且文件内容为php一句话木马，状态码显示200，说明上传成功，且一句话木马被成功解析。如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-aa49eab05c9d.webp">
-        <img src="/images/emergency/em-aa49eab05c9d.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 15"
-             
-             loading="lazy" decoding="async" width="1052" height="729"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-aa49eab05c9d.webp">
+    <img src="/images/emergency/em-aa49eab05c9d.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 15"
+         
+         loading="lazy" decoding="async" width="1052" height="729"/>
+</a>
 </p>
 <p>（13）一句话木马成功解析后，作为攻击者会通过小马创建用户进行权限维持。分别查看数据包序号为168、182、239、255的数据包，发现攻击者通过一句话木马与服务器进行连接，成功执行了创建用户并提升至管理员权限的操作。查看数据包序号为168的TCP流，选中序号为168的数据包，右键【追踪流】【TCP流】。发现攻击者执行了net user命令查看被攻击主机的当前用户，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-9f8a99e1bd0b.webp">
-        <img src="/images/emergency/em-9f8a99e1bd0b.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 16"
-             
-             loading="lazy" decoding="async" width="1037" height="728"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9f8a99e1bd0b.webp">
+    <img src="/images/emergency/em-9f8a99e1bd0b.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 16"
+         
+         loading="lazy" decoding="async" width="1037" height="728"/>
+</a>
 </p>
 <p>（14）查看数据包序号为182的TCP流，选中序号为182的数据包，右键【追踪流】【TCP流】，发现增添了新用户qqq，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-793b2c0e56b7.webp">
-        <img src="/images/emergency/em-793b2c0e56b7.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 17"
-             
-             loading="lazy" decoding="async" width="1035" height="723"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-793b2c0e56b7.webp">
+    <img src="/images/emergency/em-793b2c0e56b7.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 17"
+         
+         loading="lazy" decoding="async" width="1035" height="723"/>
+</a>
 </p>
 <p>（15）查看数据包序号为239的TCP流，选中序号为239的数据包，右键【追踪流】【TCP流】，发现攻击者查看了qqq用户的权限以及所属组，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-f0429d2b316d.webp">
-        <img src="/images/emergency/em-f0429d2b316d.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 18"
-             
-             loading="lazy" decoding="async" width="1059" height="727"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f0429d2b316d.webp">
+    <img src="/images/emergency/em-f0429d2b316d.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 18"
+         
+         loading="lazy" decoding="async" width="1059" height="727"/>
+</a>
 </p>
 <p>（16）查看数据包序号为255的TCP流，选中序号为255的数据包，右键【追踪流】【TCP流】，发现攻击者通过执行命令将qqq用户加入到Administrators组，使得普通用户具备了管理员权限，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-c928066a9e5c.webp">
-        <img src="/images/emergency/em-c928066a9e5c.webp"
-             alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 19"
-             
-             loading="lazy" decoding="async" width="1054" height="727"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c928066a9e5c.webp">
+    <img src="/images/emergency/em-c928066a9e5c.webp"
+         alt="利用 Wireshark 分析各类攻击：1. 分析web攻击 配图 19"
+         
+         loading="lazy" decoding="async" width="1054" height="727"/>
+</a>
 </p>
 <h3 id="2-分析arp攻击">2. 分析ARP攻击</h3><p>（1）在桌面双击【实验工具】文件夹，找到【arp.pcapng】文件，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-978bfdf239f2.webp">
-        <img src="/images/emergency/em-978bfdf239f2.webp"
-             alt="利用 Wireshark 分析各类攻击：2. 分析ARP攻击 配图 20"
-             
-             loading="lazy" decoding="async" width="1055" height="372"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-978bfdf239f2.webp">
+    <img src="/images/emergency/em-978bfdf239f2.webp"
+         alt="利用 Wireshark 分析各类攻击：2. 分析ARP攻击 配图 20"
+         
+         loading="lazy" decoding="async" width="1055" height="372"/>
+</a>
 </p>
 <p>（2）双击【arp.pacapng】文件。默认使用wireshark程序打开。打开后，整个抓取的数据包有三百多个分组报文。在wireshark菜单栏单击【统计】【端点】中查看端点分组。对arp报文进行统计分析，方便确定问题主机信息。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-d78a4c4f0187.webp">
-        <img src="/images/emergency/em-d78a4c4f0187.webp"
-             alt="利用 Wireshark 分析各类攻击：2. 分析ARP攻击 配图 21"
-             
-             loading="lazy" decoding="async" width="1209" height="507"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d78a4c4f0187.webp">
+    <img src="/images/emergency/em-d78a4c4f0187.webp"
+         alt="利用 Wireshark 分析各类攻击：2. 分析ARP攻击 配图 21"
+         
+         loading="lazy" decoding="async" width="1209" height="507"/>
+</a>
 </p>
 <p>（3）在打开的【端点】分析对话框中单击【Ethernet.9】可以看到有一个MAC地址为02:9a:a8:b1:50:97的主机较为异常，发送了216个arp报文。发送的数据为9058Bytes。在所捕获的数据中心是发送量最多的，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-21d08f76f01c.webp">
-        <img src="/images/emergency/em-21d08f76f01c.webp"
-             alt="利用 Wireshark 分析各类攻击：2. 分析ARP攻击 配图 22"
-             
-             loading="lazy" decoding="async" width="1440" height="281"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-21d08f76f01c.webp">
+    <img src="/images/emergency/em-21d08f76f01c.webp"
+         alt="利用 Wireshark 分析各类攻击：2. 分析ARP攻击 配图 22"
+         
+         loading="lazy" decoding="async" width="1440" height="281"/>
+</a>
 </p>
 <p>（4）利用wireshark对【arp.pacapng】文件进行筛选mac 地址为02:9a:a8:b1:50:97的数据，在【Apply a display filter…】输入eth.addr == 02:9a:a8:b1:50:97语句筛选该mac地址的arp报文，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-452e81ab3f5c.webp">
-        <img src="/images/emergency/em-452e81ab3f5c.webp"
-             alt="利用 Wireshark 分析各类攻击：2. 分析ARP攻击 配图 23"
-             
-             loading="lazy" decoding="async" width="1382" height="508"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-452e81ab3f5c.webp">
+    <img src="/images/emergency/em-452e81ab3f5c.webp"
+         alt="利用 Wireshark 分析各类攻击：2. 分析ARP攻击 配图 23"
+         
+         loading="lazy" decoding="async" width="1382" height="508"/>
+</a>
 </p>
 <p>（5）为方便数据分析，添加arp过滤条件用来过滤arp报文，在【Apply a display filter…】输入eth.addr == 02:9a:a8:b1:50:97&amp;&amp;arp语句，经过分析，发现异常报文，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-3d6c7d2d06fc.webp">
-        <img src="/images/emergency/em-3d6c7d2d06fc.webp"
-             alt="利用 Wireshark 分析各类攻击：2. 分析ARP攻击 配图 24"
-             
-             loading="lazy" decoding="async" width="1412" height="539"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-3d6c7d2d06fc.webp">
+    <img src="/images/emergency/em-3d6c7d2d06fc.webp"
+         alt="利用 Wireshark 分析各类攻击：2. 分析ARP攻击 配图 24"
+         
+         loading="lazy" decoding="async" width="1412" height="539"/>
+</a>
 </p>
 <p>通过对上述ARP筛选结果分析，发现IP地址为192.168.1.22的主机，是ARP攻击的发起者。</p>
 <h3 id="3-分析病毒攻击">3. 分析病毒攻击</h3><p>利用wireshark分析主机已经存在的ms17_010漏洞。
 （1）打开Windows2016，用户名administrator，密码com.1234登录系统，桌面上双击【实验工具】【bingdu.pcapng】文件，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-68a2949fba5a.webp">
-        <img src="/images/emergency/em-68a2949fba5a.webp"
-             alt="利用 Wireshark 分析各类攻击：3. 分析病毒攻击 配图 25"
-             
-             loading="lazy" decoding="async" width="1045" height="352"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-68a2949fba5a.webp">
+    <img src="/images/emergency/em-68a2949fba5a.webp"
+         alt="利用 Wireshark 分析各类攻击：3. 分析病毒攻击 配图 25"
+         
+         loading="lazy" decoding="async" width="1045" height="352"/>
+</a>
 </p>
 <p>（2）双击【bingdu.pcapng】文件，在wireshark使用ip.dst_host eq 192.168.1.10 and tcp.port eq 445语句进行筛选（筛选目的地址为192.168.1.10经过445端口的数据包），通过过滤发现大量访问服务端主机445端口的请求数据包，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-21eda08dbbe6.webp">
-        <img src="/images/emergency/em-21eda08dbbe6.webp"
-             alt="利用 Wireshark 分析各类攻击：3. 分析病毒攻击 配图 26"
-             
-             loading="lazy" decoding="async" width="1440" height="509"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-21eda08dbbe6.webp">
+    <img src="/images/emergency/em-21eda08dbbe6.webp"
+         alt="利用 Wireshark 分析各类攻击：3. 分析病毒攻击 配图 26"
+         
+         loading="lazy" decoding="async" width="1440" height="509"/>
+</a>
 </p>
 <p>（3）在wireshark中输入ip.src == 192.168.1.10语句后，分析过滤结果发现有大量从服务端主机445端口发出复位比特RST标志位的TCP包，随后的流量包中出现了49215→4444端口的连接，表明服务端主机TCP 连接中出现严重差错（如由于主机崩溃或其他原因），必须释放连接，然后再重新建立运输连接。如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-27078beb2e22.webp">
-        <img src="/images/emergency/em-27078beb2e22.webp"
-             alt="利用 Wireshark 分析各类攻击：3. 分析病毒攻击 配图 27"
-             
-             loading="lazy" decoding="async" width="1391" height="558"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-27078beb2e22.webp">
+    <img src="/images/emergency/em-27078beb2e22.webp"
+         alt="利用 Wireshark 分析各类攻击：3. 分析病毒攻击 配图 27"
+         
+         loading="lazy" decoding="async" width="1391" height="558"/>
+</a>
 </p>
 <p>（4）选择服务端主机在复位比特后的第一个会话连接，即数据包序号为390，右键【追踪流】-【TCP流】，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-929b8cd0c093.webp">
-        <img src="/images/emergency/em-929b8cd0c093.webp"
-             alt="屏幕截图 2024-07-01 195851"
-             
-             loading="lazy" decoding="async" width="905" height="801"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-929b8cd0c093.webp">
+    <img src="/images/emergency/em-929b8cd0c093.webp"
+         alt="屏幕截图 2024-07-01 195851"
+         
+         loading="lazy" decoding="async" width="905" height="801"/>
+</a>
 </p>
 <p>（5）发现这是攻击者对服务端主机执行cmd命令数据包，攻击者使用net user查看当前用户、新建用户及普通用户加入管理员组等命令，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-ab4e003d89d2.webp">
-        <img src="/images/emergency/em-ab4e003d89d2.webp"
-             alt="利用 Wireshark 分析各类攻击：3. 分析病毒攻击 配图 29"
-             
-             loading="lazy" decoding="async" width="1053" height="724"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ab4e003d89d2.webp">
+    <img src="/images/emergency/em-ab4e003d89d2.webp"
+         alt="利用 Wireshark 分析各类攻击：3. 分析病毒攻击 配图 29"
+         
+         loading="lazy" decoding="async" width="1053" height="724"/>
+</a>
 </p>
 <p>通过wireshark发现攻击者通过病毒攻击并反弹shell来执行系统命令提权。</p>
 <h2 id="实验结果">【实验结果】</h2><p>通过wireshark工具，对网络数据包进行分析，找出攻击的数据以及攻击手段等。</p>

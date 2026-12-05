@@ -20,14 +20,12 @@
       <pubDate>Fri, 27 Sep 2024 12:24:23 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8-dvwa%E9%80%9A%E5%85%B3%E6%8C%87%E5%8D%97-dvwa-brute-force-%E7%88%86%E7%A0%B4/</guid>
       <description>DVWA Brute Force (爆破) 的通关记录，包含漏洞原理、利用步骤、Payload 说明与防御要点。</description>
-      <content:encoded><![CDATA[<h2 id="dvwa-brute-force-爆破">DVWA Brute Force (爆破)</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
-        <img src="/images/blog/blog-232c9d97d5fd.webp"
-             alt="DVWA 标志（文章封面）"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<h2 id="dvwa-brute-force-爆破">DVWA Brute Force (爆破)</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
+    <img src="/images/blog/blog-232c9d97d5fd.webp"
+         alt="DVWA 标志（文章封面）"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
+</a>
 </p>
 <hr>
 <p>参考文献</p>
@@ -141,14 +139,12 @@
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>2、使用管理员admin登录，密码尝试123，提示错误</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-a6aa340dd25d.webp">
-        <img src="/images/blog/blog-a6aa340dd25d.webp"
-             alt="Brute Force 登录页，用户名填 admin、密码留空，提示 Username and/or password incorrect."
-             
-             loading="lazy" decoding="async" width="568" height="367"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-a6aa340dd25d.webp">
+    <img src="/images/blog/blog-a6aa340dd25d.webp"
+         alt="Brute Force 登录页，用户名填 admin、密码留空，提示 Username and/or password incorrect."
+         
+         loading="lazy" decoding="async" width="568" height="367"/>
+</a>
 </p>
 <p>使用Burp Suite抓包，将数据包发给Intruder（测试器），选择Sniper（狙击手）模式，选择password为有效载荷。</p>
 <blockquote>
@@ -159,42 +155,34 @@
 1.Pitchfork：多个参数同时进行遍历，只是一个选字典1，一个选字典2（相当于50m赛跑同时出发，只是赛道不同，互不干扰。爆破次数取决于最短的字典长度）
 2.Cluster bomb：有点像两个嵌套的for循环，参数i和参数j，i=0，然后j要从0-10全部跑完，然后i=1，然后j再从0-10跑完，一对多，多次遍历</p>
 </blockquote>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-239100718ef4.webp">
-        <img src="/images/blog/blog-239100718ef4.webp"
-             alt="Intruder 的 Payload Positions，Attack type 选 Sniper（红框）"
-             
-             loading="lazy" decoding="async" width="932" height="258"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-239100718ef4.webp">
+    <img src="/images/blog/blog-239100718ef4.webp"
+         alt="Intruder 的 Payload Positions，Attack type 选 Sniper（红框）"
+         
+         loading="lazy" decoding="async" width="932" height="258"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-982b9d520ff1.webp">
-        <img src="/images/blog/blog-982b9d520ff1.webp"
-             alt="Burp Intruder 全貌，密码位置被 §1234§ 标记（红框）"
-             
-             loading="lazy" decoding="async" width="1424" height="888"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-982b9d520ff1.webp">
+    <img src="/images/blog/blog-982b9d520ff1.webp"
+         alt="Burp Intruder 全貌，密码位置被 §1234§ 标记（红框）"
+         
+         loading="lazy" decoding="async" width="1424" height="888"/>
+</a>
 </p>
 <p>使用字典进行爆破，字典可以自己制作，也可以网上直接下载，等待片刻爆破完成，使用爆破出的密码就能登录。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-a75ca7619eb5.webp">
-        <img src="/images/blog/blog-a75ca7619eb5.webp"
-             alt="攻击结果表里 password 那行 Length 5568（红框），其余都是 5519"
-             
-             loading="lazy" decoding="async" width="1298" height="271"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-a75ca7619eb5.webp">
+    <img src="/images/blog/blog-a75ca7619eb5.webp"
+         alt="攻击结果表里 password 那行 Length 5568（红框），其余都是 5519"
+         
+         loading="lazy" decoding="async" width="1298" height="271"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-9c141bd961b3.webp">
-        <img src="/images/blog/blog-9c141bd961b3.webp"
-             alt="登录成功后页面显示 Welcome to the password protected area admin"
-             
-             loading="lazy" decoding="async" width="697" height="436"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-9c141bd961b3.webp">
+    <img src="/images/blog/blog-9c141bd961b3.webp"
+         alt="登录成功后页面显示 Welcome to the password protected area admin"
+         
+         loading="lazy" decoding="async" width="697" height="436"/>
+</a>
 </p>
 <h3 id="medium">Medium</h3><p>1、分析网页源代码</p>
 <div class="highlight"><div class="chroma">
@@ -275,14 +263,12 @@
 </div>
 </div><p>2、密码验证方面，增加验证失败睡眠两秒的限制，这会加大爆破所需要的时间。但只要时间充足，爆破出密码不是问题。</p>
 <p>试了一下，果然很慢。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-7b6a6c7e778e.webp">
-        <img src="/images/blog/blog-7b6a6c7e778e.webp"
-             alt="high 级别的结果表，password 行 Length 5577，其余 5528"
-             
-             loading="lazy" decoding="async" width="1251" height="306"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-7b6a6c7e778e.webp">
+    <img src="/images/blog/blog-7b6a6c7e778e.webp"
+         alt="high 级别的结果表，password 行 Length 5577，其余 5528"
+         
+         loading="lazy" decoding="async" width="1251" height="306"/>
+</a>
 </p>
 <h3 id="high">High</h3><p>1、分析网页源代码</p>
 <div class="highlight"><div class="chroma">
@@ -378,83 +364,67 @@
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>2、进入Position模块，选择Attacktype为Pitchfork模式，选择password和user_token为爆破对象</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-2ab4e7af9f83.webp">
-        <img src="/images/blog/blog-2ab4e7af9f83.webp"
-             alt="Attack type 改为 Pitchfork，password 与 user_token 两处都打了标记（红框）"
-             
-             loading="lazy" decoding="async" width="1600" height="675"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-2ab4e7af9f83.webp">
+    <img src="/images/blog/blog-2ab4e7af9f83.webp"
+         alt="Attack type 改为 Pitchfork，password 与 user_token 两处都打了标记（红框）"
+         
+         loading="lazy" decoding="async" width="1600" height="675"/>
+</a>
 </p>
 <p>进入Resource Pool模块，</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-65cc2bcd2203.webp">
-        <img src="/images/blog/blog-65cc2bcd2203.webp"
-             alt="Resource Pool 里新建 Custom resource pool 3，最大并发设为 1（红框）"
-             
-             loading="lazy" decoding="async" width="1600" height="946"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-65cc2bcd2203.webp">
+    <img src="/images/blog/blog-65cc2bcd2203.webp"
+         alt="Resource Pool 里新建 Custom resource pool 3，最大并发设为 1（红框）"
+         
+         loading="lazy" decoding="async" width="1600" height="946"/>
+</a>
 </p>
 <p>进入Options模块，找到Grep - Extract选项卡，添加一个正则表达式匹配返回的user_token</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-787c83467e79.webp">
-        <img src="/images/blog/blog-787c83467e79.webp"
-             alt="Options → Grep - Extract，红框标出 Add 按钮与提取正则"
-             
-             loading="lazy" decoding="async" width="1143" height="964"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-787c83467e79.webp">
+    <img src="/images/blog/blog-787c83467e79.webp"
+         alt="Options → Grep - Extract，红框标出 Add 按钮与提取正则"
+         
+         loading="lazy" decoding="async" width="1143" height="964"/>
+</a>
 </p>
 <p>点击Refetch response，从response中找到user_token并选中</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-e20d7a618fee.webp">
-        <img src="/images/blog/blog-e20d7a618fee.webp"
-             alt="定义提取规则：勾选 Extract from regex group，正则 value=&rsquo;(.*?)&rsquo; /&gt;\r\n，并点 Refetch response（红框）"
-             
-             loading="lazy" decoding="async" width="1435" height="1117"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-e20d7a618fee.webp">
+    <img src="/images/blog/blog-e20d7a618fee.webp"
+         alt="定义提取规则：勾选 Extract from regex group，正则 value=&rsquo;(.*?)&rsquo; /&gt;\r\n，并点 Refetch response（红框）"
+         
+         loading="lazy" decoding="async" width="1435" height="1117"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-acd1ac3dca23.webp">
-        <img src="/images/blog/blog-acd1ac3dca23.webp"
-             alt="回到 Grep - Extract，红框标出刚添加的提取项"
-             
-             loading="lazy" decoding="async" width="1147" height="814"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-acd1ac3dca23.webp">
+    <img src="/images/blog/blog-acd1ac3dca23.webp"
+         alt="回到 Grep - Extract，红框标出刚添加的提取项"
+         
+         loading="lazy" decoding="async" width="1147" height="814"/>
+</a>
 </p>
 <p>载入字典</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-cbf621a43c68.webp">
-        <img src="/images/blog/blog-cbf621a43c68.webp"
-             alt="Payloads 里 Payload set 1 用 Simple list，填入密码字典（红框）"
-             
-             loading="lazy" decoding="async" width="994" height="790"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-cbf621a43c68.webp">
+    <img src="/images/blog/blog-cbf621a43c68.webp"
+         alt="Payloads 里 Payload set 1 用 Simple list，填入密码字典（红框）"
+         
+         loading="lazy" decoding="async" width="994" height="790"/>
+</a>
 </p>
 <p>第二个参数&quot;token&quot;选择从返回包匹配，填入当前token</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-d27425c09216.webp">
-        <img src="/images/blog/blog-d27425c09216.webp"
-             alt="Payload set 2 改用 Recursive grep，初始 payload 填上一次拿到的 user_token（红框）"
-             
-             loading="lazy" decoding="async" width="1090" height="846"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-d27425c09216.webp">
+    <img src="/images/blog/blog-d27425c09216.webp"
+         alt="Payload set 2 改用 Recursive grep，初始 payload 填上一次拿到的 user_token（红框）"
+         
+         loading="lazy" decoding="async" width="1090" height="846"/>
+</a>
 </p>
 <p>爆破成功，登录成功</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-fecfc5f29f4f.webp">
-        <img src="/images/blog/blog-fecfc5f29f4f.webp"
-             alt="攻击结果里 password 请求 Length 5737，右侧响应页显示登录成功"
-             
-             loading="lazy" decoding="async" width="1600" height="1132"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-fecfc5f29f4f.webp">
+    <img src="/images/blog/blog-fecfc5f29f4f.webp"
+         alt="攻击结果里 password 请求 Length 5737，右侧响应页显示登录成功"
+         
+         loading="lazy" decoding="async" width="1600" height="1132"/>
+</a>
 </p>
 <h3 id="impossible">Impossible</h3><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">

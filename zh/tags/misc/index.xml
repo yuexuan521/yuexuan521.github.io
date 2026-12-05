@@ -20,14 +20,12 @@
       <pubDate>Thu, 20 Nov 2025 09:01:00 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-zip-1/</guid>
       <description>BUUCTF zip 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
-      <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
-        <img src="/images/blog/blog-073f6c8f928d.webp"
-             alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a>
 </p>
 <p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
 <hr>
@@ -35,39 +33,33 @@
 <ul>
 <li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
 </ul>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-3113486594d4.webp">
-        <img src="/images/blog/blog-3113486594d4.webp"
-             alt="题目页「zip 1」：拼在一起解 base64 就有 flag"
-             
-             loading="lazy" decoding="async" width="732" height="582"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-3113486594d4.webp">
+    <img src="/images/blog/blog-3113486594d4.webp"
+         alt="题目页「zip 1」：拼在一起解 base64 就有 flag"
+         
+         loading="lazy" decoding="async" width="732" height="582"/>
+</a>
 </p>
-<h3 id="题目描述">题目描述：</h3><p>拼在一起解下base64就有flag 注意：得到的 flag 请包上 flag{} 提交</p>
-<h3 id="密文">密文：</h3><hr>
-<h3 id="解题思路">解题思路：</h3><p>1、将下载的压缩包解压，得到68个小压缩包，压缩包内部文件4个字节，符合CRC32爆破条件</p>
+<h2 id="题目描述">题目描述：</h2><p>拼在一起解下base64就有flag 注意：得到的 flag 请包上 flag{} 提交</p>
+<h2 id="密文">密文：</h2><hr>
+<h2 id="解题思路">解题思路：</h2><p>1、将下载的压缩包解压，得到68个小压缩包，压缩包内部文件4个字节，符合CRC32爆破条件</p>
 <blockquote>
 <p>注意：一般数据内容小于5Bytes(&lt;=4Bytes)即可尝试通过爆破CRC32穷举数据内容</p>
 </blockquote>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-45352dea7a89.webp">
-        <img src="/images/blog/blog-45352dea7a89.webp"
-             alt="Bandizip 打开 out.zip，里面只有 data.txt，压缩后 18、原始 4 字节"
-             
-             loading="lazy" decoding="async" width="1209" height="301"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-45352dea7a89.webp">
+    <img src="/images/blog/blog-45352dea7a89.webp"
+         alt="Bandizip 打开 out.zip，里面只有 data.txt，压缩后 18、原始 4 字节"
+         
+         loading="lazy" decoding="async" width="1209" height="301"/>
+</a>
 </p>
 <p>2、使用CRC32爆破脚本尝试爆破第一个压缩包out0.zip，爆破成功得到文件内容 <code>z5Bz</code> ，根据题目提示，这是base64编码文件的一部分，需要将所有out*.zip压缩包的文件拼接才能拿到完整的文件
-<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-54147eb6f450.webp">
-        <img src="/images/blog/blog-54147eb6f450.webp"
-             alt="跑 CRC32-Tools.py -4 out.zip，输出 0x75f90d3a 与碰撞结果 z5Bz"
-             
-             loading="lazy" decoding="async" width="1600" height="213"/>
-    </a>
-</div>
+<a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-54147eb6f450.webp">
+    <img src="/images/blog/blog-54147eb6f450.webp"
+         alt="跑 CRC32-Tools.py -4 out.zip，输出 0x75f90d3a 与碰撞结果 z5Bz"
+         
+         loading="lazy" decoding="async" width="1600" height="213"/>
+</a>
 </p>
 <p>编写Python脚本进行自动化爆破，借鉴其他人的脚本</p>
 <div class="highlight"><div class="chroma">
@@ -143,14 +135,12 @@
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">z5BzAAANAAAAAAAAAKo+egCAIwBJAAAAVAAAAAKGNKv+a2MdSR0zAwABAAAAQ01UCRUUy91BT5UkSNPoj5hFEVFBRvefHSBCfG0ruGnKnygsMyj8SBaZHxsYHY84LEZ24cXtZ01y3k1K1YJ0vpK9HwqUzb6u9z8igEr3dCCQLQAdAAAAHQAAAAJi0efVT2MdSR0wCAAgAAAAZmxhZy50eHQAsDRpZmZpeCB0aGUgZmlsZSBhbmQgZ2V0IHRoZSBmbGFnxD17AEAHAA<span class="o">==</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-5da979b9eb3d.webp">
-        <img src="/images/blog/blog-5da979b9eb3d.webp"
-             alt="out.txt 里是一长串 base64，开头正是 z5BzAAAA…"
-             
-             loading="lazy" decoding="async" width="1600" height="209"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-5da979b9eb3d.webp">
+    <img src="/images/blog/blog-5da979b9eb3d.webp"
+         alt="out.txt 里是一长串 base64，开头正是 z5BzAAAA…"
+         
+         loading="lazy" decoding="async" width="1600" height="209"/>
+</a>
 </p>
 <p>3、使用在线工具进行解密，看到解出的明文中有如下提示信息：
 <a href="https://the-x.cn/encodings/Base64.aspx"target="_blank" rel="noopener noreferrer">Base64 在线解码、编码</a></p>
@@ -164,24 +154,20 @@
 </span></span><span class="line"><span class="cl">fix the file and get the flag
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-db912c9a6bc9.webp">
-        <img src="/images/blog/blog-db912c9a6bc9.webp"
-             alt="Base64 在线解码，右侧十六进制里能读出 flag 与修复提示"
-             
-             loading="lazy" decoding="async" width="1600" height="536"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-db912c9a6bc9.webp">
+    <img src="/images/blog/blog-db912c9a6bc9.webp"
+         alt="Base64 在线解码，右侧十六进制里能读出 flag 与修复提示"
+         
+         loading="lazy" decoding="async" width="1600" height="536"/>
+</a>
 </p>
 <p>提示我们修复这个文件，可以拿到flag。文件尾与RAR文件尾一致（ <code>C4 3D 7B 00 40 07 00</code> ），可以确定为rar压缩包，但缺少文件头，需要补上缺失的文件头。
-<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-5a7707974124.webp">
-        <img src="/images/blog/blog-5a7707974124.webp"
-             alt="010 Editor 打开解出的文件，能看到 flag.txt 字样"
-             
-             loading="lazy" decoding="async" width="1382" height="590"/>
-    </a>
-</div>
+<a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-5a7707974124.webp">
+    <img src="/images/blog/blog-5a7707974124.webp"
+         alt="010 Editor 打开解出的文件，能看到 flag.txt 字样"
+         
+         loading="lazy" decoding="async" width="1382" height="590"/>
+</a>
 </p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -194,26 +180,22 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>用010 Editor打开，补上文件头，另存为.rar文件。
-<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-0883acaf5e0c.webp">
-        <img src="/images/blog/blog-0883acaf5e0c.webp"
-             alt="改好后是 from.rar，红框 52 61 72 21 1A 07 00，即 RAR 文件头"
-             
-             loading="lazy" decoding="async" width="1375" height="607"/>
-    </a>
-</div>
+<a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-0883acaf5e0c.webp">
+    <img src="/images/blog/blog-0883acaf5e0c.webp"
+         alt="改好后是 from.rar，红框 52 61 72 21 1A 07 00，即 RAR 文件头"
+         
+         loading="lazy" decoding="async" width="1375" height="607"/>
+</a>
 </p>
 <p>最后在rar压缩包的注释中找到flag。
-<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-e12d46a682b3.webp">
-        <img src="/images/blog/blog-e12d46a682b3.webp"
-             alt="WinRAR 打开 from.rar，右栏就是 flag{nev3r_enc0de_t00_sm4ll_fil3_w1th_zip}"
-             
-             loading="lazy" decoding="async" width="1573" height="412"/>
-    </a>
-</div>
+<a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-e12d46a682b3.webp">
+    <img src="/images/blog/blog-e12d46a682b3.webp"
+         alt="WinRAR 打开 from.rar，右栏就是 flag{nev3r_enc0de_t00_sm4ll_fil3_w1th_zip}"
+         
+         loading="lazy" decoding="async" width="1573" height="412"/>
+</a>
 </p>
-<h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
@@ -229,14 +211,12 @@
       <pubDate>Tue, 11 Nov 2025 15:24:51 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-ddctf2018%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90-1/</guid>
       <description>BUUCTF [DDCTF2018]流量分析 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
-      <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
-        <img src="/images/blog/blog-073f6c8f928d.webp"
-             alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a>
 </p>
 <p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
 <hr>
@@ -244,28 +224,24 @@
 <ul>
 <li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
 </ul>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-a81740beb0eb.webp">
-        <img src="/images/blog/blog-a81740beb0eb.webp"
-             alt="题目页「［DDCTF2018］流量分析 1」，附件 attachment.zip"
-             
-             loading="lazy" decoding="async" width="744" height="559"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-a81740beb0eb.webp">
+    <img src="/images/blog/blog-a81740beb0eb.webp"
+         alt="题目页「［DDCTF2018］流量分析 1」，附件 attachment.zip"
+         
+         loading="lazy" decoding="async" width="744" height="559"/>
+</a>
 </p>
-<h3 id="题目描述">题目描述：</h3><p>得到的 flag 请包上 flag{} 提交。</p>
-<h3 id="密文">密文：</h3><p>下载附件解压，得到流量分析.pcap和流量分析.txt</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-9ba14fc7db55.webp">
-        <img src="/images/blog/blog-9ba14fc7db55.webp"
-             alt="两个文件：流量分析.pcap（23,736 KB）与 流量分析.txt（2 KB）"
-             
-             loading="lazy" decoding="async" width="1038" height="84"/>
-    </a>
-</div>
+<h2 id="题目描述">题目描述：</h2><p>得到的 flag 请包上 flag{} 提交。</p>
+<h2 id="密文">密文：</h2><p>下载附件解压，得到流量分析.pcap和流量分析.txt</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-9ba14fc7db55.webp">
+    <img src="/images/blog/blog-9ba14fc7db55.webp"
+         alt="两个文件：流量分析.pcap（23,736 KB）与 流量分析.txt（2 KB）"
+         
+         loading="lazy" decoding="async" width="1038" height="84"/>
+</a>
 </p>
 <hr>
-<h3 id="解题思路">解题思路：</h3><p>1、先看流量分析.txt，看hint二去pcap包里找 <code>“KEY”</code> 。</p>
+<h2 id="解题思路">解题思路：</h2><p>1、先看流量分析.txt，看hint二去pcap包里找 <code>“KEY”</code> 。</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -297,76 +273,62 @@
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">tcp contains <span class="s2">&#34;KEY&#34;</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-a1367428f0cc.webp">
-        <img src="/images/blog/blog-a1367428f0cc.webp"
-             alt="过滤 tcp contains &ldquo;KEY&rdquo;，命中第 6741 号包：FTP Data: 32701 bytes (PASV) (RETR &hellip;"
-             
-             loading="lazy" decoding="async" width="1600" height="632"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-a1367428f0cc.webp">
+    <img src="/images/blog/blog-a1367428f0cc.webp"
+         alt="过滤 tcp contains &ldquo;KEY&rdquo;，命中第 6741 号包：FTP Data: 32701 bytes (PASV) (RETR &hellip;"
+         
+         loading="lazy" decoding="async" width="1600" height="632"/>
+</a>
 </p>
 <p>追踪TCP流，找到一句话提到了密钥，最后大部分是一张图片的base64数据。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-64b09d61e655.webp">
-        <img src="/images/blog/blog-64b09d61e655.webp"
-             alt="追踪 TCP 流 eq 2016：multipart/alternative，Content-transfer-encoding: quoted-printable，红框一大串 =E4=BD=A0=E5=A5=BD…"
-             
-             loading="lazy" decoding="async" width="1284" height="1168"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-64b09d61e655.webp">
+    <img src="/images/blog/blog-64b09d61e655.webp"
+         alt="追踪 TCP 流 eq 2016：multipart/alternative，Content-transfer-encoding: quoted-printable，红框一大串 =E4=BD=A0=E5=A5=BD…"
+         
+         loading="lazy" decoding="async" width="1284" height="1168"/>
+</a>
 </p>
 <p><a href="http://www.hiencode.com/quoted.html#:~:text=%E5%9C%A8%E7%BA%BFQuot"target="_blank" rel="noopener noreferrer">
 Quoted-printable编码</a></p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-7bc8fd6dd0a7.webp">
-        <img src="/images/blog/blog-7bc8fd6dd0a7.webp"
-             alt="Quoted-printable 在线解码：字符集选 utf8，解出「你好，请你将密钥安装到服务器上。谢谢」"
-             
-             loading="lazy" decoding="async" width="1600" height="724"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-7bc8fd6dd0a7.webp">
+    <img src="/images/blog/blog-7bc8fd6dd0a7.webp"
+         alt="Quoted-printable 在线解码：字符集选 utf8，解出「你好，请你将密钥安装到服务器上。谢谢」"
+         
+         loading="lazy" decoding="async" width="1600" height="724"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-573aee832ace.webp">
-        <img src="/images/blog/blog-573aee832ace.webp"
-             alt="同一个流往后翻，第二段 multipart 是 image/png，name=&ldquo;image001.png&rdquo;，编码 base64"
-             
-             loading="lazy" decoding="async" width="1600" height="1238"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-573aee832ace.webp">
+    <img src="/images/blog/blog-573aee832ace.webp"
+         alt="同一个流往后翻，第二段 multipart 是 image/png，name=&ldquo;image001.png&rdquo;，编码 base64"
+         
+         loading="lazy" decoding="async" width="1600" height="1238"/>
+</a>
 </p>
 <p>保存下来，尝试base64解码，另存为png文件。</p>
 <p><a href="https://the-x.cn/encodings/Base64.aspx"target="_blank" rel="noopener noreferrer">Base64 在线解码、编码</a></p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-ef068dd9ae0f.webp">
-        <img src="/images/blog/blog-ef068dd9ae0f.webp"
-             alt="Base64 解码页提示「该内容已经被插件识别为二进制数据」，右下角认出是 png、1164×530"
-             
-             loading="lazy" decoding="async" width="1600" height="693"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-ef068dd9ae0f.webp">
+    <img src="/images/blog/blog-ef068dd9ae0f.webp"
+         alt="Base64 解码页提示「该内容已经被插件识别为二进制数据」，右下角认出是 png、1164×530"
+         
+         loading="lazy" decoding="async" width="1600" height="693"/>
+</a>
 </p>
 <p>得到图片如下：</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-8c698aff595f.webp">
-        <img src="/images/blog/blog-8c698aff595f.webp"
-             alt="解出来的文本以 MIICX 开头，一屏放不下"
-             
-             loading="lazy" decoding="async" width="1164" height="530"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-8c698aff595f.webp">
+    <img src="/images/blog/blog-8c698aff595f.webp"
+         alt="解出来的文本以 MIICX 开头，一屏放不下"
+         
+         loading="lazy" decoding="async" width="1164" height="530"/>
+</a>
 </p>
 <p>2、将图片转换为文本，校对一遍，注意不要出错，套上正确的SSL私钥格式，保存为txt文件。</p>
 <p>ORC在线识别： <a href="https://www.onlineocr.net/zh_hant/"target="_blank" rel="noopener noreferrer">https://www.onlineocr.net/zh_hant/</a></p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-85518948ec70.webp">
-        <img src="/images/blog/blog-85518948ec70.webp"
-             alt="把那张 png 丢进在线 OCR，输出框里就是这串 MIICX… 开头的文本"
-             
-             loading="lazy" decoding="async" width="1542" height="901"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-85518948ec70.webp">
+    <img src="/images/blog/blog-85518948ec70.webp"
+         alt="把那张 png 丢进在线 OCR，输出框里就是这串 MIICX… 开头的文本"
+         
+         loading="lazy" decoding="async" width="1542" height="901"/>
+</a>
 </p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -406,45 +368,37 @@ Quoted-printable编码</a></p>
 </div>
 </div><p>3、给Wireshark添加上TLS密钥，就可以查看到HTTP的内容。</p>
 <p>选择“ <code>首选项</code> ”</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-6f77b8f51db4.webp">
-        <img src="/images/blog/blog-6f77b8f51db4.webp"
-             alt="Wireshark 的「编辑 → 首选项&hellip;」（红框）"
-             
-             loading="lazy" decoding="async" width="1374" height="1080"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-6f77b8f51db4.webp">
+    <img src="/images/blog/blog-6f77b8f51db4.webp"
+         alt="Wireshark 的「编辑 → 首选项&hellip;」（红框）"
+         
+         loading="lazy" decoding="async" width="1374" height="1080"/>
+</a>
 </p>
 <p>选择“ <code>TLS</code> ”，选择TLS密钥文件位置。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-9e6445e025dc.webp">
-        <img src="/images/blog/blog-9e6445e025dc.webp"
-             alt="首选项 → Protocols → TLS，RSA keys list 点 Edit，Key File 填 D:/CTF/资料/Key.txt"
-             
-             loading="lazy" decoding="async" width="1600" height="895"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-9e6445e025dc.webp">
+    <img src="/images/blog/blog-9e6445e025dc.webp"
+         alt="首选项 → Protocols → TLS，RSA keys list 点 Edit，Key File 填 D:/CTF/资料/Key.txt"
+         
+         loading="lazy" decoding="async" width="1600" height="895"/>
+</a>
 </p>
 <p>最后，过滤HTTP流量，追踪HTTP流，得到flag。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-8738d78b8a89.webp">
-        <img src="/images/blog/blog-8738d78b8a89.webp"
-             alt="再过滤 http，只剩 17078、17079 两个包"
-             
-             loading="lazy" decoding="async" width="1600" height="365"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-8738d78b8a89.webp">
+    <img src="/images/blog/blog-8738d78b8a89.webp"
+         alt="再过滤 http，只剩 17078、17079 两个包"
+         
+         loading="lazy" decoding="async" width="1600" height="365"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-0b68c5046f9f.webp">
-        <img src="/images/blog/blog-0b68c5046f9f.webp"
-             alt="追踪 HTTP 流 eq 2019：nginx 欢迎页，末尾红框 DDCTF{0ca2d8642f90e10efd9092cd6a2831c0}"
-             
-             loading="lazy" decoding="async" width="1600" height="1261"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-0b68c5046f9f.webp">
+    <img src="/images/blog/blog-0b68c5046f9f.webp"
+         alt="追踪 HTTP 流 eq 2019：nginx 欢迎页，末尾红框 DDCTF{0ca2d8642f90e10efd9092cd6a2831c0}"
+         
+         loading="lazy" decoding="async" width="1600" height="1261"/>
+</a>
 </p>
-<h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
@@ -462,14 +416,12 @@ Quoted-printable编码</a></p>
       <pubDate>Mon, 20 Oct 2025 08:00:00 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-bsidessf2019zippy-1/</guid>
       <description>BUUCTF [BSidesSF2019]zippy 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
-      <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
-        <img src="/images/blog/blog-073f6c8f928d.webp"
-             alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a>
 </p>
 <p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
 <hr>
@@ -477,28 +429,24 @@ Quoted-printable编码</a></p>
 <ul>
 <li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
 </ul>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-818a34aff393.webp">
-        <img src="/images/blog/blog-818a34aff393.webp"
-             alt="题目页「［BSidesSF2019］zippy 1」，附件 attachment.p…"
-             
-             loading="lazy" decoding="async" width="744" height="562"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-818a34aff393.webp">
+    <img src="/images/blog/blog-818a34aff393.webp"
+         alt="题目页「［BSidesSF2019］zippy 1」，附件 attachment.p…"
+         
+         loading="lazy" decoding="async" width="744" height="562"/>
+</a>
 </p>
-<h3 id="题目描述">题目描述：</h3><p>得到的 flag 请包上 flag{} 提交。</p>
-<h3 id="密文">密文：</h3><p>下载附件，得到attachment.pcapng文件</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-40fbaf0b2eba.webp">
-        <img src="/images/blog/blog-40fbaf0b2eba.webp"
-             alt="attachment.pcapng，大小 4 KB，显示为 Wireshark capture"
-             
-             loading="lazy" decoding="async" width="1027" height="37"/>
-    </a>
-</div>
+<h2 id="题目描述">题目描述：</h2><p>得到的 flag 请包上 flag{} 提交。</p>
+<h2 id="密文">密文：</h2><p>下载附件，得到attachment.pcapng文件</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-40fbaf0b2eba.webp">
+    <img src="/images/blog/blog-40fbaf0b2eba.webp"
+         alt="attachment.pcapng，大小 4 KB，显示为 Wireshark capture"
+         
+         loading="lazy" decoding="async" width="1027" height="37"/>
+</a>
 </p>
 <hr>
-<h3 id="解题思路">解题思路：</h3><p>1、打开attachment.pcapng文件，流量很少，简单浏览发现执行了两条命令。</p>
+<h2 id="解题思路">解题思路：</h2><p>1、打开attachment.pcapng文件，流量很少，简单浏览发现执行了两条命令。</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -513,46 +461,38 @@ Quoted-printable编码</a></p>
 </span></span><span class="line"><span class="cl">使用 unzip 工具来解压 flag.zip 文件。-P 选项后面跟的是解压密码 supercomplexpassword。
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-59b41d774088.webp">
-        <img src="/images/blog/blog-59b41d774088.webp"
-             alt="跟踪 TCP 流，可见 nc -lp 4445 &gt; flag.zip 与 unzip -P supercomplexpassword flag.zip，inflating: flag.txt"
-             
-             loading="lazy" decoding="async" width="1600" height="328"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-59b41d774088.webp">
+    <img src="/images/blog/blog-59b41d774088.webp"
+         alt="跟踪 TCP 流，可见 nc -lp 4445 &gt; flag.zip 与 unzip -P supercomplexpassword flag.zip，inflating: flag.txt"
+         
+         loading="lazy" decoding="async" width="1600" height="328"/>
+</a>
 </p>
 <p>其中，保存下来的flag.zip文件是解题的关键，解压密码 <code>supercomplexpassword</code> 也有用。</p>
 <p>2、在Kali中，使用foremost工具分离流量包中的flag.zip文件</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-abf3f2103af2.webp">
-        <img src="/images/blog/blog-abf3f2103af2.webp"
-             alt="kali 里跑 foremost attachment.pcapng，输出 |foundat=flag.txtUT"
-             
-             loading="lazy" decoding="async" width="595" height="214"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-abf3f2103af2.webp">
+    <img src="/images/blog/blog-abf3f2103af2.webp"
+         alt="kali 里跑 foremost attachment.pcapng，输出 |foundat=flag.txtUT"
+         
+         loading="lazy" decoding="async" width="595" height="214"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-4785bb81321d.webp">
-        <img src="/images/blog/blog-4785bb81321d.webp"
-             alt="cd output/zip 后 ls，得到 00000002.zip"
-             
-             loading="lazy" decoding="async" width="552" height="142"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-4785bb81321d.webp">
+    <img src="/images/blog/blog-4785bb81321d.webp"
+         alt="cd output/zip 后 ls，得到 00000002.zip"
+         
+         loading="lazy" decoding="async" width="552" height="142"/>
+</a>
 </p>
 <p>使用解压密码 <code>supercomplexpassword</code> 解压flag.zip文件，得到flag.txt文件，得到flag</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-d692f94fde92.webp">
-        <img src="/images/blog/blog-d692f94fde92.webp"
-             alt="记事本打开 flag.txt，内容是 CTF{this flag is your flag}"
-             
-             loading="lazy" decoding="async" width="669" height="241"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-d692f94fde92.webp">
+    <img src="/images/blog/blog-d692f94fde92.webp"
+         alt="记事本打开 flag.txt，内容是 CTF{this flag is your flag}"
+         
+         loading="lazy" decoding="async" width="669" height="241"/>
+</a>
 </p>
-<h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
@@ -570,14 +510,12 @@ Quoted-printable编码</a></p>
       <pubDate>Mon, 13 Oct 2025 08:00:00 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-suctf-2019game-1/</guid>
       <description>BUUCTF [SUCTF 2019]Game 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
-      <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
-        <img src="/images/blog/blog-073f6c8f928d.webp"
-             alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a>
 </p>
 <p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
 <hr>
@@ -585,67 +523,55 @@ Quoted-printable编码</a></p>
 <ul>
 <li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
 </ul>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-2d00b648f363.webp">
-        <img src="/images/blog/blog-2d00b648f363.webp"
-             alt="题目页「［SUCTF 2019］Game 1」，附件一张图和 src.zip"
-             
-             loading="lazy" decoding="async" width="742" height="616"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-2d00b648f363.webp">
+    <img src="/images/blog/blog-2d00b648f363.webp"
+         alt="题目页「［SUCTF 2019］Game 1」，附件一张图和 src.zip"
+         
+         loading="lazy" decoding="async" width="742" height="616"/>
+</a>
 </p>
-<h3 id="题目描述">题目描述：</h3><p>感谢菠萝吹雪师傅出题。</p>
+<h2 id="题目描述">题目描述：</h2><p>感谢菠萝吹雪师傅出题。</p>
 <p>flag 请替换 SUCTF{} 为 flag{} 后提交。</p>
-<h3 id="密文">密文：</h3><p>下载附件，得到一张图片和一个网站源代码</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-afb2338ced21.webp">
-        <img src="/images/blog/blog-afb2338ced21.webp"
-             alt="题目配图是动漫女孩的头像"
-             
-             loading="lazy" decoding="async" width="600" height="315"/>
-    </a>
-</div>
+<h2 id="密文">密文：</h2><p>下载附件，得到一张图片和一个网站源代码</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-afb2338ced21.webp">
+    <img src="/images/blog/blog-afb2338ced21.webp"
+         alt="题目配图是动漫女孩的头像"
+         
+         loading="lazy" decoding="async" width="600" height="315"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-cd8f1a0239b4.webp">
-        <img src="/images/blog/blog-cd8f1a0239b4.webp"
-             alt="解压出 css、js 与 index.html（3 KB）"
-             
-             loading="lazy" decoding="async" width="1063" height="151"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-cd8f1a0239b4.webp">
+    <img src="/images/blog/blog-cd8f1a0239b4.webp"
+         alt="解压出 css、js 与 index.html（3 KB）"
+         
+         loading="lazy" decoding="async" width="1063" height="151"/>
+</a>
 </p>
 <hr>
-<h3 id="解题思路">解题思路：</h3><p>1、在网站源代码index.html中，发现经过Base32加密后的密文： <code>ON2WG5DGPNUECSDBNBQV6RTBNMZV6RRRMFTX2===</code></p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-9a55f799b58d.webp">
-        <img src="/images/blog/blog-9a55f799b58d.webp"
-             alt="index.html 里写着 here is your flag:ON2WG5DGPNUECSDBNBQV6RTBNMZV6RRRMFTX2==="
-             
-             loading="lazy" decoding="async" width="1153" height="436"/>
-    </a>
-</div>
+<h2 id="解题思路">解题思路：</h2><p>1、在网站源代码index.html中，发现经过Base32加密后的密文： <code>ON2WG5DGPNUECSDBNBQV6RTBNMZV6RRRMFTX2===</code></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-9a55f799b58d.webp">
+    <img src="/images/blog/blog-9a55f799b58d.webp"
+         alt="index.html 里写着 here is your flag:ON2WG5DGPNUECSDBNBQV6RTBNMZV6RRRMFTX2==="
+         
+         loading="lazy" decoding="async" width="1153" height="436"/>
+</a>
 </p>
 <p><a href="https://www.qqxiuzi.cn/bianma/base.php"target="_blank" rel="noopener noreferrer">Base32编码解码</a>
 使用在线网站进行解密，得到假的flag： <code>suctf{hAHaha_Fak3_F1ag}</code></p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-a3ecee12848b.webp">
-        <img src="/images/blog/blog-a3ecee12848b.webp"
-             alt="Base32 解码得到 suctf{hAHaha_Fak3_F1ag}，是个假 flag"
-             
-             loading="lazy" decoding="async" width="1552" height="639"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-a3ecee12848b.webp">
+    <img src="/images/blog/blog-a3ecee12848b.webp"
+         alt="Base32 解码得到 suctf{hAHaha_Fak3_F1ag}，是个假 flag"
+         
+         loading="lazy" decoding="async" width="1552" height="639"/>
+</a>
 </p>
 <p>2、转过方向，看看那张图片。发现存在LSB隐写，密文为： <code>U2FsdGVkX1+zHjSBeYPtWQVSwXzcVFZLu6Qm0To/KeuHg8vKAxFrVQ==</code></p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-27c069752cf9.webp">
-        <img src="/images/blog/blog-27c069752cf9.webp"
-             alt="StegSolve Data Extract 勾 Red/Green/Blue 的 0 位、MSB First、RGB，Preview 得到 U2FsdGVkX1&#43;zHjSB…"
-             
-             loading="lazy" decoding="async" width="1072" height="832"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-27c069752cf9.webp">
+    <img src="/images/blog/blog-27c069752cf9.webp"
+         alt="StegSolve Data Extract 勾 Red/Green/Blue 的 0 位、MSB First、RGB，Preview 得到 U2FsdGVkX1&#43;zHjSB…"
+         
+         loading="lazy" decoding="async" width="1072" height="832"/>
+</a>
 </p>
 <p><a href="https://www.qqxiuzi.cn/bianma/base64.htm"target="_blank" rel="noopener noreferrer">Base64编码转换</a>
 密文与Base64编码非常相似，并且Base64解码后头部是&quot;Salted&quot;，猜测加密方式为AES或3DES。（根据U2FsdGVkX1开头，也有同样效果）</p>
@@ -653,36 +579,30 @@ Quoted-printable编码</a></p>
 <p><strong>3DES</strong> (Triple DES): PKCS#5 的早期实现通常使用 3DES 加密算法。当使用 3DES 时，加密的数据块可能会以 “Salted” 开头，后面跟着一个随机生成的盐值，用于派生密钥。
 <strong>AES</strong> (Advanced Encryption Standard): 虽然 AES 通常不需要特定的前缀，但在某些实现中，如果使用 PKCS#5 或者类似的密码派生标准，也可能看到类似的前缀。</p>
 </blockquote>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-0a5358714e87.webp">
-        <img src="/images/blog/blog-0a5358714e87.webp"
-             alt="Base64 解码（UTF-16）同样只得到 Salted__ 开头的乱码"
-             
-             loading="lazy" decoding="async" width="1540" height="672"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-0a5358714e87.webp">
+    <img src="/images/blog/blog-0a5358714e87.webp"
+         alt="Base64 解码（UTF-16）同样只得到 Salted__ 开头的乱码"
+         
+         loading="lazy" decoding="async" width="1540" height="672"/>
+</a>
 </p>
 <p>3、加密方式是3DES，密钥为之前的假flag： <code>suctf{hAHaha_Fak3_F1ag}</code> ，解密得到flag
 <a href="https://www.sojson.com/encrypt_triple_des.html"target="_blank" rel="noopener noreferrer">TripleDes加密/解密</a></p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-183c40e5fcea.webp">
-        <img src="/images/blog/blog-183c40e5fcea.webp"
-             alt="3DES 解密：密文 suctf{U_F0und_1t}，密码填上一步的假 flag"
-             
-             loading="lazy" decoding="async" width="1600" height="329"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-183c40e5fcea.webp">
+    <img src="/images/blog/blog-183c40e5fcea.webp"
+         alt="3DES 解密：密文 suctf{U_F0und_1t}，密码填上一步的假 flag"
+         
+         loading="lazy" decoding="async" width="1600" height="329"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-a35c1f6e831b.webp">
-        <img src="/images/blog/blog-a35c1f6e831b.webp"
-             alt="html 打开是「WELCOME TO SUCTF」加一个魔方"
-             
-             loading="lazy" decoding="async" width="1242" height="1341"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-a35c1f6e831b.webp">
+    <img src="/images/blog/blog-a35c1f6e831b.webp"
+         alt="html 打开是「WELCOME TO SUCTF」加一个魔方"
+         
+         loading="lazy" decoding="async" width="1242" height="1341"/>
+</a>
 </p>
-<h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
@@ -700,14 +620,12 @@ Quoted-printable编码</a></p>
       <pubDate>Mon, 06 Oct 2025 12:09:55 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-usb-1/</guid>
       <description>BUUCTF USB 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
-      <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
-        <img src="/images/blog/blog-073f6c8f928d.webp"
-             alt="文章题图：蓝发动漫少女，配文「刷题嘛~？一起呀」"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章题图：蓝发动漫少女，配文「刷题嘛~？一起呀」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a>
 </p>
 <p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
 <hr>
@@ -718,141 +636,115 @@ Quoted-printable编码</a></p>
 <li><a href="https://blog.csdn.net/mochu7777777/article/details/109632626"target="_blank" rel="noopener noreferrer">BUUCTF：USB</a></li>
 <li><a href="https://www.cnblogs.com/Dreamerwd/p/15159027.html#:~:text=%E5%85%88%E6%8A%8A%E5%8E%8B%E7%BC%A9%E5%8C%85%E6%8F%90"target="_blank" rel="noopener noreferrer">(usb键盘隐写)buuctf:USB</a></li>
 </ul>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-0e35bad8e0cb.webp">
-        <img src="/images/blog/blog-0e35bad8e0cb.webp"
-             alt="BUUCTF 题目「USB 1」页面，提示 Do your konw usb??，附件为 8c90b141-7….zip"
-             
-             loading="lazy" decoding="async" width="738" height="553"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-0e35bad8e0cb.webp">
+    <img src="/images/blog/blog-0e35bad8e0cb.webp"
+         alt="BUUCTF 题目「USB 1」页面，提示 Do your konw usb??，附件为 8c90b141-7….zip"
+         
+         loading="lazy" decoding="async" width="738" height="553"/>
+</a>
 </p>
-<h3 id="题目描述">题目描述：</h3><p>Do your konw usb?? 注意：得到的 flag 请包上 flag{} 提交</p>
-<h3 id="密文">密文：</h3><p>下载附件解压，得到233.rar和key.ftm文件</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-da2483d7943d.webp">
-        <img src="/images/blog/blog-da2483d7943d.webp"
-             alt="解压得到 233.rar、key.ftm 与一个同名文件夹"
-             
-             loading="lazy" decoding="async" width="1033" height="144"/>
-    </a>
-</div>
+<h2 id="题目描述">题目描述：</h2><p>Do your konw usb?? 注意：得到的 flag 请包上 flag{} 提交</p>
+<h2 id="密文">密文：</h2><p>下载附件解压，得到233.rar和key.ftm文件</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-da2483d7943d.webp">
+    <img src="/images/blog/blog-da2483d7943d.webp"
+         alt="解压得到 233.rar、key.ftm 与一个同名文件夹"
+         
+         loading="lazy" decoding="async" width="1033" height="144"/>
+</a>
 </p>
 <hr>
-<h3 id="解题思路">解题思路：</h3><p>1、解压233.rar，发现文件损坏，233.png没有解压出来，flag.txt文件中没有flag。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-527b2037c397.webp">
-        <img src="/images/blog/blog-527b2037c397.webp"
-             alt="WinRAR 诊断信息：文件头已损坏，233.png 无法解压"
-             
-             loading="lazy" decoding="async" width="655" height="517"/>
-    </a>
-</div>
+<h2 id="解题思路">解题思路：</h2><p>1、解压233.rar，发现文件损坏，233.png没有解压出来，flag.txt文件中没有flag。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-527b2037c397.webp">
+    <img src="/images/blog/blog-527b2037c397.webp"
+         alt="WinRAR 诊断信息：文件头已损坏，233.png 无法解压"
+         
+         loading="lazy" decoding="async" width="655" height="517"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-d324a8af13bf.webp">
-        <img src="/images/blog/blog-d324a8af13bf.webp"
-             alt="flag.txt 内容只有一句「想要flag??????」"
-             
-             loading="lazy" decoding="async" width="531" height="259"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-d324a8af13bf.webp">
+    <img src="/images/blog/blog-d324a8af13bf.webp"
+         alt="flag.txt 内容只有一句「想要flag??????」"
+         
+         loading="lazy" decoding="async" width="531" height="259"/>
+</a>
 </p>
 <p>用010Editor打开，提示文件的第三个块CRC报错，也就是233.rar的文件块。</p>
 <blockquote>
 <p>RAR是有四个文件块组成的，分别是分别是 <code>标记块</code> 、 <code>归档头部块</code> 、 <code>文件块</code> 、 <code>结束块</code> 。</p>
 </blockquote>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-ef02fd684d16.webp">
-        <img src="/images/blog/blog-ef02fd684d16.webp"
-             alt="010 Editor 打开 233.rar，文件头是 Rar!，底部报 Header CRC mismatch in block #3"
-             
-             loading="lazy" decoding="async" width="1600" height="1239"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-ef02fd684d16.webp">
+    <img src="/images/blog/blog-ef02fd684d16.webp"
+         alt="010 Editor 打开 233.rar，文件头是 Rar!，底部报 Header CRC mismatch in block #3"
+         
+         loading="lazy" decoding="async" width="1600" height="1239"/>
+</a>
 </p>
 <p>检查发现是文件块的HEAD_TYPE出错，原数值应为0x74，而非0x7A。修改后即可成功解压。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-575d59d97675.webp">
-        <img src="/images/blog/blog-575d59d97675.webp"
-             alt="把偏移处的 CF 改成 00 修正文件头"
-             
-             loading="lazy" decoding="async" width="1378" height="310"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-575d59d97675.webp">
+    <img src="/images/blog/blog-575d59d97675.webp"
+         alt="把偏移处的 CF 改成 00 修正文件头"
+         
+         loading="lazy" decoding="async" width="1378" height="310"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-2826f7b229b4.webp">
-        <img src="/images/blog/blog-2826f7b229b4.webp"
-             alt="另一处 62 也改成 00，修正后 RAR 可正常识别"
-             
-             loading="lazy" decoding="async" width="1369" height="307"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-2826f7b229b4.webp">
+    <img src="/images/blog/blog-2826f7b229b4.webp"
+         alt="另一处 62 也改成 00，修正后 RAR 可正常识别"
+         
+         loading="lazy" decoding="async" width="1369" height="307"/>
+</a>
 </p>
 <p>2、解压已修改后的文件，得到233.png</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-f7a156875e30.webp">
-        <img src="/images/blog/blog-f7a156875e30.webp"
-             alt="修复后解出的 233.png，是一张湖边长椅与女子背影的风景照"
-             
-             loading="lazy" decoding="async" width="951" height="951"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-f7a156875e30.webp">
+    <img src="/images/blog/blog-f7a156875e30.webp"
+         alt="修复后解出的 233.png，是一张湖边长椅与女子背影的风景照"
+         
+         loading="lazy" decoding="async" width="951" height="951"/>
+</a>
 </p>
 <p>使用StegSolve打开图片，在Blue plane 0通道发现一个二维码</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-1b6f74b56b0f.webp">
-        <img src="/images/blog/blog-1b6f74b56b0f.webp"
-             alt="StegSolve 查看 Blue plane 0，浮现出一个二维码"
-             
-             loading="lazy" decoding="async" width="1443" height="1527"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-1b6f74b56b0f.webp">
+    <img src="/images/blog/blog-1b6f74b56b0f.webp"
+         alt="StegSolve 查看 Blue plane 0，浮现出一个二维码"
+         
+         loading="lazy" decoding="async" width="1443" height="1527"/>
+</a>
 </p>
 <p>扫描二维码得到疑似flag的密文： <code>ci{v3erf_0tygidv2_fc0}</code> ，猜测为维吉尼亚密码。但缺少key值（密钥），暂时无法解密</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-649c6a5490f8.webp">
-        <img src="/images/blog/blog-649c6a5490f8.webp"
-             alt="QR Research 解码得到 c［V3erf_0tygidv2_fc0}"
-             
-             loading="lazy" decoding="async" width="796" height="880"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-649c6a5490f8.webp">
+    <img src="/images/blog/blog-649c6a5490f8.webp"
+         alt="QR Research 解码得到 c［V3erf_0tygidv2_fc0}"
+         
+         loading="lazy" decoding="async" width="796" height="880"/>
+</a>
 </p>
 <p>3、回过头，key.ftm中应该就有我们要的key值</p>
 <blockquote>
 <p><strong>FTM</strong> 是FamiTracker，用于生产任天堂（NES）系统的音乐的音频节目创建的音频跟踪器模块。 它包括短的音频样本和一系列包含旋律音符。</p>
 </blockquote>
 <p>在010 Editor中搜索“key”关键字，发现隐藏zip压缩包，内部有key.pcap</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-b20a5511dea4.webp">
-        <img src="/images/blog/blog-b20a5511dea4.webp"
-             alt="十六进制里 50 4B 03 04 处发现 key.pcap，查找结果中多处命中 KEY"
-             
-             loading="lazy" decoding="async" width="1384" height="935"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-b20a5511dea4.webp">
+    <img src="/images/blog/blog-b20a5511dea4.webp"
+         alt="十六进制里 50 4B 03 04 处发现 key.pcap，查找结果中多处命中 KEY"
+         
+         loading="lazy" decoding="async" width="1384" height="935"/>
+</a>
 </p>
 <p>将zip的数据另存为一个单独的zip文件，解压得到key.pcap。（或者使用WinRAR直接打开key.ftm）</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-bab34358f88c.webp">
-        <img src="/images/blog/blog-bab34358f88c.webp"
-             alt="解包得到的 key.pcap，37 KB"
-             
-             loading="lazy" decoding="async" width="1024" height="46"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-bab34358f88c.webp">
+    <img src="/images/blog/blog-bab34358f88c.webp"
+         alt="解包得到的 key.pcap，37 KB"
+         
+         loading="lazy" decoding="async" width="1024" height="46"/>
+</a>
 </p>
 <p>打开发现全部为USB的流量</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-b38eda786b05.webp">
-        <img src="/images/blog/blog-b38eda786b05.webp"
-             alt="Wireshark 打开 key.pcap，全是 USB URB_INTERRUPT in 包，底部显示 Leftover Capture Data"
-             
-             loading="lazy" decoding="async" width="1600" height="646"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-b38eda786b05.webp">
+    <img src="/images/blog/blog-b38eda786b05.webp"
+         alt="Wireshark 打开 key.pcap，全是 USB URB_INTERRUPT in 包，底部显示 Leftover Capture Data"
+         
+         loading="lazy" decoding="async" width="1600" height="646"/>
+</a>
 </p>
 <p>使用隐写脚本USBUsbKeyboardDataHacker.py，得到内容 <code>aababacbbdbdccccdcdcdbbcccbcbbcbbaababaaaaaaaaaaaaaaaaaakey{xinan}</code> ，key值为 <code>xinan</code></p>
 <p><a href="https://github.com/WangYihang/UsbKeyboardDataHacker"target="_blank" rel="noopener noreferrer">https://github.com/WangYihang/UsbKeyboardDataHacker
@@ -865,38 +757,32 @@ Quoted-printable编码</a></p>
 <pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">python UsbKeyboardDataHacker.py /root/key.pcap
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-1ba8842d30f3.webp">
-        <img src="/images/blog/blog-1ba8842d30f3.webp"
-             alt="Kali 运行 UsbKeyboardDataHacker.py，还原出按键串并以 akey{xinan} 结尾（红框）"
-             
-             loading="lazy" decoding="async" width="1428" height="244"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-1ba8842d30f3.webp">
+    <img src="/images/blog/blog-1ba8842d30f3.webp"
+         alt="Kali 运行 UsbKeyboardDataHacker.py，还原出按键串并以 akey{xinan} 结尾（红框）"
+         
+         loading="lazy" decoding="async" width="1428" height="244"/>
+</a>
 </p>
 <p>4、使用得到的key值，解密维吉尼亚密码，得到 <code>fa{i3eei_0llgvgn2_sc0}</code>
 <a href="https://www.qqxiuzi.cn/bianma/weijiniyamima.php"target="_blank" rel="noopener noreferrer">维吉尼亚密码加密解密</a></p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-31dc8423c9c2.webp">
-        <img src="/images/blog/blog-31dc8423c9c2.webp"
-             alt="维吉尼亚密码工具：ci{v3erf_0tygidv2_fc0} 配密钥 xinan，解出 fa{i3eei_0llgvgn2_sc0}"
-             
-             loading="lazy" decoding="async" width="1501" height="685"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-31dc8423c9c2.webp">
+    <img src="/images/blog/blog-31dc8423c9c2.webp"
+         alt="维吉尼亚密码工具：ci{v3erf_0tygidv2_fc0} 配密钥 xinan，解出 fa{i3eei_0llgvgn2_sc0}"
+         
+         loading="lazy" decoding="async" width="1501" height="685"/>
+</a>
 </p>
 <p>猜测明文又经过栅栏加密，解密得到 <code>flag{vig3ne2e_is_c00l}</code>
 <a href="https://www.qqxiuzi.cn/bianma/zhalanmima.php"target="_blank" rel="noopener noreferrer">栅栏密码加密解密</a></p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-5004873c1f2e.webp">
-        <img src="/images/blog/blog-5004873c1f2e.webp"
-             alt="栅栏密码工具：每组 2 字，把上一步结果还原为 flag{vig3ne2e_is_c00l}"
-             
-             loading="lazy" decoding="async" width="1497" height="685"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-5004873c1f2e.webp">
+    <img src="/images/blog/blog-5004873c1f2e.webp"
+         alt="栅栏密码工具：每组 2 字，把上一步结果还原为 flag{vig3ne2e_is_c00l}"
+         
+         loading="lazy" decoding="async" width="1497" height="685"/>
+</a>
 </p>
-<h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
@@ -912,14 +798,12 @@ Quoted-printable编码</a></p>
       <pubDate>Mon, 15 Sep 2025 08:30:00 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-rctf2019draw-1/</guid>
       <description>BUUCTF [RCTF2019]draw 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
-      <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
-        <img src="/images/blog/blog-073f6c8f928d.webp"
-             alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a>
 </p>
 <p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
 <hr>
@@ -929,25 +813,21 @@ Quoted-printable编码</a></p>
 <li><a href="https://blog.csdn.net/mochu7777777/article/details/105369804"target="_blank" rel="noopener noreferrer">BUUCTF：［RCTF2019］draw</a></li>
 <li><a href="https://blog.rois.io/2019/06/06/rctf-2019-official-writeup/#:~:text=%E4%BD%BF%E7%94%A8Wire"target="_blank" rel="noopener noreferrer">RCTF 2019 Official Writeup</a></li>
 </ul>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-3f2a322f5d3f.webp">
-        <img src="/images/blog/blog-3f2a322f5d3f.webp"
-             alt="题目页「［RCTF2019］draw 1」，附件 attachment.txt"
-             
-             loading="lazy" decoding="async" width="736" height="553"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-3f2a322f5d3f.webp">
+    <img src="/images/blog/blog-3f2a322f5d3f.webp"
+         alt="题目页「［RCTF2019］draw 1」，附件 attachment.txt"
+         
+         loading="lazy" decoding="async" width="736" height="553"/>
+</a>
 </p>
-<h3 id="题目描述">题目描述：</h3><p>得到的 flag 请包上 flag{} 提交。</p>
-<h3 id="密文">密文：</h3><p>保存attachment.txt文件，内容如下：</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-4a0c9cfa8624.webp">
-        <img src="/images/blog/blog-4a0c9cfa8624.webp"
-             alt="Logo 绘图指令文本，含 cs、pu、lt、fd、setcolor pick 等命令"
-             
-             loading="lazy" decoding="async" width="1600" height="213"/>
-    </a>
-</div>
+<h2 id="题目描述">题目描述：</h2><p>得到的 flag 请包上 flag{} 提交。</p>
+<h2 id="密文">密文：</h2><p>保存attachment.txt文件，内容如下：</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-4a0c9cfa8624.webp">
+    <img src="/images/blog/blog-4a0c9cfa8624.webp"
+         alt="Logo 绘图指令文本，含 cs、pu、lt、fd、setcolor pick 等命令"
+         
+         loading="lazy" decoding="async" width="1600" height="213"/>
+</a>
 </p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -958,16 +838,14 @@ Quoted-printable编码</a></p>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><hr>
-<h3 id="解题思路">解题思路：</h3><p>1、从题目和文本的数据可以看出，要画出什么东西。数据是Logo语言代码，使用任意Logo语言解释器就可以运行代码，得到flag。</p>
+<h2 id="解题思路">解题思路：</h2><p>1、从题目和文本的数据可以看出，要画出什么东西。数据是Logo语言代码，使用任意Logo语言解释器就可以运行代码，得到flag。</p>
 <p>Logo解释器： <a href="https://www.calormen.com/jslogo/"target="_blank" rel="noopener noreferrer">https://www.calormen.com/jslogo/</a></p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-431ad3305e14.webp">
-        <img src="/images/blog/blog-431ad3305e14.webp"
-             alt="Logo 解释器把指令渲染成残缺的 RCTF_HexLogo 字样"
-             
-             loading="lazy" decoding="async" width="1600" height="1145"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-431ad3305e14.webp">
+    <img src="/images/blog/blog-431ad3305e14.webp"
+         alt="Logo 解释器把指令渲染成残缺的 RCTF_HexLogo 字样"
+         
+         loading="lazy" decoding="async" width="1600" height="1145"/>
+</a>
 </p>
 <p>附一个类似的python代码：</p>
 <div class="highlight"><div class="chroma">
@@ -1326,16 +1204,14 @@ Quoted-printable编码</a></p>
 </span></span><span class="line"><span class="cl"><span class="n">turtle</span><span class="o">.</span><span class="n">done</span><span class="p">()</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-b0ecbc7614a8.webp">
-        <img src="/images/blog/blog-b0ecbc7614a8.webp"
-             alt="Python Turtle 画出旋转 90 度的字样，要转过来才能读"
-             
-             loading="lazy" decoding="async" width="1566" height="738"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-b0ecbc7614a8.webp">
+    <img src="/images/blog/blog-b0ecbc7614a8.webp"
+         alt="Python Turtle 画出旋转 90 度的字样，要转过来才能读"
+         
+         loading="lazy" decoding="async" width="1566" height="738"/>
+</a>
 </p>
-<h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
@@ -1351,14 +1227,12 @@ Quoted-printable编码</a></p>
       <pubDate>Mon, 25 Aug 2025 08:00:00 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-swpu2019network-1/</guid>
       <description>BUUCTF [SWPU2019]Network 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
-      <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
-        <img src="/images/blog/blog-073f6c8f928d.webp"
-             alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a>
 </p>
 <p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
 <hr>
@@ -1370,17 +1244,15 @@ Quoted-printable编码</a></p>
 <li><a href="https://blog.csdn.net/YueXuan_521/article/details/134055375?ops_request_misc=%257B%2522request%255Fid%2522%253A%25225BBF48C9-3DA8-4305-A79E-650F13C45E11%2522%252C%2522scm%2522%253A%252220140713.130102334.pc%255Fblog.%2522%257D&amp;request_id=5BBF48C9-3DA8-4305-A79E-650F13C45E11&amp;biz_id=0&amp;utm_medium=distribute.pc_search_result.none-task-blog-2~blog~first_rank_ecpm_v1~rank_v31_ecpm-1-134055375-null-null.nonecase&amp;utm_term=%E4%BC%AA%E5%8A%A0%E5%AF%86&amp;spm=1018.2226.3001.4450"target="_blank" rel="noopener noreferrer">BUUCTF zip伪加密 1</a></li>
 <li><a href="https://guokeya.github.io/post/swpu2019networkttl-yin-xie/#:~:text=%E8%BF%99%E5%B0%B1%E6%98%AFTTL"target="_blank" rel="noopener noreferrer">TTL隐写</a></li>
 </ul>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-e1b72d3d8327.webp">
-        <img src="/images/blog/blog-e1b72d3d8327.webp"
-             alt="题目页「［SWPU2019］Network 1」，附件 attachment.txt"
-             
-             loading="lazy" decoding="async" width="742" height="552"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-e1b72d3d8327.webp">
+    <img src="/images/blog/blog-e1b72d3d8327.webp"
+         alt="题目页「［SWPU2019］Network 1」，附件 attachment.txt"
+         
+         loading="lazy" decoding="async" width="742" height="552"/>
+</a>
 </p>
-<h3 id="题目描述">题目描述：</h3><p>得到的 flag 请包上 flag{} 提交。</p>
-<h3 id="密文">密文：</h3><p>保存附件为attachment.txt文件。</p>
+<h2 id="题目描述">题目描述：</h2><p>得到的 flag 请包上 flag{} 提交。</p>
+<h2 id="密文">密文：</h2><p>保存附件为attachment.txt文件。</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">  1
@@ -1668,7 +1540,7 @@ Quoted-printable编码</a></p>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><hr>
-<h3 id="解题思路">解题思路：</h3><p>1、文件内的数据只有四种类型： <code>63、127、191、255</code> ，确定为 <strong>TTL隐写</strong> 。</p>
+<h2 id="解题思路">解题思路：</h2><p>1、文件内的数据只有四种类型： <code>63、127、191、255</code> ，确定为 <strong>TTL隐写</strong> 。</p>
 <p>解密脚本如下：</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -1713,43 +1585,35 @@ Quoted-printable编码</a></p>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>解得数据为ZIP压缩包，修改后缀保存。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-7f472eae9cc2.webp">
-        <img src="/images/blog/blog-7f472eae9cc2.webp"
-             alt="010 Editor 打开 result.txt，红框标出 50 4B 03 04 与 61 67 2E 74 78 74，即 ZIP 头和 ag.txt"
-             
-             loading="lazy" decoding="async" width="1380" height="712"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-7f472eae9cc2.webp">
+    <img src="/images/blog/blog-7f472eae9cc2.webp"
+         alt="010 Editor 打开 result.txt，红框标出 50 4B 03 04 与 61 67 2E 74 78 74，即 ZIP 头和 ag.txt"
+         
+         loading="lazy" decoding="async" width="1380" height="712"/>
+</a>
 </p>
 <p>2、ZIP压缩包伪加密，修改相关参数解压得到flag.txt。</p>
 <p><a href="https://blog.csdn.net/YueXuan_521/article/details/134055375?ops_request_misc=%257B%2522request%255Fid%2522%253A%25225BBF48C9-3DA8-4305-A79E-650F13C45E11%2522%252C%2522scm%2522%253A%252220140713.130102334.pc%255Fblog.%2522%257D&amp;request_id=5BBF48C9-3DA8-4305-A79E-650F13C45E11&amp;biz_id=0&amp;utm_medium=distribute.pc_search_result.none-task-blog-2~blog~first_rank_ecpm_v1~rank_v31_ecpm-1-134055375-null-null.nonecase&amp;utm_term=%E4%BC%AA%E5%8A%A0%E5%AF%86&amp;spm=1018.2226.3001.4450"target="_blank" rel="noopener noreferrer">BUUCTF zip伪加密 1</a></p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-0bc5cf9fa348.webp">
-        <img src="/images/blog/blog-0bc5cf9fa348.webp"
-             alt="同一文件更靠前的偏移，红框标出 00 00 加密标志位"
-             
-             loading="lazy" decoding="async" width="1387" height="271"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-0bc5cf9fa348.webp">
+    <img src="/images/blog/blog-0bc5cf9fa348.webp"
+         alt="同一文件更靠前的偏移，红框标出 00 00 加密标志位"
+         
+         loading="lazy" decoding="async" width="1387" height="271"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-2824e68f4f7b.webp">
-        <img src="/images/blog/blog-2824e68f4f7b.webp"
-             alt="0x171A0h 附近，红框的 00 00 与 50 4B 并列，右侧能看到 flag.txt"
-             
-             loading="lazy" decoding="async" width="1440" height="549"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-2824e68f4f7b.webp">
+    <img src="/images/blog/blog-2824e68f4f7b.webp"
+         alt="0x171A0h 附近，红框的 00 00 与 50 4B 并列，右侧能看到 flag.txt"
+         
+         loading="lazy" decoding="async" width="1440" height="549"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-629c6cf51798.webp">
-        <img src="/images/blog/blog-629c6cf51798.webp"
-             alt="0x2E3C0h 附近又出现 00 00 与 50 4B、flag.txt"
-             
-             loading="lazy" decoding="async" width="1422" height="583"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-629c6cf51798.webp">
+    <img src="/images/blog/blog-629c6cf51798.webp"
+         alt="0x2E3C0h 附近又出现 00 00 与 50 4B、flag.txt"
+         
+         loading="lazy" decoding="async" width="1422" height="583"/>
+</a>
 </p>
 <p>3、flag.txt的数据经过Base64加密，需要Base64循环解密脚本。</p>
 <div class="highlight"><div class="chroma">
@@ -1828,16 +1692,14 @@ Quoted-printable编码</a></p>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>解得内容为flag。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-d075a0c6bd10.webp">
-        <img src="/images/blog/blog-d075a0c6bd10.webp"
-             alt="程序输出 最终结果: {189ff9e5b743ae95f940a6ccc6dbd9ab}，循环次数 30"
-             
-             loading="lazy" decoding="async" width="732" height="216"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-d075a0c6bd10.webp">
+    <img src="/images/blog/blog-d075a0c6bd10.webp"
+         alt="程序输出 最终结果: {189ff9e5b743ae95f940a6ccc6dbd9ab}，循环次数 30"
+         
+         loading="lazy" decoding="async" width="732" height="216"/>
+</a>
 </p>
-<h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
@@ -1853,14 +1715,12 @@ Quoted-printable编码</a></p>
       <pubDate>Mon, 18 Aug 2025 08:00:00 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-gkctf-2021%E7%AD%BE%E5%88%B0-1/</guid>
       <description>BUUCTF [GKCTF 2021]签到 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
-      <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
-        <img src="/images/blog/blog-073f6c8f928d.webp"
-             alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a>
 </p>
 <p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
 <hr>
@@ -1870,28 +1730,24 @@ Quoted-printable编码</a></p>
 <li><a href="https://www.freebuf.com/articles/web/278710.html"target="_blank" rel="noopener noreferrer">GKCTF X DASCTF应急挑战杯 签到题WP</a></li>
 <li><a href="https://www.cnblogs.com/fishjumpriver/p/18015798"target="_blank" rel="noopener noreferrer">［GKCTF 2021］签到</a></li>
 </ul>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-0684edafa6ed.webp">
-        <img src="/images/blog/blog-0684edafa6ed.webp"
-             alt="题目页「［GKCTF 2021］签到 1」，flag 由 flag 头包裹，附件 tmpshell.pca…"
-             
-             loading="lazy" decoding="async" width="733" height="552"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-0684edafa6ed.webp">
+    <img src="/images/blog/blog-0684edafa6ed.webp"
+         alt="题目页「［GKCTF 2021］签到 1」，flag 由 flag 头包裹，附件 tmpshell.pca…"
+         
+         loading="lazy" decoding="async" width="733" height="552"/>
+</a>
 </p>
-<h3 id="题目描述">题目描述：</h3><p>师傅们玩的开心~（flag由flag头包裹</p>
-<h3 id="密文">密文：</h3><p>下载附件，得到tmpshell.pcapng文件</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-098d6da2ca65.webp">
-        <img src="/images/blog/blog-098d6da2ca65.webp"
-             alt="tmpshell.pcapng，大小 33 KB，显示为 Wireshark capture"
-             
-             loading="lazy" decoding="async" width="1036" height="39"/>
-    </a>
-</div>
+<h2 id="题目描述">题目描述：</h2><p>师傅们玩的开心~（flag由flag头包裹</p>
+<h2 id="密文">密文：</h2><p>下载附件，得到tmpshell.pcapng文件</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-098d6da2ca65.webp">
+    <img src="/images/blog/blog-098d6da2ca65.webp"
+         alt="tmpshell.pcapng，大小 33 KB，显示为 Wireshark capture"
+         
+         loading="lazy" decoding="async" width="1036" height="39"/>
+</a>
 </p>
 <hr>
-<h3 id="解题思路">解题思路：</h3><p>1、打开流量文件，照常追踪TCP数据流，到第五个流中发现flag相关信息。</p>
+<h2 id="解题思路">解题思路：</h2><p>1、打开流量文件，照常追踪TCP数据流，到第五个流中发现flag相关信息。</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -1900,14 +1756,12 @@ Quoted-printable编码</a></p>
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">tcp.stream eq <span class="m">5</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-1c02068513c5.webp">
-        <img src="/images/blog/blog-1c02068513c5.webp"
-             alt="跟踪 TCP 流 eq 5，红框 QER1=cat%2FF14g%7Cbase64，即 URL 编码的 cat /F14g|base64，响应是一大段 base64"
-             
-             loading="lazy" decoding="async" width="1600" height="1168"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-1c02068513c5.webp">
+    <img src="/images/blog/blog-1c02068513c5.webp"
+         alt="跟踪 TCP 流 eq 5，红框 QER1=cat%2FF14g%7Cbase64，即 URL 编码的 cat /F14g|base64，响应是一大段 base64"
+         
+         loading="lazy" decoding="async" width="1600" height="1168"/>
+</a>
 </p>
 <p>将传输的数据复制下来，进行解密。</p>
 <div class="highlight"><div class="chroma">
@@ -2030,26 +1884,22 @@ Quoted-printable编码</a></p>
 </span></span><span class="line"><span class="cl"><span class="o">==</span>QIhM0QDN0Q
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-4e89628ce499.webp">
-        <img src="/images/blog/blog-4e89628ce499.webp"
-             alt="响应正文的 base64，末尾红框标出 ==QHm0QDN0Q"
-             
-             loading="lazy" decoding="async" width="1003" height="291"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-4e89628ce499.webp">
+    <img src="/images/blog/blog-4e89628ce499.webp"
+         alt="响应正文的 base64，末尾红框标出 ==QHm0QDN0Q"
+         
+         loading="lazy" decoding="async" width="1003" height="291"/>
+</a>
 </p>
 <p>2、在tmpshell.pcapng文件的其他流量上，也存在逆序的数据。
 例如：命令whoami，得到数据 <code>595852685a4331336433634b</code> 。
 经过解密，得到 <code>atad-www</code> ，逆序应为 <code>www-data</code></p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-69c8248227c4.webp">
-        <img src="/images/blog/blog-69c8248227c4.webp"
-             alt="跟踪 eq 3，红框 QER1=whoami，返回 595852685a43313364336334b，即 base64 的 root"
-             
-             loading="lazy" decoding="async" width="1179" height="841"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-69c8248227c4.webp">
+    <img src="/images/blog/blog-69c8248227c4.webp"
+         alt="跟踪 eq 3，红框 QER1=whoami，返回 595852685a43313364336334b，即 base64 的 root"
+         
+         loading="lazy" decoding="async" width="1179" height="841"/>
+</a>
 </p>
 <p>所以，将上面的数据进行按行逆序输出。
 <a href="https://www.qqxiuzi.cn/zh/daoxu/"target="_blank" rel="noopener noreferrer">文字倒序排列</a></p>
@@ -2061,14 +1911,12 @@ Quoted-printable编码</a></p>
 <pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">cat flag <span class="p">|</span> rev
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-55d31045a17b.webp">
-        <img src="/images/blog/blog-55d31045a17b.webp"
-             alt="cat flag | rev 的输出，同样以 ==QHm0QDN0Q 结尾"
-             
-             loading="lazy" decoding="async" width="1315" height="396"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-55d31045a17b.webp">
+    <img src="/images/blog/blog-55d31045a17b.webp"
+         alt="cat flag | rev 的输出，同样以 ==QHm0QDN0Q 结尾"
+         
+         loading="lazy" decoding="async" width="1315" height="396"/>
+</a>
 </p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -2132,7 +1980,7 @@ Quoted-printable编码</a></p>
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">flag<span class="o">{}</span>Welc0me_GkC4F_m1siCCCCCC!
 </span></span></code></pre></td></tr></table>
 </div>
-</div><h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+</div><h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
@@ -2148,14 +1996,12 @@ Quoted-printable编码</a></p>
       <pubDate>Tue, 12 Aug 2025 00:15:46 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-gxyctf2019%E4%BD%9B%E7%B3%BB%E9%9D%92%E5%B9%B4-1/</guid>
       <description>BUUCTF [GXYCTF2019]佛系青年 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
-      <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
-        <img src="/images/blog/blog-073f6c8f928d.webp"
-             alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a>
 </p>
 <p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
 <hr>
@@ -2163,76 +2009,62 @@ Quoted-printable编码</a></p>
 <ul>
 <li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
 </ul>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-16300e9e0d09.webp">
-        <img src="/images/blog/blog-16300e9e0d09.webp"
-             alt="题目页「［GXYCTF2019］佛系青年 1」，附件 attachment.zip"
-             
-             loading="lazy" decoding="async" width="757" height="574"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-16300e9e0d09.webp">
+    <img src="/images/blog/blog-16300e9e0d09.webp"
+         alt="题目页「［GXYCTF2019］佛系青年 1」，附件 attachment.zip"
+         
+         loading="lazy" decoding="async" width="757" height="574"/>
+</a>
 </p>
-<h3 id="题目描述">题目描述：</h3><p>得到的 flag 请包上 flag{} 提交</p>
-<h3 id="密文">密文：</h3><p>下载附件，解压得到ZIP压缩包。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-4786093a9e37.webp">
-        <img src="/images/blog/blog-4786093a9e37.webp"
-             alt="attachment.zip，35 KB"
-             
-             loading="lazy" decoding="async" width="1046" height="52"/>
-    </a>
-</div>
+<h2 id="题目描述">题目描述：</h2><p>得到的 flag 请包上 flag{} 提交</p>
+<h2 id="密文">密文：</h2><p>下载附件，解压得到ZIP压缩包。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-4786093a9e37.webp">
+    <img src="/images/blog/blog-4786093a9e37.webp"
+         alt="attachment.zip，35 KB"
+         
+         loading="lazy" decoding="async" width="1046" height="52"/>
+</a>
 </p>
 <hr>
-<h3 id="解题思路">解题思路：</h3><p>1、压缩包内有一张png图片和一个txt文本，解压zip压缩包，解压出图片，但txt文本提示需要输入密码。
-<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-8a3da5394a5c.webp">
-        <img src="/images/blog/blog-8a3da5394a5c.webp"
-             alt="Bandizip 打开，里面是 1.png（33,878）与 fo.txt（2,836）"
-             
-             loading="lazy" decoding="async" width="1207" height="412"/>
-    </a>
-</div>
+<h2 id="解题思路">解题思路：</h2><p>1、压缩包内有一张png图片和一个txt文本，解压zip压缩包，解压出图片，但txt文本提示需要输入密码。
+<a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-8a3da5394a5c.webp">
+    <img src="/images/blog/blog-8a3da5394a5c.webp"
+         alt="Bandizip 打开，里面是 1.png（33,878）与 fo.txt（2,836）"
+         
+         loading="lazy" decoding="async" width="1207" height="412"/>
+</a>
 </p>
 <p>解压出的png图片</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-0b5f60a8133a.webp">
-        <img src="/images/blog/blog-0b5f60a8133a.webp"
-             alt="唐僧的表情包，配字「我FFFF。。佛慈悲」"
-             
-             loading="lazy" decoding="async" width="440" height="374"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-0b5f60a8133a.webp">
+    <img src="/images/blog/blog-0b5f60a8133a.webp"
+         alt="唐僧的表情包，配字「我FFFF。。佛慈悲」"
+         
+         loading="lazy" decoding="async" width="440" height="374"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-4c5f32160d3f.webp">
-        <img src="/images/blog/blog-4c5f32160d3f.webp"
-             alt="解压 fo.txt 时提示输入密码"
-             
-             loading="lazy" decoding="async" width="1203" height="277"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-4c5f32160d3f.webp">
+    <img src="/images/blog/blog-4c5f32160d3f.webp"
+         alt="解压 fo.txt 时提示输入密码"
+         
+         loading="lazy" decoding="async" width="1203" height="277"/>
+</a>
 </p>
 <p>2、压缩包内有两个文件，而且已经解压出了一个文件，我猜测为zip压缩包明文攻击，但后面没有成功解出密码。看过别人的题解之后，发现原来是zip伪加密。
 通过010Editor修改压缩源文件数据区和目录区的全局方式位标记（下图红色标识），将伪压缩文件恢复到未加密的状态。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-605ebc34c042.webp">
-        <img src="/images/blog/blog-605ebc34c042.webp"
-             alt="十六进制里 PK 01 02 的中央目录处，红框 00 00 是加密标志位，右侧可见 1.png 与 fo.txt"
-             
-             loading="lazy" decoding="async" width="740" height="284"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-605ebc34c042.webp">
+    <img src="/images/blog/blog-605ebc34c042.webp"
+         alt="十六进制里 PK 01 02 的中央目录处，红框 00 00 是加密标志位，右侧可见 1.png 与 fo.txt"
+         
+         loading="lazy" decoding="async" width="740" height="284"/>
+</a>
 </p>
 <p>保存文件，解压得到fo.txt文件。
-<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-95580c9579be.webp">
-        <img src="/images/blog/blog-95580c9579be.webp"
-             alt="1.png 打开是 ASCII 画的佛像加一首打油诗，最下面一行「佛曰：遮等諦勝…」"
-             
-             loading="lazy" decoding="async" width="1600" height="758"/>
-    </a>
-</div>
+<a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-95580c9579be.webp">
+    <img src="/images/blog/blog-95580c9579be.webp"
+         alt="1.png 打开是 ASCII 画的佛像加一首打油诗，最下面一行「佛曰：遮等諦勝…」"
+         
+         loading="lazy" decoding="async" width="1600" height="758"/>
+</a>
 </p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -2312,28 +2144,24 @@ Quoted-printable编码</a></p>
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">佛曰：遮等諳勝能礙皤藐哆娑梵迦侄羅哆迦梵者梵楞蘇涅侄室實真缽朋能。奢怛俱道怯都諳怖梵尼怯一罰心缽謹缽薩苦奢夢怯帝梵遠朋陀諳陀穆諳所呐知涅侄以薩怯想夷奢醯數羅怯諸
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-ecda2ec36dc7.webp">
-        <img src="/images/blog/blog-ecda2ec36dc7.webp"
-             alt="AmanCTF 与佛论禅，把那句「佛曰」贴进去，解出 flag{w0_fo_ci_Be1}"
-             
-             loading="lazy" decoding="async" width="1293" height="568"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-ecda2ec36dc7.webp">
+    <img src="/images/blog/blog-ecda2ec36dc7.webp"
+         alt="AmanCTF 与佛论禅，把那句「佛曰」贴进去，解出 flag{w0_fo_ci_Be1}"
+         
+         loading="lazy" decoding="async" width="1293" height="568"/>
+</a>
 </p>
 <p><strong>更正</strong>
 在线网站已经无法使用，可以下载这个工具进行解码。
 <a href="https://github.com/qianxiao996/CTF-Tools"target="_blank" rel="noopener noreferrer">https://github.com/qianxiao996/CTF-Tools</a></p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-2ba775abbdb8.webp">
-        <img src="/images/blog/blog-2ba775abbdb8.webp"
-             alt="CTF-Tools 的「解密 → 与佛论禅 → 1.0」，Result 同样是 flag{w0_fo_ci_Be1}"
-             
-             loading="lazy" decoding="async" width="952" height="792"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-2ba775abbdb8.webp">
+    <img src="/images/blog/blog-2ba775abbdb8.webp"
+         alt="CTF-Tools 的「解密 → 与佛论禅 → 1.0」，Result 同样是 flag{w0_fo_ci_Be1}"
+         
+         loading="lazy" decoding="async" width="952" height="792"/>
+</a>
 </p>
-<h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
@@ -2349,14 +2177,12 @@ Quoted-printable编码</a></p>
       <pubDate>Mon, 11 Aug 2025 08:30:00 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-ddctf2018-1/</guid>
       <description>BUUCTF [DDCTF2018](╯°□°）╯︵ ┻━┻ 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
-      <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
-        <img src="/images/blog/blog-073f6c8f928d.webp"
-             alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a>
 </p>
 <p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
 <hr>
@@ -2366,17 +2192,15 @@ Quoted-printable编码</a></p>
 <li><a href="https://blog.csdn.net/mochu7777777/article/details/105324802#:~:text=DDCTF2"target="_blank" rel="noopener noreferrer">BUUCTF：［DDCTF2018］(╯°□°）╯︵ ┻━┻</a></li>
 <li><a href="https://www.cnblogs.com/fishjumpriver/p/17833337.html"target="_blank" rel="noopener noreferrer">［DDCTF2018］(╯°□°）╯︵ ┻━┻</a></li>
 </ul>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-df91d1825261.webp">
-        <img src="/images/blog/blog-df91d1825261.webp"
-             alt="BUUCTF「［DDCTF2018］(╯°□°）╯︵ ┻━┻ 1」题目页，附件 attachment.rar"
-             
-             loading="lazy" decoding="async" width="736" height="607"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-df91d1825261.webp">
+    <img src="/images/blog/blog-df91d1825261.webp"
+         alt="BUUCTF「［DDCTF2018］(╯°□°）╯︵ ┻━┻ 1」题目页，附件 attachment.rar"
+         
+         loading="lazy" decoding="async" width="736" height="607"/>
+</a>
 </p>
-<h3 id="题目描述">题目描述：</h3><p>得到的 flag 请包上 flag{} 提交。</p>
-<h3 id="密文">密文：</h3><p>保存附件为attachment.txt</p>
+<h2 id="题目描述">题目描述：</h2><p>得到的 flag 请包上 flag{} 提交。</p>
+<h2 id="密文">密文：</h2><p>保存附件为attachment.txt</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -2396,7 +2220,7 @@ Quoted-printable编码</a></p>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><hr>
-<h3 id="解题思路">解题思路：</h3><p>1、观察密文，134个字符，猜测为十六进制的数据，先两位截取。</p>
+<h2 id="解题思路">解题思路：</h2><p>1、观察密文，134个字符，猜测为十六进制的数据，先两位截取。</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -2605,7 +2429,7 @@ Quoted-printable编码</a></p>
 </span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">flag</span><span class="p">)</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+</div><h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>

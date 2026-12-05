@@ -246,14 +246,12 @@ ssh: 指定使用 SSH 协议进行破解。</p>
 <li>服务器：Windows server 2016一台、kali2020一台。</li>
 </ul>
 <h2 id="实验目标">【实验目标】</h2><p>掌握对Windows系统日志分析的方法和事件ID含义，以及隐藏账户的查找与删除。</p>
-<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-9f4980c49059.webp">
-        <img src="/images/emergency/em-9f4980c49059.webp"
-             alt="64ba55eea1072"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="865" height="279"/>
-    </a>
-</div>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9f4980c49059.webp">
+    <img src="/images/emergency/em-9f4980c49059.webp"
+         alt="64ba55eea1072"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="865" height="279"/>
+</a>
 </p>
 <h2 id="实验步骤">【实验步骤】</h2><h3 id="1使用九头蛇hydra进行爆破服务的账号密码">1.使用九头蛇（Hydra）进行爆破服务的账号密码。</h3><p>（1）打开攻击机，在kali里面打开终端仿真器，并输入命令hydra -L user.txt -P passwd.txt -V -t 1 -e ns rdp://192.168.1.25，如图所示。</p>
 <blockquote>
@@ -265,61 +263,51 @@ ssh: 指定使用 SSH 协议进行破解。</p>
 -e参数指定使用“ns”模式进行破解;
 rdp://192.168.1.25表示要破解的目标是一台使用RDP协议的IP地址为192.168.1.25的远程服务器。</p>
 </blockquote>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-2882a4373f4d.webp">
-        <img src="/images/emergency/em-2882a4373f4d.webp"
-             alt="使用 Windows 事件查看器进行日志分析：1.使用九头蛇（Hydra）进行爆破服务的账号密码。 配图 2"
-             
-             loading="lazy" decoding="async" width="1380" height="790"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2882a4373f4d.webp">
+    <img src="/images/emergency/em-2882a4373f4d.webp"
+         alt="使用 Windows 事件查看器进行日志分析：1.使用九头蛇（Hydra）进行爆破服务的账号密码。 配图 2"
+         
+         loading="lazy" decoding="async" width="1380" height="790"/>
+</a>
 </p>
 <p>（2）命令执行之后，该服务的账户密码会被爆破出来，如图所示。爆破的账号为：administrator，密码为：com.1234。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-754138d8c274.webp">
-        <img src="/images/emergency/em-754138d8c274.webp"
-             alt="使用 Windows 事件查看器进行日志分析：1.使用九头蛇（Hydra）进行爆破服务的账号密码。 配图 3"
-             
-             loading="lazy" decoding="async" width="1395" height="532"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-754138d8c274.webp">
+    <img src="/images/emergency/em-754138d8c274.webp"
+         alt="使用 Windows 事件查看器进行日志分析：1.使用九头蛇（Hydra）进行爆破服务的账号密码。 配图 3"
+         
+         loading="lazy" decoding="async" width="1395" height="532"/>
+</a>
 </p>
 <p>（3）Windows 远程桌面的账号密码被破解之后，接下来攻击者便可以远程控制该服务器。在kali命令行输入rdesktop 192.168.1.25，如图所示。</p>
 <blockquote>
 <p>rdesktop命令用于在Linux机器上通过RDP (Remote Desktop Protocol)协议远程连接和访问Windows桌面或服务器。</p>
 </blockquote>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-7193f3c29109.webp">
-        <img src="/images/emergency/em-7193f3c29109.webp"
-             alt="使用 Windows 事件查看器进行日志分析：1.使用九头蛇（Hydra）进行爆破服务的账号密码。 配图 4"
-             
-             loading="lazy" decoding="async" width="1440" height="820"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7193f3c29109.webp">
+    <img src="/images/emergency/em-7193f3c29109.webp"
+         alt="使用 Windows 事件查看器进行日志分析：1.使用九头蛇（Hydra）进行爆破服务的账号密码。 配图 4"
+         
+         loading="lazy" decoding="async" width="1440" height="820"/>
+</a>
 </p>
 <p>（4）如果该服务器受到了该爆破攻击，那么作为运维人员，该如何进行排查呢。</p>
 <h3 id="2-使用事件查看器查看日志">2. 使用事件查看器查看日志</h3><p>（1） 打开Windows2016。依次单击【开始】→【windows 管理工具】→【事件查看器】或运行cmd，执行eventvwr.msc命令打开【事件查看器】，如图所示。</p>
 <blockquote>
 <p>“eventvwr.msc” 是 Windows 操作系统中的一个可执行文件，用于打开事件查看器。</p>
 </blockquote>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-7be0f86d127b.webp">
-        <img src="/images/emergency/em-7be0f86d127b.webp"
-             alt="使用 Windows 事件查看器进行日志分析：2. 使用事件查看器查看日志 配图 5"
-             
-             loading="lazy" decoding="async" width="1087" height="1057"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7be0f86d127b.webp">
+    <img src="/images/emergency/em-7be0f86d127b.webp"
+         alt="使用 Windows 事件查看器进行日志分析：2. 使用事件查看器查看日志 配图 5"
+         
+         loading="lazy" decoding="async" width="1087" height="1057"/>
+</a>
 </p>
 <p>（2） 在【事件查看器】中左侧导航栏中找到【windows日志】→【安全】日志并单击，发现系统已记录安全事件数为1269条（事件数以实际查看为准），如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-1d24ef18ef63.webp">
-        <img src="/images/emergency/em-1d24ef18ef63.webp"
-             alt="使用 Windows 事件查看器进行日志分析：2. 使用事件查看器查看日志 配图 6"
-             
-             loading="lazy" decoding="async" width="1440" height="729"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1d24ef18ef63.webp">
+    <img src="/images/emergency/em-1d24ef18ef63.webp"
+         alt="使用 Windows 事件查看器进行日志分析：2. 使用事件查看器查看日志 配图 6"
+         
+         loading="lazy" decoding="async" width="1440" height="729"/>
+</a>
 </p>
 <h3 id="3-搜索事件id">3. 搜索事件ID</h3><p>（1） 在进行日志分析过程中，需要对每一个事件进行分析，随着Windows系统不间断的运行，日志数量也在不断地增加，所以会对日志分析工作造成阻碍；如果能够根据windows事件查看器中的筛选器，再结合操作系统的事件ID就可以快速的定位出是否有新的入侵行为。</p>
 <blockquote>
@@ -363,63 +351,51 @@ rdp://192.168.1.25表示要破解的目标是一台使用RDP协议的IP地址为
 </table>
 </blockquote>
 <p>（2） 首先查看登录成功事件（事件ID 4624），单击【筛选当前日志…】输入事件ID4624，检查是否有不明用户进行登录，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-5c1795ec06e0.webp">
-        <img src="/images/emergency/em-5c1795ec06e0.webp"
-             alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 7"
-             
-             loading="lazy" decoding="async" width="1440" height="986"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5c1795ec06e0.webp">
+    <img src="/images/emergency/em-5c1795ec06e0.webp"
+         alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 7"
+         
+         loading="lazy" decoding="async" width="1440" height="986"/>
+</a>
 </p>
 <p>（3） 单击【确定】可以筛选出当前记录中所有的登录成功事件，发现在登录成功事件中有一个不明用户名为administrator$登录过，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-b6954b9502ed.webp">
-        <img src="/images/emergency/em-b6954b9502ed.webp"
-             alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 8"
-             
-             loading="lazy" decoding="async" width="1105" height="1087"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b6954b9502ed.webp">
+    <img src="/images/emergency/em-b6954b9502ed.webp"
+         alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 8"
+         
+         loading="lazy" decoding="async" width="1105" height="1087"/>
+</a>
 </p>
 <p>（4） 接下来进一步分析，当入侵者通过网络扫描识别出目标主机之后，入侵者通常会尝试采用暴力破解方法登录，即一个接一个地尝试一组用户名和密码组合，会导致短时间内大量的登录失败事件的产生，所以需要查看登录失败事件（登录失败事件ID：4625），单击【筛选当前日志…】输入事件ID4625，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-b2704346483a.webp">
-        <img src="/images/emergency/em-b2704346483a.webp"
-             alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 9"
-             
-             loading="lazy" decoding="async" width="1440" height="993"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b2704346483a.webp">
+    <img src="/images/emergency/em-b2704346483a.webp"
+         alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 9"
+         
+         loading="lazy" decoding="async" width="1440" height="993"/>
+</a>
 </p>
 <p>（5） 单击【确定】可以筛选出当前记录中所有的登录失败事件，发现日志中在短时间内出现大量的登录失败的事件，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-4a15d7fd7abb.webp">
-        <img src="/images/emergency/em-4a15d7fd7abb.webp"
-             alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 10"
-             
-             loading="lazy" decoding="async" width="1087" height="1081"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4a15d7fd7abb.webp">
+    <img src="/images/emergency/em-4a15d7fd7abb.webp"
+         alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 10"
+         
+         loading="lazy" decoding="async" width="1087" height="1081"/>
+</a>
 </p>
 <p>（6） 通过事件得知登录错误事件的类型为3，且在网络信息中的工作站点和地址与本机不符，可以判断出在工作站点在进行尝试远程连接登录且大量输错账号密码导致的登录失败，系统受到暴破攻击。如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-a17e12023ed8.webp">
-        <img src="/images/emergency/em-a17e12023ed8.webp"
-             alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 11"
-             
-             loading="lazy" decoding="async" width="1080" height="729"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a17e12023ed8.webp">
+    <img src="/images/emergency/em-a17e12023ed8.webp"
+         alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 11"
+         
+         loading="lazy" decoding="async" width="1080" height="729"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-7b7adc7ba862.webp">
-        <img src="/images/emergency/em-7b7adc7ba862.webp"
-             alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 12"
-             
-             loading="lazy" decoding="async" width="1057" height="454"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7b7adc7ba862.webp">
+    <img src="/images/emergency/em-7b7adc7ba862.webp"
+         alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 12"
+         
+         loading="lazy" decoding="async" width="1057" height="454"/>
+</a>
 </p>
 <blockquote>
 <p>登录类型ID说明</p>
@@ -481,105 +457,85 @@ rdp://192.168.1.25表示要破解的目标是一台使用RDP协议的IP地址为
 </table>
 </blockquote>
 <p>（7） 当攻击者爆破获取远程登录密码后，攻击者可能会进行远程登录操作，所以再次筛选登录成功事件ID:4624，并查找是否有登录类型为3的事件，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-1d78f2daf257.webp">
-        <img src="/images/emergency/em-1d78f2daf257.webp"
-             alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 13"
-             
-             loading="lazy" decoding="async" width="1384" height="699"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1d78f2daf257.webp">
+    <img src="/images/emergency/em-1d78f2daf257.webp"
+         alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 13"
+         
+         loading="lazy" decoding="async" width="1384" height="699"/>
+</a>
 </p>
 <p>（8） 发现登录类型为3，且在下方的网络信息工作站中，发现工作站和工作地址并非是本地服务，更加证明本事件是由于远程登录成功所导致的事件。所以该服务被远程登录过。如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-bce18e5d2fed.webp">
-        <img src="/images/emergency/em-bce18e5d2fed.webp"
-             alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 14"
-             
-             loading="lazy" decoding="async" width="1093" height="1041"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-bce18e5d2fed.webp">
+    <img src="/images/emergency/em-bce18e5d2fed.webp"
+         alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 14"
+         
+         loading="lazy" decoding="async" width="1093" height="1041"/>
+</a>
 </p>
 <h3 id="4-判断用户行为">4. 判断用户行为</h3><p>（1） 由于该服务被爆破攻击后进行了远程登录，需要分析用户的特殊行为，单击【筛选当前日志…】输入事件ID：4720来查看创建用户事件，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-169993a11426.webp">
-        <img src="/images/emergency/em-169993a11426.webp"
-             alt="使用 Windows 事件查看器进行日志分析：4. 判断用户行为 配图 15"
-             
-             loading="lazy" decoding="async" width="1440" height="1012"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-169993a11426.webp">
+    <img src="/images/emergency/em-169993a11426.webp"
+         alt="使用 Windows 事件查看器进行日志分析：4. 判断用户行为 配图 15"
+         
+         loading="lazy" decoding="async" width="1440" height="1012"/>
+</a>
 </p>
 <p>（2） 单击【确定】可以筛选出当前记录中所有创建用户事件，在查看创建用户事件时，查询出一条创建用户的操作，其中不明用户的用户名为administrator$，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-832f7e7c89d8.webp">
-        <img src="/images/emergency/em-832f7e7c89d8.webp"
-             alt="使用 Windows 事件查看器进行日志分析：4. 判断用户行为 配图 16"
-             
-             loading="lazy" decoding="async" width="1075" height="1051"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-832f7e7c89d8.webp">
+    <img src="/images/emergency/em-832f7e7c89d8.webp"
+         alt="使用 Windows 事件查看器进行日志分析：4. 判断用户行为 配图 16"
+         
+         loading="lazy" decoding="async" width="1075" height="1051"/>
+</a>
 </p>
 <h3 id="5-查找恶意用户">5. 查找恶意用户</h3><p>（1） 在上述步骤中已经查看出该被创建的恶意用户（administrator$）已经被登录成功过，为了服务器不被进一步攻击，所以需要删除该恶意用户。首先使用net user查看账户是否存在。
 单击【开始】搜索【cmd】打开命令提示符如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-ed73477b3c73.webp">
-        <img src="/images/emergency/em-ed73477b3c73.webp"
-             alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 17"
-             
-             loading="lazy" decoding="async" width="639" height="1041"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ed73477b3c73.webp">
+    <img src="/images/emergency/em-ed73477b3c73.webp"
+         alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 17"
+         
+         loading="lazy" decoding="async" width="639" height="1041"/>
+</a>
 </p>
 <p>（2） 使用net user命令查看是否存在恶意账户，发现在命令行看到账户不存在，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-57dbf5f5e35a.webp">
-        <img src="/images/emergency/em-57dbf5f5e35a.webp"
-             alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 18"
-             
-             loading="lazy" decoding="async" width="1123" height="238"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-57dbf5f5e35a.webp">
+    <img src="/images/emergency/em-57dbf5f5e35a.webp"
+         alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 18"
+         
+         loading="lazy" decoding="async" width="1123" height="238"/>
+</a>
 </p>
 <p>（3） 但在通过上述步骤中可知账户administrator$已经登录过。通过事件查看器查看是否有删除账户的操作，单击【筛选当前日志…】，输入事件ID：4726，然后单击【确定】按钮。如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-ee102b5eb785.webp">
-        <img src="/images/emergency/em-ee102b5eb785.webp"
-             alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 19"
-             
-             loading="lazy" decoding="async" width="1440" height="968"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ee102b5eb785.webp">
+    <img src="/images/emergency/em-ee102b5eb785.webp"
+         alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 19"
+         
+         loading="lazy" decoding="async" width="1440" height="968"/>
+</a>
 </p>
 <p>（4） 单击【确定】按钮后，发现没有看到账户被删除的操作。如图所示</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-8d3ddfa94a77.webp">
-        <img src="/images/emergency/em-8d3ddfa94a77.webp"
-             alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 20"
-             
-             loading="lazy" decoding="async" width="1081" height="550"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8d3ddfa94a77.webp">
+    <img src="/images/emergency/em-8d3ddfa94a77.webp"
+         alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 20"
+         
+         loading="lazy" decoding="async" width="1081" height="550"/>
+</a>
 </p>
 <p>（5） 说明账户在创建时加$被隐藏了，需要找到该账户并删除，依次单击【开始】→【windows 管理工具】→【计算机管理】，再一次单击【本地用户和组】→【用户】中查看是否存在administrator$账户，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-8b1c0d053d11.webp">
-        <img src="/images/emergency/em-8b1c0d053d11.webp"
-             alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 21"
-             
-             loading="lazy" decoding="async" width="1366" height="648"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8b1c0d053d11.webp">
+    <img src="/images/emergency/em-8b1c0d053d11.webp"
+         alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 21"
+         
+         loading="lazy" decoding="async" width="1366" height="648"/>
+</a>
 </p>
 <p>（6） 发现在用户中存在administrator$检测出恶意账户administrator$之后，在所选账户上右键单击【删除】，在弹出的界面中单击【确定】删除即可，如图所示。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-c47d8b802614.webp">
-        <img src="/images/emergency/em-c47d8b802614.webp"
-             alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 22"
-             
-             loading="lazy" decoding="async" width="1285" height="504"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c47d8b802614.webp">
+    <img src="/images/emergency/em-c47d8b802614.webp"
+         alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 22"
+         
+         loading="lazy" decoding="async" width="1285" height="504"/>
+</a>
 </p>
 <h2 id="实验结果">【实验结果】</h2><p>根据入侵者的常规思路结合对日志事件ID的分析，筛选出系统中存在的恶意账户并进行删除。</p>
 <h2 id="实验思考">【实验思考】</h2><p>对安全事件进行分析并筛选出系统中存在的恶意账户然后进行删除后，如何避免重新创建恶意账户？</p>

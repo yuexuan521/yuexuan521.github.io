@@ -20,14 +20,12 @@
       <pubDate>Thu, 23 Jan 2025 12:46:59 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/packet-tracer-configure-ios-intrusion-prevention-system-ips-using-the-cli%E4%BD%BF%E7%94%A8cli%E9%85%8D%E7%BD%AEios%E5%85%A5%E4%BE%B5%E9%98%B2%E5%BE%A1%E7%B3%BB%E7%BB%9F/</guid>
       <description>标记为“Syslog”的服务器用于接收和记录IPS消息。您需要配置路由器以识别该syslog服务器，并将日志消息发送到该服务器。</description>
-      <content:encoded><![CDATA[<h2 id="packet-tracer---使用cli配置ios入侵防御系统ips">Packet Tracer - 使用CLI配置IOS入侵防御系统（IPS）</h2><h3 id="地址表">地址表</h3><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-e4c1efdc5a8e.webp">
-        <img src="/images/blog/blog-e4c1efdc5a8e.webp"
-             alt="地址规划表：R1 192.168.1.1、R2 两条串口、R3 192.168.3.1，Syslog 服务器 192.168.1.50，以及 PC-A、PC-C"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1288" height="550"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<h2 id="packet-tracer---使用cli配置ios入侵防御系统ips">Packet Tracer - 使用CLI配置IOS入侵防御系统（IPS）</h2><h3 id="地址表">地址表</h3><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-e4c1efdc5a8e.webp">
+    <img src="/images/blog/blog-e4c1efdc5a8e.webp"
+         alt="地址规划表：R1 192.168.1.1、R2 两条串口、R3 192.168.3.1，Syslog 服务器 192.168.1.50，以及 PC-A、PC-C"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1288" height="550"/>
+</a>
 </p>
 <h3 id="目标">目标</h3><ul>
 <li>
@@ -68,24 +66,20 @@ R1#reload</p>
 <p>e. 使用 <code>show version</code> 命令验证是否已启用“Security Technology”包。</p>
 <p><strong>步骤2：验证网络连接性。</strong></p>
 <p>a. 从PC-C向PC-A发送ping请求。应能成功ping通。
-<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-dc0f4e92ca46.webp">
-        <img src="/images/blog/blog-dc0f4e92ca46.webp"
-             alt="PC-C ping 192.168.1.2 通，25% 丢包"
-             
-             loading="lazy" decoding="async" width="784" height="510"/>
-    </a>
-</div>
+<a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-dc0f4e92ca46.webp">
+    <img src="/images/blog/blog-dc0f4e92ca46.webp"
+         alt="PC-C ping 192.168.1.2 通，25% 丢包"
+         
+         loading="lazy" decoding="async" width="784" height="510"/>
+</a>
 </p>
 <p>b. 从PC-A向PC-C发送ping请求。应能成功ping通。
-<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-3a20ab6bb4cd.webp">
-        <img src="/images/blog/blog-3a20ab6bb4cd.webp"
-             alt="PC-A ping 192.168.3.2 通，0% 丢包"
-             
-             loading="lazy" decoding="async" width="757" height="502"/>
-    </a>
-</div>
+<a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-3a20ab6bb4cd.webp">
+    <img src="/images/blog/blog-3a20ab6bb4cd.webp"
+         alt="PC-A ping 192.168.3.2 通，0% 丢包"
+         
+         loading="lazy" decoding="async" width="757" height="502"/>
+</a>
 </p>
 <p><strong>步骤3：在闪存中创建一个IOS IPS配置目录。</strong></p>
 <p>在R1上，使用 <code>mkdir</code> 命令在闪存中创建一个目录。将目录命名为ipsdir。</p>
@@ -159,57 +153,47 @@ R1(config-sigdef)#exit</p>
 </blockquote>
 <p><strong>步骤2：使用show命令验证IPS配置。</strong></p>
 <p>使用 <code>show ip ips all</code> 命令查看IPS配置状态摘要。
-<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-a7e63057f988.webp">
-        <img src="/images/blog/blog-a7e63057f988.webp"
-             alt="R1 的 show ip ips all：IPS 规则名 iosips，fail closed 关闭，GigabitEthernet0/1 的出向规则为 iosips"
-             
-             loading="lazy" decoding="async" width="676" height="532"/>
-    </a>
-</div>
+<a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-a7e63057f988.webp">
+    <img src="/images/blog/blog-a7e63057f988.webp"
+         alt="R1 的 show ip ips all：IPS 规则名 iosips，fail closed 关闭，GigabitEthernet0/1 的出向规则为 iosips"
+         
+         loading="lazy" decoding="async" width="676" height="532"/>
+</a>
 </p>
 <p>iosips规则应用于哪些接口以及什么方向？</p>
 <p><strong>步骤3：验证IPS是否正常工作。</strong></p>
 <p>a. 从PC-C尝试ping PC-A。这些ping请求成功了吗？请解释原因。
-<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-c0fb65c6cf8c.webp">
-        <img src="/images/blog/blog-c0fb65c6cf8c.webp"
-             alt="PC-C ping 192.168.1.2 全部超时，100% 丢包（IPS 签名已生效）"
-             
-             loading="lazy" decoding="async" width="790" height="421"/>
-    </a>
-</div>
+<a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-c0fb65c6cf8c.webp">
+    <img src="/images/blog/blog-c0fb65c6cf8c.webp"
+         alt="PC-C ping 192.168.1.2 全部超时，100% 丢包（IPS 签名已生效）"
+         
+         loading="lazy" decoding="async" width="790" height="421"/>
+</a>
 </p>
 <p>b. 从PC-A尝试ping PC-C。这些ping请求成功了吗？请解释原因。
-<div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-2a5e7455b8d3.webp">
-        <img src="/images/blog/blog-2a5e7455b8d3.webp"
-             alt="PC-A ping 192.168.3.2 仍通，25% 丢包"
-             
-             loading="lazy" decoding="async" width="790" height="417"/>
-    </a>
-</div>
+<a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-2a5e7455b8d3.webp">
+    <img src="/images/blog/blog-2a5e7455b8d3.webp"
+         alt="PC-A ping 192.168.3.2 仍通，25% 丢包"
+         
+         loading="lazy" decoding="async" width="790" height="417"/>
+</a>
 </p>
 <p><strong>步骤4：查看syslog消息。</strong></p>
 <p>a. 点击Syslog服务器。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-0ee6bc94850b.webp">
-        <img src="/images/blog/blog-0ee6bc94850b.webp"
-             alt="实验拓扑：Syslog 服务器 192.168.1.50 接 S1，R1–R2–R3 串口相连，右侧为 192.168.3.0/24"
-             
-             loading="lazy" decoding="async" width="989" height="373"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-0ee6bc94850b.webp">
+    <img src="/images/blog/blog-0ee6bc94850b.webp"
+         alt="实验拓扑：Syslog 服务器 192.168.1.50 接 S1，R1–R2–R3 串口相连，右侧为 192.168.3.0/24"
+         
+         loading="lazy" decoding="async" width="989" height="373"/>
+</a>
 </p>
 <p>b. 选择“服务”标签页。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-0b64e7f1a175.webp">
-        <img src="/images/blog/blog-0b64e7f1a175.webp"
-             alt="Syslog 服务器的 Services → SYSLOG 页面，日志列表里多条 %IPS-4-SIGNATURE 记录"
-             
-             loading="lazy" decoding="async" width="1037" height="515"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-0b64e7f1a175.webp">
+    <img src="/images/blog/blog-0b64e7f1a175.webp"
+         alt="Syslog 服务器的 Services → SYSLOG 页面，日志列表里多条 %IPS-4-SIGNATURE 记录"
+         
+         loading="lazy" decoding="async" width="1037" height="515"/>
+</a>
 </p>
 <p>c. 在左侧导航菜单中，选择SYSLOG以查看日志文件。</p>
 <p><strong>步骤5：检查结果。</strong></p>

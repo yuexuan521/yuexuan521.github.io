@@ -49,72 +49,60 @@
 <li>网络设备：路由器</li>
 <li>中间件：apache</li>
 </ul>
-<h2 id="实验拓扑">【实验拓扑】</h2><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-0ab20f620b31.webp">
-        <img src="/images/emergency/em-0ab20f620b31.webp"
-             alt="实验拓扑"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="1183" height="652"/>
-    </a>
-</div>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-0ab20f620b31.webp">
+    <img src="/images/emergency/em-0ab20f620b31.webp"
+         alt="实验拓扑"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1183" height="652"/>
+</a>
 </p>
 <h2 id="实验目标">【实验目标】</h2><p>排查出网络中的单点故障并解决。</p>
 <h2 id="实验步骤">【实验步骤】</h2><h3 id="1场景复现">1.场景复现</h3><p>登陆win7_A主机 密码：123456</p>
 <p>打开谷歌浏览器访问web站点192.168.3.2，发现无法访问</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-2d462262480f.webp">
-        <img src="/images/emergency/em-2d462262480f.webp"
-             alt="访问web站点"
-             
-             loading="lazy" decoding="async" width="1440" height="722"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2d462262480f.webp">
+    <img src="/images/emergency/em-2d462262480f.webp"
+         alt="访问web站点"
+         
+         loading="lazy" decoding="async" width="1440" height="722"/>
+</a>
 </p>
 <h3 id="2排查本地网络问题">2.排查本地网络问题</h3><p>首先排查本地网络，看静态ip是否配置错误，网关和子网掩码是否配置错误。</p>
 <p>【控制面板】→【网络和intent】→【网络和共享中心】→【更改适配器设置】</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-2e5a9b8c7e36.webp">
-        <img src="/images/emergency/em-2e5a9b8c7e36.webp"
-             alt="打开网络连接"
-             
-             loading="lazy" decoding="async" width="1374" height="1002"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2e5a9b8c7e36.webp">
+    <img src="/images/emergency/em-2e5a9b8c7e36.webp"
+         alt="打开网络连接"
+         
+         loading="lazy" decoding="async" width="1374" height="1002"/>
+</a>
 </p>
 <p>右键【本地连接2】，单击【属性】，双击【Internet协议版本4】查看网络配置</p>
 <p>发现ip：192.168.1.2</p>
 <p>子网掩码：255.255.255.0</p>
 <p>网关：192.168.1.1</p>
 <p>没有配置没有错误</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-b21c90f311ce.webp">
-        <img src="/images/emergency/em-b21c90f311ce.webp"
-             alt="查看IP"
-             
-             loading="lazy" decoding="async" width="1440" height="1031"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b21c90f311ce.webp">
+    <img src="/images/emergency/em-b21c90f311ce.webp"
+         alt="查看IP"
+         
+         loading="lazy" decoding="async" width="1440" height="1031"/>
+</a>
 </p>
 <p>通过ping命令检查是否能ping通网关</p>
 <p>打开cmd 输入ping 192.168.1.1发现能够正常通信。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-9d012cc79714.webp">
-        <img src="/images/emergency/em-9d012cc79714.webp"
-             alt="Ping网关"
-             
-             loading="lazy" decoding="async" width="787" height="358"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9d012cc79714.webp">
+    <img src="/images/emergency/em-9d012cc79714.webp"
+         alt="Ping网关"
+         
+         loading="lazy" decoding="async" width="787" height="358"/>
+</a>
 </p>
 <p>然后ping一下同一网段的另外一台win7主机</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/emergency/em-2d320d72efb3.webp">
-        <img src="/images/emergency/em-2d320d72efb3.webp"
-             alt="Ping主机"
-             
-             loading="lazy" decoding="async" width="789" height="360"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2d320d72efb3.webp">
+    <img src="/images/emergency/em-2d320d72efb3.webp"
+         alt="Ping主机"
+         
+         loading="lazy" decoding="async" width="789" height="360"/>
+</a>
 </p>
 <p>能够正常ping通说明故障不存在本地主机中。</p>
 <h3 id="3找到故障点">3.找到故障点</h3><p>通过tracert命令追踪出路由中没有跳的ip地址</p>

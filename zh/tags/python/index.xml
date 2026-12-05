@@ -20,14 +20,12 @@
       <pubDate>Mon, 18 Aug 2025 08:00:00 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-gkctf-2021%E7%AD%BE%E5%88%B0-1/</guid>
       <description>BUUCTF [GKCTF 2021]签到 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
-      <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
-        <img src="/images/blog/blog-073f6c8f928d.webp"
-             alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a>
 </p>
 <p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
 <hr>
@@ -37,28 +35,24 @@
 <li><a href="https://www.freebuf.com/articles/web/278710.html"target="_blank" rel="noopener noreferrer">GKCTF X DASCTF应急挑战杯 签到题WP</a></li>
 <li><a href="https://www.cnblogs.com/fishjumpriver/p/18015798"target="_blank" rel="noopener noreferrer">［GKCTF 2021］签到</a></li>
 </ul>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-0684edafa6ed.webp">
-        <img src="/images/blog/blog-0684edafa6ed.webp"
-             alt="题目页「［GKCTF 2021］签到 1」，flag 由 flag 头包裹，附件 tmpshell.pca…"
-             
-             loading="lazy" decoding="async" width="733" height="552"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-0684edafa6ed.webp">
+    <img src="/images/blog/blog-0684edafa6ed.webp"
+         alt="题目页「［GKCTF 2021］签到 1」，flag 由 flag 头包裹，附件 tmpshell.pca…"
+         
+         loading="lazy" decoding="async" width="733" height="552"/>
+</a>
 </p>
-<h3 id="题目描述">题目描述：</h3><p>师傅们玩的开心~（flag由flag头包裹</p>
-<h3 id="密文">密文：</h3><p>下载附件，得到tmpshell.pcapng文件</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-098d6da2ca65.webp">
-        <img src="/images/blog/blog-098d6da2ca65.webp"
-             alt="tmpshell.pcapng，大小 33 KB，显示为 Wireshark capture"
-             
-             loading="lazy" decoding="async" width="1036" height="39"/>
-    </a>
-</div>
+<h2 id="题目描述">题目描述：</h2><p>师傅们玩的开心~（flag由flag头包裹</p>
+<h2 id="密文">密文：</h2><p>下载附件，得到tmpshell.pcapng文件</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-098d6da2ca65.webp">
+    <img src="/images/blog/blog-098d6da2ca65.webp"
+         alt="tmpshell.pcapng，大小 33 KB，显示为 Wireshark capture"
+         
+         loading="lazy" decoding="async" width="1036" height="39"/>
+</a>
 </p>
 <hr>
-<h3 id="解题思路">解题思路：</h3><p>1、打开流量文件，照常追踪TCP数据流，到第五个流中发现flag相关信息。</p>
+<h2 id="解题思路">解题思路：</h2><p>1、打开流量文件，照常追踪TCP数据流，到第五个流中发现flag相关信息。</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -67,14 +61,12 @@
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">tcp.stream eq <span class="m">5</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-1c02068513c5.webp">
-        <img src="/images/blog/blog-1c02068513c5.webp"
-             alt="跟踪 TCP 流 eq 5，红框 QER1=cat%2FF14g%7Cbase64，即 URL 编码的 cat /F14g|base64，响应是一大段 base64"
-             
-             loading="lazy" decoding="async" width="1600" height="1168"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-1c02068513c5.webp">
+    <img src="/images/blog/blog-1c02068513c5.webp"
+         alt="跟踪 TCP 流 eq 5，红框 QER1=cat%2FF14g%7Cbase64，即 URL 编码的 cat /F14g|base64，响应是一大段 base64"
+         
+         loading="lazy" decoding="async" width="1600" height="1168"/>
+</a>
 </p>
 <p>将传输的数据复制下来，进行解密。</p>
 <div class="highlight"><div class="chroma">
@@ -197,26 +189,22 @@
 </span></span><span class="line"><span class="cl"><span class="o">==</span>QIhM0QDN0Q
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-4e89628ce499.webp">
-        <img src="/images/blog/blog-4e89628ce499.webp"
-             alt="响应正文的 base64，末尾红框标出 ==QHm0QDN0Q"
-             
-             loading="lazy" decoding="async" width="1003" height="291"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-4e89628ce499.webp">
+    <img src="/images/blog/blog-4e89628ce499.webp"
+         alt="响应正文的 base64，末尾红框标出 ==QHm0QDN0Q"
+         
+         loading="lazy" decoding="async" width="1003" height="291"/>
+</a>
 </p>
 <p>2、在tmpshell.pcapng文件的其他流量上，也存在逆序的数据。
 例如：命令whoami，得到数据 <code>595852685a4331336433634b</code> 。
 经过解密，得到 <code>atad-www</code> ，逆序应为 <code>www-data</code></p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-69c8248227c4.webp">
-        <img src="/images/blog/blog-69c8248227c4.webp"
-             alt="跟踪 eq 3，红框 QER1=whoami，返回 595852685a43313364336334b，即 base64 的 root"
-             
-             loading="lazy" decoding="async" width="1179" height="841"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-69c8248227c4.webp">
+    <img src="/images/blog/blog-69c8248227c4.webp"
+         alt="跟踪 eq 3，红框 QER1=whoami，返回 595852685a43313364336334b，即 base64 的 root"
+         
+         loading="lazy" decoding="async" width="1179" height="841"/>
+</a>
 </p>
 <p>所以，将上面的数据进行按行逆序输出。
 <a href="https://www.qqxiuzi.cn/zh/daoxu/"target="_blank" rel="noopener noreferrer">文字倒序排列</a></p>
@@ -228,14 +216,12 @@
 <pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">cat flag <span class="p">|</span> rev
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-55d31045a17b.webp">
-        <img src="/images/blog/blog-55d31045a17b.webp"
-             alt="cat flag | rev 的输出，同样以 ==QHm0QDN0Q 结尾"
-             
-             loading="lazy" decoding="async" width="1315" height="396"/>
-    </a>
-</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-55d31045a17b.webp">
+    <img src="/images/blog/blog-55d31045a17b.webp"
+         alt="cat flag | rev 的输出，同样以 ==QHm0QDN0Q 结尾"
+         
+         loading="lazy" decoding="async" width="1315" height="396"/>
+</a>
 </p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -299,7 +285,7 @@
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">flag<span class="o">{}</span>Welc0me_GkC4F_m1siCCCCCC!
 </span></span></code></pre></td></tr></table>
 </div>
-</div><h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+</div><h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
@@ -315,14 +301,12 @@
       <pubDate>Wed, 20 Nov 2024 10:50:10 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-%E4%B8%A2%E5%A4%B1%E7%9A%84md5-1/</guid>
       <description>BUUCTF 丢失的MD5 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
-      <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
-        <img src="/images/blog/blog-073f6c8f928d.webp"
-             alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a>
 </p>
 <p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
 <hr>
@@ -330,16 +314,14 @@
 <ul>
 <li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
 </ul>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-2b92dfa1f6fd.webp">
-        <img src="/images/blog/blog-2b92dfa1f6fd.webp"
-             alt="题目页「丢失的MD5 1」，附件 17292421-ac…"
-             
-             loading="lazy" decoding="async" width="739" height="559"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-2b92dfa1f6fd.webp">
+    <img src="/images/blog/blog-2b92dfa1f6fd.webp"
+         alt="题目页「丢失的MD5 1」，附件 17292421-ac…"
+         
+         loading="lazy" decoding="async" width="739" height="559"/>
+</a>
 </p>
-<h3 id="密文">密文：</h3><div class="highlight"><div class="chroma">
+<h2 id="密文">密文：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
@@ -363,35 +345,29 @@
 </span></span><span class="line"><span class="cl">                <span class="nb">print</span> <span class="n">des</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><h3 id="解题思路">解题思路：</h3><p>密文部分给了一串Python代码，发现一个语法错误</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-cb2932f99872.webp">
-        <img src="/images/blog/blog-cb2932f99872.webp"
-             alt="三层循环的爆破脚本，用 chr(i)、chr(j)、chr(k) 补出缺失字符"
-             
-             loading="lazy" decoding="async" width="1222" height="438"/>
-    </a>
-</div>
+</div><h2 id="解题思路">解题思路：</h2><p>密文部分给了一串Python代码，发现一个语法错误</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-cb2932f99872.webp">
+    <img src="/images/blog/blog-cb2932f99872.webp"
+         alt="三层循环的爆破脚本，用 chr(i)、chr(j)、chr(k) 补出缺失字符"
+         
+         loading="lazy" decoding="async" width="1222" height="438"/>
+</a>
 </p>
 <p>修改后</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-f9eca12ea70d.webp">
-        <img src="/images/blog/blog-f9eca12ea70d.webp"
-             alt="同一段脚本，print(des) 被高亮，输出补全后的 MD5"
-             
-             loading="lazy" decoding="async" width="1177" height="427"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-f9eca12ea70d.webp">
+    <img src="/images/blog/blog-f9eca12ea70d.webp"
+         alt="同一段脚本，print(des) 被高亮，输出补全后的 MD5"
+         
+         loading="lazy" decoding="async" width="1177" height="427"/>
+</a>
 </p>
 <p>运行代码，报错</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-7712f38f2a04.webp">
-        <img src="/images/blog/blog-7712f38f2a04.webp"
-             alt="运行报错 TypeError: Strings must be encoded before hashing，Python 3 需先 encode"
-             
-             loading="lazy" decoding="async" width="1230" height="201"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-7712f38f2a04.webp">
+    <img src="/images/blog/blog-7712f38f2a04.webp"
+         alt="运行报错 TypeError: Strings must be encoded before hashing，Python 3 需先 encode"
+         
+         loading="lazy" decoding="async" width="1230" height="201"/>
+</a>
 </p>
 <p>报错原因是：必须在哈希之前Unicode对象进行编码
 对代码进行修改，对字符进行（UTF-8）编码</p>
@@ -419,7 +395,7 @@
 </span></span><span class="line"><span class="cl">                <span class="nb">print</span><span class="p">(</span><span class="n">des</span><span class="p">)</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+</div><h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
@@ -435,14 +411,12 @@
       <pubDate>Tue, 19 Nov 2024 10:46:07 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-alice%E4%B8%8Ebob-1/</guid>
       <description>BUUCTF Alice与Bob 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
-      <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
-        <img src="/images/blog/blog-073f6c8f928d.webp"
-             alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a>
 </p>
 <p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
 <hr>
@@ -450,18 +424,16 @@
 <ul>
 <li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
 </ul>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-ce4970c59dc4.webp">
-        <img src="/images/blog/blog-ce4970c59dc4.webp"
-             alt="BUUCTF「Alice与Bob 1」题目页：大整数 98554799767 需分解成两个素数"
-             
-             loading="lazy" decoding="async" width="732" height="667"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-ce4970c59dc4.webp">
+    <img src="/images/blog/blog-ce4970c59dc4.webp"
+         alt="BUUCTF「Alice与Bob 1」题目页：大整数 98554799767 需分解成两个素数"
+         
+         loading="lazy" decoding="async" width="732" height="667"/>
+</a>
 </p>
-<h3 id="题目描述">题目描述：</h3><p>密码学历史中，有两位知名的杰出人物，Alice和Bob。他们的爱情经过置换和轮加密也难以混淆，即使是没有身份认证也可以知根知底。就像在数学王国中的素数一样，孤傲又热情。下面是一个大整数:98554799767,请分解为两个素数，分解后，小的放前面，大的放后面，合成一个新的数字，进行md5的32位小写哈希，提交答案。</p>
+<h2 id="题目描述">题目描述：</h2><p>密码学历史中，有两位知名的杰出人物，Alice和Bob。他们的爱情经过置换和轮加密也难以混淆，即使是没有身份认证也可以知根知底。就像在数学王国中的素数一样，孤傲又热情。下面是一个大整数:98554799767,请分解为两个素数，分解后，小的放前面，大的放后面，合成一个新的数字，进行md5的32位小写哈希，提交答案。</p>
 <hr>
-<h3 id="解题过程">解题过程：</h3><p>1、将大整数98554799767，分解为两个素数。
+<h2 id="解题过程">解题过程：</h2><p>1、将大整数98554799767，分解为两个素数。
 请执行以下python代码：</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -548,14 +520,12 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>得到结果：</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-4be87922a03b.webp">
-        <img src="/images/blog/blog-4be87922a03b.webp"
-             alt="Python 跑出分解结果 ［101999, 966233］"
-             
-             loading="lazy" decoding="async" width="664" height="126"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-4be87922a03b.webp">
+    <img src="/images/blog/blog-4be87922a03b.webp"
+         alt="Python 跑出分解结果 ［101999, 966233］"
+         
+         loading="lazy" decoding="async" width="664" height="126"/>
+</a>
 </p>
 <p>2、小的放前面，大的放后面，合成一个新的数字。</p>
 <div class="highlight"><div class="chroma">
@@ -570,17 +540,15 @@
 </div>
 </div><p>3、对这个新数字，进行md5的32位小写哈希加密。
 在线解密网站： <a href="https://www.matools.com/md5"target="_blank" rel="noopener noreferrer">在线16位和32位大小写MD5加密</a></p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-bc22d029058c.webp">
-        <img src="/images/blog/blog-bc22d029058c.webp"
-             alt="在线 MD5：101999966233 对应 d450209323a847c8d01c6be47c81811a"
-             
-             loading="lazy" decoding="async" width="1317" height="607"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-bc22d029058c.webp">
+    <img src="/images/blog/blog-bc22d029058c.webp"
+         alt="在线 MD5：101999966233 对应 d450209323a847c8d01c6be47c81811a"
+         
+         loading="lazy" decoding="async" width="1317" height="607"/>
+</a>
 </p>
 <p>得到结果</p>
-<h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
@@ -597,14 +565,12 @@
       <pubDate>Mon, 04 Nov 2024 20:41:34 +0000</pubDate>
       <guid>https://yuexuan521.github.io/zh/posts/buuctf-%E8%BF%98%E5%8E%9F%E5%A4%A7%E5%B8%88-1/</guid>
       <description>BUUCTF 还原大师 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。</description>
-      <content:encoded><![CDATA[<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
-        <img src="/images/blog/blog-073f6c8f928d.webp"
-             alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
-             
-             loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
-    </a>
-</div>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a>
 </p>
 <p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
 <hr>
@@ -612,18 +578,16 @@
 <ul>
 <li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
 </ul>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-34cb6f917f46.webp">
-        <img src="/images/blog/blog-34cb6f917f46.webp"
-             alt="BUUCTF「还原大师 1」题目页：神秘字符串 TASC?O3RJMV?WDJKX?ZM，附残缺 MD5 E903???4DAB…"
-             
-             loading="lazy" decoding="async" width="790" height="711"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-34cb6f917f46.webp">
+    <img src="/images/blog/blog-34cb6f917f46.webp"
+         alt="BUUCTF「还原大师 1」题目页：神秘字符串 TASC?O3RJMV?WDJKX?ZM，附残缺 MD5 E903???4DAB…"
+         
+         loading="lazy" decoding="async" width="790" height="711"/>
+</a>
 </p>
-<h3 id="题目描述">题目描述：</h3><p>我们得到了一串神秘字符串：TASC?O3RJMV?WDJKX?ZM,问号部分是未知大写字母，为了确定这个神秘字符串，我们通过了其他途径获得了这个字串的32位MD5码。但是我们获得它的32位MD5码也是残缺不全，E903???4DAB???08???51?80??8A?,请猜出神秘字符串的原本模样，并且提交这个字串的32位MD5码作为答案。 注意：得到的 flag 请包上 flag{} 提交</p>
+<h2 id="题目描述">题目描述：</h2><p>我们得到了一串神秘字符串：TASC?O3RJMV?WDJKX?ZM,问号部分是未知大写字母，为了确定这个神秘字符串，我们通过了其他途径获得了这个字串的32位MD5码。但是我们获得它的32位MD5码也是残缺不全，E903???4DAB???08???51?80??8A?,请猜出神秘字符串的原本模样，并且提交这个字串的32位MD5码作为答案。 注意：得到的 flag 请包上 flag{} 提交</p>
 <hr>
-<h3 id="解题思路">解题思路：</h3><p>1、仔细阅读题目，明白我们需要还原完整的MD5码，作为flag提交。</p>
+<h2 id="解题思路">解题思路：</h2><p>1、仔细阅读题目，明白我们需要还原完整的MD5码，作为flag提交。</p>
 <p>2、缺失的字符为大写字母，可以通过枚举来筛选出正确的MD5码。</p>
 <p>设计程序：</p>
 <div class="highlight"><div class="chroma">
@@ -661,16 +625,14 @@
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>3、执行代码，得到正确的MD5码作为flag提交。</p>
-<p><div class="post-img-view">
-    <a data-fancybox="gallery" href="/images/blog/blog-36a20a3322f3.webp">
-        <img src="/images/blog/blog-36a20a3322f3.webp"
-             alt="编辑器里高亮出补全后的完整 MD5：E9032994DABAC08080091151380478A2"
-             
-             loading="lazy" decoding="async" width="798" height="79"/>
-    </a>
-</div>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-36a20a3322f3.webp">
+    <img src="/images/blog/blog-36a20a3322f3.webp"
+         alt="编辑器里高亮出补全后的完整 MD5：E9032994DABAC08080091151380478A2"
+         
+         loading="lazy" decoding="async" width="798" height="79"/>
+</a>
 </p>
-<h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
