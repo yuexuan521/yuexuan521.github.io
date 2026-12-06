@@ -30,6 +30,16 @@ jobs:
           hugo-version: '0.160.1'   # 与本地一致，避免产物漂移
           extended: true
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check image metadata
+        run: |
+          python -m pip install --quiet pillow
+          python scripts/update_image_meta.py --check
+
       - name: Build
         run: hugo --minify
 
