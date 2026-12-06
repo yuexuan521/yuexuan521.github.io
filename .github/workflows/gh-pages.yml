@@ -43,6 +43,9 @@ jobs:
       - name: Check image rights
         run: python scripts/apply_image_rights.py --check
 
+      - name: Check all image metadata
+        run: python scripts/apply_all_image_metadata.py --check
+
       - name: Build
         run: hugo --minify
 
