@@ -85,6 +85,12 @@ def main():
                     errors.append(f"{rel}: missing or too-short meta description")
                 if "og:image" not in html:
                     errors.append(f"{rel}: missing og:image")
+                if "rel=license" not in html:
+                    errors.append(f"{rel}: missing rel=license")
+                if "post-license" not in html:
+                    errors.append(f"{rel}: missing post license notice")
+                if "meta name=copyright" not in html:
+                    errors.append(f"{rel}: missing copyright meta")
                 for og_url in OG_RE.findall(html):
                     path = urllib.parse.urlparse(og_url).path
                     if path.startswith("/images/"):
@@ -106,6 +112,9 @@ def main():
 
             if '<p><div class=post-img-view' in html:
                 errors.append(f"{rel}: invalid <p><div> image wrapper")
+
+    if not os.path.isfile(os.path.join(root, "zh/copyright/index.html")):
+        errors.append("missing zh/copyright/index.html")
 
     print(f"checked {pages} HTML pages, {images} local image references")
     if errors:

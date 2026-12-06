@@ -35,6 +35,11 @@ hugo server
 
 ### 许可
 
-博客内容版权归 **YueXuan** 所有，代码以 [GPLv3](LICENSE) 发布。主题 [PaperMod](https://github.com/adityatelange/hugo-PaperMod)；仓库最初 Fork 自 [ramsayleung](https://github.com/ramsayleung/ramsayleung.github.io)，感谢原作者的配置分享。
+- **原创文字与原创图片**：除特别注明外采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)，版权归 **YueXuan** 所有；第三方截图、题目原图与引用素材不适用本站许可。
+- **代码片段**：除特别注明外按 MIT 使用。
+- **站点源代码**：以 [GPLv3](LICENSE) 发布。
+- 完整说明与署名格式见 [版权与许可](https://yuexuan521.github.io/zh/copyright/)。
+
+主题 [PaperMod](https://github.com/adityatelange/hugo-PaperMod)；仓库最初 Fork 自 [ramsayleung](https://github.com/ramsayleung/ramsayleung.github.io)，感谢原作者的配置分享。
 
 <sub><a href="https://github.com/yuexuan521">GitHub</a> · <a href="mailto:yuexuan521@gmail.com">Email</a> · <a href="https://yuexuan521.github.io/yuexuan_0x780098B1_public.asc">PGP</a></sub>
