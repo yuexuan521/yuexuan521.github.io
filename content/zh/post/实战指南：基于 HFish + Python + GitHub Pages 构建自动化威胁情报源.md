@@ -426,7 +426,7 @@ git clone https://github.com/yourusername/honeypot-blocklist.git threat-feed
 5. 点击 **Save**。
 
 一旦开启，你就得到了一个全球可访问的永久直链，例如：
-https://yourusername.github.io/honeypot-blocklist/ip_list.txt
+https://github.com/yuexuan521/honeypot-blocklist
 
 等待 1-2 分钟后，GitHub 会生成页面，别人只需要订阅这个以 .txt 结尾的 URL 即可。
 

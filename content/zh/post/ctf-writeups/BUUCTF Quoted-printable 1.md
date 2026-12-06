@@ -37,7 +37,7 @@ tags:
 ### 解题思路：
 
 1、观察密文，结合题目，直接确定为Quoted-printable编码。
-2、使用在线工具进行解密。 [在线工具](http://www.mxcz.net/tools/QuotedPrintable.aspx) 
+2、使用在线工具进行解密。 [在线工具](https://www.mxcz.net/) 
 
 ![Quoted-Printable 解码工具：一串 =E9=82=A3… 解出「那你也很棒哦」](/images/blog/blog-f1480c886b2b.webp)
 

@@ -420,7 +420,7 @@ Now, your GitHub repository will contain `ip_list.txt`. You need to enable **Git
 5. Click **Save**.
 
 Once enabled, you will get a globally accessible permanent direct link, for example:
-https://yourusername.github.io/honeypot-blocklist/ip_list.txt
+https://github.com/yuexuan521/honeypot-blocklist
 
 After waiting 1–2 minutes, GitHub will generate the page, and others only need to subscribe to this URL ending in `.txt`.
 

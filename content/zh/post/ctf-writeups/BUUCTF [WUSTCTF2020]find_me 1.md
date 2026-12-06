@@ -51,7 +51,7 @@ tags:
 ```
 
 2、在备注发现一串字符，似乎是盲文，使用在线网站进行解密，得到flag。
-[盲文加解密在线网站](https://www.qqxiuzi.cn/bianma/wenbenjiami.php?s=mangwen) 
+[盲文加解密在线网站](https://www.qqxiuzi.cn/) 
 
  ![文本转盲文工具解码，得到 wctf2020{y$0$u_f$1$n$d$_M$e$e$e$e$e}](/images/blog/blog-8706ce924ac8.webp)
 

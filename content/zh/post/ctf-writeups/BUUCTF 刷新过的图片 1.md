@@ -43,7 +43,7 @@ tags:
 1、根据题目提示，结合键盘上的刷新键为F5，猜测本题使用了F5隐写，使用F5-steganography工具导出隐写内容。
 
 安装F5-steganography
-[https://gitcode.com/mirrors/matthewgao/f5-steganography/tree/master](https://gitcode.com/mirrors/matthewgao/f5-steganography/tree/master) 
+[https://github.com/matthewgao/f5-steganography](https://github.com/matthewgao/f5-steganography) 
 
 ```bash
 Kali下载安装语句

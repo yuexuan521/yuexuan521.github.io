@@ -24,7 +24,7 @@ tags:
 相关阅读
 
 - [CTF Wiki](https://ctf-wiki.org/)
-- [Hello CTF](https://hello-ctf.com/HC_Start/)
+- [Hello CTF](https://hello-ctf.com/)
 - [NewStar CTF](https://ns.openctf.net/learn/)
 - [buuctf-蜘蛛侠呀](https://blog.csdn.net/amber_o0k/article/details/124262757)
 - [BUUCTF：蜘蛛侠呀](https://blog.csdn.net/mochu7777777/article/details/109645038)

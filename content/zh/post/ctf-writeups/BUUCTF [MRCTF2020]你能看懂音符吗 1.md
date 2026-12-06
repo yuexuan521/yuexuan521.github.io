@@ -76,7 +76,7 @@ tags:
  ![document.xml 里藏着一串音符字符与「这都让你发现了，可是你能看懂吗？」](/images/blog/blog-5f5292dead4f.webp)
 
 复制下来，使用在线工具将音符转换为明文，得到flag。
-[文本加密为音乐符号](https://www.qqxiuzi.cn/bianma/wenbenjiami.php?s=yinyue) 
+[文本加密为音乐符号](https://www.qqxiuzi.cn/) 
 
  ![文本加密为音乐符号工具，解密得到 MRCTF{thEse_n0tes_ArE_am@zing~}](/images/blog/blog-e59ea2818062.webp)
 

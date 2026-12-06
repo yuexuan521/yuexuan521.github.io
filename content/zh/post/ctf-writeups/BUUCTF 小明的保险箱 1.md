@@ -23,7 +23,7 @@ tags:
 相关阅读
 
 - [CTF Wiki](https://ctf-wiki.org/)
-- [Hello CTF](https://hello-ctf.com/HC_Start/)
+- [Hello CTF](https://hello-ctf.com/)
 - [NewStar CTF](https://ns.openctf.net/learn/)
 
 
