@@ -31,6 +31,10 @@
   {{- end -}}
 {{- end -}}
 {{- if ne .Kind "404" }}<link rel="canonical" href="{{ if .Params.canonicalURL -}} {{ trim .Params.canonicalURL " " }} {{- else -}} {{ $canonical }} {{- end }}">{{ end }}
+{{- if not (or $is404 (eq .Layout "search")) }}
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<meta name="copyright" content="© 2026 YueXuan · CC BY-NC-SA 4.0">
+{{- end }}
 {{- if site.Params.analytics.google.SiteVerificationTag }}
 <meta name="google-site-verification" content="{{ site.Params.analytics.google.SiteVerificationTag }}">
 {{- end }}

@@ -1,10 +1,15 @@
 <!-- 覆盖 Hugo 默认的图片渲染，包裹 Fancybox。
      本地图片按 data/images_meta.json 注入 width/height（消除 CLS）；
-     页面首图 eager + fetchpriority=high，其余 lazy + decoding=async。 -->
+     页面首图 eager + fetchpriority=high，其余 lazy + decoding=async。
+     原创图片按 data/image_rights.json 追加可见版权说明。 -->
 {{- $dest := .Destination | safeURL -}}
-{{- $meta := index hugo.Data.images_meta (path.Base (urls.Parse .Destination).Path) -}}
+{{- $basename := path.Base (urls.Parse .Destination).Path -}}
+{{- $rights := index hugo.Data.image_rights $basename -}}
+{{- $isOriginal := and $rights (eq $rights.status "original") -}}
+{{- $meta := index hugo.Data.images_meta $basename -}}
 {{- $loading := "lazy" -}}{{- $fetch := "" -}}
 {{- if eq .Ordinal 0 -}}{{- $loading = "eager" -}}{{- $fetch = ` fetchpriority="high"` -}}{{- end -}}
+{{- if $isOriginal -}}<span class="post-figure-credited">{{- end -}}
 <a class="post-img-view" data-fancybox="gallery" href="{{ $dest }}">
     <img src="{{ $dest }}"
          alt="{{ .Text }}"
@@ -13,3 +18,11 @@
          {{- with $meta }} width="{{ .w }}" height="{{ .h }}"{{ end -}}
     />
 </a>
+{{- if $isOriginal -}}
+<span class="image-credit">
+    © {{ $rights.author | default "YueXuan" }} ·
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license noreferrer" target="_blank">{{ $rights.license | default "CC BY-NC-SA 4.0" }}</a> ·
+    <a href="{{ .Page.RelPermalink }}">原文</a>
+</span>
+</span>
+{{- end -}}

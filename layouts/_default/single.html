@@ -74,6 +74,7 @@
     {{- if (and site.Params.ShowShareButtons (ne .Params.disableShare true)) }}
     {{- partial "share_icons.html" . -}}
     {{- end }}
+    {{- partial "license_notice.html" . -}}
   </footer>
   {{- if (.Param "comments") }}
   {{- partial "comments.html" . }}

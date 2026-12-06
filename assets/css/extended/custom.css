@@ -584,3 +584,57 @@ details.archive-year > summary:hover::before {
 .search-status.is-visible {
     opacity: 1;
 }
+
+/* 文章版权与许可声明 */
+.post-license {
+    margin-top: 1.6rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--secondary);
+    font-size: 0.84rem;
+    line-height: 1.7;
+}
+.post-license a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.post-license a:hover {
+    color: var(--tertiary);
+}
+.post-license-sep {
+    padding: 0 0.35rem;
+    opacity: 0.55;
+}
+
+/* 原创图片可见版权说明 */
+.post-figure {
+    margin: 1.5rem 0;
+}
+.post-figure .post-img-view {
+    display: block;
+}
+.image-credit {
+    margin-top: 0.45rem;
+    color: var(--secondary);
+    font-size: 0.76rem;
+    line-height: 1.6;
+    text-align: right;
+}
+.image-credit a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* 图片在 Markdown 段落内时使用 span 包裹，避免 <figure> 嵌套进 <p> */
+.post-figure-credited {
+    display: block;
+    margin: 1.5rem 0;
+}
+.post-figure-credited .post-img-view {
+    display: block;
+}
+.image-credit {
+    display: block;
+}

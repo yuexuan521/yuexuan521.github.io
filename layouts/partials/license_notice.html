@@ -1,0 +1,11 @@
+{{- if and .IsPage (ne .Layout "archives") (ne .Layout "search") -}}
+<div class="post-license">
+    <span>© {{ .Date.Format "2006" }} YueXuan</span>
+    <span class="post-license-sep">·</span>
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license noreferrer" target="_blank">CC BY-NC-SA 4.0</a>
+    <span class="post-license-sep">·</span>
+    {{- with site.GetPage "copyright" }}
+    <a href="{{ .RelPermalink }}">版权与许可说明</a>
+    {{- end }}
+</div>
+{{- end }}

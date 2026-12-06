@@ -10,6 +10,10 @@
         {{- end }}
         <span class="footer-dot">·</span>
         <a href="https://github.com/yuexuan521" rel="noopener noreferrer" target="_blank">GitHub</a>
+        {{- with site.GetPage "copyright" }}
+        <span class="footer-dot">·</span>
+        <a href="{{ .RelPermalink }}">版权</a>
+        {{- end }}
     </div>
     <div class="footer-line footer-meta">
         <span>Powered by
@@ -20,6 +24,8 @@
         <a href="https://github.com/yuexuan521/yuexuan521.github.io" rel="noopener noreferrer" target="_blank">{{ if eq .Lang "zh" }}源码{{ else }}Source{{ end }}</a>
         <span class="footer-dot">·</span>
         <span>GPLv3</span>
+        <span class="footer-dot">·</span>
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license noreferrer" target="_blank">内容 CC BY-NC-SA 4.0</a>
     </div>
 </footer>
 {{- end }}
