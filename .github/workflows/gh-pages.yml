@@ -40,6 +40,9 @@ jobs:
           python -m pip install --quiet pillow
           python scripts/update_image_meta.py --check
 
+      - name: Check image rights
+        run: python scripts/apply_image_rights.py --check
+
       - name: Build
         run: hugo --minify
 
