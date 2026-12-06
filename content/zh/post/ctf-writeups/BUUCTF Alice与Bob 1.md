@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF Alice与Bob 1"
-description: "BUUCTF Alice与Bob 1 Writeup：密码学历史中，有两位知名的杰出人物，Alice和Bob。他们的爱情经过置换和轮加密也难以混淆，即使是没有身份认证也可以知根知底。就像在数学王国中的素数一样，孤傲又热情。"
+description: "BUUCTF Alice与Bob 1 Writeup：分解大整数为两个素数，拼接后计算 MD5，完成密码学签到题。"
 date: 2024-11-19 10:46:07
 category: "BUUCTF Crypto"
 categories: 

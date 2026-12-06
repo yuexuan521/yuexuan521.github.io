@@ -1,6 +1,6 @@
 ---
 title: "第三届“奇安信杯”网络安全技能竞赛 部分题目WriteUP"
-description: "CTF Writeup：第三届“奇安信杯”网络安全技能竞赛 部分题目WriteUP，记录题目分析、关键步骤与 flag 获取过程。"
+description: "CTF Writeup：第三届“奇安信杯”网络安全技能竞赛部分题目：汇总 MISC 等题型的文件修复、二维码与流量分析步骤。"
 date: 2024-10-24 17:11:45
 category: "“奇安信”杯网络安全技能竞赛"
 categories: 

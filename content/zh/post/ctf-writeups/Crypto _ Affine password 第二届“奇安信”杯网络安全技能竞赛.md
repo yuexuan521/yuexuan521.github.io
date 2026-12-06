@@ -1,6 +1,6 @@
 ---
 title: "Crypto | Affine password 第二届“奇安信”杯网络安全技能竞赛"
-description: "CTF Writeup：Crypto | Affine password 第二届“奇安信”杯网络安全技能竞赛，记录题目分析、关键步骤与 flag 获取过程。"
+description: "CTF Writeup：Crypto | Affine password 第二届“奇安信”杯网络安全技能竞赛：已知仿射函数 y=3x+9 与密文 JYYHWVPIDCOZ，反解仿射密码得到明文。"
 date: 2024-09-24 22:29:43
 category: "“奇安信”杯网络安全技能竞赛"
 categories: 

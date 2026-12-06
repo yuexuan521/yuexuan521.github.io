@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF qr 1"
-description: "BUUCTF qr 1 Writeup：围绕数据处理与隐写分析整理关键步骤与 flag 获取过程。"
+description: "BUUCTF qr 1 Writeup：扫描题目二维码，识别其中的欢迎语与 flag，完成签到题。"
 date: 2024-07-26 16:42:40
 category: "BUUCTF MISC"
 categories: 

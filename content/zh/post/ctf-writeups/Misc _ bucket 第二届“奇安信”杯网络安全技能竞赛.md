@@ -1,6 +1,6 @@
 ---
 title: "Misc | bucket 第二届“奇安信”杯网络安全技能竞赛"
-description: "CTF Writeup：Misc | bucket 第二届“奇安信”杯网络安全技能竞赛，记录题目分析、关键步骤与 flag 获取过程。"
+description: "CTF Writeup：Misc | bucket 第二届“奇安信”杯网络安全技能竞赛：对 Base 家族编码逐层爆破解码，最终还原 flag。"
 date: 2024-09-24 22:31:42
 category: "“奇安信”杯网络安全技能竞赛"
 categories: 

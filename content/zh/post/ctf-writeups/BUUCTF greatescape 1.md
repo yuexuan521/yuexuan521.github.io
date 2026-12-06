@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF greatescape 1"
-description: "BUUCTF greatescape 1 Writeup：在 tcp.stream eq 19 ，可以找到ssc.key密钥文件数据，另存为ssc.key文件。"
+description: "BUUCTF greatescape 1 Writeup：在 Wireshark 中过滤 TCP 流，提取 ssc.key 并还原流量中的隐藏文件。"
 date: 2025-03-31 08:30:00
 category: "BUUCTF MISC"
 categories: 

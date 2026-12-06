@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF easycap 1"
-description: "BUUCTF easycap 1 Writeup：这道题和它的名字一样，真的很easy。双击easycap.pcap文件，打开Wireshark。在Wireshark中，不管你追踪那个流量的TCP流，你都可以找到flag。"
+description: "BUUCTF easycap 1 Writeup：用 Wireshark 打开 easycap.pcap，追踪 TCP 流并定位 flag。"
 date: 2024-05-24 16:29:01
 category: "BUUCTF MISC"
 categories: 

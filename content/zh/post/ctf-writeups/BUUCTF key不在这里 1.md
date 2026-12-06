@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF key不在这里 1"
-description: "BUUCTF key不在这里 1 Writeup：注意到URL中，有一长串十进制数字： 一长串数字 ，将其…"
+description: "BUUCTF key不在这里 1 Writeup：从 URL 中的十进制数字串入手，转码后定位隐藏的 key。"
 date: 2025-06-02 11:22:38
 category: "BUUCTF MISC"
 categories: 
