@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 神秘龙卷风 1"
-description: "BUUCTF 神秘龙卷风 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 神秘龙卷风 1 Writeup：解压压缩包需要密码，根据题目得知密码为四位纯数字，在RARP中打开压缩包，选择字符范围和密码长度，点击开始破解。"
 date: 2024-01-25 16:40:33
 category: "BUUCTF MISC"
 categories: 

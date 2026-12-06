@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF Business Planning Group 1"
-description: "BUUCTF Business Planning Group 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF Business Planning Group 1 Writeup：使用010Editor打开challenge.png，发现PNG文件尾（AE 42 60 82）附带一串数据，以 BPG 开头。使用搜索引擎了解到这是一种图像格式。"
 date: 2025-02-10 11:01:40
 category: "BUUCTF MISC"
 categories: 

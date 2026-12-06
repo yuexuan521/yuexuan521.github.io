@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF Windows系统密码 1"
-description: "BUUCTF Windows系统密码 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF Windows系统密码 1 Writeup：一般MD5值是32位由数字“0-9”和字母“a-f”所组成的字符串，字母大小写统一；如果出现这个范围以外的字符说明这可能是个错误的md5值，就没必要再拿去解密了。"
 date: 2024-11-15 10:39:47
 category: "BUUCTF Crypto"
 categories: 

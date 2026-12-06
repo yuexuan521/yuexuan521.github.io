@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 九连环 1"
-description: "BUUCTF 九连环 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 九连环 1 Writeup：一张图片，典型的图片隐写。放到Kali中，使用binwalk检测，确认图片中隐藏zip压缩包。"
 date: 2024-06-23 22:50:58
 category: "BUUCTF MISC"
 categories: 

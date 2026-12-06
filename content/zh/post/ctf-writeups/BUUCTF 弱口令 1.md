@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 弱口令 1"
-description: "BUUCTF 弱口令 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 弱口令 1 Writeup：尝试了各种方法均无效，最后使用lsb隐写提取出flag，使用密钥123456，对应题目“弱口令”。（虽说是lsb隐写，但用Stegsolve没有发现）。"
 date: 2024-10-01 20:16:14
 category: "BUUCTF MISC"
 categories: 

@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [GXYCTF2019]SXMgdGhpcyBiYXNlPw== 1"
-description: "BUUCTF [GXYCTF2019]SXMgdGhpcyBiYXNlPw== 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [GXYCTF2019]SXMgdGhpcyBiYXNlPw== 1 Writeup：经过base64编码的数据很多，感觉不是普通的base64解密，尝试base64隐写，得到flag。"
 date: 2024-02-22 20:40:44
 category: "BUUCTF MISC"
 categories: 

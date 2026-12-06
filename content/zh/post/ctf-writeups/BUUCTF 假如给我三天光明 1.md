@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 假如给我三天光明 1"
-description: "BUUCTF 假如给我三天光明 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 假如给我三天光明 1 Writeup：由于我们从附件中拿到了一个zip压缩包和一张.jpg图片，尝试解压压缩包，发现需要密码。而观察题目所给的图片，发现其下方似乎有一种图案密码，尝试对密码进行破译。经过查找，这是一种盲文语言。"
 date: 2024-10-25 22:59:32
 category: "BUUCTF MISC"
 categories: 

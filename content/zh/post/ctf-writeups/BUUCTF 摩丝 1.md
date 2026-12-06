@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 摩丝 1"
-description: "BUUCTF 摩丝 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 摩丝 1 Writeup：摩尔斯电码(Morse Code)是由美国人萨缪尔·摩尔斯在1836年发明的一种时通时断的且通过不同的排列顺序来表达不同英文字母、数字和标点符号的信号代码，摩尔斯电码主要由以下5种它的代码组成。"
 date: 2024-11-23 10:56:02
 category: "BUUCTF Crypto"
 categories: 

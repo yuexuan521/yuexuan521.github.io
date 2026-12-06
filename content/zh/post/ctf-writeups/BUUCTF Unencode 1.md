@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF Unencode 1"
-description: "BUUCTF Unencode 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF Unencode 1 Writeup：UUencode编码的基本原理是将3个字节（24位）的二进制数据分为4个6位的数据组，每个6位的数据组对应一个ASCII字符。编码的过程如下。"
 date: 2024-11-10 21:41:03
 category: "BUUCTF Crypto"
 categories: 

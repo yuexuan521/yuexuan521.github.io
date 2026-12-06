@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [ACTF新生赛2020]music 1"
-description: "BUUCTF [ACTF新生赛2020]music 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [ACTF新生赛2020]music 1 Writeup：下载附件，解压得到tmp文件夹，内有vip.zip，解压得到vip.m4a文件。"
 date: 2025-06-28 20:16:15
 category: "BUUCTF MISC"
 categories: 

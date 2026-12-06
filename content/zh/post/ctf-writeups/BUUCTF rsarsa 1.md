@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF rsarsa 1"
-description: "BUUCTF rsarsa 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF rsarsa 1 Writeup：（如果给出的是N和E的话，输入N和E，点击Factor N(分解)，得到P,Q,再重复第3步就能得到D了）。"
 date: 2024-11-16 10:41:59
 category: "BUUCTF Crypto"
 categories: 

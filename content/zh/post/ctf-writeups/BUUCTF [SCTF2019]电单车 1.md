@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [SCTF2019]电单车 1"
-description: "BUUCTF [SCTF2019]电单车 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [SCTF2019]电单车 1 Writeup：将长波替换为 1 ，短波替换为 0 ，得到数据： 一长串数字 。"
 date: 2025-04-21 08:30:00
 category: "BUUCTF MISC"
 categories: 

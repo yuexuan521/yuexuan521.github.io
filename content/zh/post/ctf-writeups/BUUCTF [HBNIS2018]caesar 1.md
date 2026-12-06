@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [HBNIS2018]caesar 1"
-description: "BUUCTF [HBNIS2018]caesar 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [HBNIS2018]caesar 1 Writeup：用浏览器搜索“caesar”，发现是“凯撒”的意思，再看题目描述，感觉是凯撒加密。"
 date: 2024-07-21 23:01:02
 category: "BUUCTF MISC"
 categories: 

@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 喵喵喵 1"
-description: "BUUCTF 喵喵喵 1 Writeup，围绕逆向分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 喵喵喵 1 Writeup：文件无法查看，使用010Editor打开flag.png文件，可以看到PNG文件头有多余的字符。"
 date: 2024-10-04 20:23:28
 category: "BUUCTF MISC"
 categories: 

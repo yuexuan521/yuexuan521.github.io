@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 镜子里面的世界 1"
-description: "BUUCTF 镜子里面的世界 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 镜子里面的世界 1 Writeup：材料只有一张图片，题目提示“镜子里面的世界”结合图片中的英文“look very closely”（翻译为“仔细观察”，暗示LSB隐写），认为是图片隐写中的LSB隐写。（其实，我是写出来后，才反推出他给出的线索是什么意思。）。"
 date: 2024-10-27 16:41:38
 category: "BUUCTF MISC"
 categories: 

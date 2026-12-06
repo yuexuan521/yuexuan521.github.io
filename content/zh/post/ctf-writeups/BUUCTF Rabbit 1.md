@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF Rabbit 1"
-description: "BUUCTF Rabbit 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF Rabbit 1 Writeup：根据题目直接得到编码方式，Rabbit编码，使用在线工具进行解密。"
 date: 2025-10-21 13:21:08
 category: "BUUCTF Crypto"
 categories: 

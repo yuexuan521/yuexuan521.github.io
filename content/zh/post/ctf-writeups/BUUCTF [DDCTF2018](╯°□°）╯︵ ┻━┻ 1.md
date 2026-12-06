@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [DDCTF2018](╯°□°）╯︵ ┻━┻ 1"
-description: "BUUCTF [DDCTF2018](╯°□°）╯︵ ┻━┻ 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [DDCTF2018](╯°□°）╯︵ ┻━┻ 1 Writeup：观察密文，134个字符，猜测为十六进制的数据，先两位截取。"
 date: 2025-08-11 08:30:00
 category: "BUUCTF MISC"
 categories: 

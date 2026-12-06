@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [ACTF新生赛2020]明文攻击 1"
-description: "BUUCTF [ACTF新生赛2020]明文攻击 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [ACTF新生赛2020]明文攻击 1 Writeup：尝试解压res.zip，需要解压密码。看一下woo.jpg图片，发现数据中存在zip压缩包数据。（zip文件头：50 4B 03 04）。"
 date: 2025-09-08 08:00:00
 category: "BUUCTF MISC"
 categories: 

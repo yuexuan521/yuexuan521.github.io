@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF USB 1"
-description: "BUUCTF USB 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF USB 1 Writeup：解压233.rar，发现文件损坏，233.png没有解压出来，flag.txt文件中没有flag。"
 date: 2025-10-06 12:09:55
 category: "BUUCTF MISC"
 categories: 

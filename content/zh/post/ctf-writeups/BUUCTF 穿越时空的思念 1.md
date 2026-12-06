@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 穿越时空的思念 1"
-description: "BUUCTF 穿越时空的思念 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 穿越时空的思念 1 Writeup：得到一个音频文件，放到Audacity看看。看到有两条音轨，放大下面的那条音轨，看到这一串音频，有很多分组，分组内由粗的音块和细的音块组成，类似莫尔斯电码的“-”和“.”。"
 date: 2024-10-16 20:33:04
 category: "BUUCTF MISC"
 categories: 

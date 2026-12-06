@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [GKCTF 2021]你知道apng吗 1"
-description: "BUUCTF [GKCTF 2021]你知道apng吗 1 Writeup，围绕Web 漏洞分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [GKCTF 2021]你知道apng吗 1 Writeup：使用PS（或在线PS）处理第一张图片，选择 编辑 – 变换 – 扭曲 ，此时扫码得到四分之一的flag。"
 date: 2025-01-19 11:53:54
 category: "BUUCTF MISC"
 categories: 

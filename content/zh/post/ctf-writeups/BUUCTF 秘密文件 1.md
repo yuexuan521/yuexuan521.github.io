@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 秘密文件 1"
-description: "BUUCTF 秘密文件 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 秘密文件 1 Writeup：双击文件，打开wireshark。翻阅流量时找到ftp的流量，将ftp流量过滤下来。"
 date: 2024-08-29 11:03:30
 category: "BUUCTF MISC"
 categories: 

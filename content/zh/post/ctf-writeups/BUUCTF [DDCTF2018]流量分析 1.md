@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [DDCTF2018]流量分析 1"
-description: "BUUCTF [DDCTF2018]流量分析 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [DDCTF2018]流量分析 1 Writeup：将图片转换为文本，校对一遍，注意不要出错，套上正确的SSL私钥格式，保存为txt文件。"
 date: 2025-11-11 15:24:51
 category: "BUUCTF MISC"
 categories: 

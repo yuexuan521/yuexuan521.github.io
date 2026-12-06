@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [GXYCTF2019] CheckIn 1"
-description: "BUUCTF [GXYCTF2019] CheckIn 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [GXYCTF2019] CheckIn 1 Writeup：观察密文，一眼Base64加密，使用在线工具 Base64加解密 ，得到另一串密文。"
 date: 2024-11-02 20:38:12
 category: "BUUCTF Crypto"
 categories: 

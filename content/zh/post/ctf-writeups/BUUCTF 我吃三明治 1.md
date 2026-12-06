@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 我吃三明治 1"
-description: "BUUCTF 我吃三明治 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 我吃三明治 1 Writeup：使用010Editor打开.jpg文件，在.jpg文件尾的位置发现了第二张图片，以及夹在两张jpg图片之间的一串Base32编码的字符。"
 date: 2024-08-27 20:50:33
 category: "BUUCTF MISC"
 categories: 

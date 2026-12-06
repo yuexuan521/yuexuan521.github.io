@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [安洵杯 2019]easy misc 1"
-description: "BUUCTF [安洵杯 2019]easy misc 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [安洵杯 2019]easy misc 1 Writeup：使用Bandzip打开decode.zip文件，得到关于密码的提示。（当时我真没想到这跟压缩包密码有关系）。"
 date: 2025-01-27 09:02:52
 category: "BUUCTF MISC"
 categories: 

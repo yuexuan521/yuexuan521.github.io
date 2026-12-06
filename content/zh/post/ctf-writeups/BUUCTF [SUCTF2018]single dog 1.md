@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [SUCTF2018]single dog 1"
-description: "BUUCTF [SUCTF2018]single dog 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [SUCTF2018]single dog 1 Writeup：看了一下注释，没什么东西。放到010Editor中看一下，找到“pk”文件头，猜测隐藏了zip压缩包。"
 date: 2024-10-07 22:55:18
 category: "BUUCTF MISC"
 categories: 

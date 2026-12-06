@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF sqltest 1"
-description: "BUUCTF sqltest 1 Writeup，围绕Web 漏洞分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF sqltest 1 Writeup：查看该CSV文件，可以更直观得看到SQL注入攻击。在文件的末尾，发现已经爆破出数据库名、表名、字段名，并且开始使用ascii码来判断值。"
 date: 2024-03-21 20:47:49
 category: "BUUCTF MISC"
 categories: 

@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF rar 1"
-description: "BUUCTF rar 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF rar 1 Writeup：这个是一个rar文件，里面好像隐藏着什么秘密，但是压缩包被加密了，毫无保留的告诉你，rar的密码是4位纯数字。"
 date: 2024-07-27 16:43:58
 category: "BUUCTF MISC"
 categories: 

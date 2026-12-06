@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [WUSTCTF2020]spaceclub 1"
-description: "BUUCTF [WUSTCTF2020]spaceclub 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [WUSTCTF2020]spaceclub 1 Writeup：接下来就简单了，长的一行对应“ 0 ”，短的一行对应“ 1 ”，得到二进制数据。"
 date: 2025-07-08 08:15:00
 category: "BUUCTF MISC"
 categories: 

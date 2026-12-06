@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [极客大挑战 2019]EasySQL 1"
-description: "BUUCTF [极客大挑战 2019]EasySQL 1 Writeup，围绕Web 漏洞分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [极客大挑战 2019]EasySQL 1 Writeup：没想到这道题这么简单，仅仅判断注入点flag就出来了，连sqlmap都没用。"
 date: 2024-10-02 20:16:44
 category: "CTF Web"
 categories: 

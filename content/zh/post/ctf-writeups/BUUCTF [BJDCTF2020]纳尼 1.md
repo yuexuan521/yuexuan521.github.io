@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [BJDCTF2020]纳尼 1"
-description: "BUUCTF [BJDCTF2020]纳尼 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [BJDCTF2020]纳尼 1 Writeup：查看题目.txt文件，得到提示“咦！这个文件怎么打不开？”，再看6.gif文件，果然无法打开。"
 date: 2024-07-23 10:54:24
 category: "BUUCTF MISC"
 categories: 

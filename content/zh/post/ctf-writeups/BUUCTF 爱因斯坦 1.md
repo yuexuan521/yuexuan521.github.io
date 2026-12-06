@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 爱因斯坦 1"
-description: "BUUCTF 爱因斯坦 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 爱因斯坦 1 Writeup：因为题目没有什么提示，我们就一一尝试。将图片放到StegSolve中，在查看图片的File Format时，先看到一条有意义的文本，然后找到隐藏zip文件的信息。"
 date: 2024-10-26 23:00:50
 category: "BUUCTF Crypto"
 categories: 

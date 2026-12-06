@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [HBNIS2018]来题中等的吧 1"
-description: "BUUCTF [HBNIS2018]来题中等的吧 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [HBNIS2018]来题中等的吧 1 Writeup：这个图片类似一段音频，有很多分组，分组内由粗的音块和细的音块组成，类似莫尔斯电码的“-”和“.”。"
 date: 2024-10-17 20:34:22
 category: "BUUCTF MISC"
 categories: 

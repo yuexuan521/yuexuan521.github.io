@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 菜刀666 1"
-description: "BUUCTF 菜刀666 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 菜刀666 1 Writeup：双击文件，打开wireshark。根据题目提示，我们过滤出POST数据包。（菜刀一般使用POST上传）。"
 date: 2024-02-26 10:59:54
 category: "BUUCTF MISC"
 categories: 

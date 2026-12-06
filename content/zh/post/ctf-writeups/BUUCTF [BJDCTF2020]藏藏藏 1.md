@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [BJDCTF2020]藏藏藏 1"
-description: "BUUCTF [BJDCTF2020]藏藏藏 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [BJDCTF2020]藏藏藏 1 Writeup：一张图片，典型的图片隐写。在010Editor中找到PK文件头，确认隐藏zip压缩包。放到Kali中，使用binwalk检测，也确认图片中有zip压缩包。（第一个“藏”）。"
 date: 2024-08-30 22:47:52
 category: "BUUCTF MISC"
 categories: 

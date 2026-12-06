@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 二维码 1"
-description: "BUUCTF 二维码 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 二维码 1 Writeup：扫描二维码，得到信息“secret is here”，提交发现这个不是flag，但提示我们flag就在图片中。（可以使用QR research或者手机扫码）。"
 date: 2024-05-25 22:39:08
 category: "BUUCTF MISC"
 categories: 

@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [ACTF新生赛2020]outguess 1"
-description: "BUUCTF [ACTF新生赛2020]outguess 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [ACTF新生赛2020]outguess 1 Writeup：查看mmm.jpg图片属性，得到一段经过社会主义核心价值观编码加密的密文：“公正民主公正文明公正和谐”。"
 date: 2024-10-14 20:30:39
 category: "BUUCTF MISC"
 categories: 

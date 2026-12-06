@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [AFCTF2018]Morse 1"
-description: "BUUCTF [AFCTF2018]Morse 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [AFCTF2018]Morse 1 Writeup：看字符长度，显然不是md5，尝试base32、64后，仍无法解出结果。最后，是通过Hex编码，得到明文。"
 date: 2024-11-09 21:37:33
 category: "BUUCTF Crypto"
 categories: 

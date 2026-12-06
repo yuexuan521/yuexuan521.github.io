@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [UTCTF2020]file header 1"
-description: "BUUCTF [UTCTF2020]file header 1 Writeup，围绕Web 漏洞分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [UTCTF2020]file header 1 Writeup：图片无法正常显示，再加上题目的提示“fileheader”，初步猜测文件头损坏。使用010 Editor打开，发现文件头缺失，文件尾对应png文件尾（AE 42 60 82），确认为png文件。"
 date: 2024-01-21 20:12:50
 category: "BUUCTF MISC"
 categories: 

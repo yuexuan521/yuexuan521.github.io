@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 大流量分析（三） 1"
-description: "BUUCTF 大流量分析（三） 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 大流量分析（三） 1 Writeup：寻找黑客留下的后门文件，对于php站点，通常成功上传木马后，会测试 phpinfo() 返回。"
 date: 2025-05-13 09:00:00
 category: "BUUCTF MISC"
 categories: 

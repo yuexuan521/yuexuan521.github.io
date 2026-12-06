@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 小明的保险箱 1"
-description: "BUUCTF 小明的保险箱 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 小明的保险箱 1 Writeup：我没有直接在Kali平台下直接分离文件，而是在Windows下，通过修改图片文件后缀名为.rar来实现。解压压缩包果然需要密码。"
 date: 2024-11-01 11:37:26
 category: "BUUCTF MISC"
 categories: 

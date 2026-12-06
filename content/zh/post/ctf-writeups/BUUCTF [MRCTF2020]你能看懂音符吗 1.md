@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [MRCTF2020]你能看懂音符吗 1"
-description: "BUUCTF [MRCTF2020]你能看懂音符吗 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [MRCTF2020]你能看懂音符吗 1 Writeup：使用010Editor打开rar压缩包，发现该文件的rar文件头格式错误，修改为“52 61 72 21”，也可以使用WinHex修改。"
 date: 2024-05-22 22:56:29
 category: "BUUCTF MISC"
 categories: 

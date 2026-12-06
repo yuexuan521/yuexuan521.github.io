@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 隐藏的钥匙 1"
-description: "BUUCTF 隐藏的钥匙 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 隐藏的钥匙 1 Writeup：使用StegSolve查看图片，点击File Format选项卡，但我的StegSolve到这一步就卡死了。无奈使用010 Editor查看图片，然后在浏览的过程中，我找到了经过base64编码的flag值。"
 date: 2024-09-24 16:30:17
 category: "BUUCTF MISC"
 categories: 

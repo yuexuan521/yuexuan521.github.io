@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 蜘蛛侠呀 1"
-description: "BUUCTF 蜘蛛侠呀 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 蜘蛛侠呀 1 Writeup：打开out.pcap，发现大量ICMP报文，携带以 $$START$$ 开头的数据，似乎是Base64数据。"
 date: 2025-01-28 09:17:18
 category: "BUUCTF MISC"
 categories: 

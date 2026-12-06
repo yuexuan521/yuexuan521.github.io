@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [CFI-CTF 2018]webLogon capture 1"
-description: "BUUCTF [CFI-CTF 2018]webLogon capture 1 Writeup，围绕Web 漏洞分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [CFI-CTF 2018]webLogon capture 1 Writeup：没想到这道题这么简单。双击logon.pcapng文件，在Wireshark中打开，流量很少。"
 date: 2025-07-07 08:00:00
 category: "BUUCTF MISC"
 categories: 

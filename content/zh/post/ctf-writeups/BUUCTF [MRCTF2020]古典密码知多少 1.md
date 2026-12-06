@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [MRCTF2020]古典密码知多少 1"
-description: "BUUCTF [MRCTF2020]古典密码知多少 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [MRCTF2020]古典密码知多少 1 Writeup：观察图片密文，推测为猪圈密码等图形密码。密码种类参考这篇文章： CTF中的一些图形密码 ，一共使用了三种加密方式：传统猪圈密码、圣堂武士密码、标准银河字母加密。"
 date: 2024-09-25 20:36:30
 category: "BUUCTF Crypto"
 categories: 

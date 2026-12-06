@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 派大星的烦恼 1"
-description: "BUUCTF 派大星的烦恼 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 派大星的烦恼 1 Writeup：用010Editor打开bmp文件，搜索 0x22、0x44 两种伤疤细胞。"
 date: 2025-05-31 11:44:09
 category: "BUUCTF MISC"
 categories: 

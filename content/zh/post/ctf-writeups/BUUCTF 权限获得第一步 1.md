@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 权限获得第一步 1"
-description: "BUUCTF 权限获得第一步 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 权限获得第一步 1 Writeup：有没有很熟悉的感觉，观察密文，尝试md5，得到结果。"
 date: 2024-11-11 21:43:30
 category: "BUUCTF Crypto"
 categories: 

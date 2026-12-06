@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [WUSTCTF2020]爬 1"
-description: "BUUCTF [WUSTCTF2020]爬 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [WUSTCTF2020]爬 1 Writeup：提示flag在图片的后面，但PDF文件是无法修改的。使用电脑上的Word打开PDF文件，转换为word文件进行编辑。"
 date: 2024-11-24 11:40:18
 category: "BUUCTF MISC"
 categories: 

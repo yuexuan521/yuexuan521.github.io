@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [BJDCTF2020]一叶障目 1"
-description: "BUUCTF [BJDCTF2020]一叶障目 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [BJDCTF2020]一叶障目 1 Writeup：在010Editor中打开，提示CRC校验错误，结合题目提示“一叶障目”，认为图片被修改了宽高。"
 date: 2024-05-21 10:58:04
 category: "BUUCTF MISC"
 categories: 

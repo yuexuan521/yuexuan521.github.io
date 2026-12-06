@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [MRCTF2020]pyFlag 1"
-description: "BUUCTF [MRCTF2020]pyFlag 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [MRCTF2020]pyFlag 1 Writeup：先看第一张图片Furan.jpg，用010Editor找到文件末尾的ZIP压缩包数据，根据hint这只是第二部分的数据。"
 date: 2025-07-01 08:30:00
 category: "BUUCTF MISC"
 categories: 

@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 被劫持的神秘礼物 1"
-description: "BUUCTF 被劫持的神秘礼物 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 被劫持的神秘礼物 1 Writeup：某天小明收到了一件很特别的礼物，有奇怪的后缀，奇怪的名字和格式。小明找到了知心姐姐度娘，度娘好像知道这是啥，但是度娘也不知道里面是啥。。。你帮帮小明？找到帐号密码，串在一起，用32位小写MD5哈希一下得到的就是答案。"
 date: 2024-10-20 22:49:54
 category: "BUUCTF MISC"
 categories: 

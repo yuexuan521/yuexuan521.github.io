@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF old-fashion 1"
-description: "BUUCTF old-fashion 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF old-fashion 1 Writeup：观察密文特征，词频分析，使用爆破工具，工具 quipqiup 。"
 date: 2024-11-05 20:43:44
 category: "BUUCTF Crypto"
 categories: 

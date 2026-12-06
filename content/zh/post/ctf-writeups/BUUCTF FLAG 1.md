@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF FLAG 1"
-description: "BUUCTF FLAG 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF FLAG 1 Writeup：因为附件是一张图片，先放到StegSolve中，在Analyse（分析）选项卡，使用Data Extract（数据提取），可以看到有zip文件的标志。"
 date: 2024-06-24 16:32:15
 category: "BUUCTF MISC"
 categories: 

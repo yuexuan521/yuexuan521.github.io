@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF Mysterious 1"
-description: "BUUCTF Mysterious 1 Writeup，围绕逆向分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF Mysterious 1 Writeup：根据题目描述，本题应该与逆向存在关系，用记事本打开.exe文件，查看这个exe文件是32位还是64位程序。"
 date: 2024-08-21 20:20:58
 category: "BUUCTF MISC"
 categories: 

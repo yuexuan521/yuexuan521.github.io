@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [GUET-CTF2019]虚假的压缩包 1"
-description: "BUUCTF [GUET-CTF2019]虚假的压缩包 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [GUET-CTF2019]虚假的压缩包 1 Writeup：先处理虚假的压缩包.zip，因为真实的压缩包.zip需要密码。虚假的压缩包.zip使用了伪加密，搜索 50 4B 01 02 ，将文件头的第9位和第10位改为0。"
 date: 2025-09-29 08:15:00
 category: "BUUCTF MISC"
 categories: 

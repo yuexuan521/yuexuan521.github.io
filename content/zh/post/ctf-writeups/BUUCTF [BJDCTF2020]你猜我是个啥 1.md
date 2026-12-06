@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [BJDCTF2020]你猜我是个啥 1"
-description: "BUUCTF [BJDCTF2020]你猜我是个啥 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [BJDCTF2020]你猜我是个啥 1 Writeup：尝试解压压缩包，提示“attachment10.zip”不是压缩文件。结合题目，猜测更改了文件格式，放到010 Editor看一下，发现是png文件。"
 date: 2024-09-22 11:05:33
 category: "BUUCTF MISC"
 categories: 

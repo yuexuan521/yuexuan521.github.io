@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 一眼就解密 1"
-description: "BUUCTF 一眼就解密 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 一眼就解密 1 Writeup：观察发现，密文字符串末尾有“=”，猜测为Base32/64加密。又因为密文中含有小写字母，排除Base32，使用Base64在线解密工具解密，获得flag。"
 date: 2023-06-05 13:46:02
 category: "BUUCTF Crypto"
 categories: 

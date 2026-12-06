@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [WUSTCTF2020]find_me 1"
-description: "BUUCTF [WUSTCTF2020]find_me 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [WUSTCTF2020]find_me 1 Writeup：在备注发现一串字符，似乎是盲文，使用在线网站进行解密，得到flag。"
 date: 2024-10-11 20:27:15
 category: "BUUCTF MISC"
 categories: 

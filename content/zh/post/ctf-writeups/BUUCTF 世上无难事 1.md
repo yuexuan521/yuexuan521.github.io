@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 世上无难事 1"
-description: "BUUCTF 世上无难事 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 世上无难事 1 Writeup：根据第一步以及题目中的“key”信息，key=pio，通过工具 quipqiup 进行暴力破解。"
 date: 2024-11-06 20:45:44
 category: "BUUCTF Crypto"
 categories: 

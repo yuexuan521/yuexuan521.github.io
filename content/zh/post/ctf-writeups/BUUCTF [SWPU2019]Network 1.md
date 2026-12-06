@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [SWPU2019]Network 1"
-description: "BUUCTF [SWPU2019]Network 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [SWPU2019]Network 1 Writeup：文件内的数据只有四种类型： 63、127、191、255 ，确定为 TTL隐写 。"
 date: 2025-08-25 08:00:00
 category: "BUUCTF MISC"
 categories: 

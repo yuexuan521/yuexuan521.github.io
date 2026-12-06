@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [SWPU2019]伟大的侦探 1"
-description: "BUUCTF [SWPU2019]伟大的侦探 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [SWPU2019]伟大的侦探 1 Writeup：使用010Editor打开密码.txt文件，选择编辑方式为EBCDIC(B)，找到明文密码。（不明白这里的原理）。"
 date: 2024-10-09 23:00:05
 category: "BUUCTF MISC"
 categories: 

@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 大流量分析（一） 1"
-description: "BUUCTF 大流量分析（一） 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 大流量分析（一） 1 Writeup：随便打开一个，一般黑客的攻击流量会很多，需要使用Wireshark统计功能。"
 date: 2025-05-05 08:30:00
 category: "BUUCTF MISC"
 categories: 

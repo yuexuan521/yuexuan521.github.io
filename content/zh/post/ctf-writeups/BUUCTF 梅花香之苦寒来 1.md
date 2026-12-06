@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 梅花香之苦寒来 1"
-description: "BUUCTF 梅花香之苦寒来 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 梅花香之苦寒来 1 Writeup：用010Editor看了一下，刚开始以为是修改宽高的题，没有想到这个方向。（想到也不会做）。"
 date: 2024-02-23 10:52:19
 category: "BUUCTF MISC"
 categories: 

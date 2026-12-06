@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [ACTF新生赛2020]swp 1"
-description: "BUUCTF [ACTF新生赛2020]swp 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [ACTF新生赛2020]swp 1 Writeup：通过010 Editor修改压缩源文件数据区和目录区的全局方式位标记（下图红色标识），将伪压缩文件恢复到未加密的状态。"
 date: 2024-06-21 20:42:51
 category: "BUUCTF MISC"
 categories: 

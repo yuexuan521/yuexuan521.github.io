@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF key不在这里 1"
-description: "BUUCTF key不在这里 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF key不在这里 1 Writeup：注意到URL中，有一长串十进制数字： 一长串数字 ，将其…"
 date: 2025-06-02 11:22:38
 category: "BUUCTF MISC"
 categories: 

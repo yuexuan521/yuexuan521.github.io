@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [GXYCTF2019]佛系青年 1"
-description: "BUUCTF [GXYCTF2019]佛系青年 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [GXYCTF2019]佛系青年 1 Writeup：压缩包内有一张png图片和一个txt文本，解压zip压缩包，解压出图片，但txt文本提示需要输入密码。"
 date: 2025-08-12 00:15:46
 category: "BUUCTF MISC"
 categories: 

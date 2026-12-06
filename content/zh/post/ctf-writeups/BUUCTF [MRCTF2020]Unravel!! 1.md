@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [MRCTF2020]Unravel!! 1"
-description: "BUUCTF [MRCTF2020]Unravel!! 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [MRCTF2020]Unravel!! 1 Writeup：先看Lookatthefileending.wav文件，既然已经提示我们看文件结尾，就用010Editor打开，得到一串密文。"
 date: 2025-06-30 08:30:00
 category: "BUUCTF MISC"
 categories: 

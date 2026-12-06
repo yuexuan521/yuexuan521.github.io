@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF LSB 1"
-description: "BUUCTF LSB 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF LSB 1 Writeup：提取Red，Green和Blue的0通道信息，在这三个颜色的0通道上打勾，并按下Preview键。"
 date: 2024-06-28 22:45:48
 category: "BUUCTF MISC"
 categories: 

@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 小易的U盘 1"
-description: "BUUCTF 小易的U盘 1 Writeup，围绕逆向分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 小易的U盘 1 Writeup：用Bandzip打开.iso文件，看到内部有很多文件。（010 Editor可以看到Rar文件头，能用WinRAR直接解压）。"
 date: 2024-08-25 20:25:04
 category: "BUUCTF MISC"
 categories: 

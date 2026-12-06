@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 从娃娃抓起 1"
-description: "BUUCTF 从娃娃抓起 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 从娃娃抓起 1 Writeup：伟人的一句话，标志着一个时代的开始。那句熟悉的话，改变了许多人的一生，为中国三十年来计算机产业发展铺垫了道路。两种不同的汉字编码分别代表了汉字信息化道路上的两座伟大里程碑。请将你得到的话转为md5提交，md5统一为32位小写。"
 date: 2024-10-03 20:19:09
 category: "BUUCTF MISC"
 categories: 

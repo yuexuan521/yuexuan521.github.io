@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [RCTF2019]draw 1"
-description: "BUUCTF [RCTF2019]draw 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [RCTF2019]draw 1 Writeup：从题目和文本的数据可以看出，要画出什么东西。数据是Logo语言代码，使用任意Logo语言解释器就可以运行代码，得到flag。"
 date: 2025-09-15 08:30:00
 category: "BUUCTF MISC"
 categories: 

@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 粽子的来历 1"
-description: "BUUCTF 粽子的来历 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 粽子的来历 1 Writeup：在010 Editor中打开文件，每个文件的相近位置都出现类似信息，将这些数据修改成“ FF ”，文件就可以正常浏览。"
 date: 2025-05-30 11:22:04
 category: "BUUCTF MISC"
 categories: 

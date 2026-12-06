@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [INSHack2017]sanity 1"
-description: "BUUCTF [INSHack2017]sanity 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [INSHack2017]sanity 1 Writeup：这是我本年度做过的最简单的MISC，oh不，是最简单的CTF题。打开description.md文件，得到flag： INSA{YouresaneGoodforyou}。"
 date: 2025-06-03 08:30:00
 category: "BUUCTF MISC"
 categories: 

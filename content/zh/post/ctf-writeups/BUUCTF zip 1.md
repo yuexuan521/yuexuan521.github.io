@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF zip 1"
-description: "BUUCTF zip 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF zip 1 Writeup：将下载的压缩包解压，得到68个小压缩包，压缩包内部文件4个字节，符合CRC32爆破条件。"
 date: 2025-11-20 09:01:00
 category: "BUUCTF MISC"
 categories: 

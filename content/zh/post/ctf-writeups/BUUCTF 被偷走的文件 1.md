@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 被偷走的文件 1"
-description: "BUUCTF 被偷走的文件 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 被偷走的文件 1 Writeup：一黑客入侵了某公司盗取了重要的机密文件，还好管理员记录了文件被盗走时的流量，请分析该流量，分析出该黑客盗走了什么文件。"
 date: 2024-10-19 11:10:08
 category: "BUUCTF MISC"
 categories: 

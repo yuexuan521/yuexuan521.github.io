@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 另外一个世界 1"
-description: "BUUCTF 另外一个世界 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 另外一个世界 1 Writeup：这道题我尝试了很多方法，知道看了别人的wp才知道flag在我忽略的地方。将图片在010 Editor中打开，从上到下浏览一遍，发现最后的数据有些异常，由“0”和“1”组成。"
 date: 2024-02-24 16:37:44
 category: "BUUCTF MISC"
 categories: 

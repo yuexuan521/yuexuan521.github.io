@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [MRCTF2020]千层套路 1"
-description: "BUUCTF [MRCTF2020]千层套路 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [MRCTF2020]千层套路 1 Writeup：解压attachment.zip文件，得到0573.zip文件，向下解压需要密码。"
 date: 2024-12-09 08:30:00
 category: "BUUCTF MISC"
 categories: 

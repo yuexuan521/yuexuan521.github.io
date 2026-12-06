@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 大帝的密码武器 1"
-description: "BUUCTF 大帝的密码武器 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 大帝的密码武器 1 Writeup：对题目中给出的密文进行凯撒解密（可以使用在线网站），执行以下Python代码。"
 date: 2024-11-17 10:44:17
 category: "BUUCTF Crypto"
 categories: 

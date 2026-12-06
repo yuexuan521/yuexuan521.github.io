@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [UTCTF2020]docx 1"
-description: "BUUCTF [UTCTF2020]docx 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [UTCTF2020]docx 1 Writeup：使用010Editor打开.docx文件，发现存在PK文件的文件头，确认为zip文件。（office的文件似乎都是zip压缩包，通过某种技术呈现为我们看到的样子）。"
 date: 2024-10-06 20:41:56
 category: "BUUCTF MISC"
 categories: 

@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF easyre 1"
-description: "BUUCTF easyre 1 Writeup，围绕逆向分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF easyre 1 Writeup：使用IDA pro打开exe文件，在反汇编窗口（IDA View-A），直接找到flag。"
 date: 2024-10-21 22:53:22
 category: "BUUCTF Reverse"
 categories: 

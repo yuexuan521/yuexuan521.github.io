@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [安洵杯 2019]Attack 1"
-description: "BUUCTF [安洵杯 2019]Attack 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [安洵杯 2019]Attack 1 Writeup：打开流量包，根据题目提示，寻找攻击流量。首先，发现攻击者进行了目录扫描，在靠后位置发现上传一句话木马。"
 date: 2024-12-30 08:45:00
 category: "BUUCTF MISC"
 categories: 

@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF password 1"
-description: "BUUCTF password 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF password 1 Writeup：flag的长度为十位，猜测为姓名的缩写“zs”，加上生日“19900315”，构成flag。"
 date: 2024-11-22 10:54:09
 category: "BUUCTF Crypto"
 categories: 

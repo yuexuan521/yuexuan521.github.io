@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF RSA 1"
-description: "BUUCTF RSA 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF RSA 1 Writeup：Python代码求解。或用工具求解，参考这篇文章。"
 date: 2024-11-21 10:51:59
 category: "BUUCTF Crypto"
 categories: 

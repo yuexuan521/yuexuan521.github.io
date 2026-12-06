@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [BJDCTF2020]just_a_rar 1"
-description: "BUUCTF [BJDCTF2020]just_a_rar 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [BJDCTF2020]just_a_rar 1 Writeup：根据压缩包的名字提示我们使用4位纯数字进行破解。使用ARCHPR工具，选定参数，破解得到密码为5790。"
 date: 2024-05-23 11:02:25
 category: "BUUCTF MISC"
 categories: 

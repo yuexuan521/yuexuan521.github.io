@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 后门查杀 1"
-description: "BUUCTF 后门查杀 1 Writeup，围绕Web 漏洞分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 后门查杀 1 Writeup：小白的网站被小黑攻击了，并且上传了Webshell，你能帮小白找到这个后门么？(Webshell中的密码(md5)即为答案)。"
 date: 2024-06-26 16:36:45
 category: "BUUCTF MISC"
 categories: 

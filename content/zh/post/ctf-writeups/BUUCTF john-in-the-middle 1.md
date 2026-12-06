@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF john-in-the-middle 1"
-description: "BUUCTF john-in-the-middle 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF john-in-the-middle 1 Writeup：将图片放到StegSolve中，在logo.png文件的多个通道发现flag，大多数不是很清晰，有一个通道比较清晰，得到flag。"
 date: 2024-06-22 20:46:52
 category: "BUUCTF MISC"
 categories: 

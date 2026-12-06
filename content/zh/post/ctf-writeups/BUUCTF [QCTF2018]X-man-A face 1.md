@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [QCTF2018]X-man-A face 1"
-description: "BUUCTF [QCTF2018]X-man-A face 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [QCTF2018]X-man-A face 1 Writeup：下载附件解压，得到Xman-Aface-61df10385eaccbb3627ca3926c6ae174.png。"
 date: 2025-06-09 08:30:00
 category: "BUUCTF MISC"
 categories: 

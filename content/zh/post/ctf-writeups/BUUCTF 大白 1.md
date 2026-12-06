@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 大白 1"
-description: "BUUCTF 大白 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 大白 1 Writeup：根据题目信息和图片呈现出来的异常（图片只有一半），推测出图片被修改了图片高度。(从图片的属性中，也可以看出异常)。"
 date: 2024-10-30 22:40:30
 category: "BUUCTF MISC"
 categories: 

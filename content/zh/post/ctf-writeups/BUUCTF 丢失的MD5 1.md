@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 丢失的MD5 1"
-description: "BUUCTF 丢失的MD5 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 丢失的MD5 1 Writeup：密文部分给了一串Python代码，发现一个语法错误。"
 date: 2024-11-20 10:50:10
 category: "BUUCTF Crypto"
 categories: 

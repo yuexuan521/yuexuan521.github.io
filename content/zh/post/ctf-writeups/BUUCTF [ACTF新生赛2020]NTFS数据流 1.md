@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [ACTF新生赛2020]NTFS数据流 1"
-description: "BUUCTF [ACTF新生赛2020]NTFS数据流 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [ACTF新生赛2020]NTFS数据流 1 Writeup：解压.tar文件，再解压tmp文件夹下的flag.rar文件，得到500个.txt文件。随便看一个.txt文件，内容如下。"
 date: 2024-03-22 20:49:16
 category: "BUUCTF MISC"
 categories: 

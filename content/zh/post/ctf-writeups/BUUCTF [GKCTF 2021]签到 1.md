@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [GKCTF 2021]签到 1"
-description: "BUUCTF [GKCTF 2021]签到 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [GKCTF 2021]签到 1 Writeup：首先，由十六进制数据转为字符串。（字符串以“ = ”结尾，结合提示“ cat+%2Ff14g%7Cbase64 ”，推测要使用Base64解码）。"
 date: 2025-08-18 08:00:00
 category: "BUUCTF MISC"
 categories: 

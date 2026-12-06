@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 金三 1"
-description: "BUUCTF 金三 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 金三 1 Writeup：找到三张带有flag的图片，拼在一起得到flag。(中间的那张图片“he11o”，中间是两个数字1)。"
 date: 2024-10-28 22:36:19
 category: "BUUCTF MISC"
 categories: 

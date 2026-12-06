@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 基础破解 1"
-description: "BUUCTF 基础破解 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 基础破解 1 Writeup：尝试解压rar压缩包，找到flag.txt文件，似乎flag就在里面，但需要解压密码。"
 date: 2024-03-24 22:43:42
 category: "BUUCTF MISC"
 categories: 

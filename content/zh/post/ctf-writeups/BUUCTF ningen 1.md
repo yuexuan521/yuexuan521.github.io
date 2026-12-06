@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF ningen 1"
-description: "BUUCTF ningen 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF ningen 1 Writeup：有方向就很简单了。在Kali中，使用binwalk确认是否存在隐藏文件。找到zip压缩包和其中的ningen.txt文件。"
 date: 2024-07-24 16:34:24
 category: "BUUCTF MISC"
 categories: 

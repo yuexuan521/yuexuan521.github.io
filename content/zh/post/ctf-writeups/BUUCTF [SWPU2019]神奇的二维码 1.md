@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [SWPU2019]神奇的二维码 1"
-description: "BUUCTF [SWPU2019]神奇的二维码 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [SWPU2019]神奇的二维码 1 Writeup：使用QR research扫一下，得到“swpuctf{flagisnothere}”的提示。"
 date: 2024-09-23 10:56:04
 category: "BUUCTF MISC"
 categories: 

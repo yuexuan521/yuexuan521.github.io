@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [UTCTF2020]File Carving 1"
-description: "BUUCTF [UTCTF2020]File Carving 1 Writeup，围绕逆向分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [UTCTF2020]File Carving 1 Writeup：根据题目，似乎和文件有关，先在010Editor看一下，然后发现ZIP压缩包。"
 date: 2025-06-24 08:30:00
 category: "BUUCTF MISC"
 categories: 

@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF wireshark 1"
-description: "BUUCTF wireshark 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF wireshark 1 Writeup：分析题目，需要找到管理员登陆网站的流量，并从中找到登录密码。使用“http.request.method==POST”语句过滤流量包，得到一条登录流量。"
 date: 2024-08-31 22:42:44
 category: "BUUCTF MISC"
 categories: 

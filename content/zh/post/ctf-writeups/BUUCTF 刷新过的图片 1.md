@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 刷新过的图片 1"
-description: "BUUCTF 刷新过的图片 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 刷新过的图片 1 Writeup：根据题目提示，结合键盘上的刷新键为F5，猜测本题使用了F5隐写，使用F5-steganography工具导出隐写内容。"
 date: 2024-10-13 20:29:39
 category: "BUUCTF MISC"
 categories: 

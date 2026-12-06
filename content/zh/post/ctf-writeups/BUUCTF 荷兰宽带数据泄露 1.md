@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 荷兰宽带数据泄露 1"
-description: "BUUCTF 荷兰宽带数据泄露 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 荷兰宽带数据泄露 1 Writeup：刚开始没什么思路，看了别人的题解，了解到一个新工具RouterPassView。大多数现代路由器都可以让您备份一个文件路由器的配置文件，该软件可以读取这个路由配置文件。联系题目，conf.bin文件可能为一个路由器的配置文件。"
 date: 2024-10-22 22:54:27
 category: "BUUCTF MISC"
 categories: 

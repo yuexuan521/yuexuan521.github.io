@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF Cipher 1"
-description: "BUUCTF Cipher 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF Cipher 1 Writeup：要求输入密钥，密钥提示是“公平的玩吧”一句，所指出的“playfair”密码，密钥为“playfair”。"
 date: 2024-11-03 20:40:06
 category: "BUUCTF Crypto"
 categories: 

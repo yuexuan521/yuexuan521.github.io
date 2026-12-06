@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 变异凯撒 1"
-description: "BUUCTF 变异凯撒 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 变异凯撒 1 Writeup：结合题目，直接给出加密类型为变异凯撒，只是我们不知道加密规则是什么。但是结合凯撒加密的加密原理（文章末尾有凯撒加密原理），我们根据给出的加密密文和格式，找出它们的ASCII码值。"
 date: 2024-11-08 21:34:48
 category: "BUUCTF Crypto"
 categories: 

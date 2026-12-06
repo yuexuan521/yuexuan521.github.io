@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF Alice与Bob 1"
-description: "BUUCTF Alice与Bob 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF Alice与Bob 1 Writeup：密码学历史中，有两位知名的杰出人物，Alice和Bob。他们的爱情经过置换和轮加密也难以混淆，即使是没有身份认证也可以知根知底。就像在数学王国中的素数一样，孤傲又热情。"
 date: 2024-11-19 10:46:07
 category: "BUUCTF Crypto"
 categories: 

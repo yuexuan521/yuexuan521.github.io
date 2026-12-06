@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF zip伪加密 1"
-description: "BUUCTF zip伪加密 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF zip伪加密 1 Writeup：刚开始尝试解压，看到了flag.txt文件，但需要解压密码。结合题目，确认这是zip伪加密，不需要浪费时间寻找密码了。将文件在010 Editor中打开，分析它的文件格式，修改相关参数。"
 date: 2024-09-01 22:48:07
 category: "BUUCTF MISC"
 categories: 

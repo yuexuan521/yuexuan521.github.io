@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 萌萌哒的八戒 1"
-description: "BUUCTF 萌萌哒的八戒 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 萌萌哒的八戒 1 Writeup：萌萌哒的八戒原来曾经是猪村的村长，从远古时期，猪村就有一种神秘的代码。请从附件中找出代码，看看萌萌哒的猪八戒到底想说啥。"
 date: 2024-11-13 21:47:31
 category: "BUUCTF Crypto"
 categories: 

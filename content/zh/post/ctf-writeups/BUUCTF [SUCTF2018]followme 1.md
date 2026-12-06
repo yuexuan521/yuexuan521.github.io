@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [SUCTF2018]followme 1"
-description: "BUUCTF [SUCTF2018]followme 1 Writeup，围绕Web 漏洞分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [SUCTF2018]followme 1 Writeup：有两种方法，先讲讲我的解题经过。我首先简单浏览了一下流量，发现有大量HTTP流量，并且似乎存在爆破行为。过滤出HTTP流量，查看到爆破密码的步骤，随便看一个就捡到了flag。"
 date: 2024-12-17 09:00:00
 category: "BUUCTF MISC"
 categories: 

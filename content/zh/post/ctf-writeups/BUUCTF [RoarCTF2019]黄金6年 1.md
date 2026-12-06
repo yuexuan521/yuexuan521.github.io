@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [RoarCTF2019]黄金6年 1"
-description: "BUUCTF [RoarCTF2019]黄金6年 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [RoarCTF2019]黄金6年 1 Writeup：浅浅的看了一遍，没发现什么有用的内容。放到Kinovea中，慢倍速看了一遍，发现四个二维码。（我真的没想到还有第四个二维码，找了半天都没有，结果是Kinovea自动去掉了最后的一个片段，害苦我了，最后是用Microsoft Cli…"
 date: 2024-08-26 20:38:23
 category: "BUUCTF MISC"
 categories: 

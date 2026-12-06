@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 谁赢了比赛？ 1"
-description: "BUUCTF 谁赢了比赛？ 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 谁赢了比赛？ 1 Writeup：放到010Editor中看一下，找到“Rar”文件头，猜测隐藏了rar压缩包。使用Kali中的binwalk工具进行检测，发现rar压缩包。"
 date: 2024-10-12 20:28:22
 category: "BUUCTF MISC"
 categories: 

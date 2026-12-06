@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 凯撒？替换？呵呵!"
-description: "BUUCTF 凯撒？替换？呵呵! Writeup，围绕Web 漏洞分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 凯撒？替换？呵呵! Writeup：经过分析发现没有规律，尝试暴力破解。首先，可以肯定MTHJ的明文为flag，利用在线工具 quipqiup ，破解所有的可能。"
 date: 2024-11-14 21:49:16
 category: "BUUCTF Crypto"
 categories: 

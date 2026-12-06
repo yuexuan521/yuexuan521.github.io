@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 文件中的秘密 1"
-description: "BUUCTF 文件中的秘密 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 文件中的秘密 1 Writeup：根据题目提示，寻找文件中的秘密。在这里，我发现给到的文件是一张JPEG图片，使用StegSolve工具，查看图片文件格式。直接找到flag。（用WinHex也可以找到flag）。"
 date: 2024-03-25 22:44:51
 category: "BUUCTF MISC"
 categories: 

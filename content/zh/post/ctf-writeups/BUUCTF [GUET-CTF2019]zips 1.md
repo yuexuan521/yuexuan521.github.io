@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF [GUET-CTF2019]zips 1"
-description: "BUUCTF [GUET-CTF2019]zips 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF [GUET-CTF2019]zips 1 Writeup：解压attachment.zip，得到222.zip文件。尝试解压需要密码，使用Ziperello爆破密码，先尝试1~9位纯数字暴力破解，得到密码723456。"
 date: 2024-04-21 20:14:36
 category: "BUUCTF MISC"
 categories: 

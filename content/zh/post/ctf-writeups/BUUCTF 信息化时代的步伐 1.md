@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 信息化时代的步伐 1"
-description: "BUUCTF 信息化时代的步伐 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 信息化时代的步伐 1 Writeup：也许中国可以早早进入信息化时代，但是被清政府拒绝了。附件中是数十年后一位伟人说的话的密文。请翻译出明文(答案为一串中文！)。"
 date: 2024-09-27 10:36:54
 category: "BUUCTF Crypto"
 categories: 

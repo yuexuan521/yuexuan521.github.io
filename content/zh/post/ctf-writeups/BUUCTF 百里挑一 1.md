@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF 百里挑一 1"
-description: "BUUCTF 百里挑一 1 Writeup，围绕数据处理与隐写分析整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF 百里挑一 1 Writeup：这一步可以使用其他的方法，按字符串分组字节流方式查找flag，也可以找到前半部分flag。"
 date: 2024-12-16 07:30:00
 category: "BUUCTF MISC"
 categories: 

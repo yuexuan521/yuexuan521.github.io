@@ -1,6 +1,6 @@
 ---
 title: "BUUCTF Quoted-printable 1"
-description: "BUUCTF Quoted-printable 1 Writeup，围绕密码学与解密整理题目分析、关键步骤、工具使用与 flag 获取过程，便于复盘。"
+description: "BUUCTF Quoted-printable 1 Writeup：任何一个8位的字节值可编码为3个字符：一个等号”=”后跟随两个十六进制数字(0–9或A–F)表示该字节的数值.。"
 date: 2024-11-07 21:32:24
 category: "BUUCTF Crypto"
 categories: 
