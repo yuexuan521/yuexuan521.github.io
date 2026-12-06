@@ -137,7 +137,7 @@
             {{- $is_search := eq (site.GetPage .KeyName).Layout `search` }}
             {{ if .HasChildren}}
             <li class="dropdown">
-                <a class="dropdown-toggle" href="{{ .URL | absLangURL }}" aria-haspopup="true" aria-expanded="false" title="{{ .Title | default .Name }} {{- cond $is_search (" (Alt + /)" | safeHTMLAttr) ("" | safeHTMLAttr ) }}"
+                <a class="dropdown-toggle"{{ if eq $menu_item_url $page_url }} aria-current="page"{{ end }} href="{{ .URL | absLangURL }}" aria-haspopup="true" aria-expanded="false" title="{{ .Title | default .Name }} {{- cond $is_search (" (Alt + /)" | safeHTMLAttr) ("" | safeHTMLAttr ) }}"
                 {{- cond $is_search (" accesskey=/" | safeHTMLAttr) ("" | safeHTMLAttr ) }}>
                     <span {{- if eq $menu_item_url $page_url }} class="active" {{- end }}>
                         {{- .Pre | markdownify}}
@@ -151,7 +151,7 @@
                     {{- $page_url:= $currentPage.Permalink | absLangURL }}
                     {{- $is_search := eq (site.GetPage .KeyName).Layout `search` }}
                     <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }} {{- cond $is_search (" (Alt + /)" | safeHTMLAttr) ("" | safeHTMLAttr ) }}"
-                    {{- cond $is_search (" accesskey=/" | safeHTMLAttr) ("" | safeHTMLAttr ) }}>
+                    {{- cond $is_search (" accesskey=/" | safeHTMLAttr) ("" | safeHTMLAttr ) }}{{ if eq $menu_item_url $page_url }} aria-current="page"{{ end }}>
                         <span {{- if eq $menu_item_url $page_url }} class="active" {{- end }}>
                             {{ .Pre | markdownify }}
                             {{ .Name }}
@@ -164,7 +164,7 @@
             {{ else }}
             <li>
                 <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }} {{- cond $is_search (" (Alt + /)" | safeHTMLAttr) ("" | safeHTMLAttr ) }}"
-                {{- cond $is_search (" accesskey=/" | safeHTMLAttr) ("" | safeHTMLAttr ) }}>
+                {{- cond $is_search (" accesskey=/" | safeHTMLAttr) ("" | safeHTMLAttr ) }}{{ if eq $menu_item_url $page_url }} aria-current="page"{{ end }}>
                     <span {{- if eq $menu_item_url $page_url }} class="active" {{- end }}>
                         {{- .Pre | markdownify }}
                         {{- .Name -}}
