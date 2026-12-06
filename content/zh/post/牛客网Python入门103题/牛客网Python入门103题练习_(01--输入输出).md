@@ -4,10 +4,11 @@ description: "牛客 Python 输入输出专题：练习 input/print、变量、�
 images:
   - "/images/og/og-bc9e688e97.png"
 date: 2023-03-20 13:30:09
-category: "牛客网Python入门103题"
-categories: 
-  - "牛客网Python"
+category: "YueXuan算法"
+categories:
+  - "YueXuan算法"
 tags:
+- "牛客网Python"
 - "Python"
 ---
 

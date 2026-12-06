@@ -4,10 +4,11 @@ description: "码蹄杯 C 语言输入输出专题：练习 printf/scanf、字�
 images:
   - "/images/og/og-be300b3c94.png"
 date: 2023-05-21 12:17:10
-category: "码蹄杯"
-categories: 
-  - "码蹄杯"
+category: "YueXuan算法"
+categories:
+  - "YueXuan算法"
 tags:
+- "码蹄杯"
 - "C语言"
 - "C++"
 - "开发语言"

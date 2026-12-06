@@ -4,10 +4,11 @@ description: "牛客 Python 元组专题：练习不可变序列、打包解包�
 images:
   - "/images/og/og-ab63d1353f.png"
 date: 2023-08-18 10:58:41
-category: "牛客网Python入门103题"
-categories: 
-  - "牛客网Python"
+category: "YueXuan算法"
+categories:
+  - "YueXuan算法"
 tags:
+- "牛客网Python"
 - "Python"
 - "算法"
 - "开发语言"

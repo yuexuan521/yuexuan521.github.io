@@ -4,10 +4,11 @@ description: "码蹄杯 C 语言数组专题：整理一维/二维数组的遍�
 images:
   - "/images/og/og-880d6f6a2e.png"
 date: 2023-06-09 17:17:45
-category: "码蹄杯"
-categories: 
-  - "码蹄杯"
+category: "YueXuan算法"
+categories:
+  - "YueXuan算法"
 tags:
+- "码蹄杯"
 - "C语言"
 - "C++"
 - "算法"

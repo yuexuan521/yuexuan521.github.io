@@ -4,10 +4,11 @@ description: "码蹄杯 C 语言预处理专题：整理宏定义、带参宏、
 images:
   - "/images/og/og-00afd9df30.png"
 date: 2023-05-28 16:42:09
-category: "码蹄杯"
-categories: 
-  - "码蹄杯"
+category: "YueXuan算法"
+categories:
+  - "YueXuan算法"
 tags:
+- "码蹄杯"
 - "C语言"
 - "C++"
 - "蓝桥杯"

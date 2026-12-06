@@ -4,10 +4,11 @@ description: "牛客 Python 字符串专题：整理索引、切片、拼接、�
 images:
   - "/images/og/og-2e1ed29ae6.png"
 date: 2023-03-23 22:59:04
-category: "牛客网Python入门103题"
-categories: 
-  - "牛客网Python"
+category: "YueXuan算法"
+categories:
+  - "YueXuan算法"
 tags:
+- "牛客网Python"
 - "Python"
 ---
 

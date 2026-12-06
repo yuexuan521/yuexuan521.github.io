@@ -4,10 +4,11 @@ description: "码蹄杯 C 语言函数专题：从函数定义、参数传递、
 images:
   - "/images/og/og-6a6989f937.png"
 date: 2023-06-09 17:05:12
-category: "码蹄杯"
-categories: 
-  - "码蹄杯"
+category: "YueXuan算法"
+categories:
+  - "YueXuan算法"
 tags:
+- "码蹄杯"
 - "C语言"
 - "C++"
 - "算法"

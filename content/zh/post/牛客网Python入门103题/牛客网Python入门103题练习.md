@@ -2,10 +2,11 @@
 title: "牛客网Python入门103题练习"
 description: "牛客网 Python 入门 103 题总览：按输入输出、类型转换、字符串、列表、运算符、条件、循环、元组等专题组织题目与解析。"
 date: 2023-03-19 14:22:44
-category: "牛客网Python入门103题"
-categories: 
-  - "牛客网Python"
+category: "YueXuan算法"
+categories:
+  - "YueXuan算法"
 tags:
+- "牛客网Python"
 - "Python"
 ---
 

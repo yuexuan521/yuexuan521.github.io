@@ -4,10 +4,11 @@ description: "码蹄杯 C 语言循环专题：覆盖 for、while、do-while、�
 images:
   - "/images/og/og-d16cb671c7.png"
 date: 2023-05-30 16:25:24
-category: "码蹄杯"
-categories: 
-  - "码蹄杯"
+category: "YueXuan算法"
+categories:
+  - "YueXuan算法"
 tags:
+- "码蹄杯"
 - "C语言"
 - "算法"
 - "C++"

@@ -4,10 +4,11 @@ description: "码蹄杯 C 语言选择结构专题：练习 if/else、奇偶判�
 images:
   - "/images/og/og-bed1c94222.png"
 date: 2023-05-28 16:56:02
-category: "码蹄杯"
-categories: 
-  - "码蹄杯"
+category: "YueXuan算法"
+categories:
+  - "YueXuan算法"
 tags:
+- "码蹄杯"
 - "C语言"
 - "C++"
 - "蓝桥杯"

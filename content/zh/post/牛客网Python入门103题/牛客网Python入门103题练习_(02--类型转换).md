@@ -4,10 +4,11 @@ description: "牛客 Python 类型转换专题：练习 int/float/str 转换、�
 images:
   - "/images/og/og-06624ed72b.png"
 date: 2023-03-22 12:13:23
-category: "牛客网Python入门103题"
-categories: 
-  - "牛客网Python"
+category: "YueXuan算法"
+categories:
+  - "YueXuan算法"
 tags:
+- "牛客网Python"
 - "C语言"
 ---
 

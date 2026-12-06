@@ -4,9 +4,9 @@ description: "码蹄杯 C 语言公式与计算专题：围绕圆、矩形、椭
 images:
   - "/images/og/og-06728c8078.png"
 date: 2025-03-03 09:30:02
-category: "码蹄杯"
-categories: 
-  - "码蹄杯"
+category: "YueXuan算法"
+categories:
+  - "YueXuan算法"
 tags:
 - "C语言"
 - "算法"

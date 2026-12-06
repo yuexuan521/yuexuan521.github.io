@@ -4,10 +4,11 @@ description: "码蹄杯 C 语言指针专题：练习指针变量、指针作函
 images:
   - "/images/og/og-22b1d1dc92.png"
 date: 2023-06-11 09:45:58
-category: "码蹄杯"
-categories: 
-  - "码蹄杯"
+category: "YueXuan算法"
+categories:
+  - "YueXuan算法"
 tags:
+- "码蹄杯"
 - "C语言"
 - "C++"
 - "开发语言"

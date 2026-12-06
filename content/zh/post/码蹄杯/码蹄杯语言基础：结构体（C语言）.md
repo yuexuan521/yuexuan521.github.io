@@ -4,10 +4,11 @@ description: "码蹄杯 C 语言结构体专题：练习结构体定义、成员
 images:
   - "/images/og/og-e68bd791df.png"
 date: 2023-06-26 16:41:19
-category: "码蹄杯"
-categories: 
-  - "码蹄杯"
+category: "YueXuan算法"
+categories:
+  - "YueXuan算法"
 tags:
+- "码蹄杯"
 - "C语言"
 - "C++"
 - "算法"
