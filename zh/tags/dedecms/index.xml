@@ -1,0 +1,487 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>DedeCMS on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/dedecms/</link>
+    <description>Recent content in DedeCMS on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Wed, 14 Oct 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/dedecms/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>对目标服务器的 DedeCMS 漏洞进行利用</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%AF%B9%E7%9B%AE%E6%A0%87%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%89%80%E5%AD%98%E5%9C%A8dedecms%E6%BC%8F%E6%B4%9E%E8%BF%9B%E8%A1%8C%E6%BC%8F%E6%B4%9E%E5%88%A9%E7%94%A8/</link>
+      <pubDate>Wed, 14 Oct 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%AF%B9%E7%9B%AE%E6%A0%87%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%89%80%E5%AD%98%E5%9C%A8dedecms%E6%BC%8F%E6%B4%9E%E8%BF%9B%E8%A1%8C%E6%BC%8F%E6%B4%9E%E5%88%A9%E7%94%A8/</guid>
+      <description>通过前台密码重置、后台账号密码修改，使网站后台可拥有admin权限并可任意上传自定义php文件，了解并掌握Dede CMS的相关漏洞。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过前台密码重置、后台账号密码修改，使网站后台可拥有admin权限并可任意上传自定义php文件，了解并掌握Dede CMS的相关漏洞</p>
+<h2 id="知识点">【知识点】</h2><p>DedeCMS漏洞</p>
+<h2 id="实验原理">【实验原理】</h2><p>DedeCMS（织梦CMS）是一款基于PHP开发的免费开源内容管理系统（CMS），特别适用于创建各种类型的网站，如新闻门户、个人博客、企业网站、在线商店等。它拥有开源免费、模板系统、插件扩展、多语言支持、SEO友好、内容管理、用户管理等特点，主要功能包括内容管理、模板定制、模板定制、多媒体管理、用户权限管理、数据统计和分析和电子商务等。</p>
+<ol>
+<li>由于设计缺陷存在弱类型问题，并且“safequestion”和“safeanswer”变量用户可控，导致将“safequestion”重构为“0.0”可以绕过判断，进而造成了前台用户密码重置漏洞。</li>
+<li>由于设计缺陷，可以通过“member/edit_baseinfo.php”修改密码，当前台admin用户密码修改时，后台admin用户密码也会被修改，由于前台admin用户无法登录，因此无法直接修改密码，登录前台admin。此时，恶意攻击者即可利用后台用户密码修改漏洞对后台管理员admin用户密码进行修改。</li>
+<li>当恶意攻击者获取或重置后台管理员用户账户和密码后，即可登录网站管理后台，通过站点的核心引擎，修改该网站可支持上传的文件类型。当木马文件被上传至网站后台后，恶意攻击者即可与目标服务器建立Shell连接。</li>
+</ol>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows Server 2008 1台；防火墙 1台；Windows 10 1台；</li>
+<li>交换机/路由：交换机 2台；路由器 1台；</li>
+<li>软件：火狐浏览器，BurpSuite</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-9fca04f36963.webp">
+    <img src="/images/security/sec-9fca04f36963.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：【实验拓扑】 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+</a></p>
+<blockquote>
+<p>注：为展现拓扑完整性，拓扑中为实验的拓扑启动的是子任务实验（中灰色部分表示为未启动状态，蓝色部分表示为启动状态）。</p>
+</blockquote>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>前台用户密码重置</li>
+<li>后台账户密码任意修改</li>
+<li>后台任意文件上传</li>
+</ol>
+<h2 id="实验预期">【实验预期】</h2><h2 id="实验步骤">【实验步骤】</h2><h3 id="1前台用户密码重置">1.前台用户密码重置</h3><h4 id="1登录攻击机2-windows">（1）登录攻击机2-Windows</h4><p>单击上方菜单栏中的【环境申请】按钮启动实验拓扑，选择拓扑图中左下方的【攻击机2-Windows】，按右键，在弹出的菜单中选择【控制台】，登录【攻击机2-Windows】界面，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-188c3a5bf6d7.webp">
+    <img src="/images/security/sec-188c3a5bf6d7.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（1）登录攻击机2-Windows 配图 2"
+         
+         loading="lazy" decoding="async" width="920" height="657"/>
+</a></p>
+<h4 id="2打开前台用户密码页面">（2）打开前台用户密码页面</h4><p>打开攻击机2-Windows桌面上的火狐浏览器，在浏览器的地址栏中，输入<code>http://202.1.10.34</code>并按回车键，页面显示网站的主页，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-326ed8a231d1.webp">
+    <img src="/images/security/sec-326ed8a231d1.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（2）打开前台用户密码页面 配图 3"
+         
+         loading="lazy" decoding="async" width="1140" height="454"/>
+</a></p>
+<p>在网站首页会员登录板块点击【忘记密码】按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-f64f70f94afb.webp">
+    <img src="/images/security/sec-f64f70f94afb.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（2）打开前台用户密码页面 配图 4"
+         
+         loading="lazy" decoding="async" width="1440" height="742"/>
+</a></p>
+<p>跳转到用户找回密码页面，在用户名文本框中填入需要进行密码修改的用户admin。如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-2a7a4d419ccd.webp">
+    <img src="/images/security/sec-2a7a4d419ccd.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（2）打开前台用户密码页面 配图 5"
+         
+         loading="lazy" decoding="async" width="727" height="591"/>
+</a></p>
+<h4 id="3hackbar配置">（3）Hackbar配置</h4><p>按F12键打开浏览器开发者工具界面，单击【HackBar】选项卡，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-e33550211017.webp">
+    <img src="/images/security/sec-e33550211017.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（3）Hackbar配置 配图 6"
+         
+         loading="lazy" decoding="async" width="1440" height="819"/>
+</a></p>
+<p>单击【HackBar】工具左侧的【Load URL】，并勾选下方【Post data】选项，填写POC【<code>dopost=safequestion&amp;safequestion=0.0&amp;safeanswer=&amp;id=1</code>】，在Hackbar工具中构造用于获取会员修改密码操作所需Key值的POC，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-dfc2eae37845.webp">
+    <img src="/images/security/sec-dfc2eae37845.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（3）Hackbar配置 配图 7"
+         
+         loading="lazy" decoding="async" width="1440" height="918"/>
+</a></p>
+<h4 id="4浏览器代理服务配置">（4）浏览器代理服务配置</h4><p>单击火狐浏览器右上角【三】图标，弹出菜单栏，单击选择【设置】按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-1e98fbffdcce.webp">
+    <img src="/images/security/sec-1e98fbffdcce.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（4）浏览器代理服务配置 配图 8"
+         
+         loading="lazy" decoding="async" width="465" height="1068"/>
+</a></p>
+<p>依次单击【常规】→【设置】按钮，进入火狐浏览器代理窗口，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-25bdc0223c3d.webp">
+    <img src="/images/security/sec-25bdc0223c3d.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（4）浏览器代理服务配置 配图 9"
+         
+         loading="lazy" decoding="async" width="1440" height="950"/>
+</a></p>
+<p>单击【手动配置代理】单选按钮，并单击【确定】按钮，完成浏览器代理服务配置，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-82ce60ab007c.webp">
+    <img src="/images/security/sec-82ce60ab007c.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（4）浏览器代理服务配置 配图 10"
+         
+         loading="lazy" decoding="async" width="1283" height="1032"/>
+</a></p>
+<h4 id="5burpsuite抓包">（5）BurpSuite抓包</h4><p>双击桌面上的【BurpSuiteCommunity.exe】图标，打开BurpSuite工具，弹出窗口依次单击【Delete】→【Next】→【Start Burp】，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-2859dacaf284.webp">
+    <img src="/images/security/sec-2859dacaf284.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（5）BurpSuite抓包 配图 11"
+         
+         loading="lazy" decoding="async" width="1440" height="959"/>
+</a>
+<a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-cdc8ef32178d.webp">
+    <img src="/images/security/sec-cdc8ef32178d.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（5）BurpSuite抓包 配图 12"
+         
+         loading="lazy" decoding="async" width="1440" height="962"/>
+</a></p>
+<p>弹出BurpSuite工具窗口后，单击【Proxy】选项卡，并单击【Options】选项卡，查看BurpSuite工具代理配置是否与火狐浏览器代理服务配置一致，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-3da6c0d36504.webp">
+    <img src="/images/security/sec-3da6c0d36504.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（5）BurpSuite抓包 配图 13"
+         
+         loading="lazy" decoding="async" width="1440" height="489"/>
+</a></p>
+<p>单击【Intercept】选项卡，并单击【Intercept is off】按钮，直至【Interccept is off】按钮变【Interccept is on】按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-ab8fcb59c1ff.webp">
+    <img src="/images/security/sec-ab8fcb59c1ff.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（5）BurpSuite抓包 配图 14"
+         
+         loading="lazy" decoding="async" width="975" height="253"/>
+</a></p>
+<p>回到浏览器后，在HackBar工具栏中单击【Execute】按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-d00d33aa4196.webp">
+    <img src="/images/security/sec-d00d33aa4196.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（5）BurpSuite抓包 配图 15"
+         
+         loading="lazy" decoding="async" width="1392" height="417"/>
+</a></p>
+<blockquote>
+<p>注：如若单击【Intercept is off】按钮后出现，以下类似情况，单击【Forward】按钮，转发抓包的数据，直至出现【Host】为202.1.10.34，如下图所示。</p>
+</blockquote>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-01b5b727f107.webp">
+    <img src="/images/security/sec-01b5b727f107.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（5）BurpSuite抓包 配图 16"
+         
+         loading="lazy" decoding="async" width="1210" height="532"/>
+</a></p>
+<p>单击【Forward】按钮，转发抓包的数据，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-014d330e1e36.webp">
+    <img src="/images/security/sec-014d330e1e36.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（5）BurpSuite抓包 配图 17"
+         
+         loading="lazy" decoding="async" width="1207" height="634"/>
+</a></p>
+<p>继续单击【Forward】按钮，直至出现如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-3c1bc84e88ec.webp">
+    <img src="/images/security/sec-3c1bc84e88ec.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（5）BurpSuite抓包 配图 18"
+         
+         loading="lazy" decoding="async" width="1348" height="559"/>
+</a></p>
+<p>单击【Intercept】选项卡，并单击【Intercept is on】按钮，直至【Interccept is on】按钮变【Interccept is off】按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-6582fa5dd746.webp">
+    <img src="/images/security/sec-6582fa5dd746.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（5）BurpSuite抓包 配图 19"
+         
+         loading="lazy" decoding="async" width="1041" height="266"/>
+</a></p>
+<p>在【Proxy】选项卡中单击【HTTP history】，单击在URL列中【<code>/member/resetpassword.php?dopost...</code>】选项，可查看在下方数据包中查看到所需Key值，复制Key值，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-900707f4f576.webp">
+    <img src="/images/security/sec-900707f4f576.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（5）BurpSuite抓包 配图 20"
+         
+         loading="lazy" decoding="async" width="1440" height="1107"/>
+</a></p>
+<p>重新打开浏览器，在地址栏中输入地址<code>http://202.1.10.34/member/resetpassword.php</code>，填写用户名为admin，按F12找到HackBar工具，单击【HackBar】工具左侧的【Load URL】，并勾选下方【Post data】选项，填写POC【dopost=getpasswd&amp;id=1&amp;key=VT2mo1ZW】，下方代码框XXXXX替换获取到的实际key值，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">dopost=getpasswd&amp;id=1&amp;key=XXXXX
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-2f8eeb6a86c3.webp">
+    <img src="/images/security/sec-2f8eeb6a86c3.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（5）BurpSuite抓包 配图 21"
+         
+         loading="lazy" decoding="async" width="1389" height="1142"/>
+</a></p>
+<blockquote>
+<p>注：此处的key值为BurpSuite工具抓包的数据，key值以实际抓包的key值为准。</p>
+</blockquote>
+<p>单击【Execute】按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-ad3d7c93a38b.webp">
+    <img src="/images/security/sec-ad3d7c93a38b.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（5）BurpSuite抓包 配图 22"
+         
+         loading="lazy" decoding="async" width="1385" height="415"/>
+</a></p>
+<p>单击【Execute】按钮后，跳转网页显示内容【找回密码第二步】，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-e20ec510d0c4.webp">
+    <img src="/images/security/sec-e20ec510d0c4.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（5）BurpSuite抓包 配图 23"
+         
+         loading="lazy" decoding="async" width="936" height="724"/>
+</a></p>
+<p>在两处【新密码】填写【11111111】，单击【下一步】按钮后，网站管理员用户admin的前台密码即被修改，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-0833e434adcb.webp">
+    <img src="/images/security/sec-0833e434adcb.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（5）BurpSuite抓包 配图 24"
+         
+         loading="lazy" decoding="async" width="735" height="531"/>
+</a></p>
+<p>单击【下一步】按钮后，地址跳转网站用户登录页面，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-a4c27f172923.webp">
+    <img src="/images/security/sec-a4c27f172923.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（5）BurpSuite抓包 配图 25"
+         
+         loading="lazy" decoding="async" width="736" height="508"/>
+</a></p>
+<h3 id="2后台账户密码任意修改">2.后台账户密码任意修改</h3><h4 id="1test1用户登录">（1）test1用户登录</h4><p>在信息收集环境中，渗透测试人员已知该网站存一个普通会员账号，该账号用户名为<code>test1</code>，密码为<code>test1.com</code>。</p>
+<p>填写用户名密码以及验证码，单击【登录】按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-9aaf7d37707c.webp">
+    <img src="/images/security/sec-9aaf7d37707c.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（1）test1用户登录 配图 26"
+         
+         loading="lazy" decoding="async" width="754" height="576"/>
+</a></p>
+<p>登录test1用户后，单击【会员空间】选项，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-0e65e1c8fb56.webp">
+    <img src="/images/security/sec-0e65e1c8fb56.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（1）test1用户登录 配图 27"
+         
+         loading="lazy" decoding="async" width="1440" height="540"/>
+</a></p>
+<p>跳转后，可看到会员空间，用户test1已登录状态，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-93993e8de629.webp">
+    <img src="/images/security/sec-93993e8de629.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（1）test1用户登录 配图 28"
+         
+         loading="lazy" decoding="async" width="1440" height="139"/>
+</a></p>
+<h4 id="2篡改test1会员登录为admin">（2）篡改test1会员登录为admin</h4><p>回到Burp Suite窗口，单击【Intercept】选项卡，并单击【Intercept is off】按钮，直至【Interccept is off】按钮变【Interccept is on】按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-ab8fcb59c1ff.webp">
+    <img src="/images/security/sec-ab8fcb59c1ff.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（2）篡改test1会员登录为admin 配图 29"
+         
+         loading="lazy" decoding="async" width="975" height="253"/>
+</a></p>
+<p>回到浏览器窗口刷新当前页面，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-bebc47ada659.webp">
+    <img src="/images/security/sec-bebc47ada659.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（2）篡改test1会员登录为admin 配图 30"
+         
+         loading="lazy" decoding="async" width="1440" height="201"/>
+</a></p>
+<p>回到Burp Suite窗口，找到【DedeUserID】和【<code>DedeUserID__ckMd5</code>】的键与值，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-cabe1b991eed.webp">
+    <img src="/images/security/sec-cabe1b991eed.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（2）篡改test1会员登录为admin 配图 31"
+         
+         loading="lazy" decoding="async" width="1440" height="417"/>
+</a></p>
+<p>找到【<code>last_vid</code>】和【<code>last_vid__ckMd5</code>】的值，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-7aca2c3ac77e.webp">
+    <img src="/images/security/sec-7aca2c3ac77e.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（2）篡改test1会员登录为admin 配图 32"
+         
+         loading="lazy" decoding="async" width="1440" height="538"/>
+</a></p>
+<p>将所抓取数据包中的【DedeUserID】的值替换为【<code>last_vid</code>】的值，将【<code>DedeUserID__ckMd5</code>】的值替换为【<code>last_vid__ckMd5</code>】的值，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-7ac55ca70bd9.webp">
+    <img src="/images/security/sec-7ac55ca70bd9.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（2）篡改test1会员登录为admin 配图 33"
+         
+         loading="lazy" decoding="async" width="1440" height="447"/>
+</a></p>
+<p>回到Burp Suite窗口，单击【Forward】按钮，将修改完成的数据包转发，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-9b9424009000.webp">
+    <img src="/images/security/sec-9b9424009000.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（2）篡改test1会员登录为admin 配图 34"
+         
+         loading="lazy" decoding="async" width="1042" height="238"/>
+</a></p>
+<p>提交修改后的数据包，发现用户变成了admin，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-e5491008f7a1.webp">
+    <img src="/images/security/sec-e5491008f7a1.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（2）篡改test1会员登录为admin 配图 35"
+         
+         loading="lazy" decoding="async" width="1440" height="906"/>
+</a></p>
+<h4 id="3篡改test1用户变admin用户">（3）篡改test1用户变admin用户</h4><p>在浏览器的地址栏中，输入<code>http://202.1.10.34/member/edit_baseinfo.php?dopost=safequestion&amp;safequestion=0.0&amp;safeanswer=&amp;id=1</code>并按回车键，回到BurpSuite工具界面，继续单击【Forward】按钮直至出现下图数据包内容，同样将所抓取数据包中的【DedeUserID】的值替换为【<code>last_vid</code>】的值，将【<code>DedeUserID__ckMd5</code>】的值替换为【<code>last_vid__ckMd5</code>】的值，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-3efd1e556a6c.webp">
+    <img src="/images/security/sec-3efd1e556a6c.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（3）篡改test1用户变admin用户 配图 36"
+         
+         loading="lazy" decoding="async" width="1440" height="442"/>
+</a></p>
+<p>继续单击【Forward】按钮，网页跳转出现admin基本资料页面，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-5343f3e2fee4.webp">
+    <img src="/images/security/sec-5343f3e2fee4.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（3）篡改test1用户变admin用户 配图 37"
+         
+         loading="lazy" decoding="async" width="1440" height="925"/>
+</a></p>
+<p>回到BurpSuite窗口，单击【Intercept】选项卡，并单击【Intercept is on】按钮，直至【Interccept is on】按钮变【Interccept is off】按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-6582fa5dd746.webp">
+    <img src="/images/security/sec-6582fa5dd746.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（3）篡改test1用户变admin用户 配图 38"
+         
+         loading="lazy" decoding="async" width="1041" height="266"/>
+</a></p>
+<h4 id="4篡改admin的用户密码">（4）篡改admin的用户密码</h4><p>设置【原登录密码】设置为【11111111】，【新密码】和【确认新密码】设置为【12345678】，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-cef53e00acc5.webp">
+    <img src="/images/security/sec-cef53e00acc5.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（4）篡改admin的用户密码 配图 39"
+         
+         loading="lazy" decoding="async" width="1104" height="535"/>
+</a></p>
+<p>回到Burp Suite窗口，单击【Forward】按钮，将修改完成的数据包转发，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-9b9424009000.webp">
+    <img src="/images/security/sec-9b9424009000.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（4）篡改admin的用户密码 配图 40"
+         
+         loading="lazy" decoding="async" width="1042" height="238"/>
+</a></p>
+<p>回到浏览器窗口，页面下拉底部，填写验证码，单击【更新】按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-31ba3771ff5f.webp">
+    <img src="/images/security/sec-31ba3771ff5f.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（4）篡改admin的用户密码 配图 41"
+         
+         loading="lazy" decoding="async" width="1098" height="501"/>
+</a></p>
+<p>继续单击【Forward】按钮直至出现下图数据包内容，同样将所抓取数据包中的【DedeUserID】的值替换为【<code>last_vid</code>】的值，将【<code>DedeUserID__ckMd5</code>】的值替换为【<code>last_vid__ckMd5</code>】的值，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-2b384bba7629.webp">
+    <img src="/images/security/sec-2b384bba7629.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（4）篡改admin的用户密码 配图 42"
+         
+         loading="lazy" decoding="async" width="1440" height="880"/>
+</a></p>
+<p>继续单击【Forward】按钮直至浏览器页面显示【成功更新你的基本资料！】，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-82fd420a9d3b.webp">
+    <img src="/images/security/sec-82fd420a9d3b.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（4）篡改admin的用户密码 配图 43"
+         
+         loading="lazy" decoding="async" width="1303" height="486"/>
+</a></p>
+<p>回到BurpSuite窗口，单击【Intercept is on】按钮，直至【Interccept is on】按钮变【Interccept is off】按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-6582fa5dd746.webp">
+    <img src="/images/security/sec-6582fa5dd746.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（4）篡改admin的用户密码 配图 44"
+         
+         loading="lazy" decoding="async" width="1041" height="266"/>
+</a></p>
+<h3 id="3后台任意文件上传">3.后台任意文件上传</h3><h4 id="1登录后台">（1）登录后台</h4><p>由单元3的实验对目标网站进行目录结构扫描得知目标网站的后台网站为<code>http://202.1.10.34/dede</code>，回到浏览器，在地址栏输入网站后台地址并按下回车，显示【管理登录】，输入用户名【admin】，密码【12345678】，以及填写验证码，最后单击【登录】按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-6a969e496cf4.webp">
+    <img src="/images/security/sec-6a969e496cf4.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（1）登录后台 配图 45"
+         
+         loading="lazy" decoding="async" width="1068" height="492"/>
+</a></p>
+<p>网站跳转后，已跳转至网站后台显示【您好：admin…】，表示成功篡改了admin用户的密码，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-face9e0be23a.webp">
+    <img src="/images/security/sec-face9e0be23a.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（1）登录后台 配图 46"
+         
+         loading="lazy" decoding="async" width="1079" height="997"/>
+</a></p>
+<p>依次单击菜单【系统】→【系统基本参数】，进入【Dede系统配置参数】配置页面，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-c0acbdb6a0d5.webp">
+    <img src="/images/security/sec-c0acbdb6a0d5.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（1）登录后台 配图 47"
+         
+         loading="lazy" decoding="async" width="1440" height="822"/>
+</a></p>
+<h4 id="2更改上传文件类型">（2）更改上传文件类型</h4><p>单击【Dede系统配置参数】配置页面的【附件设置】菜单按钮，在【允许上传的软件类型】，填写【|php】，添加php文件上传类型，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-7d595850af67.webp">
+    <img src="/images/security/sec-7d595850af67.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（2）更改上传文件类型 配图 48"
+         
+         loading="lazy" decoding="async" width="1225" height="633"/>
+</a></p>
+<p>完成之后下拉页面，单击【确定】按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-ff5e680e559a.webp">
+    <img src="/images/security/sec-ff5e680e559a.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（2）更改上传文件类型 配图 49"
+         
+         loading="lazy" decoding="async" width="838" height="388"/>
+</a></p>
+<p>跳转页面提示【成功更改站点配置】，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-0d9044fc49cf.webp">
+    <img src="/images/security/sec-0d9044fc49cf.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（2）更改上传文件类型 配图 50"
+         
+         loading="lazy" decoding="async" width="835" height="307"/>
+</a></p>
+<p>在桌面新建文本文档，输入以下php代码，使其php页面显示返回PHP的所有信息，最后重命名文件为<code>test.php</code>如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&lt;?
+</span></span><span class="line"><span class="cl">phpinfo();
+</span></span><span class="line"><span class="cl">?&gt;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-90eb30a4146c.webp">
+    <img src="/images/security/sec-90eb30a4146c.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（2）更改上传文件类型 配图 51"
+         
+         loading="lazy" decoding="async" width="289" height="379"/>
+</a></p>
+<h4 id="3上传php测试文件">（3）上传php测试文件</h4><p>回到浏览器依次单击【核心】→【上传新文件】，进入上传新文件配置页面，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-234fd654416d.webp">
+    <img src="/images/security/sec-234fd654416d.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（3）上传php测试文件 配图 52"
+         
+         loading="lazy" decoding="async" width="348" height="932"/>
+</a></p>
+<p>单击上传新文件配置页面的【选择文件】按钮，选择创建完成的<code>test.php</code>文件，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-a8f4243f7dbf.webp">
+    <img src="/images/security/sec-a8f4243f7dbf.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（3）上传php测试文件 配图 53"
+         
+         loading="lazy" decoding="async" width="1021" height="775"/>
+</a>
+<a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-e027035f5563.webp">
+    <img src="/images/security/sec-e027035f5563.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（3）上传php测试文件 配图 54"
+         
+         loading="lazy" decoding="async" width="1138" height="811"/>
+</a></p>
+<p>在【说明标题】填写名称为【php】，最后单击【保存】按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-f6748cf64c45.webp">
+    <img src="/images/security/sec-f6748cf64c45.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（3）上传php测试文件 配图 55"
+         
+         loading="lazy" decoding="async" width="1038" height="769"/>
+</a></p>
+<h4 id="4上传成功并页面返回显示php所有信息">（4）上传成功并页面返回显示php所有信息</h4><p>跳转页面显示【成功上传了1个文件！】，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-958d3990e6b0.webp">
+    <img src="/images/security/sec-958d3990e6b0.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（4）上传成功并页面返回显示php所有信息 配图 56"
+         
+         loading="lazy" decoding="async" width="829" height="310"/>
+</a></p>
+<p>跳转页面进入附件数据管理配置页面，单击【更改】按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-01c4b2112f6a.webp">
+    <img src="/images/security/sec-01c4b2112f6a.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（4）上传成功并页面返回显示php所有信息 配图 57"
+         
+         loading="lazy" decoding="async" width="1267" height="312"/>
+</a></p>
+<p>进入更改媒体页面，在【原文件】显示上传文件的相对路径，复制下图红框处的URL，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-5029e329bb4f.webp">
+    <img src="/images/security/sec-5029e329bb4f.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（4）上传成功并页面返回显示php所有信息 配图 58"
+         
+         loading="lazy" decoding="async" width="1222" height="492"/>
+</a></p>
+<p>在浏览器的地址栏中，输入<code>http://202.1.10.34/uploads/soft/230928/11558413701.php</code>并按回车键，发现phpinfo()函数被成功执行，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-86c6c742759b.webp">
+    <img src="/images/security/sec-86c6c742759b.webp"
+         alt="对目标服务器的 DedeCMS 漏洞进行利用：（4）上传成功并页面返回显示php所有信息 配图 59"
+         
+         loading="lazy" decoding="async" width="1440" height="1049"/>
+</a></p>
+<blockquote>
+<p>注：此处URL以实际上传的文件路径为准。</p>
+</blockquote>
+<h2 id="实验结论">【实验结论】</h2><p>通过上述实验操作，通过前台密码重置、后台账号密码修改，使网站后台可拥有admin权限并可任意上传自定义php文件，了解并掌握Dede CMS的相关漏洞，符合实验预期。</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

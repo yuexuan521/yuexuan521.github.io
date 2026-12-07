@@ -1,0 +1,708 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>弱口令 on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/%E5%BC%B1%E5%8F%A3%E4%BB%A4/</link>
+    <description>Recent content in 弱口令 on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Thu, 02 Jul 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/%E5%BC%B1%E5%8F%A3%E4%BB%A4/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>使用 Metasploit 工具目标网站弱口令暴力破解</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8metasploit%E5%B7%A5%E5%85%B7%E7%9B%AE%E6%A0%87%E7%BD%91%E7%AB%99%E5%BC%B1%E5%8F%A3%E4%BB%A4%E6%9A%B4%E5%8A%9B%E7%A0%B4%E8%A7%A3/</link>
+      <pubDate>Thu, 02 Jul 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8metasploit%E5%B7%A5%E5%85%B7%E7%9B%AE%E6%A0%87%E7%BD%91%E7%AB%99%E5%BC%B1%E5%8F%A3%E4%BB%A4%E6%9A%B4%E5%8A%9B%E7%A0%B4%E8%A7%A3/</guid>
+      <description>理解Metasploit工具的基本参数含义和使用方法，掌握如何利用Metasploit工具对目标主机服务进行暴力破解。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>理解Metasploit工具的基本参数含义和使用方法，掌握如何利用Metasploit工具对目标主机服务进行暴力破解。</p>
+<h2 id="知识点">【知识点】</h2><p>Metasploit</p>
+<h2 id="实验原理">【实验原理】</h2><p>Metasploit作为渗透测试重点工具已经出现多次，针对弱口令漏洞，渗透测试人员依然可以借助Metasploit工具进行扫描利用。借助Metasploit工具对该目标Web服务器的弱口令漏洞进行探测。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：防火墙 1台；Kali Linux 1台；Windows2016 1台；</li>
+<li>交换机/路由器：路由器1台；</li>
+<li>软件：Metasploit。</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-6080774f1f89.webp">
+    <img src="/images/security/sec-6080774f1f89.webp"
+         alt="使用 Metasploit 工具目标网站弱口令暴力破解：【实验拓扑】 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+</a></p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>打开Metasploit工具控制台；</li>
+<li>配置暴力破解参数并发起暴力破解攻击；</li>
+<li>验证用户口令信息有效性。</li>
+</ol>
+<h2 id="实验预期">【实验预期】</h2><p>能够利用Metasploit工具对门户网站2服务器暴力破解，获取目标服务器中admin用户的登录口令信息。</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-打开metasploit工具控制台">1. 打开Metasploit工具控制台</h3><p>登录实验拓扑图左上方的【攻击机1-kali Linux】，右键单击虚拟机桌面空白处，选择【Open Terminal Here】选项，在【攻击机1-kali Linux】中打开终端窗口，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-d420f30c07f2.webp">
+    <img src="/images/security/sec-d420f30c07f2.webp"
+         alt="使用 Metasploit 工具目标网站弱口令暴力破解：1. 打开Metasploit工具控制台 配图 2"
+         
+         loading="lazy" decoding="async" width="346" height="602"/>
+</a></p>
+<p>在攻击机1-kali Linux终端中输入<code>msfconsole</code>命令并按下回车键，进入Metasploit控制台界面，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-83ac6d1fe7a1.webp">
+    <img src="/images/security/sec-83ac6d1fe7a1.webp"
+         alt="使用 Metasploit 工具目标网站弱口令暴力破解：1. 打开Metasploit工具控制台 配图 3"
+         
+         loading="lazy" decoding="async" width="1141" height="1047"/>
+</a></p>
+<h3 id="2-配置暴力破解参数并发起暴力破解攻击">2. 配置暴力破解参数并发起暴力破解攻击</h3><p>输入以下命令并按回车，搜索ssh登录相关的模块，可以发现搜索结果中存在auxiliary/scanner/ssh/ssh_login的模块，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">search ssh_login
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-d243b643b56c.webp">
+    <img src="/images/security/sec-d243b643b56c.webp"
+         alt="使用 Metasploit 工具目标网站弱口令暴力破解：2. 配置暴力破解参数并发起暴力破解攻击 配图 4"
+         
+         loading="lazy" decoding="async" width="1440" height="318"/>
+</a></p>
+<p>输入以下命令并按回车，通过use指令对该模块进行调用auxiliary/scanner/ssh/ssh_login的模块，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">use auxiliary/scanner/ssh/ssh_login
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-c503a74fe2e4.webp">
+    <img src="/images/security/sec-c503a74fe2e4.webp"
+         alt="使用 Metasploit 工具目标网站弱口令暴力破解：2. 配置暴力破解参数并发起暴力破解攻击 配图 5"
+         
+         loading="lazy" decoding="async" width="727" height="73"/>
+</a></p>
+<p>使用【option】或【show option】命令显示需填写的参数选项，需设置的参数有【RHOST】、【USERNAME】、【PASS_FILE】、【THREADS】，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-5f0d27188170.webp">
+    <img src="/images/security/sec-5f0d27188170.webp"
+         alt="使用 Metasploit 工具目标网站弱口令暴力破解：2. 配置暴力破解参数并发起暴力破解攻击 配图 6"
+         
+         loading="lazy" decoding="async" width="1440" height="611"/>
+</a></p>
+<p>输入以下命令并按回车，通过set命令设置目标系统IP为门户网站2服务器IP地址，即<code>202.1.10.57</code>，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">set rhost 202.1.10.57
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-f58205b2c2b8.webp">
+    <img src="/images/security/sec-f58205b2c2b8.webp"
+         alt="使用 Metasploit 工具目标网站弱口令暴力破解：2. 配置暴力破解参数并发起暴力破解攻击 配图 7"
+         
+         loading="lazy" decoding="async" width="877" height="88"/>
+</a></p>
+<p>输入以下命令并按回车，通过set命令设置目标系统ssh用户名为admin，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">set username admin
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-64c94118931b.webp">
+    <img src="/images/security/sec-64c94118931b.webp"
+         alt="使用 Metasploit 工具目标网站弱口令暴力破解：2. 配置暴力破解参数并发起暴力破解攻击 配图 8"
+         
+         loading="lazy" decoding="async" width="825" height="91"/>
+</a></p>
+<p>输入以下命令并按回车，通过set命令设置密码字典路径为攻击机本地中的<code>/tools/zidian/password.txt</code>，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">set</span> <span class="n">PASS_FILE</span> <span class="o">/</span><span class="n">tools</span><span class="o">/</span><span class="n">zidian</span><span class="o">/</span><span class="n">password</span><span class="o">.</span><span class="n">txt</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-5cc5974cd619.webp">
+    <img src="/images/security/sec-5cc5974cd619.webp"
+         alt="使用 Metasploit 工具目标网站弱口令暴力破解：2. 配置暴力破解参数并发起暴力破解攻击 配图 9"
+         
+         loading="lazy" decoding="async" width="1126" height="91"/>
+</a></p>
+<p>输入以下命令并按回车，通过set命令设置线程数为10 ，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">set threads 10
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-2cf420ce61b5.webp">
+    <img src="/images/security/sec-2cf420ce61b5.webp"
+         alt="使用 Metasploit 工具目标网站弱口令暴力破解：2. 配置暴力破解参数并发起暴力破解攻击 配图 10"
+         
+         loading="lazy" decoding="async" width="766" height="58"/>
+</a></p>
+<p>填写完成后，再次【option】命令检查参数是否填写正确，此时所标注参数均已配置成功，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-d9e1214fa4f1.webp">
+    <img src="/images/security/sec-d9e1214fa4f1.webp"
+         alt="使用 Metasploit 工具目标网站弱口令暴力破解：2. 配置暴力破解参数并发起暴力破解攻击 配图 11"
+         
+         loading="lazy" decoding="async" width="1440" height="653"/>
+</a></p>
+<p>完成攻击模块参数配置后，即可通过run命令开始弱口令暴力破解。根据暴力破解结果显示，门户网站2服务器admin用户的登录口令为admin@123，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-3465a0bd4bf7.webp">
+    <img src="/images/security/sec-3465a0bd4bf7.webp"
+         alt="使用 Metasploit 工具目标网站弱口令暴力破解：2. 配置暴力破解参数并发起暴力破解攻击 配图 12"
+         
+         loading="lazy" decoding="async" width="1440" height="181"/>
+</a></p>
+<h3 id="3-验证用户口令信息有效性">3. 验证用户口令信息有效性</h3><p>完成破解后，渗透测试人员即可继续对admin用户登录口令进行验证。在使用ssh <a href="mailto:admin@202.1.10.57">admin@202.1.10.57</a>命令登录时，需要输入yes指令确定此次ssh连接。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-e90b545800db.webp">
+    <img src="/images/security/sec-e90b545800db.webp"
+         alt="使用 Metasploit 工具目标网站弱口令暴力破解：3. 验证用户口令信息有效性 配图 13"
+         
+         loading="lazy" decoding="async" width="1096" height="278"/>
+</a></p>
+<h2 id="实验结论">【实验结论】</h2><p>通过上述实验操作，可以利用Metasploit工具暴力破解出门户网站2服务器中admin用户的登录口令，满足实验预期要求。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>使用 Hydra 工具扫描目标网站弱口令破解</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8hydra%E5%B7%A5%E5%85%B7%E6%89%AB%E6%8F%8F%E7%9B%AE%E6%A0%87%E7%BD%91%E7%AB%99%E5%BC%B1%E5%8F%A3%E4%BB%A4%E7%A0%B4%E8%A7%A3/</link>
+      <pubDate>Sun, 28 Jun 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8hydra%E5%B7%A5%E5%85%B7%E6%89%AB%E6%8F%8F%E7%9B%AE%E6%A0%87%E7%BD%91%E7%AB%99%E5%BC%B1%E5%8F%A3%E4%BB%A4%E7%A0%B4%E8%A7%A3/</guid>
+      <description>介绍弱口令漏洞的危害与常见成因，并使用 Hydra 对目标网站进行口令破解。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>理解和掌握Hydra基本参数含义和使用方法。</p>
+<h2 id="知识点">【知识点】</h2><p>Hydra</p>
+<h2 id="实验原理">【实验原理】</h2><p><strong>（1）弱口令漏洞</strong>
+弱口令漏洞的危害性很高，恶意攻击者可以通过猜测或破解口令来获取系统或应用程序的完全控制权，并可能导致数据泄露、系统崩溃、服务拒绝等严重后果。弱口令漏洞的产生往往是由于用户对口令安全性的重视不够，或者系统管理员没有对口令策略进行严格限制。例如，一个使用弱口令的情况是用户在创建账户时设置了过于简单的口令，如“123456”、“password”、“qwerty”等，或者直接使用了自己的用户名作为口令，这些口令很容易被攻击者使用简单的暴力破解工具或字典进行技术破解。
+在渗透测试生命周期中，渗透测试人员必须要重点关注弱口令漏洞，例如简单口令、默认口令、重复使用口令、不正确的口令策略等。</p>
+<p><strong>（2）Hydra</strong>
+Hydra是内置于Kali Linux操作系统内的一款开源且功能强大的口令暴力破解工具，广泛用于安全评估、渗透测试和网络审计等场景。它能够使用字典攻击和暴力破解方法尝试多个用户名和口令组合，从而找到目标系统所存在的弱口令漏洞。Hydra工具拥有多协议支持、多种攻击方式、支持多线程、灵活的字典管理和支持代理等功能特点。其中最为重要的一点就是它支持多种协议和服务，包括但不限于SSH 、FTP、HTTP、Telnet、SMTP、POP3、RDP等。渗透测试人员可以通过该工具对目标系统的应用服务进行弱口令暴力破解。但这一切操作必须是在已经得到相关单位授权的情况下进行。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows Server 2008 1台；防火墙 1台；Kali Linux 1台；Windows2016 1台；</li>
+<li>交换机/路由器：路由器1台，交换机1台；</li>
+<li>软件：Hydra。</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-240cb574762c.webp">
+    <img src="/images/security/sec-240cb574762c.webp"
+         alt="使用 Hydra 工具扫描目标网站弱口令破解：【实验拓扑】 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+</a></p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>Hydra针对RDP服务进行暴力破解；</li>
+<li>Hydra针对MySQL服务进行暴力破解</li>
+</ol>
+<h2 id="实验预期">【实验预期】</h2><p>能够利用Hydra工具结合指定口令字典对目标系统进行弱口令破解。</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-hydra针对rdp服务进行暴力破解">1. Hydra针对RDP服务进行暴力破解</h3><p>登录拓扑图左上方的【攻击机1-kali Linux】，用户名/密码：root/com.1234。右键单击虚拟机桌面空白处，选择【Open Terminal Here】选项，在【攻击机1-kali Linux】中打开终端窗口，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+    <img src="/images/security/sec-6beac2af503f.webp"
+         alt="使用 Hydra 工具扫描目标网站弱口令破解：1. Hydra针对RDP服务进行暴力破解 配图 2"
+         
+         loading="lazy" decoding="async" width="326" height="584"/>
+</a></p>
+<p>输入以下命令并按回车，使用hydra对目标网站进行rdp弱口令暴力破解。在最终结果中可以发现目标服务器管理员administrator的口令为“com.1234”，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">hydra</span> <span class="o">-</span><span class="n">l</span> <span class="n">administrator</span> <span class="o">-</span><span class="n">P</span> <span class="o">/</span><span class="n">tools</span><span class="o">/</span><span class="n">zidian</span><span class="o">/</span><span class="n">password</span><span class="o">.</span><span class="n">txt</span> <span class="o">-</span><span class="n">t</span> <span class="mi">20</span> <span class="mf">202.1</span><span class="o">.</span><span class="mf">10.34</span> <span class="n">rdp</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-3b08745e46f3.webp">
+    <img src="/images/security/sec-3b08745e46f3.webp"
+         alt="使用 Hydra 工具扫描目标网站弱口令破解：1. Hydra针对RDP服务进行暴力破解 配图 3"
+         
+         loading="lazy" decoding="async" width="1440" height="430"/>
+</a></p>
+<blockquote>
+<p>注：其中-l参数指定用户名为administrator，-P参数指定口令字典为本地系统中的/tools/zidian/passwords.txt文件，-t参数指定线程数为20（线程数越大，速度越快），目标地址为202.1.10.34，服务名称为rdp。</p>
+</blockquote>
+<p>为了确保使用Hydra工具对目标服务器管理员账户</p>
+<p>输入以下命令并按回车，使用rdesktop远程登录目标系统服务器，-u参数指定登录用户名为administrator，-P指定用户口令为com.1234，-0指定目标主机为202.1.10.34:3389。当在远程桌面连接过程中提示是否是否信任此证书时，输入yes指令，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">rdesktop -u administrator -p com.1234 -0 202.1.10.34:3389
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-00efae1d0f56.webp">
+    <img src="/images/security/sec-00efae1d0f56.webp"
+         alt="使用 Hydra 工具扫描目标网站弱口令破解：1. Hydra针对RDP服务进行暴力破解 配图 4"
+         
+         loading="lazy" decoding="async" width="871" height="100"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-8bdfcd0aae1f.webp">
+    <img src="/images/security/sec-8bdfcd0aae1f.webp"
+         alt="使用 Hydra 工具扫描目标网站弱口令破解：1. Hydra针对RDP服务进行暴力破解 配图 5"
+         
+         loading="lazy" decoding="async" width="1311" height="652"/>
+</a></p>
+<p>登录到远程桌面后，可以发现目标服务部署了Apache版本的安全狗WAF防护软件，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-a240ff8ca65d.webp">
+    <img src="/images/security/sec-a240ff8ca65d.webp"
+         alt="使用 Hydra 工具扫描目标网站弱口令破解：1. Hydra针对RDP服务进行暴力破解 配图 6"
+         
+         loading="lazy" decoding="async" width="1440" height="1090"/>
+</a></p>
+<h3 id="2-hydra针对mysql服务进行暴力破解">2. Hydra针对MySQL服务进行暴力破解</h3><p>新建Linux终端并输入以下命令并按回车，尝试Mysql是否开启远程登录配置，发现当前目标数据库服务开启了远程连接功能，提示登录用户名口令错误，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysql -umysqluser1 -p123456 -h 202.1.10.34
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-b0368c0a8f9a.webp">
+    <img src="/images/security/sec-b0368c0a8f9a.webp"
+         alt="使用 Hydra 工具扫描目标网站弱口令破解：2. Hydra针对MySQL服务进行暴力破解 配图 7"
+         
+         loading="lazy" decoding="async" width="1318" height="105"/>
+</a></p>
+<p>输入以下命令并按回车，使用hydra对目标系统进行mysql弱口令暴力破解，其中-l参数指定用户名为mysqluser1，使用-P参数指定口令字典为/tools/zidian/password.txt文件，-t参数指定线程数为20，目标为202.1.10.34，服务为mysql。根据扫描结果可以发现当前数据库用户mysqluser1的口令为user1mysql。如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">hydra</span> <span class="o">-</span><span class="n">l</span> <span class="n">mysqluser1</span> <span class="o">-</span><span class="n">P</span> <span class="o">/</span><span class="n">tools</span><span class="o">/</span><span class="n">zidian</span><span class="o">/</span><span class="n">password</span><span class="o">.</span><span class="n">txt</span> <span class="o">-</span><span class="n">t</span> <span class="mi">20</span> <span class="mf">202.1</span><span class="o">.</span><span class="mf">10.34</span> <span class="n">mysql</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-8b0c7be53982.webp">
+    <img src="/images/security/sec-8b0c7be53982.webp"
+         alt="使用 Hydra 工具扫描目标网站弱口令破解：2. Hydra针对MySQL服务进行暴力破解 配图 8"
+         
+         loading="lazy" decoding="async" width="1440" height="350"/>
+</a></p>
+<p>输入以下命令并按回车，使用Hydra破解得到的用户密码进行登录目标系统的MySQL数据库，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysql -umysqluser1 -puser1mysql -h 202.1.10.34
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-8ee0fb59ab73.webp">
+    <img src="/images/security/sec-8ee0fb59ab73.webp"
+         alt="使用 Hydra 工具扫描目标网站弱口令破解：2. Hydra针对MySQL服务进行暴力破解 配图 9"
+         
+         loading="lazy" decoding="async" width="1152" height="712"/>
+</a></p>
+<h2 id="实验结论">【实验结论】</h2><p>通过上述实验操作，能够利用Hydra工具结合指定口令字典对门户网站1服务器RDP服务和MySQL数据库进行暴力破解，满足实验预期要求。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>使用 Burp Suite 工具目标网站弱口令暴力破解</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8burp-suite%E5%B7%A5%E5%85%B7%E7%9B%AE%E6%A0%87%E7%BD%91%E7%AB%99%E5%BC%B1%E5%8F%A3%E4%BB%A4%E6%9A%B4%E5%8A%9B%E7%A0%B4%E8%A7%A3/</link>
+      <pubDate>Tue, 23 Jun 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8burp-suite%E5%B7%A5%E5%85%B7%E7%9B%AE%E6%A0%87%E7%BD%91%E7%AB%99%E5%BC%B1%E5%8F%A3%E4%BB%A4%E6%9A%B4%E5%8A%9B%E7%A0%B4%E8%A7%A3/</guid>
+      <description>理解和掌握Burp Suite工具进行数据包抓取等基本使用方法。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><ol>
+<li>理解和掌握Burp Suite工具进行数据包抓取等基本使用方法；</li>
+<li>掌握如何利用Burp Suite工具对目标网站登录用户名、口令信息实现暴力破解。</li>
+</ol>
+<h2 id="知识点">【知识点】</h2><p>Burp Suite</p>
+<h2 id="实验原理">【实验原理】</h2><p>Burp Suite是一款用于Web应用程序安全测试的集成工具，由PortSwigger公司开发，广泛应用于渗透测试、漏洞评估和Web应用程序安全审计等领域。它提供了多种模块和功能，包括代理服务器、漏洞扫描器、爬虫、数据拦截和重放等，能够帮助渗透测试人员检测、攻击和测试Web应用程序的漏洞和安全性。
+渗透测试人员可以前往官网地址（https://portswigger.net/burp）下载Burp Suite工具。目前官方提供两个版本：Community Edition（社区版）是免费的，Professional Edition（专业版）则需要支付许可费用，具体可参考自身需求选择适合的版本。需要注意的是，如果使用免费版本（Community Edition），可能会有一些功能上的限制。在第一次运行Burp Suite之前，要求系统本地必须配置Java运行环境。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：防火墙 1台；Windows10 1台；Windows2016 1台；</li>
+<li>交换机/路由器：路由器1台；</li>
+<li>软件：Burp Siute。</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-2062fa8a80f3.webp">
+    <img src="/images/security/sec-2062fa8a80f3.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：【实验拓扑】 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+</a></p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>访问目标网站并配置代理服务；</li>
+<li>抓取数据包并设置攻击参数；</li>
+<li>对目标网站发起暴力破解攻击；</li>
+<li>验证暴力破解所得信息有效性。</li>
+</ol>
+<h2 id="实验预期">【实验预期】</h2><p>能够使用Burp Suite工具通过暴力破解攻击方式获取目标网站后台管理用户名和口令信息。</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1访问目标网站并配置代理服务">1.访问目标网站并配置代理服务</h3><p>登录实验拓扑图坐下方的【攻击机2-Windows】，选择并双击打开虚拟机桌面的火狐浏览器快捷方式，如图下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-f306b26f55f7.webp">
+    <img src="/images/security/sec-f306b26f55f7.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：1.访问目标网站并配置代理服务 配图 2"
+         
+         loading="lazy" decoding="async" width="153" height="318"/>
+</a></p>
+<p>在地址栏中输入<code>http:202.1.10.57/wp-login.php</code>并按回车,进入后台登录页面，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-503a29051334.webp">
+    <img src="/images/security/sec-503a29051334.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：1.访问目标网站并配置代理服务 配图 3"
+         
+         loading="lazy" decoding="async" width="1440" height="956"/>
+</a></p>
+<p>继续在后台登录页面中填入任意用户名和密码，输入错误的用户名【123456】和密码【123456】，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-e461eff83d50.webp">
+    <img src="/images/security/sec-e461eff83d50.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：1.访问目标网站并配置代理服务 配图 4"
+         
+         loading="lazy" decoding="async" width="550" height="628"/>
+</a></p>
+<p>单击火狐浏览器右上角【三】图标，弹出菜单栏，单击选择【选项】，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-a48c18273a66.webp">
+    <img src="/images/security/sec-a48c18273a66.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：1.访问目标网站并配置代理服务 配图 5"
+         
+         loading="lazy" decoding="async" width="462" height="1099"/>
+</a></p>
+<p>依次单击【常规】→网络设置的【设置】按钮，进入火狐浏览器代理窗口，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-214557d016d5.webp">
+    <img src="/images/security/sec-214557d016d5.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：1.访问目标网站并配置代理服务 配图 6"
+         
+         loading="lazy" decoding="async" width="1440" height="921"/>
+</a></p>
+<p>单击【手动配置代理】单选按钮，并单击【确定】按钮，完成浏览器代理服务配置，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-28c3c829dfe7.webp">
+    <img src="/images/security/sec-28c3c829dfe7.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：1.访问目标网站并配置代理服务 配图 7"
+         
+         loading="lazy" decoding="async" width="1325" height="934"/>
+</a></p>
+<p>完成火狐浏览器代理配置后，设置Burp Suite工具代理地址与火狐浏览器代理地址一致。
+双击桌面上的【BurpSuiteCommunity.exe】图标，打开BurpSuite工具，弹出窗口依次单击【Leave】→【Next】→【Start Burp】，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-9c9377f06cb4.webp">
+    <img src="/images/security/sec-9c9377f06cb4.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：1.访问目标网站并配置代理服务 配图 8"
+         
+         loading="lazy" decoding="async" width="824" height="626"/>
+</a>
+<a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-f657edcef315.webp">
+    <img src="/images/security/sec-f657edcef315.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：1.访问目标网站并配置代理服务 配图 9"
+         
+         loading="lazy" decoding="async" width="1438" height="952"/>
+</a>
+<a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-0a66ebd8c387.webp">
+    <img src="/images/security/sec-0a66ebd8c387.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：1.访问目标网站并配置代理服务 配图 10"
+         
+         loading="lazy" decoding="async" width="1440" height="952"/>
+</a></p>
+<p>弹出Burp Suite工具窗口后，单击【Proxy】选项卡，并单击【Options】选项卡，查看Burp Suite工具代理配置是否与火狐浏览器代理服务配置一致，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-3da6c0d36504.webp">
+    <img src="/images/security/sec-3da6c0d36504.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：1.访问目标网站并配置代理服务 配图 11"
+         
+         loading="lazy" decoding="async" width="1440" height="489"/>
+</a></p>
+<h3 id="2抓取数据包并设置攻击参数">2.抓取数据包并设置攻击参数</h3><p>单击【Intercept】选项卡，并单击【Intercept is off】按钮，直至【Interccept is off】按钮变【Interccept is on】按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-ab8fcb59c1ff.webp">
+    <img src="/images/security/sec-ab8fcb59c1ff.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 12"
+         
+         loading="lazy" decoding="async" width="975" height="253"/>
+</a></p>
+<p>返回火狐浏览器，在已填完任意用户名和密码内容的网站后台管理页面中，点击【login】按钮，发送登录请求数据包，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-259b4a987c56.webp">
+    <img src="/images/security/sec-259b4a987c56.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 13"
+         
+         loading="lazy" decoding="async" width="552" height="448"/>
+</a></p>
+<p>此时BurpSutie工具抓取到相应请求数据包，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-8bdd10fe892c.webp">
+    <img src="/images/security/sec-8bdd10fe892c.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 14"
+         
+         loading="lazy" decoding="async" width="1395" height="673"/>
+</a></p>
+<p>若要对目标网站登录密码进行弱口令爆破，可以利用Burp Suite工具中的Intruder模块，右键点击数据包内容窗口空白处，选择【Send to Intruder】选项，将登录请求数据包发送至Intruder模块，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-dacba3185ba7.webp">
+    <img src="/images/security/sec-dacba3185ba7.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 15"
+         
+         loading="lazy" decoding="async" width="1315" height="740"/>
+</a></p>
+<p>单击Intruder模块菜单，进入Intruder模块，可以发现所发送的请求数据中部分字段值被标记为可变参数，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-8ec68cacc0ea.webp">
+    <img src="/images/security/sec-8ec68cacc0ea.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 16"
+         
+         loading="lazy" decoding="async" width="1440" height="926"/>
+</a></p>
+<p>为了能够对特定参数内容进行暴力破解，因此需要清除数据包中存在的所有标记参数，然后将log和pwd字段的值设置为标记参数。在Intruder模块的Positions选项中，单击【Clear §】按钮清除所有默认的标记参数，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-fc9893391b95.webp">
+    <img src="/images/security/sec-fc9893391b95.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 17"
+         
+         loading="lazy" decoding="async" width="1440" height="760"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-359b1b64cf50.webp">
+    <img src="/images/security/sec-359b1b64cf50.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 18"
+         
+         loading="lazy" decoding="async" width="1440" height="507"/>
+</a></p>
+<p>将请求数据包中的log字段的值标记为可变参数。选择在【log=】后面【123456】，单击【Add §】按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-0f7afe9d2d2b.webp">
+    <img src="/images/security/sec-0f7afe9d2d2b.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 19"
+         
+         loading="lazy" decoding="async" width="1440" height="508"/>
+</a></p>
+<p>将请求数据包中的pwd字段的值标记为可变参数。选择在【pwd=】后面【123456】，单击【Add §】按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-cf2878e80b32.webp">
+    <img src="/images/security/sec-cf2878e80b32.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 20"
+         
+         loading="lazy" decoding="async" width="1440" height="496"/>
+</a></p>
+<p>由于此次暴力破解攻击需要对目标管理后台中的用户名和密码两个参数同时进行，因此此时需要修改攻击类型为“Cluster bomb”。在【Attack type】下拉菜单设置为【Cluster Bomb】，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-bc732cfeb442.webp">
+    <img src="/images/security/sec-bc732cfeb442.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 21"
+         
+         loading="lazy" decoding="async" width="1440" height="611"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-20568f778916.webp">
+    <img src="/images/security/sec-20568f778916.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 22"
+         
+         loading="lazy" decoding="async" width="1440" height="755"/>
+</a></p>
+<p>接下来需要设置攻击模块所要搭载的攻击载荷。单击Intruder模块的Payload选项，首先设置针对log可变参数的攻击载荷，单击下方【Payload Options [Simple list]】的【load】按钮，加载攻击机本地位于桌面下工具路径下名为“username.txt”的字典文件，如下图所示。
+::: hljs-center0</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-7270ca563837.webp">
+    <img src="/images/security/sec-7270ca563837.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 23"
+         
+         loading="lazy" decoding="async" width="925" height="950"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-1fa87012d673.webp">
+    <img src="/images/security/sec-1fa87012d673.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 24"
+         
+         loading="lazy" decoding="async" width="1440" height="1035"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-c097aa4d245c.webp">
+    <img src="/images/security/sec-c097aa4d245c.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 25"
+         
+         loading="lazy" decoding="async" width="844" height="960"/>
+</a></p>
+<p>:::</p>
+<p>继续设置针对pwd可变参数的攻击载荷。单击下方【Payload Set】下拉菜单，选择【2】。然后单击下方【Payload Options [Simple list]】的【load】按钮，加载攻击机本地位于桌面下工具路径下名为“password.txt”的字典文件，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-b4e7fb960c99.webp">
+    <img src="/images/security/sec-b4e7fb960c99.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 26"
+         
+         loading="lazy" decoding="async" width="922" height="959"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-1ff524956a39.webp">
+    <img src="/images/security/sec-1ff524956a39.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 27"
+         
+         loading="lazy" decoding="async" width="1348" height="1021"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-e98b5c52fa64.webp">
+    <img src="/images/security/sec-e98b5c52fa64.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：2.抓取数据包并设置攻击参数 配图 28"
+         
+         loading="lazy" decoding="async" width="1059" height="962"/>
+</a></p>
+<h3 id="3对目标网站发起暴力破解攻击">3.对目标网站发起暴力破解攻击</h3><p>完成所有攻击参数配置后，单击【Start attack】按钮，对目标网站发起暴力破解攻击，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-804af544c990.webp">
+    <img src="/images/security/sec-804af544c990.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：3.对目标网站发起暴力破解攻击 配图 29"
+         
+         loading="lazy" decoding="async" width="1440" height="362"/>
+</a></p>
+<p>在暴力破解攻击过程中，若工具弹出提示对话框，点击【ok】按钮即可，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-c969c28a407f.webp">
+    <img src="/images/security/sec-c969c28a407f.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：3.对目标网站发起暴力破解攻击 配图 30"
+         
+         loading="lazy" decoding="async" width="838" height="261"/>
+</a></p>
+<p>当执行Burp Suite工具在执行暴力破解任务时，会将所配置的两组攻击载荷进行按序组合，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-d6cc4fe7df97.webp">
+    <img src="/images/security/sec-d6cc4fe7df97.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：3.对目标网站发起暴力破解攻击 配图 31"
+         
+         loading="lazy" decoding="async" width="1170" height="558"/>
+</a></p>
+<p>单击【length】一列，可看到当Payload1值为【wordpress】，Payload2值为Wordpress@123时，状态码与长度不同于其他组合，因此可以判断当前网站存在一个名为“wordpress”的后台管理账户，其登录口令为“Wordpress@123”，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-c48670fa9f45.webp">
+    <img src="/images/security/sec-c48670fa9f45.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：3.对目标网站发起暴力破解攻击 配图 32"
+         
+         loading="lazy" decoding="async" width="1440" height="494"/>
+</a></p>
+<h3 id="4验证暴力破解所得信息有效性">4.验证暴力破解所得信息有效性</h3><p>此时可对所获得的用户名和口令信息进行有效性验证。进入Proxy模块的Intercept选项，然后单击【Intercept is off】按钮，将【Interccept is on】字样按钮状态修改为【Interccept is 0ff】字样按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-6582fa5dd746.webp">
+    <img src="/images/security/sec-6582fa5dd746.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：4.验证暴力破解所得信息有效性 配图 33"
+         
+         loading="lazy" decoding="async" width="1041" height="266"/>
+</a></p>
+<p>回到浏览器窗口，重新在地址栏中输入<code>http:202.1.10.57/wp-login.php</code>并按回车,进入后台登录页面，分别填入已获得用户名和密码信息，然后点击【Log In】按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-f8f3dda077b4.webp">
+    <img src="/images/security/sec-f8f3dda077b4.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：4.验证暴力破解所得信息有效性 配图 34"
+         
+         loading="lazy" decoding="async" width="730" height="796"/>
+</a></p>
+<p>成功登录后台，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-e5749b75f4f8.webp">
+    <img src="/images/security/sec-e5749b75f4f8.webp"
+         alt="使用 Burp Suite 工具目标网站弱口令暴力破解：4.验证暴力破解所得信息有效性 配图 35"
+         
+         loading="lazy" decoding="async" width="1440" height="945"/>
+</a></p>
+<h2 id="实验结论">【实验结论】</h2><p>通过上述实验操作，能够使用Burp Suite工具通过暴力破解方式获得管理后台的账号信息，并且能够依据所获得信息实现目标网站管理后台登录，满足实验预期要求。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>弱口令扫描</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%BC%B1%E5%8F%A3%E4%BB%A4%E6%89%AB%E6%8F%8F/</link>
+      <pubDate>Sun, 29 Mar 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%BC%B1%E5%8F%A3%E4%BB%A4%E6%89%AB%E6%8F%8F/</guid>
+      <description>利用Hydra和Metasploit工具对常见服务（ssh、mysql等）的密码进行破解。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>利用Hydra和Metasploit工具对常见服务（ssh、mysql等）的密码进行破解。</p>
+<h2 id="知识点">【知识点】</h2><p>Hydra和Metasploit。</p>
+<h2 id="实验原理">【实验原理】</h2><p>Hydra是一个支持多协议的暴力密码破解工具，已集成至kali中。拥有命令行与GUI两个版本，其中GUI版本名称为xhydra。操作方便简捷，只需选择攻击目标、协议和端口，配置好需要使用的参数即可开始攻击。</p>
+<blockquote>
+<p>Hydra常用参数：
+-l，指定单个用户名，适合在已知用户名时爆破用户名密码使用；
+-L，指定多个用户名，参数值为存储用户名的文件的路径（建议为绝对路径）；
+-P，指定多个密码，参数值为存贮密码的文件（字典）的路径（建议为绝对路径）；</p>
+</blockquote>
+<p>Metasploit是一个免费的、可下载的框架，通过它可以很容易地获取、开发并对计算机软件漏洞实施攻击。它本身附带数百个已知软件漏洞的专业级漏洞攻击工具。也是一款开源的安全漏洞检测工具，可以帮助安全从业者和IT专业人士识别安全性问题，验证漏洞的缓解措施，并管理专家驱动的安全性进行评估，提供真正的安全风险情报。这些功能包括智能开发，代码审计，Web应用程序扫描，社会工程。
+本实验利用Hydra(九头蛇)和Metasploit工具对Linux和Windows中常见的服务，比如：ssh、mysql、Telnet、smb服务等进行工具暴力破解其口令，Metasploit工具利用其scanner模块对相应的服务进行口令破解。</p>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>网络设备：交换机*1台</li>
+<li>主机终端：Kali2020主机* 1台、CentOS7主机* 1台、Windows2008主机* 1台</li>
+</ul>
+<h2 id="软件工具">【软件工具】</h2><p>Hydra、Metasploit</p>
+<h2 id="实验拓扑">【实验拓扑】</h2><p>实验拓扑如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-2d5713f4139a.webp">
+    <img src="/images/security/sec-2d5713f4139a.webp"
+         alt="弱口令扫描：【实验拓扑】 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="651" height="368"/>
+</a></p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>使用Hydra工具进行暴力破解。</li>
+<li>使用Metasploit工具进行暴力破解。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-使用hydra进行暴力破解">1. 使用Hydra进行暴力破解</h3><h4 id="1-登录拓扑图右侧的攻击端主机用户名密码rootcom1234右击桌面空白处单击快捷菜单中open-terminal-here选项进入终端如图所示">（1） 登录拓扑图右侧的攻击端主机，用户名/密码：root/com.1234。右击桌面空白处，单击快捷菜单中Open Terminal Here选项，进入终端，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
+    <img src="/images/security/sec-6beac2af503f.webp"
+         alt="弱口令扫描：（1） 登录拓扑图右侧的攻击端主机，用户名/密码：root/com.1234。右击桌面空白处，单击快捷菜单…"
+         
+         loading="lazy" decoding="async" width="326" height="584"/>
+</a></p>
+<h4 id="2-爆破centos目标主机ssh指定用户密码先使用nmap扫描端口查看centos目标主机是否开启22号端口执行命令nmap-192168130扫描centos目标主机根据结果显示得知目标主机开启了ssh服务如图所示">（2） 爆破CentOS目标主机ssh指定用户密码。先使用nmap扫描端口，查看CentOS目标主机是否开启22号端口，执行命令nmap 192.168.1.30，扫描CentOS目标主机，根据结果显示得知，目标主机开启了ssh服务，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-32279c32ea94.webp">
+    <img src="/images/security/sec-32279c32ea94.webp"
+         alt="弱口令扫描：（2） 爆破CentOS目标主机ssh指定用户密码。先使用nmap扫描端口，查看CentOS目标主机是否开…"
+         
+         loading="lazy" decoding="async" width="928" height="370"/>
+</a></p>
+<h4 id="3-执行命令hydra-u-ssh选取ssh爆破模块并查看是否需要额外参数根据回显结果显示不需要额外参数如图所示">（3） 执行命令hydra –U ssh，选取ssh爆破模块并查看是否需要额外参数，根据回显结果显示，不需要额外参数，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-0859eceaad20.webp">
+    <img src="/images/security/sec-0859eceaad20.webp"
+         alt="弱口令扫描：（3） 执行命令hydra –U ssh，选取ssh爆破模块并查看是否需要额外参数，根据回显结果显示，不需…"
+         
+         loading="lazy" decoding="async" width="1440" height="281"/>
+</a></p>
+<h4 id="4-选取爆破字典进行爆破已知centos目标主机的某个用户名为root执行命令hydra-192168130-ssh-l-root--p-rootpasswordtxt--v使用rootpasswordtxt密码本对目标主机ssh服务进行爆破并显示结果详细信息爆破出目标主机ssh服务的用户名为root密码为com1234如图所示">（4） 选取爆破字典进行爆破。已知CentOS目标主机的某个用户名为root，执行命令hydra 192.168.1.30 ssh –l root -P ‘/root/password.txt’ -V，使用/root/password.txt密码本对目标主机ssh服务进行爆破，并显示结果详细信息。爆破出目标主机ssh服务的用户名为root，密码为com.1234，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-734ec4969598.webp">
+    <img src="/images/security/sec-734ec4969598.webp"
+         alt="弱口令扫描：（4） 选取爆破字典进行爆破。已知CentOS目标主机的某个用户名为root，执行命令hydra 192.…"
+         
+         loading="lazy" decoding="async" width="1440" height="531"/>
+</a></p>
+<h4 id="5-爆破centos目标主机mysql指定用户密码执行命令hydra-192168130-mysql--l-root--p-rootpasswordtxt--v结果如图所示mysql用户名为root密码为root">（5） 爆破CentOS目标主机MySQL指定用户密码。执行命令hydra 192.168.1.30 mysql -l root -P ‘/root/password.txt’ -V，结果如图所示，MySQL用户名为root，密码为root。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-be3b83ebb2f5.webp">
+    <img src="/images/security/sec-be3b83ebb2f5.webp"
+         alt="弱口令扫描：（5） 爆破CentOS目标主机MySQL指定用户密码。执行命令hydra 192.168.1.30 my…"
+         
+         loading="lazy" decoding="async" width="1366" height="525"/>
+</a></p>
+<h4 id="6-若想爆破其他服务所使用的命令与上述命令类似只需改变服务名即可以上实验是已知用户名而爆破密码若不知道用户名可以在用户名的位置也使用字典俗称密码本进行爆破">（6） 若想爆破其他服务，所使用的命令与上述命令类似，只需改变服务名即可。以上实验是已知用户名而爆破密码，若不知道用户名，可以在用户名的位置也使用字典（俗称密码本）进行爆破。</h4><h4 id="7-爆破windows目标主机smb服务命令与爆破centos目标主机服务类似也是已知用户名administrator使用字典爆破密码执行命令hydra-192168110-smb--l-administrator--p-rootpasswordtxt爆破smb密码结果如图所示用户名为administrator密码为com1234">（7） 爆破Windows目标主机SMB服务。命令与爆破CentOS目标主机服务类似，也是已知用户名（administrator），使用字典爆破密码。执行命令hydra 192.168.1.10 smb -l administrator -P ‘/root/password.txt’，爆破SMB密码，结果如图所示，用户名为administrator，密码为com.1234。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-f73451ceb3a8.webp">
+    <img src="/images/security/sec-f73451ceb3a8.webp"
+         alt="弱口令扫描：（7） 爆破Windows目标主机SMB服务。命令与爆破CentOS目标主机服务类似，也是已知用户名（ad…"
+         
+         loading="lazy" decoding="async" width="1440" height="375"/>
+</a></p>
+<h4 id="8-爆破windows目标主机telnet指定用户密码执行命令hydra-192168110-telnet--l-administrator--p-rootpasswordtxt爆破telnet密码结果如图所示用户名为administrator密码为com1234">（8） 爆破Windows目标主机Telnet指定用户密码，执行命令hydra 192.168.1.10 telnet -l administrator -P ‘/root/password.txt’，爆破Telnet密码，结果如图所示，用户名为administrator，密码为com.1234。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-0af4320f58da.webp">
+    <img src="/images/security/sec-0af4320f58da.webp"
+         alt="弱口令扫描：（8） 爆破Windows目标主机Telnet指定用户密码，执行命令hydra 192.168.1.10 …"
+         
+         loading="lazy" decoding="async" width="1440" height="324"/>
+</a></p>
+<h3 id="2-使用metasploit暴力破解">2. 使用Metasploit暴力破解</h3><h4 id="1-在攻击端的终端中执行命令msfconsole进入metasploit控制台如图所示">（1） 在攻击端的终端中执行命令msfconsole，进入Metasploit控制台，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-3d4510a75485.webp">
+    <img src="/images/security/sec-3d4510a75485.webp"
+         alt="弱口令扫描：（1） 在攻击端的终端中执行命令msfconsole，进入Metasploit控制台，如图所示。 配图 9"
+         
+         loading="lazy" decoding="async" width="1084" height="597"/>
+</a></p>
+<h4 id="2-执行命令search-ssh_login搜索ssh登录相关模块结果显示有一个扫描ssh登录口令的模块执行命令use-auxiliaryscannersshssh_login使用该模块执行完该命令后提示符会发生变化如图所示">（2） 执行命令search ssh_login，搜索ssh登录相关模块。结果显示有一个扫描ssh登录口令的模块，执行命令use auxiliary/scanner/ssh/ssh_login，使用该模块，执行完该命令后，提示符会发生变化，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-960772b0bef5.webp">
+    <img src="/images/security/sec-960772b0bef5.webp"
+         alt="弱口令扫描：（2） 执行命令search sshlogin，搜索ssh登录相关模块。结果显示有一个扫描ssh登录口令的…"
+         
+         loading="lazy" decoding="async" width="1440" height="405"/>
+</a></p>
+<h4 id="3-执行命令show-options查看该模块需要配置的参数回显结果中required列的值为yes对应的参数都是必须设置的因为要爆破ssh_login所以需要对pass_filerhoststhreadsuser_file这四个参数进行配置若之前有参数值则重新配置后会进行替换如图所示">（3） 执行命令show options，查看该模块需要配置的参数，回显结果中，Required列的值为yes对应的参数都是必须设置的，因为要爆破ssh_login所以需要对PASS_FILE、RHOSTS、THREADS、USER_FILE这四个参数进行配置（若之前有参数值，则重新配置后会进行替换），如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-d18671f0e84b.webp">
+    <img src="/images/security/sec-d18671f0e84b.webp"
+         alt="弱口令扫描：（3） 执行命令show options，查看该模块需要配置的参数，回显结果中，Required列的值为y…"
+         
+         loading="lazy" decoding="async" width="1440" height="550"/>
+</a></p>
+<h4 id="4-字典已提前制作好并放入root目录中名为passtxtusertxt如图所示">（4） 字典已提前制作好并放入/root目录中，名为pass.txt、user.txt，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-41ba10f85679.webp">
+    <img src="/images/security/sec-41ba10f85679.webp"
+         alt="弱口令扫描：（4） 字典已提前制作好并放入/root目录中，名为pass.txt、user.txt，如图所示。 配图 12"
+         
+         loading="lazy" decoding="async" width="864" height="163"/>
+</a></p>
+<h4 id="5-执行命令set-rhosts-192168130设置攻击的目标主机地址为centos主机ip执行命令set-user_file-rootusertxtset-pass_file-rootpasstxt分别设置用户名密码字典执行命令set-threads-5设置线程为5设置完毕后执行命令run开始攻击在命令执行的结果中能发现success字样后面的rootcom1234就是centos目标主机ssh服务的用户名与密码如图所示">（5） 执行命令set rhosts 192.168.1.30，设置攻击的目标主机地址为CentOS主机IP；执行命令set user_file /root/user.txt、set pass_file /root/pass.txt，分别设置用户名、密码字典；执行命令set threads 5，设置线程为5。设置完毕后执行命令run，开始攻击，在命令执行的结果中能发现success字样，后面的root、com.1234就是CentOS目标主机ssh服务的用户名与密码，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-4556ccc08a10.webp">
+    <img src="/images/security/sec-4556ccc08a10.webp"
+         alt="弱口令扫描：（5） 执行命令set rhosts 192.168.1.30，设置攻击的目标主机地址为CentOS主机I…"
+         
+         loading="lazy" decoding="async" width="1440" height="346"/>
+</a></p>
+<h4 id="6-接下来爆破centos目标主机的mysql账号与口令先执行命令back从当前模块退出返回上一级再执行命令search-mysql_login搜索mysql登录相关模块结果如图所示存在利用模块">（6） 接下来爆破CentOS目标主机的MySQL账号与口令。先执行命令back，从当前模块退出，返回上一级。再执行命令search mysql_login，搜索mysql登录相关模块，结果如图所示，存在利用模块。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-8625592ec72b.webp">
+    <img src="/images/security/sec-8625592ec72b.webp"
+         alt="弱口令扫描：（6） 接下来爆破CentOS目标主机的MySQL账号与口令。先执行命令back，从当前模块退出，返回上一…"
+         
+         loading="lazy" decoding="async" width="1440" height="328"/>
+</a></p>
+<h4 id="7-执行命令use-auxiliaryscannermysqlmysql_login使用该模块执行命令show-options查看需要设置的参数因为需要进行爆破所以需要设置的参数依旧是pass_file字典rhosts目标ipthreads线程user_file字典或者指定用户名如图所示">（7） 执行命令use auxiliary/scanner/mysql/mysql_login，使用该模块。执行命令show options，查看需要设置的参数。因为需要进行爆破，所以需要设置的参数依旧是PASS_FILE（字典）、RHOSTS（目标IP）、THREADS（线程）、USER_FILE（字典或者指定用户名），如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-67b34544862f.webp">
+    <img src="/images/security/sec-67b34544862f.webp"
+         alt="弱口令扫描：（7） 执行命令use auxiliary/scanner/mysql/mysqllogin，使用该模块…"
+         
+         loading="lazy" decoding="async" width="1440" height="612"/>
+</a></p>
+<h4 id="8-设置参数值执行命令set-pass_file-rootpasstxtset-rhosts-192168130set-threads-5set-username-root设置所需的参数值如图所示">（8） 设置参数值。执行命令set pass_file /root/pass.txt、set rhosts 192.168.1.30、set threads 5、set username root，设置所需的参数值，如图所示。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-5b771d492fe7.webp">
+    <img src="/images/security/sec-5b771d492fe7.webp"
+         alt="弱口令扫描：（8） 设置参数值。执行命令set passfile /root/pass.txt、set rhosts …"
+         
+         loading="lazy" decoding="async" width="1035" height="229"/>
+</a></p>
+<h4 id="9-执行命令run开始攻击结果如图所示绿色加号处显示为success所以mysql的用户名为root密码为root">（9） 执行命令run，开始攻击。结果如图所示，绿色加号处显示为Success，所以MySQL的用户名为root，密码为root。</h4><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-ab2828f44f31.webp">
+    <img src="/images/security/sec-ab2828f44f31.webp"
+         alt="弱口令扫描：（9） 执行命令run，开始攻击。结果如图所示，绿色加号处显示为Success，所以MySQL的用户名为r…"
+         
+         loading="lazy" decoding="async" width="1440" height="411"/>
+</a></p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

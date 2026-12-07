@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Mysqldump on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/mysqldump/</link>
+    <description>Recent content in Mysqldump on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Wed, 11 Feb 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/mysqldump/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>MySQL 数据库备份与恢复</title>
+      <link>https://yuexuan521.github.io/zh/posts/mysql%E6%95%B0%E6%8D%AE%E5%BA%93%E5%A4%87%E4%BB%BD%E4%B8%8E%E6%81%A2%E5%A4%8D/</link>
+      <pubDate>Wed, 11 Feb 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/mysql%E6%95%B0%E6%8D%AE%E5%BA%93%E5%A4%87%E4%BB%BD%E4%B8%8E%E6%81%A2%E5%A4%8D/</guid>
+      <description>使用 mysqldump 与物理备份方式完成 MySQL 数据库备份，并验证不同场景下的恢复流程。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过本实验掌握并实现MySQL数据库备份。</p>
+<h2 id="知识点">【知识点】</h2><h3 id="1-数据库备份的概念">1. 数据库备份的概念</h3><h4 id="1数据库备份">（1）数据库备份</h4><p>数据库备份是指将数据库中的数据、表结构等信息保存到文件或者其他存储介质中，以便于日后恢复数据和表结构。</p>
+<h4 id="2数据库备份的意义和目的">（2）数据库备份的意义和目的</h4><ul>
+<li>数据丢失风险：避免由于硬件故障、软件问题、人为失误等情况导致数据丢失的风险。</li>
+<li>恢复旧数据：当数据被意外删除或损坏时，可以通过备份文件来恢复最近的可用数据。</li>
+<li>迁移和复制数据：备份是将一个数据库移到另一个服务器或在相同的服务器上创建一个新的副本的首要途径。</li>
+</ul>
+<h3 id="2-主流的备份技术">2. 主流的备份技术</h3><h4 id="1直接备份拷贝备份">（1）直接备份（拷贝备份）：</h4><p>即针对数据进行的备份，直接复制所要存储的数据，或者将数据转换为镜像保存在计算机中。诸如Ghost等备份软件，光盘刻录和移动盘存储均属此类。其采用的模式相对容易理解，分为归档与镜像两种。一是直接对文件进行复制，另一是把文件压成镜像存放。
+优点是方便易用，也是广大用户最为常用的。
+缺点是安全性较低，容易出错，其针对数据进行备份，如果文件本身出现错误或者损坏，那备份的数据同样出现问题,无法恢复。因此这种数据备份适用于常规数据备份或重要数据的初级备份。</p>
+<h4 id="2磁轨备份物理备份">（2）磁轨备份（物理备份）：</h4><p>这种备份技术的原理是直接对磁盘的磁轨进行扫描，并记录下磁轨的变化，所以这种数据备份技术也被称为物理级的数据备份。
+优点是非常精确，因为是直接记录磁轨的变化，所以出错率几乎为0，数据恢复也变得异常容易、可靠。这种数据技术通常应用在中高端的专业存储设备，部分中高端NAS（网络附加存储），这种数据备份技术在国外企业数据备份应用非常广泛。</p>
+<h3 id="3-数据备份的主要方式">3. 数据备份的主要方式</h3><p>如果一个对计算机备份程序不熟悉的人，可能会说备份不过是把计算机上的所有数据，拷贝一份而已。换句话说，如果在星期二晚上做备份，星期三没有更动计算机上的任何数据，那么星期三晚上做的备份，与前一天晚上做的，是完全一样的，这是备份的方式之一，但实在没有必要这样做，要了解备份，得先知道备份的种类。</p>
+<h4 id="1完全备份">（1）完全备份：</h4><p>完全备份（full backup），每个档案都会被写进备份档去。如上所述，如果两个时间点备份之间，数据没有任何更动，那么所有备份数据都是一样的。
+这问题出自备份系统不会检查自上次备份后，档案有没有被更动过；它只是机械性地将每个档案读出、写入，不管档案有没有被修改过。备份全部选中的文件及文件夹，并不依赖文件的存盘属性来确定备份哪些文件。
+这是不会一味采取完全备份的原因 — 每个档案都会被写到备份装置上。这表示即使所有档案都没有变动，还是会占据许多存储空间。如果每天变动的档案只有 10 MB，每晚却要花费 100 GB 的存储空间做备份，这绝对不是个好方法；这就是推出增量备份（incremental backups） 的主要原因。</p>
+<h4 id="2增量备份">（2）增量备份：</h4><p>跟完全备份不同，增量备份在做数据备份前会先判断，档案的最后修改时间是否比上次备份的时间晚。如果不是的话，那表示自上次备份后，这档案并没有被更动过，所以这次不需要备份。换句话说，如果修改日期比上次更动的日期晚，那么档案就被更动过，需要备份。
+增量备份常常跟完全备份合用（例如每个星期做完全备份，每天做增量备份）。
+使用增量备份最大的好处在于备份速度：它的速度比完整备份快上许多，同时由于增量备份在做备份前会自动判断备份时间点及文件是否已作改动，所以相对于完全备份其对于节省存储空间也大有益处。增量备份的不足之处在于数据还原的时间较长，效率相对较低，例如，如果要还原一个备份档案，必须把所有增量备份的磁盘都找一遍，直到找到为止，如果要复原整个档案系统，那就得先复原最近一次的完整备份，然后复原一个又一个的增量备份。
+要避免复原一个又一个的递增数据，提升数据的复原的效率，把做法稍微改变一下，就变成了差异备份（differential backup）。</p>
+<h4 id="3差异备份">（3）差异备份：</h4><p>差异备份与增量备份一样，都只备份更动过的数据。但前者的备份是【累积】（cumulative）—— 一个档案只要自上次完整备份后，曾被更新过，那么接下来每次做差异备份时，这个档案都会被备份（直到下一次完整备份为止）。
+这表示差异备份中的档案，都是自上次完全备份之后，曾被改变的档案。如果要复原整个系统，那么只要先复原完全备份，再复原最后一次的差异备份即可。
+跟增量备份所使用的策略一样，平时只要定期做一次完全备份，再定时做差异备份即可。
+所以，差异备份的大小，会随着时间过去而不断增加（假设在完全备份间，每天修改的档案都不一样）。以备份空间与速度来说，差异备份介于递增备份与完全备份之间；但不管是复原一个档案或是整个系统，速度通常比完全备份、增量备份快（因为要搜寻 / 复原的磁盘数目比较少）。
+基于这些特点，差异备份是值得考虑的方案，增量备份与差异备份技术在部分中高端的网络附加存储设备如IBM、HP等品牌的部分产品的附带软件中已内置。</p>
+<h3 id="4-mysqldump工具">4. mysqldump工具</h3><p>mysqldump 是 MySQL 自带的备份工具之一，可以将 MySQL 数据库中的数据和结构导出到一个 SQL 脚本文件。通常用于备份整个数据库或者备份单独的表。</p>
+<h4 id="1以下是-mysqldump-命令的基本语法">（1）以下是 mysqldump 命令的基本语法：</h4><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysqldump [OPTIONS] database [tables]
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>其中 OPTIONS 为选项；database 是要备份的数据库名字；tables 是可选的，表示只备份某些表，不指定则备份整个数据库。</p>
+</blockquote>
+<h4 id="2以下是-mysqldump-常用的参数解释">（2）以下是 mysqldump 常用的参数解释：</h4><table>
+  <thead>
+      <tr>
+          <th>参数</th>
+          <th>描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>-h</code>, <code>--host</code></td>
+          <td>数据库服务器IP地址或域名，默认为localhost</td>
+      </tr>
+      <tr>
+          <td><code>-P</code>, <code>--port</code></td>
+          <td>数据库服务端口，默认为3306</td>
+      </tr>
+      <tr>
+          <td><code>-u</code></td>
+          <td>连接MySQL服务器的用户名</td>
+      </tr>
+      <tr>
+          <td><code>-p</code></td>
+          <td>连接MySQL服务器的密码（实际使用时推荐在提示时输入或通过其他安全方式传递）</td>
+      </tr>
+      <tr>
+          <td><code>--databases</code></td>
+          <td>指定要备份的数据库列表</td>
+      </tr>
+      <tr>
+          <td><code>--all-databases</code></td>
+          <td>备份所有数据库</td>
+      </tr>
+      <tr>
+          <td><code>--tables</code></td>
+          <td>指定要备份的表列表（限于单个数据库）</td>
+      </tr>
+      <tr>
+          <td><code>--where</code></td>
+          <td>指定备份数据的筛选条件</td>
+      </tr>
+      <tr>
+          <td><code>--result-file</code></td>
+          <td>指定备份输出文件名</td>
+      </tr>
+      <tr>
+          <td><code>--compress</code></td>
+          <td>是否启用gzip压缩备份结果文件</td>
+      </tr>
+  </tbody>
+</table>
+<p>例如备份整个数据库 db_example 并保存到备份文件 db_example.sql 中，可以使用如下命令：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysqldump -u db_user -p --add-drop-table db_example &gt; db_example.sql
+</span></span><span class="line"><span class="cl">--add-drop-table: 这是一个命令行参数，表示在备份的SQL脚本中为每个表添加DROP TABLE语句。这样，在恢复数据库时，如果表已经存在，将会先被删除，然后再重新创建，保证备份数据能够完全覆盖旧的数据，避免潜在的冲突。
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>这会将 db_example 数据库中的数据和结构备份到 db_example.sql 文件中。当需要还原时，可以使用 MySQL 命令行或者其他 MySQL 后台管理工具执行该脚本来恢复数据表架构及其数据。</p>
+<h3 id="5windows批处理文件">5.Windows批处理文件</h3><p>在Windows系统中，批处理文件（也称为.bat文件）是一种可以由操作系统解释和执行的文本文件。它可以被用来实现自动化任务、编写系统脚本等。</p>
+<h4 id="1常用的批处理命令">（1）常用的批处理命令</h4><table>
+  <thead>
+      <tr>
+          <th>命令</th>
+          <th>描述</th>
+          <th>示例</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>echo</code></td>
+          <td>用于输出字符串或变量内容</td>
+          <td><code>Echo hello world</code></td>
+      </tr>
+      <tr>
+          <td><code>set</code></td>
+          <td>用于设置和显示批处理文件中的环境变量</td>
+          <td><code>Set a=1</code></td>
+      </tr>
+      <tr>
+          <td><code>if</code></td>
+          <td>用于条件判断</td>
+          <td><code>if %a%==1 echo the value of a is 1</code></td>
+      </tr>
+      <tr>
+          <td><code>for</code></td>
+          <td>用于针对一些文件或者文件夹进行批量操作</td>
+          <td><code>For /r &quot;c:\test&quot; %f in (*.txt) do echo %f</code></td>
+      </tr>
+      <tr>
+          <td><code>call</code></td>
+          <td>用于执行其他批处理文件</td>
+          <td><code>Call other_batch_file.bat</code></td>
+      </tr>
+      <tr>
+          <td><code>rem</code></td>
+          <td>注释命令，将后面的内容视为注释，不会被执行</td>
+          <td>`Rem ******Backup MySQL</td>
+      </tr>
+      <tr>
+          <td><code>forfiles</code></td>
+          <td>遍历指定目录及其子目录下的文件，并对符合条件的文件执行特定的操作</td>
+          <td><code>Forfiles /p &quot;C:\logs&quot; /s /m *.log /c &quot;cmd /c del @path&quot;</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="2bat脚本示例">（2）Bat脚本示例</h4><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">@echo off 
+</span></span><span class="line"><span class="cl">rem 这是注释部分，不会被执行 
+</span></span><span class="line"><span class="cl">echo Hello World! 
+</span></span><span class="line"><span class="cl">pause exit
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>该脚本包含以下命令：
+@echo off：指定窗口不显示 CMD 命令的执行过程。
+rem：注释命令，将后面的内容视为注释，不会被执行。
+echo：输出命令，将指定的内容输出到控制台上。
+pause：暂停命令，使脚本在执行过程中暂停，等待用户按下任意键后继续执行。
+exit：结束命令，使脚本执行过程结束并退出 CMD 窗口。
+当双击该脚本文件时，CMD 窗口会打开并输出“Hello World!”，然后等待用户按下任意键后退出。</p>
+</blockquote>
+<h3 id="6mysql常见的命令">6.Mysql常见的命令</h3><table>
+  <thead>
+      <tr>
+          <th>命令</th>
+          <th>描述</th>
+          <th>示例</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>CREATE DATABASE db_name;</code></td>
+          <td>创建数据库命令</td>
+          <td><code>CREATE DATABASE test;</code></td>
+      </tr>
+      <tr>
+          <td><code>SHOW DATABASES;</code></td>
+          <td>显示当前所有数据库</td>
+          <td><code>SHOW DATABASES;</code></td>
+      </tr>
+      <tr>
+          <td><code>USE db_name;</code></td>
+          <td>进入某个数据库</td>
+          <td><code>USE test;</code></td>
+      </tr>
+      <tr>
+          <td><code>SHOW TABLES;</code></td>
+          <td>显示当前选中数据库中所有表</td>
+          <td><code>SHOW TABLES;</code></td>
+      </tr>
+      <tr>
+          <td><code>CREATE TABLE 表格名 (列1 数据类型, 列2 数据类型);</code></td>
+          <td>新建表格，定义列名和数据类型</td>
+          <td><code>CREATE TABLE user (name VARCHAR(20), age INT);</code></td>
+      </tr>
+      <tr>
+          <td><code>DESC table_name;</code></td>
+          <td>查看表结构</td>
+          <td><code>DESC user;</code></td>
+      </tr>
+      <tr>
+          <td><code>INSERT INTO table_name(column1, column2) VALUES (value1, value2);</code></td>
+          <td>插入数据到指定表的列中</td>
+          <td><code>INSERT INTO user(name, age) VALUES ('Bob', 26);</code></td>
+      </tr>
+      <tr>
+          <td><code>SELECT * FROM table_name WHERE condition;</code></td>
+          <td>根据条件查询数据</td>
+          <td><code>SELECT * FROM user WHERE name='bob';</code></td>
+      </tr>
+      <tr>
+          <td><code>UPDATE table_name SET column1 = value1, column2 = value2 WHERE condition;</code></td>
+          <td>根据条件更新表中的数据</td>
+          <td><code>UPDATE user SET name = 'admin' WHERE name = 'bob';</code></td>
+      </tr>
+      <tr>
+          <td><code>DELETE FROM table_name WHERE condition;</code></td>
+          <td>根据条件删除数据</td>
+          <td><code>DELETE FROM user WHERE name = 'admin';</code></td>
+      </tr>
+      <tr>
+          <td><code>DROP DATABASE db_name;</code></td>
+          <td>删除数据库</td>
+          <td><code>DROP DATABASE test;</code></td>
+      </tr>
+      <tr>
+          <td><code>SOURCE 文件路径;</code></td>
+          <td>执行外部SQL脚本文件</td>
+          <td><code>SOURCE /home/user/test.sql;</code></td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="7-windows计划任务">7. Windows计划任务</h3><p>Windows计划任务是Windows操作系统中的一项工具，可以用于自动化运行计算机上各种任务。它可以按预定时间、固定间隔或在计算机闲置期间执行程序，从而减轻用户的负担。
+通过Windows计划任务，用户可以方便地安排诸如备份、清理磁盘、更新软件、执行系统优化等任务，而这些任务通常需要人工干预才能完成。</p>
+<h2 id="实验原理">【实验原理】</h2><p>管理员使用mysqldump工具手动实施全部数据库备份和指定数据库备份；并结合.bat文件和制定Windows系统的计划任务，来实施数据库自动备份。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows server 2016一台；</li>
+<li>数据库：MySQL5.7.34；</li>
+<li>软件：mysqldump工具。</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><p>1.通过mysqldump工具对全部数据进行备份。
+2.通过mysqldump工具对指定数据库进行备份。
+3.通过编写bat脚本结合Windows计划任务实现自动备份数据库。</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1备份全部数据库">1.备份全部数据库</h3><p>（1）通过mysqldump进行全部数据库备份，若账户具有其他远程主机服务的权限，则可以将host参数更改为远程主机IP，进行远程备份。此处的密码为123456。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysqldump -u root -p --all-databases --host=127.0.0.1 &gt;c:\aa.sql
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ac74d9068798.webp">
+    <img src="/images/emergency/em-ac74d9068798.webp"
+         alt="MySQL 数据库备份与恢复：1.备份全部数据库 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1440" height="867"/>
+</a></p>
+<h3 id="2备份指定数据库">2.备份指定数据库</h3><p>（1）通过mysqldump进行指定数据库备份，若账户具有其他远程主机服务的权限，则可以将host参数更改为远程主机IP，进行远程备份。此处的密码为123456。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysqldump -u root -p tt --host=127.0.0.1 &gt;c:\tt.sql
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8a4b2974b4e8.webp">
+    <img src="/images/emergency/em-8a4b2974b4e8.webp"
+         alt="MySQL 数据库备份与恢复：2.备份指定数据库 配图 2"
+         
+         loading="lazy" decoding="async" width="1440" height="1019"/>
+</a></p>
+<h3 id="3通过创建脚本备份">3.通过创建脚本备份</h3><p>（1）通过计划任务实现自动备份，创建脚本，其功能为备份tt数据库。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">rem ******Backup MySQL Start******
+</span></span><span class="line"><span class="cl">@echo off
+</span></span><span class="line"><span class="cl">::设置时间变量
+</span></span><span class="line"><span class="cl">set &#34;Ymd=%date:~0,4%%date:~5,2%%date:~8,2%&#34;
+</span></span><span class="line"><span class="cl">::创建存储的文件夹
+</span></span><span class="line"><span class="cl">if not exist &#34;C:\mysql_backup&#34; md &#34;C:\mysql_backup&#34;
+</span></span><span class="line"><span class="cl">::执行备份操作
+</span></span><span class="line"><span class="cl">mysqldump --opt --user=root --password=123456 --host=127.0.0.1  --default-character-set=utf8  --events &#34;tt&#34; &gt; C:\mysql_backup\backup_demo_%Ymd%.sql
+</span></span><span class="line"><span class="cl">::删除两周前的备份数据
+</span></span><span class="line"><span class="cl">forfiles /p &#34;C:\mysql_backup&#34; /m backup_*.sql -d -14 /c &#34;cmd /c del /f @path&#34;
+</span></span><span class="line"><span class="cl">@echo on
+</span></span><span class="line"><span class="cl">rem ******Backup MySQL End******
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7701e7360616.webp">
+    <img src="/images/emergency/em-7701e7360616.webp"
+         alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 3"
+         
+         loading="lazy" decoding="async" width="1440" height="738"/>
+</a></p>
+<p>（2）打开任务计划：单击【开始】→【Windows管理工具】→【任务计划程序】。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c09a2a23a5f7.webp">
+    <img src="/images/emergency/em-c09a2a23a5f7.webp"
+         alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 4"
+         
+         loading="lazy" decoding="async" width="1102" height="1162"/>
+</a></p>
+<p>（3）单击创建基本任务，输入名称、描述后进行下一步。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-524c2c02895c.webp">
+    <img src="/images/emergency/em-524c2c02895c.webp"
+         alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 5"
+         
+         loading="lazy" decoding="async" width="1440" height="1055"/>
+</a></p>
+<p>（4）选择备份周期为每周。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d95b65b974c3.webp">
+    <img src="/images/emergency/em-d95b65b974c3.webp"
+         alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 6"
+         
+         loading="lazy" decoding="async" width="1194" height="942"/>
+</a></p>
+<p>（5）因为本次仅做演示，所以默认下一步即可。在实际环境中，需根据需求进行调整，一般备份时间选择在深夜，因此时访问量人少。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-72ec39b7df32.webp">
+    <img src="/images/emergency/em-72ec39b7df32.webp"
+         alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 7"
+         
+         loading="lazy" decoding="async" width="1200" height="943"/>
+</a></p>
+<p>（6）默认下一步。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f829f84232a5.webp">
+    <img src="/images/emergency/em-f829f84232a5.webp"
+         alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 8"
+         
+         loading="lazy" decoding="async" width="1196" height="942"/>
+</a></p>
+<p>（7）通过浏览，选择刚创建backup.bat脚本文件。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9514736b360b.webp">
+    <img src="/images/emergency/em-9514736b360b.webp"
+         alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 9"
+         
+         loading="lazy" decoding="async" width="1197" height="944"/>
+</a></p>
+<p>（8）确定任务内容无误后，单击完成。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9cf31e2e9d60.webp">
+    <img src="/images/emergency/em-9cf31e2e9d60.webp"
+         alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 10"
+         
+         loading="lazy" decoding="async" width="1193" height="944"/>
+</a></p>
+<p>（9）在任务计划程序库中，可以看到刚创建的计划任务。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b5aeb5b787de.webp">
+    <img src="/images/emergency/em-b5aeb5b787de.webp"
+         alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 11"
+         
+         loading="lazy" decoding="async" width="1440" height="503"/>
+</a></p>
+<p>（10）手动更改计算机当前时间或直接运行bat脚本，可以看到备份成功。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e00fc0a850b9.webp">
+    <img src="/images/emergency/em-e00fc0a850b9.webp"
+         alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 12"
+         
+         loading="lazy" decoding="async" width="1440" height="508"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b4400e66b977.webp">
+    <img src="/images/emergency/em-b4400e66b977.webp"
+         alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 13"
+         
+         loading="lazy" decoding="async" width="1440" height="771"/>
+</a></p>
+<h3 id="4对备份文件进行恢复">4.对备份文件进行恢复</h3><p>（1）进入MySQL数据库，删除tt数据库。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">drop database tt;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f3645ffa0add.webp">
+    <img src="/images/emergency/em-f3645ffa0add.webp"
+         alt="MySQL 数据库备份与恢复：4.对备份文件进行恢复 配图 14"
+         
+         loading="lazy" decoding="async" width="1096" height="511"/>
+</a></p>
+<p>（2）在恢复数据前，首先创建同名数据库，例如实验中要恢复的数据库名称为tt，首先创建一个名为tt的数据，并查看表信息。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">create database tt;  创建数据库tt
+</span></span><span class="line"><span class="cl">use tt;    进入数据tt
+</span></span><span class="line"><span class="cl">show tables;  查看tt数据库表信息
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f77dd59cce9a.webp">
+    <img src="/images/emergency/em-f77dd59cce9a.webp"
+         alt="MySQL 数据库备份与恢复：4.对备份文件进行恢复 配图 15"
+         
+         loading="lazy" decoding="async" width="553" height="274"/>
+</a></p>
+<p>（3）对空数据库进行数据恢复操作。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">source C:\mysql_backup\backup_demo_20230628.sql
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b083abc6a2e5.webp">
+    <img src="/images/emergency/em-b083abc6a2e5.webp"
+         alt="MySQL 数据库备份与恢复：4.对备份文件进行恢复 配图 16"
+         
+         loading="lazy" decoding="async" width="801" height="721"/>
+</a></p>
+<p>（4）查看source恢复的数据库</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-0bcc5816ccd6.webp">
+    <img src="/images/emergency/em-0bcc5816ccd6.webp"
+         alt="MySQL 数据库备份与恢复：4.对备份文件进行恢复 配图 17"
+         
+         loading="lazy" decoding="async" width="397" height="274"/>
+</a></p>
+<h2 id="实验结果">【实验结果】</h2><p>通过mysqldump工具对全部数据进行备份。
+通过mysqldump工具对指定数据库进行备份。
+通过编写bat脚本结合Windows计划任务实现自动备份数据库。</p>
+<h2 id="实验思考">【实验思考】</h2><p>数据备份后除了使用source恢复数据库外，还有执行什么命令可以恢复数据？</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

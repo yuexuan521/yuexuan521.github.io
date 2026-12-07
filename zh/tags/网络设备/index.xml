@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>网络设备 on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/%E7%BD%91%E7%BB%9C%E8%AE%BE%E5%A4%87/</link>
+    <description>Recent content in 网络设备 on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Mon, 23 Feb 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/%E7%BD%91%E7%BB%9C%E8%AE%BE%E5%A4%87/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>思科路由器交换机备份实验</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E6%80%9D%E7%A7%91%E8%B7%AF%E7%94%B1%E5%99%A8%E4%BA%A4%E6%8D%A2%E6%9C%BA%E5%A4%87%E4%BB%BD%E5%AE%9E%E9%AA%8C/</link>
+      <pubDate>Mon, 23 Feb 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E6%80%9D%E7%A7%91%E8%B7%AF%E7%94%B1%E5%99%A8%E4%BA%A4%E6%8D%A2%E6%9C%BA%E5%A4%87%E4%BB%BD%E5%AE%9E%E9%AA%8C/</guid>
+      <description>通过 TFTP 与本地存储备份 Cisco 路由器、交换机配置和 IOS 镜像，并完成配置恢复。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过本实验，使学生掌握网络设备备份方法。</p>
+<h2 id="知识点">【知识点】</h2><p>知识点1：路由器交换机</p>
+<p>交换机（又名交换式集线器），是一种用于电（光）信号转发的网络设备，它可以为接入交换机的任意两个网络节点提供独享的电信号通路。交换机的作用可以理解为将一些机器连接起来组成一个局域网。而路由器与交换机有明显区别，它的作用在于连接不同的网段并且找到网络中数据传输最合适的路径，可以说一般情况下个人用户需求不大。路由器是产生于交换机之后，用以连接网络中各种不同设备，它会根据信道的情况自动选择和设定路由，以最佳路径按前后顺序发送信号。路由器与交换机有一定联系，并不是完全独立的两种设备，路由器主要克服了交换机不能路由转发数据包的不足。</p>
+<h2 id="实验原理">【实验原理】</h2><p>通过tftp将路由器备份文件导出，导入。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>操作系统：win7</li>
+<li>网络设备：思科三层交换机</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4e7de011105d.webp">
+    <img src="/images/emergency/em-4e7de011105d.webp"
+         alt="实验拓扑"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="586" height="430"/>
+</a></p>
+<h2 id="实验目标">【实验目标】</h2><p>将路由器备份文件导出，并还原。</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1远程telnet连接路由器">1.远程telnet连接路由器</h3><p>进入Cisco控制台，进入特权模式</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">enable
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>进入全局配置模式</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">configure terminal
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>开启telnet会话口</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">line vty 0 4     (这里是指开启5个会话口)
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>配置telnet的密码为123456</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">password 123456 
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>配置特权模式密码，需要退回到全局模式</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">exit
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">enable secret 123456
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9b12b680fb60.webp">
+    <img src="/images/emergency/em-9b12b680fb60.webp"
+         alt="思科路由器交换机备份实验：1.远程telnet连接路由器 配图 2"
+         
+         loading="lazy" decoding="async" width="1440" height="581"/>
+</a></p>
+<p>切换到win7操作机，远程连接路由器</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-53edd3413ca0.webp">
+    <img src="/images/emergency/em-53edd3413ca0.webp"
+         alt="远程连接路由器"
+         
+         loading="lazy" decoding="async" width="697" height="674"/>
+</a></p>
+<p>输入密码，连接成功</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2d1351c0fcf8.webp">
+    <img src="/images/emergency/em-2d1351c0fcf8.webp"
+         alt="连接成功"
+         
+         loading="lazy" decoding="async" width="591" height="286"/>
+</a></p>
+<h3 id="2思科路由器本地保存配置文件">2.思科路由器本地保存配置文件</h3><p>思科设备中存放在内存中的配置文件为running-config，只有将配置保存到startup-config文件中配置在下一次重启的时候才不会丢失。</p>
+<p>查看running-config配置文件</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a25a6990a7a3.webp">
+    <img src="/images/emergency/em-a25a6990a7a3.webp"
+         alt="查看配置文件"
+         
+         loading="lazy" decoding="async" width="681" height="648"/>
+</a></p>
+<p>通过命令在copy running-config、startup-config 或 write</p>
+<p>将配置文件running-config 保存到startup-config</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e5484517675c.webp">
+    <img src="/images/emergency/em-e5484517675c.webp"
+         alt="复制文件"
+         
+         loading="lazy" decoding="async" width="559" height="136"/>
+</a></p>
+<p>查看保存好的文件</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">show startup-config
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b97348aef41c.webp">
+    <img src="/images/emergency/em-b97348aef41c.webp"
+         alt="思科路由器交换机备份实验：2.思科路由器本地保存配置文件 配图 7"
+         
+         loading="lazy" decoding="async" width="613" height="535"/>
+</a></p>
+<h3 id="3将思科路由器配置文件导入pc">3.将思科路由器配置文件导入pc</h3><p>进入特权模式</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">enable
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>将路由器缓存的配置文件导出到TFTP服务器上</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span><span class="lnt">8
+</span><span class="lnt">9
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">copy running-config tftp:
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Address or name of remote host []? 10.10.10.2（保存到本地电脑的IP地址）
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Destination filename [887vagconfigback    up]? backupl（保存到电脑的名字）
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">!!
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">1184 bytes copied in 0.372 secs (3183 bytes/sec)
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b8bb769d9830.webp">
+    <img src="/images/emergency/em-b8bb769d9830.webp"
+         alt="文件导入pc"
+         
+         loading="lazy" decoding="async" width="643" height="154"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-64eb760825f2.webp">
+    <img src="/images/emergency/em-64eb760825f2.webp"
+         alt="查看导入文件"
+         
+         loading="lazy" decoding="async" width="1263" height="944"/>
+</a></p>
+<p>将备份的配置文件导入到路由器</p>
+<p>进入特权模式</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">enable 
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>将FTP服务器上的备份文件导入路由器，替换掉startup-config文件</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">copy tftp:backupl
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-849630eaa792.webp">
+    <img src="/images/emergency/em-849630eaa792.webp"
+         alt="思科路由器交换机备份实验：3.将思科路由器配置文件导入pc 配图 10"
+         
+         loading="lazy" decoding="async" width="339" height="115"/>
+</a></p>
+<p>还原到路由器</p>
+<p>重启路由器即可。</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

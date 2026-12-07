@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>目录探测 on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/%E7%9B%AE%E5%BD%95%E6%8E%A2%E6%B5%8B/</link>
+    <description>Recent content in 目录探测 on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Wed, 29 Jul 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/%E7%9B%AE%E5%BD%95%E6%8E%A2%E6%B5%8B/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>使用不同工具对目标网站进行目录/文件探测</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8%E4%B8%8D%E5%90%8C%E5%B7%A5%E5%85%B7%E5%AF%B9%E7%9B%AE%E6%A0%87%E7%BD%91%E7%AB%99%E8%BF%9B%E8%A1%8C%E7%9B%AE%E5%BD%95%E6%96%87%E4%BB%B6%E6%8E%A2%E6%B5%8B/</link>
+      <pubDate>Wed, 29 Jul 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8%E4%B8%8D%E5%90%8C%E5%B7%A5%E5%85%B7%E5%AF%B9%E7%9B%AE%E6%A0%87%E7%BD%91%E7%AB%99%E8%BF%9B%E8%A1%8C%E7%9B%AE%E5%BD%95%E6%96%87%E4%BB%B6%E6%8E%A2%E6%B5%8B/</guid>
+      <description>通过使用Dirsearch、Gobuster和Dirbuster三款不同种工具过对目标网站进行目录和文件探测，了解如何使用工具对目标网站进行目录和文件探测。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过使用Dirsearch、Gobuster和Dirbuster三款不同种工具过对目标网站进行目录和文件探测，了解如何使用工具对目标网站进行目录和文件探测。</p>
+<h2 id="知识点">【知识点】</h2><p>Dirsearch、Dirbuster、Gobuster</p>
+<h2 id="实验原理">【实验原理】</h2><p>Dirsearch是一款基于Python编写的开源目录/文件扫描工具，用于在网络中探测和发现Web服务器上隐藏的目录、文件和子域名。它通过发送HTTP请求并分析响应来识别目标站点中存在的潜在资源。该工具还具有多线程扫描、内置字典、HTTP请求定制化、递归扫描、输出格式灵活等功能特性。渗透测试人员使用该工具可以发现网站上存在但未公开链接的目录和文件，从而提供潜在的漏洞点。
+Dirsearch工具命令参数解析如下表所示：</p>
+<table>
+  <thead>
+      <tr>
+          <th><strong>序号</strong></th>
+          <th><strong>参数</strong></th>
+          <th><strong>说明</strong></th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>1</td>
+          <td>-u, &ndash;url</td>
+          <td>指定目标站点的URL地址，例如-u <code>http://example.com</code>。</td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>· -e, &ndash;extensions</td>
+          <td>指定待扫描的文件扩展名，使用逗号分隔，例如-e php,html,txt。只有带有指定扩展名的文件才会被扫描，默认为所有扩展名。</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>-w, &ndash;wordlist</td>
+          <td>指定字典文件路径，用于进行目录穷举扫描。可以使用自定义的字典文件或选择预先定义的字典文件。</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>-t, &ndash;threads</td>
+          <td>指定线程数，用于并发发送请求，默认为10。可以根据实际需求进行调整，以提高扫描效率。</td>
+      </tr>
+      <tr>
+          <td>5</td>
+          <td>· -r, &ndash;recursive</td>
+          <td>启用递归扫描，即在发现一个目录或文件后，会进一步对其进行深入扫描，以找到更多的隐藏资源。</td>
+      </tr>
+      <tr>
+          <td>6</td>
+          <td>-x, &ndash;exclude-status</td>
+          <td>排除指定的HTTP响应状态码，使用逗号分隔。当目标站点返回指定状态码时，不会对该页面进行进一步扫描。</td>
+      </tr>
+      <tr>
+          <td>7</td>
+          <td>-f, &ndash;full-url</td>
+          <td>在输出结果中包含完整的URL地址，而不仅仅是相对路径。</td>
+      </tr>
+      <tr>
+          <td>8</td>
+          <td>-a, &ndash;user-agent</td>
+          <td>指定自定义的User-Agent头部信息，用于模拟不同类型的请求。</td>
+      </tr>
+      <tr>
+          <td>9</td>
+          <td>-c, &ndash;cookie</td>
+          <td>添加自定义的Cookie头部信息，在需要进行身份验证或需要特定权限的场景中很有用。</td>
+      </tr>
+      <tr>
+          <td>10</td>
+          <td>-H, &ndash;header</td>
+          <td>添加自定义的请求头部信息，可以指定多个，使用逗号分隔。</td>
+      </tr>
+      <tr>
+          <td>11</td>
+          <td>-L, &ndash;follow-redirects</td>
+          <td>跟随重定向，当目标站点返回重定向响应时，继续对重定向后的页面进行扫描。</td>
+      </tr>
+      <tr>
+          <td>12</td>
+          <td>–random-agent</td>
+          <td>使用随机的User-Agent头部信息，以增加请求的多样性和隐蔽性。</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows Server 2008 1台；防火墙 1台；Kali Linux 1台；Windows Server 20016 1台；Windows 10 1台；</li>
+<li>交换机/路由：交换机 2台；路由器 1台；</li>
+<li>软件：Dirsearch、Dirbuster；</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-a81f4baafbec.webp">
+    <img src="/images/security/sec-a81f4baafbec.webp"
+         alt="使用不同工具对目标网站进行目录/文件探测：【实验拓扑】 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
+</a></p>
+<h2 id="实验预期">【实验预期】</h2><p>能够分别利用不同的目录探测工具对目标网站所包含目录和文件信息进行收集。</p>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>使用Dirsearch工具对目标网站进行目录和文件探测；</li>
+<li>使用Dirbuster工具对目标网站进行目录和文件探测；</li>
+<li>使用Gobuster工具对目标网站进行目录和文件探测。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1使用dirsearch工具对目标网站进行目录和文件探测">1.使用Dirsearch工具对目标网站进行目录和文件探测。</h3><p>登录拓扑图左上方的【攻击机1-kali Linux】，用户名/密码：root/com.1234。右键单击虚拟机桌面空白处，选择【Open Terminal Here】选项，在【攻击机1-kali Linux】中打开终端窗口，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-d420f30c07f2.webp">
+    <img src="/images/security/sec-d420f30c07f2.webp"
+         alt="使用不同工具对目标网站进行目录/文件探测：1.使用Dirsearch工具对目标网站进行目录和文件探测。 配图 2"
+         
+         loading="lazy" decoding="async" width="346" height="602"/>
+</a></p>
+<p>输入以下命令并按回车，使用Dirsearch工具对目标网站进行目录和文件信息探测，可以探测出网站后台中的多个目录名和文件名称，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">dirsearch</span> <span class="o">-</span><span class="n">u</span> <span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">www</span><span class="o">.</span><span class="n">zhidaf</span><span class="o">.</span><span class="n">com</span> <span class="o">-</span><span class="n">w</span> <span class="o">/</span><span class="n">tools</span><span class="o">/</span><span class="n">zidian</span><span class="o">/</span><span class="n">dir</span><span class="o">-</span><span class="n">paths</span><span class="o">.</span><span class="n">txt</span> <span class="o">-</span><span class="n">t</span> <span class="mi">20</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-e5dfa86eb2b1.webp">
+    <img src="/images/security/sec-e5dfa86eb2b1.webp"
+         alt="使用不同工具对目标网站进行目录/文件探测：1.使用Dirsearch工具对目标网站进行目录和文件探测。 配图 3"
+         
+         loading="lazy" decoding="async" width="1301" height="787"/>
+</a></p>
+<blockquote>
+<p>-u参数指定扫描目标为<code>http://www.zhidaf.com</code>。
+-w参数指定使用的目录/文件字典为本地系统中的/tools/zidian/dir-paths.txt。
+-t参数指定扫描线程数为20。</p>
+</blockquote>
+<h3 id="2使用dirbuster工具对目标网站进行目录和文件探测">2.使用Dirbuster工具对目标网站进行目录和文件探测</h3><p>输入<code>Dirbuster</code>命令并按回车，弹出Dirbuster工具窗口，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-da08ce5293ad.webp">
+    <img src="/images/security/sec-da08ce5293ad.webp"
+         alt="使用不同工具对目标网站进行目录/文件探测：2.使用Dirbuster工具对目标网站进行目录和文件探测 配图 4"
+         
+         loading="lazy" decoding="async" width="1168" height="1081"/>
+</a></p>
+<p>在【Target URL】输入栏输入URL地址为<code>http://www.zhidaf.com</code>，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-bc512f5dc990.webp">
+    <img src="/images/security/sec-bc512f5dc990.webp"
+         alt="使用不同工具对目标网站进行目录/文件探测：2.使用Dirbuster工具对目标网站进行目录和文件探测 配图 5"
+         
+         loading="lazy" decoding="async" width="670" height="157"/>
+</a></p>
+<p>在【File with list of dirs/files】单击下方的【Browse】按钮，弹出窗口后选择字典路径<code>/tools/zidian/dir-paths.txt</code>，如下图所示</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-cf768419c1b8.webp">
+    <img src="/images/security/sec-cf768419c1b8.webp"
+         alt="使用不同工具对目标网站进行目录/文件探测：2.使用Dirbuster工具对目标网站进行目录和文件探测 配图 6"
+         
+         loading="lazy" decoding="async" width="1314" height="989"/>
+</a></p>
+<p>设置线程数在【Number Of Threads】，设置为20线程数，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-cb3ab1859939.webp">
+    <img src="/images/security/sec-cb3ab1859939.webp"
+         alt="使用不同工具对目标网站进行目录/文件探测：2.使用Dirbuster工具对目标网站进行目录和文件探测 配图 7"
+         
+         loading="lazy" decoding="async" width="924" height="192"/>
+</a></p>
+<p>设置文件扩展名在【File extension】，默认设置为php，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-54bb0c65dbec.webp">
+    <img src="/images/security/sec-54bb0c65dbec.webp"
+         alt="使用不同工具对目标网站进行目录/文件探测：2.使用Dirbuster工具对目标网站进行目录和文件探测 配图 8"
+         
+         loading="lazy" decoding="async" width="1050" height="247"/>
+</a></p>
+<p>单击【Start】按钮，开始扫描。DirBuster工具将开始尝试不同的目录和文件名组合，在扫描过程中，可以根据HTTP返回状态码，判断当前目录或文件是否存在，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-fe5a0918ad87.webp">
+    <img src="/images/security/sec-fe5a0918ad87.webp"
+         alt="使用不同工具对目标网站进行目录/文件探测：2.使用Dirbuster工具对目标网站进行目录和文件探测 配图 9"
+         
+         loading="lazy" decoding="async" width="1308" height="366"/>
+</a>
+<a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-15b78a0505f6.webp">
+    <img src="/images/security/sec-15b78a0505f6.webp"
+         alt="使用不同工具对目标网站进行目录/文件探测：2.使用Dirbuster工具对目标网站进行目录和文件探测 配图 10"
+         
+         loading="lazy" decoding="async" width="1311" height="886"/>
+</a></p>
+<p>单击【Results-List View …】选项卡，再单击【Response】列，可查看扫描目标网站存在的路径，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-0f38897cfa13.webp">
+    <img src="/images/security/sec-0f38897cfa13.webp"
+         alt="使用不同工具对目标网站进行目录/文件探测：2.使用Dirbuster工具对目标网站进行目录和文件探测 配图 11"
+         
+         loading="lazy" decoding="async" width="1296" height="611"/>
+</a></p>
+<p>单击【Results-Tree View …】选项卡，可查看扫描目标网站存在的文件列表，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-a315943a411e.webp">
+    <img src="/images/security/sec-a315943a411e.webp"
+         alt="使用不同工具对目标网站进行目录/文件探测：2.使用Dirbuster工具对目标网站进行目录和文件探测 配图 12"
+         
+         loading="lazy" decoding="async" width="1141" height="469"/>
+</a></p>
+<h3 id="3使用gobuster工具对目标网站进行目录和文件探测">3.使用Gobuster工具对目标网站进行目录和文件探测</h3><p>关闭DirBuster工具，然后继续终端窗口中输入以下命令并按回车，Gobuster工具，对当前目标网站的敏感目录/文件进行探测，如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">gobuster</span> <span class="n">dir</span> <span class="o">-</span><span class="n">u</span> <span class="mf">202.1</span><span class="o">.</span><span class="mf">10.34</span> <span class="o">-</span><span class="n">w</span> <span class="o">/</span><span class="n">tools</span><span class="o">/</span><span class="n">zidian</span><span class="o">/</span><span class="n">dir</span><span class="o">-</span><span class="n">paths</span><span class="o">.</span><span class="n">txt</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-3fd4d98c03f4.webp">
+    <img src="/images/security/sec-3fd4d98c03f4.webp"
+         alt="使用不同工具对目标网站进行目录/文件探测：3.使用Gobuster工具对目标网站进行目录和文件探测 配图 13"
+         
+         loading="lazy" decoding="async" width="976" height="843"/>
+</a></p>
+<h2 id="实验结论">【实验结论】</h2><p>通过上述实验操作，能够分别使用Dirsearch、Gobuster和Dirbuster三款不同工具探测出目标网站所包含的目录和文件信息，满足实验预期要求。</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

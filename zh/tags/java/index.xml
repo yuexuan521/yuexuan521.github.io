@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Java on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/java/</link>
+    <description>Recent content in Java on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Tue, 28 Jan 2025 09:17:18 +0000</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/java/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>BUUCTF 蜘蛛侠呀 1</title>
+      <link>https://yuexuan521.github.io/zh/posts/buuctf-%E8%9C%98%E8%9B%9B%E4%BE%A0%E5%91%80-1/</link>
+      <pubDate>Tue, 28 Jan 2025 09:17:18 +0000</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/buuctf-%E8%9C%98%E8%9B%9B%E4%BE%A0%E5%91%80-1/</guid>
+      <description>BUUCTF 蜘蛛侠呀 1 Writeup：打开out.pcap，发现大量ICMP报文，携带以 $$START$$ 开头的数据，似乎是Base64数据。</description>
+      <content:encoded><![CDATA[<p><span class="post-figure-credited"><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a><span class="image-credit">
+    © YueXuan ·
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license noreferrer" target="_blank">CC BY-NC-SA 4.0</a> ·
+    <a href="/zh/posts/buuctf-%E8%9C%98%E8%9B%9B%E4%BE%A0%E5%91%80-1/">原文</a>
+</span>
+</span></p>
+<p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
+<hr>
+<p>相关阅读</p>
+<ul>
+<li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
+<li><a href="https://hello-ctf.com/"target="_blank" rel="noopener noreferrer">Hello CTF</a></li>
+<li><a href="https://ns.openctf.net/learn/"target="_blank" rel="noopener noreferrer">NewStar CTF</a></li>
+<li><a href="https://blog.csdn.net/amber_o0k/article/details/124262757"target="_blank" rel="noopener noreferrer">buuctf-蜘蛛侠呀</a></li>
+<li><a href="https://blog.csdn.net/mochu7777777/article/details/109645038"target="_blank" rel="noopener noreferrer">BUUCTF：蜘蛛侠呀</a></li>
+<li><a href="https://guokeya.github.io/post/Y7dlMvs3K/"target="_blank" rel="noopener noreferrer">MISC（时间隐写）蜘蛛侠呀</a></li>
+</ul>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-3bbcae2f4f5d.webp">
+    <img src="/images/blog/blog-3bbcae2f4f5d.webp"
+         alt="题目页「蜘蛛侠呀 1」：将获得的明显信息 md5 加密后，以 flag{xxx} 格式提交"
+         
+         loading="lazy" decoding="async" width="738" height="592"/>
+</a></p>
+<h2 id="题目描述">题目描述：</h2><p>将你获得的明显信息md5加密之后以flag{xxx}的格式提交。 注意：得到的 flag 请包上 flag{} 提交</p>
+<h2 id="密文">密文：</h2><p>下载附件，解压得到out.pcap</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-93c02734b882.webp">
+    <img src="/images/blog/blog-93c02734b882.webp"
+         alt="out.pcap，2018/2/12 18:50，9,305 KB"
+         
+         loading="lazy" decoding="async" width="1024" height="43"/>
+</a></p>
+<hr>
+<h2 id="解题思路">解题思路：</h2><p>1、打开out.pcap，发现大量ICMP报文，携带以 <code>$$START$$</code> 开头的数据，似乎是Base64数据。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-1ca428a8f1d3.webp">
+    <img src="/images/blog/blog-1ca428a8f1d3.webp"
+         alt="包列表几乎全是 ICMP Echo，十六进制区能看到 $ $ S T A R T $ $ 与 E N D"
+         
+         loading="lazy" decoding="async" width="1600" height="915"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-c39f8b2064a8.webp">
+    <img src="/images/blog/blog-c39f8b2064a8.webp"
+         alt="放大后是 $$START$$&mdash;- BEGIN CERTIFICATE&mdash;&ndash;"
+         
+         loading="lazy" decoding="async" width="867" height="169"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-24e09eb70b17.webp">
+    <img src="/images/blog/blog-24e09eb70b17.webp"
+         alt="再往后 $$START$$UESDBBQAAAAIAKm…，base64 里藏着 flag.gif 的字样"
+         
+         loading="lazy" decoding="async" width="876" height="244"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-565d54473ba5.webp">
+    <img src="/images/blog/blog-565d54473ba5.webp"
+         alt="另一段 $$START$$ 后面是 AKp6c fzoo9MBF… 这样的 base64 片段"
+         
+         loading="lazy" decoding="async" width="861" height="234"/>
+</a></p>
+<p>使用Python脚本，提取数据。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span><span class="lnt">31
+</span><span class="lnt">32
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">pyshark</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">binascii</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 打开PCAP文件并设置过滤器</span>
+</span></span><span class="line"><span class="cl"><span class="n">packets</span> <span class="o">=</span> <span class="n">pyshark</span><span class="o">.</span><span class="n">FileCapture</span><span class="p">(</span><span class="s1">&#39;out.pcap&#39;</span><span class="p">,</span> <span class="n">display_filter</span><span class="o">=</span><span class="s2">&#34;icmp.type==0&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">res</span> <span class="o">=</span> <span class="p">[]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 处理每个数据包</span>
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="n">each</span> <span class="ow">in</span> <span class="n">packets</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">try</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="c1"># 解码ICMP数据负载</span>
+</span></span><span class="line"><span class="cl">        <span class="n">data</span> <span class="o">=</span> <span class="n">binascii</span><span class="o">.</span><span class="n">unhexlify</span><span class="p">(</span><span class="n">each</span><span class="o">.</span><span class="n">icmp</span><span class="o">.</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="c1"># 去除头部的 $$START$$</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;$$START$$&#39;</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">            <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="s1">&#39;$$START$$&#39;</span><span class="p">):]</span>
+</span></span><span class="line"><span class="cl">        
+</span></span><span class="line"><span class="cl">        <span class="c1"># 去除重复项</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">data</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">res</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">res</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;Error processing packet: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 将结果写入文件</span>
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;out.txt&#39;</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">res</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 关闭数据包读取器</span>
+</span></span><span class="line"><span class="cl"><span class="n">packets</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;done&#39;</span><span class="p">)</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>得到的数据，删除头部和尾部的标识，复制到在线网站进行Base64解码。</p>
+<p><a href="https://the-x.cn/encodings/Base64.aspx"target="_blank" rel="noopener noreferrer">Base64 在线解码、编码</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-5890f48e63cb.webp">
+    <img src="/images/blog/blog-5890f48e63cb.webp"
+         alt="把整段 base64 拼起来，红框标出那个 BEGIN CERTIFICATE"
+         
+         loading="lazy" decoding="async" width="955" height="601"/>
+</a></p>
+<p>解码后的数据提示是一个zip文件，另存为zip。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-32469722eb4b.webp">
+    <img src="/images/blog/blog-32469722eb4b.webp"
+         alt="Base64 解码页右侧插件认出【Zip】，并解出 flag.gif"
+         
+         loading="lazy" decoding="async" width="1600" height="693"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-aaf7cfe7e301.webp">
+    <img src="/images/blog/blog-aaf7cfe7e301.webp"
+         alt="插件详情：另存为 zip文件，Encrypted:false、Files:1、Total Size:870062"
+         
+         loading="lazy" decoding="async" width="379" height="408"/>
+</a></p>
+<p>2、解压zip文件，得到flag.gif</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-2ae143eef1b2.webp">
+    <img src="/images/blog/blog-2ae143eef1b2.webp"
+         alt="解出的 gif 是蜘蛛侠战衣的局部，画面很窄"
+         
+         loading="lazy" decoding="async" width="468" height="60"/>
+</a></p>
+<p>观察该GIF，发现播放非常缓慢，猜测帧间隔存在隐写数据。这似乎是 <code>时间隐写</code> 。</p>
+<p>使用Kali下的identify工具提取数据，命令如下：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">identify -format <span class="s1">&#39;%T&#39;</span> flag.gif
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-804fb56d5144.webp">
+    <img src="/images/blog/blog-804fb56d5144.webp"
+         alt="kali 里 identify -format &lsquo;%T&rsquo; flag.gif，输出一长串由 2、0、5 组成的帧延时"
+         
+         loading="lazy" decoding="async" width="1600" height="137"/>
+</a></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="m">2050502050502050205020202050202020205050205020502050205050505050202050502020205020505050205020206666</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>得到的数据由 <code>20</code> 和 <code>50</code> 组成，猜想二进制。将 <code>20</code> 替换为 <code>0</code> ， <code>50</code> 替换为 <code>1</code> ，去掉尾部的 <code>6666</code> 。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="m">011011010100010000110101010111110011000101110100</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>将二进制数据转换为ASCII，得到</p>
+<p><a href="https://coding.tools/cn/binary-to-text"target="_blank" rel="noopener noreferrer">2进制到ASCII字符串在线转换工具</a></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">mD5_1t
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-82bbbde4b0b4.webp">
+    <img src="/images/blog/blog-82bbbde4b0b4.webp"
+         alt="把这串数字转成二进制，再用在线工具转 ASCII，得到 mD5_1t"
+         
+         loading="lazy" decoding="async" width="1306" height="760"/>
+</a></p>
+<p>将 <code>mD5_1t</code> 进行md5加密，得到flag： <code>f0f1003afe4ae8ce4aa8e8487a8ab3b6</code> 。</p>
+<p><a href="https://www.sojson.com/md5/"target="_blank" rel="noopener noreferrer">MD5加解密工具</a>
+<a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-8c4d18a466a6.webp">
+    <img src="/images/blog/blog-8c4d18a466a6.webp"
+         alt="MD5 加密 mD5_1t，得到 f0f1003afe4ae8ce4aa8e8487a8ab3b6"
+         
+         loading="lazy" decoding="async" width="1434" height="321"/>
+</a></p>
+<hr>
+<p>在Kali中使用tshark也可以提取数据，只需要将十六进制数据转换为字符即可。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">tshark -r out.pcap -T fields -e data &gt; data.txt
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>Python脚本如下：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">binascii</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;data1.txt&#39;</span><span class="p">,</span><span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;data2.txt&#39;</span><span class="p">,</span><span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">data</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">file</span><span class="o">.</span><span class="n">readlines</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">            <span class="n">data</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">binascii</span><span class="o">.</span><span class="n">unhexlify</span><span class="p">(</span><span class="n">i</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">flag<span class="o">{</span>f0f1003afe4ae8ce4aa8e8487a8ab3b6<span class="o">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>$$
+\min (\text{Difficulty}<em>{\text{User}}) = \min \left( \sum</em>{i=1}^{n} (\text{Query}_i - \text{Answer}_i)^2 \right)
+$$</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>BUUCTF [MRCTF2020]千层套路 1</title>
+      <link>https://yuexuan521.github.io/zh/posts/buuctf-mrctf2020%E5%8D%83%E5%B1%82%E5%A5%97%E8%B7%AF-1/</link>
+      <pubDate>Mon, 09 Dec 2024 08:30:00 +0000</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/buuctf-mrctf2020%E5%8D%83%E5%B1%82%E5%A5%97%E8%B7%AF-1/</guid>
+      <description>BUUCTF [MRCTF2020]千层套路 1 Writeup：解压attachment.zip文件，得到0573.zip文件，向下解压需要密码。</description>
+      <content:encoded><![CDATA[<p><span class="post-figure-credited"><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a><span class="image-credit">
+    © YueXuan ·
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license noreferrer" target="_blank">CC BY-NC-SA 4.0</a> ·
+    <a href="/zh/posts/buuctf-mrctf2020%E5%8D%83%E5%B1%82%E5%A5%97%E8%B7%AF-1/">原文</a>
+</span>
+</span></p>
+<p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
+<hr>
+<p>相关阅读</p>
+<ul>
+<li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
+<li><a href="https://hello-ctf.com/"target="_blank" rel="noopener noreferrer">Hello CTF</a></li>
+<li><a href="https://ns.openctf.net/learn/"target="_blank" rel="noopener noreferrer">NewStar CTF</a></li>
+</ul>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-37e2f7f3feee.webp">
+    <img src="/images/blog/blog-37e2f7f3feee.webp"
+         alt="题目页「［MRCTF2020］千层套路 1」，感谢天璇战队供题，附件 attachment.zip"
+         
+         loading="lazy" decoding="async" width="738" height="591"/>
+</a></p>
+<h2 id="题目描述">题目描述：</h2><p>得到的 flag 请包上 flag{} 提交。
+感谢天璇战队供题。</p>
+<h2 id="密文">密文：</h2><p>下载附件，得到attachment.zip文件</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-2398fbe80ac8.webp">
+    <img src="/images/blog/blog-2398fbe80ac8.webp"
+         alt="attachment (1).zip，194 KB"
+         
+         loading="lazy" decoding="async" width="1036" height="45"/>
+</a></p>
+<hr>
+<h2 id="解题思路">解题思路：</h2><p>1、解压attachment.zip文件，得到0573.zip文件，向下解压需要密码。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-4826d82a3427.webp">
+    <img src="/images/blog/blog-4826d82a3427.webp"
+         alt="解出里面的 0573.zip，也是 194 KB"
+         
+         loading="lazy" decoding="async" width="1030" height="45"/>
+</a></p>
+<p>用Bandizip打开attachment.zip文件，看到压缩包备注，密码均为四位数字</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-c1854f672a40.webp">
+    <img src="/images/blog/blog-c1854f672a40.webp"
+         alt="解压提示「密码均为四位数字 和压缩包名字有关联哦」，还有一句「Python真好用233」"
+         
+         loading="lazy" decoding="async" width="1207" height="453"/>
+</a></p>
+<p>我开始使用Ziperello爆破0573.zip，得到密码0573。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-72c15db4b9b5.webp">
+    <img src="/images/blog/blog-72c15db4b9b5.webp"
+         alt="Ziperello 破解 0573.zip，弹窗给出「密码：0573」"
+         
+         loading="lazy" decoding="async" width="1179" height="606"/>
+</a></p>
+<p>使用密码向下解压压缩包，得到0114.zip。至此，我明白每个压缩包的解压密码就是它的文件名，并且向下可能有1000层压缩。（从题目千层套路推测出）</p>
+<p>2、编写python脚本，进行自动解压（使用该脚本你可能需要删掉一批解压出的文件，再继续解压）</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span><span class="lnt">31
+</span><span class="lnt">32
+</span><span class="lnt">33
+</span><span class="lnt">34
+</span><span class="lnt">35
+</span><span class="lnt">36
+</span><span class="lnt">37
+</span><span class="lnt">38
+</span><span class="lnt">39
+</span><span class="lnt">40
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># @Author：YueXuan</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># @Date  ：2024/9/24 17:19</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">zipfile</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">os</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">extract_zip_with_filename_as_password</span><span class="p">(</span><span class="n">zip_path</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="c1"># 检查文件是否存在</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">zip_path</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;File </span><span class="si">{</span><span class="n">zip_path</span><span class="si">}</span><span class="s2"> does not exist.&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1"># 获取ZIP文件名（不包含路径）</span>
+</span></span><span class="line"><span class="cl">    <span class="n">zip_filename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">zip_path</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1"># 获取不带扩展名的文件名</span>
+</span></span><span class="line"><span class="cl">    <span class="n">base_name</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">zip_filename</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1"># 尝试使用文件名作为密码解压ZIP文件</span>
+</span></span><span class="line"><span class="cl">    <span class="k">try</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">zip_path</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">zip_ref</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">zip_ref</span><span class="o">.</span><span class="n">extractall</span><span class="p">(</span><span class="n">pwd</span><span class="o">=</span><span class="n">base_name</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
+</span></span><span class="line"><span class="cl">            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;Successfully extracted </span><span class="si">{</span><span class="n">zip_path</span><span class="si">}</span><span class="s2"> with password: </span><span class="si">{</span><span class="n">base_name</span><span class="si">}</span><span class="s2">&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">            <span class="c1"># 检查解压后的文件是否还是ZIP文件</span>
+</span></span><span class="line"><span class="cl">            <span class="k">for</span> <span class="n">file</span> <span class="ow">in</span> <span class="n">zip_ref</span><span class="o">.</span><span class="n">namelist</span><span class="p">():</span>
+</span></span><span class="line"><span class="cl">                <span class="n">new_zip_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">(),</span> <span class="n">file</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">                <span class="k">if</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">is_zipfile</span><span class="p">(</span><span class="n">new_zip_path</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">                    <span class="c1"># 如果是ZIP文件，则递归调用函数继续解压</span>
+</span></span><span class="line"><span class="cl">                    <span class="n">extract_zip_with_filename_as_password</span><span class="p">(</span><span class="n">new_zip_path</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">                <span class="k">else</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;Extracted file </span><span class="si">{</span><span class="n">file</span><span class="si">}</span><span class="s2"> is not a ZIP file.&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">except</span> <span class="ne">RuntimeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;Failed to extract </span><span class="si">{</span><span class="n">zip_path</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 使用示例</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># 假设你的ZIP文件位于当前目录下，名称为0573.zip</span>
+</span></span><span class="line"><span class="cl"><span class="n">zip_path</span> <span class="o">=</span> <span class="s2">&#34;0573.zip&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">extract_zip_with_filename_as_password</span><span class="p">(</span><span class="n">zip_path</span><span class="p">)</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>最后得到qr.txt文件，打开如下所示</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-aa9d5e1be002.webp">
+    <img src="/images/blog/blog-aa9d5e1be002.webp"
+         alt="qr.txt 里是一行行 (255, 255, 255) 的像素坐标"
+         
+         loading="lazy" decoding="async" width="568" height="1045"/>
+</a></p>
+<p>3、猜测为一系列的RGB颜色值，比如 (255, 255, 255)，这表示白色。编写脚本，绘制出这些数据所要表现的图像。脚本如下：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span><span class="lnt">31
+</span><span class="lnt">32
+</span><span class="lnt">33
+</span><span class="lnt">34
+</span><span class="lnt">35
+</span><span class="lnt">36
+</span><span class="lnt">37
+</span><span class="lnt">38
+</span><span class="lnt">39
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># @Author：YueXuan</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># @Date  ：2024/9/24 17:29</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">PIL</span> <span class="kn">import</span> <span class="n">Image</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">parse_rgb</span><span class="p">(</span><span class="n">rgb_str</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="c1"># 去除括号并将字符串分割为列表</span>
+</span></span><span class="line"><span class="cl">    <span class="n">rgb_values</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">rgb_str</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;(&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;)&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;,&#39;</span><span class="p">)]</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">rgb_values</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">create_image_from_txt</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="n">output_path</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="c1"># 打开文件并读取所有行</span>
+</span></span><span class="line"><span class="cl">    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">lines</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1"># 解析每一行的RGB值</span>
+</span></span><span class="line"><span class="cl">    <span class="n">pixels</span> <span class="o">=</span> <span class="p">[</span><span class="n">parse_rgb</span><span class="p">(</span><span class="n">line</span><span class="p">)</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1"># 计算图像的宽度和高度</span>
+</span></span><span class="line"><span class="cl">    <span class="n">width</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">pixels</span><span class="p">)</span> <span class="o">**</span> <span class="mf">0.5</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">height</span> <span class="o">=</span> <span class="n">width</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1"># 创建一个新图像</span>
+</span></span><span class="line"><span class="cl">    <span class="n">image</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s1">&#39;RGB&#39;</span><span class="p">,</span> <span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1"># 将像素放入图像中</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">height</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">width</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">            <span class="n">index</span> <span class="o">=</span> <span class="n">row</span> <span class="o">*</span> <span class="n">width</span> <span class="o">+</span> <span class="n">col</span>
+</span></span><span class="line"><span class="cl">            <span class="k">if</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">pixels</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">                <span class="n">image</span><span class="o">.</span><span class="n">putpixel</span><span class="p">((</span><span class="n">col</span><span class="p">,</span> <span class="n">row</span><span class="p">),</span> <span class="n">pixels</span><span class="p">[</span><span class="n">index</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1"># 保存图像</span>
+</span></span><span class="line"><span class="cl">    <span class="n">image</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">output_path</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;Image saved to </span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&#34;__main__&#34;</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="n">input_file</span> <span class="o">=</span> <span class="s2">&#34;qr.txt&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">output_file</span> <span class="o">=</span> <span class="s2">&#34;output_image.png&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">create_image_from_txt</span><span class="p">(</span><span class="n">input_file</span><span class="p">,</span> <span class="n">output_file</span><span class="p">)</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>得到一个二维码图像，使用QR Research扫码，得到flag</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-8ff5cbcba752.webp">
+    <img src="/images/blog/blog-8ff5cbcba752.webp"
+         alt="按这些坐标画出来的二维码"
+         
+         loading="lazy" decoding="async" width="200" height="200"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-b189412d7c4c.webp">
+    <img src="/images/blog/blog-b189412d7c4c.webp"
+         alt="QR Research 解码出 MRCTF{ta01uyout1nreet1n0usandtimes}"
+         
+         loading="lazy" decoding="async" width="792" height="984"/>
+</a></p>
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">flag<span class="o">{</span>ta01uyout1nreet1n0usandtimes<span class="o">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div>]]></content:encoded>
+    </item>
+  </channel>
+</rss>

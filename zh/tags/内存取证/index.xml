@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>内存取证 on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/%E5%86%85%E5%AD%98%E5%8F%96%E8%AF%81/</link>
+    <description>Recent content in 内存取证 on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Wed, 22 Apr 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/%E5%86%85%E5%AD%98%E5%8F%96%E8%AF%81/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>易失性数据收集</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E6%98%93%E5%A4%B1%E6%80%A7%E6%95%B0%E6%8D%AE%E6%94%B6%E9%9B%86/</link>
+      <pubDate>Wed, 22 Apr 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E6%98%93%E5%A4%B1%E6%80%A7%E6%95%B0%E6%8D%AE%E6%94%B6%E9%9B%86/</guid>
+      <description>能够创建应急工具箱，并生成工具箱校验和，能在最低限度地改变系统状态的情况下收集易失性数据。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>能够创建应急工具箱，并生成工具箱校验和，能在最低限度地改变系统状态的情况下收集易失性数据。</p>
+<h2 id="知识点">【知识点】</h2><p>易失性数据收集</p>
+<h2 id="实验原理">【实验原理】</h2><p>计算机存储器一般可分为断电后数据即消失的“易失性存储器”以及断电后数据仍然保留的“非易失性存储器”。这里的易失数据特指计算机系统和网络设备当前的工作状态。它们包括：服务器信息包括服务器角色、日志(如事件日志)、文件和应用程序；网络设备的内部和外部日志，如防火墙、路由器、代理服务器、网络访问服务器(NAS)和入侵检测系统(IDS)等；网络硬件组件，如网络适配器(其中包括媒体访问控制(MAC)地址信息)和PCMCIA卡，以及硬盘、网络存储设备和可移动媒体。</p>
+<p>易失性数据的等级从高到底依次是：寄存器、CASHE；路由表、进程表、内核统计；临时文件系统；硬盘；离线日志、监视数据；物理配置、网络拓扑；备份介质磁盘等等。对易丢失等级越高的数据，如果不及时处理，那么这些数据被修改、丢失的可能性就越大。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>操作系统：Windows7</li>
+<li>其他：cmd.exe、PSTools工具包、ipconfig.exe、md5sums.exe、systeminfo.exe、netstat.exe</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><p>使用模拟的取证工具盘中的工具对需要取证的系统进行易失性数据收集。</p>
+<h2 id="实验步骤">【实验步骤】</h2><p>在取证过程中，首先准备一个专用的取证工具盘，在真实取证中通常使用移动设备作为取证工具盘，以避免对待取证主机的影响，本实验在桌面的tools文件夹模拟了工具盘。里面包含常用的取证工具：cmd.exe、PSTools、ipconfig.exe、md5sums.exe、systeminfo.exe、netstat.exe等。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-015c1a150a8c.webp">
+    <img src="/images/security/sec-015c1a150a8c.webp"
+         alt="易失性数据收集：【实验步骤】 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1005" height="616"/>
+</a></p>
+<p>开始进行数据收集，并将所有数据保存在工具盘中。在取证之前使用md5sums.exe对专用工具盘计算MD5散列值，因为tools文件夹提供了cmd.exe程序，直接双击打开此cmd.exe程序，输入命令<code>md5sums C:\Users\Administrator\Desktop\tools &gt; md5front.txt</code>，对工具目录中的所有文件进行计算，并生成md5front.txt文档存储在当前目录中。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-652a3e2e771a.webp">
+    <img src="/images/security/sec-652a3e2e771a.webp"
+         alt="易失性数据收集：【实验步骤】 配图 2"
+         
+         loading="lazy" decoding="async" width="832" height="155"/>
+</a></p>
+<p>生成的md5front.txt文档内容如下。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-cbee2ff19310.webp">
+    <img src="/images/security/sec-cbee2ff19310.webp"
+         alt="易失性数据收集：【实验步骤】 配图 3"
+         
+         loading="lazy" decoding="async" width="826" height="376"/>
+</a></p>
+<p>在取证之前使用date.exe和time.exe命令获取计算机本地日期和时间。输入命令<code>date /t &gt; timefront.txt</code>和命令<code>time /t &gt;&gt; timefront.txt</code>将获取的日期和时间存储在timefront.txt文档中。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-114d622cd2d1.webp">
+    <img src="/images/security/sec-114d622cd2d1.webp"
+         alt="易失性数据收集：【实验步骤】 配图 4"
+         
+         loading="lazy" decoding="async" width="638" height="85"/>
+</a></p>
+<p>生成的timefront.txt文档内容如下。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-bac64fdcdc87.webp">
+    <img src="/images/security/sec-bac64fdcdc87.webp"
+         alt="易失性数据收集：【实验步骤】 配图 5"
+         
+         loading="lazy" decoding="async" width="363" height="153"/>
+</a></p>
+<p>使用systeminfo.exe获取系统概要文件。输入命令<code>systeminfo &gt; systeminfo.txt</code>将获取的系统文件信息存储在systeminfo.txt文档中。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-885ebb3397ac.webp">
+    <img src="/images/security/sec-885ebb3397ac.webp"
+         alt="易失性数据收集：【实验步骤】 配图 6"
+         
+         loading="lazy" decoding="async" width="697" height="88"/>
+</a></p>
+<p>生成的systeminfo.txt文档包括了系统初始安装时间、运行时间、BIOS版本、登录服务器、系统目录、注册用户等信息。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-0b06a40eb1fb.webp">
+    <img src="/images/security/sec-0b06a40eb1fb.webp"
+         alt="易失性数据收集：【实验步骤】 配图 7"
+         
+         loading="lazy" decoding="async" width="679" height="698"/>
+</a></p>
+<p>使用PSInfo.exe建立系统概要文件，获取计算机的软件信息。输入命令<code>PSTools\PsInfo -s &gt; psinfo.txt</code>将软件信息存储在psinfo.txt文档中（进入桌面tools文件夹中，点击文件夹中的cmd）。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-345663391349.webp">
+    <img src="/images/security/sec-345663391349.webp"
+         alt="易失性数据收集：【实验步骤】 配图 8"
+         
+         loading="lazy" decoding="async" width="732" height="178"/>
+</a></p>
+<p>生成的psinfo.txt文档中包括系统信息（系统安装时间、内存大小、CPU频率和品牌、操作系统类型等）和软件信息。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-f605b057bb2f.webp">
+    <img src="/images/security/sec-f605b057bb2f.webp"
+         alt="易失性数据收集：【实验步骤】 配图 9"
+         
+         loading="lazy" decoding="async" width="828" height="672"/>
+</a></p>
+<p>输入命令netstat-a&gt;netstat.txt获取所有网络连接和侦听端口信息，并保存在netstat.txt文档中。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-cda5465703ef.webp">
+    <img src="/images/security/sec-cda5465703ef.webp"
+         alt="易失性数据收集：【实验步骤】 配图 10"
+         
+         loading="lazy" decoding="async" width="629" height="66"/>
+</a></p>
+<p>生成的netstat.txt文档内容如下。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-137189ecae56.webp">
+    <img src="/images/security/sec-137189ecae56.webp"
+         alt="易失性数据收集：【实验步骤】 配图 11"
+         
+         loading="lazy" decoding="async" width="689" height="696"/>
+</a></p>
+<p>使用PsLoggedOn.exe获取本地和远程登录的用户信息。输入命令<code>PSTools\PsLoggedOn &gt; loggedon.txt</code>将获取的用户信息存储在loggedon.txt文档中。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-a9b4580fd53b.webp">
+    <img src="/images/security/sec-a9b4580fd53b.webp"
+         alt="易失性数据收集：【实验步骤】 配图 12"
+         
+         loading="lazy" decoding="async" width="763" height="162"/>
+</a></p>
+<p>生成的loggedon.txt文档显示了账户登录、注销的时间和驻留的系统的时间等。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-17566a7f2e9a.webp">
+    <img src="/images/security/sec-17566a7f2e9a.webp"
+         alt="易失性数据收集：【实验步骤】 配图 13"
+         
+         loading="lazy" decoding="async" width="605" height="164"/>
+</a></p>
+<p>使用ipconfig.exe获取计算机的TCP/IP配置。输入命令<code>ipconfig &gt; ipconfig.txt</code>将获取的配置信息存储在ipconfig.txt文档中。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-563a4a2a2b42.webp">
+    <img src="/images/security/sec-563a4a2a2b42.webp"
+         alt="易失性数据收集：【实验步骤】 配图 14"
+         
+         loading="lazy" decoding="async" width="610" height="63"/>
+</a></p>
+<p>生成的ipconfig.txt文档</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-29f3d556e249.webp">
+    <img src="/images/security/sec-29f3d556e249.webp"
+         alt="易失性数据收集：【实验步骤】 配图 15"
+         
+         loading="lazy" decoding="async" width="685" height="408"/>
+</a></p>
+<p>取证结束后，再次计算取证tools文件夹的MD5散列值。使用命令<code>md5sums C:\Users\Administrator\Desktop\tools &gt; md5back.txt</code>，将散列值存储在md5back.txt文档中。该文档与md5front.txt进行比较从而判断这些文件是否发生改变。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-2e6c64b96aa3.webp">
+    <img src="/images/security/sec-2e6c64b96aa3.webp"
+         alt="易失性数据收集：【实验步骤】 配图 16"
+         
+         loading="lazy" decoding="async" width="811" height="84"/>
+</a></p>
+<p>生成的md5back.txt文档内容如下。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-34325a07454f.webp">
+    <img src="/images/security/sec-34325a07454f.webp"
+         alt="易失性数据收集：【实验步骤】 配图 17"
+         
+         loading="lazy" decoding="async" width="820" height="507"/>
+</a></p>
+<p>取证结束后，再次获取本地日期和时间。使用命令<code>date /t &gt; timeback.txt</code>和命令<code>time /t &gt;&gt; timeback.txt</code>获取的日期和时间存储在timeback.txt文档中。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-f954dad0f727.webp">
+    <img src="/images/security/sec-f954dad0f727.webp"
+         alt="易失性数据收集：【实验步骤】 配图 18"
+         
+         loading="lazy" decoding="async" width="614" height="105"/>
+</a></p>
+<p>生成的timeback.txt文档内容如下。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-22f9d5c6f69b.webp">
+    <img src="/images/security/sec-22f9d5c6f69b.webp"
+         alt="易失性数据收集：【实验步骤】 配图 19"
+         
+         loading="lazy" decoding="async" width="366" height="134"/>
+</a></p>
+<p>取证中可以根据需要对易失性数据进行收集记录，并且保全数据从而达到证据证明力的最大化。</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

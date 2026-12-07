@@ -1,0 +1,1793 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>MySQL on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/mysql/</link>
+    <description>Recent content in MySQL on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Tue, 19 May 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/mysql/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>MySQL 数据库安全加固实验</title>
+      <link>https://yuexuan521.github.io/zh/posts/mysql%E6%95%B0%E6%8D%AE%E5%BA%93%E5%AE%89%E5%85%A8%E5%8A%A0%E5%9B%BA%E5%AE%9E%E9%AA%8C/</link>
+      <pubDate>Tue, 19 May 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/mysql%E6%95%B0%E6%8D%AE%E5%BA%93%E5%AE%89%E5%85%A8%E5%8A%A0%E5%9B%BA%E5%AE%9E%E9%AA%8C/</guid>
+      <description>从账户、权限、审计与网络访问四个层面，完成 MySQL 数据库的安全加固实验。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过本实验，使学生掌握对MySQL数据库进行安全加固的方法。</p>
+<h2 id="知识点">【知识点】</h2><ul>
+<li>知识点：MySQL数据库</li>
+</ul>
+<ol>
+<li>MySQL是一个关系型数据库管理系统，由瑞典MySQL AB公司开发，属于Oracle旗下产品。MySQL是最流行的关系型数据库管理系统之一，在Web应用方面，MySQL是最好的关系数据库管理系统(Relational Database Management System，RDBMS)应用软件之一。</li>
+<li>MySQL所使用的SQL语言是用于访问数据库的最常用标准化语言。MySQL软件采用了双授权政策，分为社区版和商业版，由于其体积小、速度快、总体拥有成本低，尤其是开放源码这一特点，一般中小型网站的开发都选择MySQL作为网站数据库。</li>
+</ol>
+<h2 id="实验原理">【实验原理】</h2><p>针对MySQL数据库系统的攻击方式主要包括：口令破解、服务漏洞利用、权限提升、信息窃取、拒绝服务等。针对这些攻击方式，给出相应的安全加固方法，以减少MySQL系统自身的脆弱性，提高抵御攻击的能力。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>操作系统：CentOS 7 x64</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><p>通过对MySQL数据库从防口令破解、防服务漏洞、防权限提升、防信息窃取、防拒绝服务方面进行安全加固操作，提升MySQL数据库的安全性。</p>
+<h2 id="实验步骤">【实验步骤】</h2><p>登录操作系统，用户名/口令：root/toor。</p>
+<h3 id="1防口令破解">1.防口令破解</h3><h4 id="1-删除与数据库运行无关的账号">(1) 删除与数据库运行无关的账号</h4><p>加固要求：MySQL系统中存在一个账号，名为test，该账号用于在开发阶段对数据库进行测试，现在已与数据库的正常运行无关，要求将该账号删除。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b47e2863e0a9.webp">
+    <img src="/images/emergency/em-b47e2863e0a9.webp"
+         alt="MySQL 数据库安全加固实验：(1) 删除与数据库运行无关的账号 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="756" height="433"/>
+</a></p>
+<p>数据库中存在test账号</p>
+<p>加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysql -uroot -p  //登录MySQL，密码：toor。
+</span></span><span class="line"><span class="cl">drop user test;  //删除账号
+</span></span><span class="line"><span class="cl">flush privileges;  //刷新内存
+</span></span><span class="line"><span class="cl">quit  //退出MySQL
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-6fbf9d610205.webp">
+    <img src="/images/emergency/em-6fbf9d610205.webp"
+         alt="MySQL 数据库安全加固实验：(1) 删除与数据库运行无关的账号 配图 2"
+         
+         loading="lazy" decoding="async" width="631" height="228"/>
+</a></p>
+<p>test账号已被删除</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-0d8f211c00d8.webp">
+    <img src="/images/emergency/em-0d8f211c00d8.webp"
+         alt="MySQL 数据库安全加固实验：(1) 删除与数据库运行无关的账号 配图 3"
+         
+         loading="lazy" decoding="async" width="751" height="409"/>
+</a></p>
+<h4 id="2删除空口令账户">(2)删除空口令账户</h4><p>加固要求：MySQL系统中存在一个空口令账号，名为stuff1，要求将该账户删除。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-22548832c6e8.webp">
+    <img src="/images/emergency/em-22548832c6e8.webp"
+         alt="MySQL 数据库安全加固实验：(2)删除空口令账户 配图 4"
+         
+         loading="lazy" decoding="async" width="1375" height="687"/>
+</a></p>
+<p>stuff1为空口令账号</p>
+<p>加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysql -uroot -p
+</span></span><span class="line"><span class="cl">drop user stuff1;
+</span></span><span class="line"><span class="cl">flush privileges;
+</span></span><span class="line"><span class="cl">quit
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d6307e473c26.webp">
+    <img src="/images/emergency/em-d6307e473c26.webp"
+         alt="MySQL 数据库安全加固实验：(2)删除空口令账户 配图 5"
+         
+         loading="lazy" decoding="async" width="598" height="165"/>
+</a></p>
+<p>stuff1账号已删除</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-791cfe7e2e55.webp">
+    <img src="/images/emergency/em-791cfe7e2e55.webp"
+         alt="MySQL 数据库安全加固实验：(2)删除空口令账户 配图 6"
+         
+         loading="lazy" decoding="async" width="1425" height="241"/>
+</a></p>
+<h4 id="3为弱口令账户设置强壮口令">(3)为弱口令账户设置强壮口令</h4><p>加固要求：MySQL系统中存在一个弱口令账号，名为dbuser1，要求为该账户设置强壮口令（包含大小写字母、数字、特殊符号，长度在10位以上）。
+加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysql -uroot -p
+</span></span><span class="line"><span class="cl">update mysql.user set password=password(&#39;Eef9ch@oh-&#39;) where user=&#39;dbuser1&#39;;
+</span></span><span class="line"><span class="cl">flush privileges;
+</span></span><span class="line"><span class="cl">quit
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8c32fe83eae7.webp">
+    <img src="/images/emergency/em-8c32fe83eae7.webp"
+         alt="MySQL 数据库安全加固实验：(3)为弱口令账户设置强壮口令 配图 7"
+         
+         loading="lazy" decoding="async" width="1330" height="184"/>
+</a></p>
+<h4 id="4删除匿名账户">(4)删除匿名账户</h4><p>加固要求：当前MySQL系统中存在匿名账户，要求将其删除。
+加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysql -uroot -p  //登录MySQL
+</span></span><span class="line"><span class="cl">delete from mysql.user where user = &#39;&#39;;
+</span></span><span class="line"><span class="cl">flush privileges;
+</span></span><span class="line"><span class="cl">quit
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-313caa87ee6f.webp">
+    <img src="/images/emergency/em-313caa87ee6f.webp"
+         alt="MySQL 数据库安全加固实验：(4)删除匿名账户 配图 8"
+         
+         loading="lazy" decoding="async" width="811" height="175"/>
+</a></p>
+<p>成功删除匿名账号</p>
+<h4 id="5数据库管理员账户改名">(5)数据库管理员账户改名</h4><p>加固要求：MySQL数据库管理员账户名称为root，要求将其改名为：qax_gly。
+加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysql -uroot -p  //登录MySQL
+</span></span><span class="line"><span class="cl">update mysql.user set user=&#34;qax_gly&#34; where user=&#34;root&#34;;
+</span></span><span class="line"><span class="cl">flush privileges;
+</span></span><span class="line"><span class="cl">quit
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4cb38bfe2967.webp">
+    <img src="/images/emergency/em-4cb38bfe2967.webp"
+         alt="MySQL 数据库安全加固实验：(5)数据库管理员账户改名 配图 9"
+         
+         loading="lazy" decoding="async" width="1084" height="186"/>
+</a></p>
+<p>root用户更改成功</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-89fad458393b.webp">
+    <img src="/images/emergency/em-89fad458393b.webp"
+         alt="MySQL 数据库安全加固实验：(5)数据库管理员账户改名 配图 10"
+         
+         loading="lazy" decoding="async" width="1156" height="492"/>
+</a></p>
+<h3 id="2防服务漏洞">2.防服务漏洞</h3><h4 id="1启用错误日志">(1)启用错误日志</h4><p>加固要求：启用MySQL系统的错误日志。
+加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">vi</span> <span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">my</span><span class="o">.</span><span class="n">cnf</span>  <span class="o">//</span><span class="err">编辑配置文件</span>
+</span></span><span class="line"><span class="cl"><span class="err">在</span><span class="p">[</span><span class="n">mysqld_safe</span><span class="p">]</span><span class="err">部分加入：</span><span class="nb">log</span><span class="o">-</span><span class="n">error</span><span class="o">=/</span><span class="k">var</span><span class="o">/</span><span class="nb">log</span><span class="o">/</span><span class="n">mariadb</span><span class="o">/</span><span class="n">mariadb</span><span class="o">.</span><span class="n">log</span><span class="err">。</span>
+</span></span><span class="line"><span class="cl"><span class="err">保存退出。</span>
+</span></span><span class="line"><span class="cl"><span class="n">systemctl</span> <span class="n">restart</span> <span class="n">mariadb</span>  <span class="o">//</span><span class="err">重启服务</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8a86bb96ca80.webp">
+    <img src="/images/emergency/em-8a86bb96ca80.webp"
+         alt="MySQL 数据库安全加固实验：(1)启用错误日志 配图 11"
+         
+         loading="lazy" decoding="async" width="657" height="224"/>
+</a></p>
+<p>查询log_error中的值</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-87b4ff5c4115.webp">
+    <img src="/images/emergency/em-87b4ff5c4115.webp"
+         alt="MySQL 数据库安全加固实验：(1)启用错误日志 配图 12"
+         
+         loading="lazy" decoding="async" width="1108" height="522"/>
+</a></p>
+<h4 id="2禁用符号链接">(2)禁用符号链接</h4><p>加固要求：MySQL系统当前启用了符号链接，要求禁用该功能。
+加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">vi /etc/my.cnf  //编辑配置文件
+</span></span><span class="line"><span class="cl">在[mysqld]部分加入：symbolic-links=0。
+</span></span><span class="line"><span class="cl">保存退出。
+</span></span><span class="line"><span class="cl">systemctl restart mariadb  //重启服务
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d92bd1d4d6b8.webp">
+    <img src="/images/emergency/em-d92bd1d4d6b8.webp"
+         alt="MySQL 数据库安全加固实验：(2)禁用符号链接 配图 13"
+         
+         loading="lazy" decoding="async" width="1098" height="231"/>
+</a></p>
+<p>查询have_symlink的值</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d222b92ff023.webp">
+    <img src="/images/emergency/em-d222b92ff023.webp"
+         alt="MySQL 数据库安全加固实验：(2)禁用符号链接 配图 14"
+         
+         loading="lazy" decoding="async" width="1105" height="519"/>
+</a></p>
+<h4 id="3修改mysql监听端口">(3)修改MySQL监听端口</h4><p>加固要求：MySQL服务程序当前监听默认的TCP 3306端口，要求将端口改为6603。
+加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">vi /etc/my.cnf  //编辑配置文件
+</span></span><span class="line"><span class="cl">在[mysqld]部分加入：port=6603。
+</span></span><span class="line"><span class="cl">保存退出。
+</span></span><span class="line"><span class="cl">systemctl restart mariadb  //重启服务
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-dc86335e47c4.webp">
+    <img src="/images/emergency/em-dc86335e47c4.webp"
+         alt="MySQL 数据库安全加固实验：(3)修改MySQL监听端口 配图 15"
+         
+         loading="lazy" decoding="async" width="1098" height="334"/>
+</a></p>
+<h4 id="4禁止从任意地址远程访问数据库">(4)禁止从任意地址远程访问数据库</h4><p>加固要求：当前MySQL系统允许dbuser1用户从任意IP地址发起访问，要求取消dbuser1从任意地址访问的权限，只允许从特定IP地址如192.168.1.100发起访问。
+加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysql -uqax_gly -p  //登录MySQL
+</span></span><span class="line"><span class="cl">use mysql  //选择mysql数据库
+</span></span><span class="line"><span class="cl">update user set host=&#34;192.168.1.100&#34; where user=&#34;dbuser1&#34;;
+</span></span><span class="line"><span class="cl">flush privileges;
+</span></span><span class="line"><span class="cl">quit
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-05d92f77a2b2.webp">
+    <img src="/images/emergency/em-05d92f77a2b2.webp"
+         alt="MySQL 数据库安全加固实验：(4)禁止从任意地址远程访问数据库 配图 16"
+         
+         loading="lazy" decoding="async" width="1111" height="555"/>
+</a></p>
+<p>访问权限修改成功</p>
+<h3 id="3防权限提升">3.防权限提升</h3><h4 id="1禁用mysql的命令历史">(1)禁用MySQL的命令历史</h4><p>加固要求：禁用MySQL的命令历史功能。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2c2ded4b805a.webp">
+    <img src="/images/emergency/em-2c2ded4b805a.webp"
+         alt="MySQL 数据库安全加固实验：(1)禁用MySQL的命令历史 配图 17"
+         
+         loading="lazy" decoding="async" width="856" height="313"/>
+</a></p>
+<p>mysql 历史命令</p>
+<p>加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">cd ~ //进入用户的home目录
+</span></span><span class="line"><span class="cl">rm -rf .mysql_history  //删除历史记录
+</span></span><span class="line"><span class="cl">ln -s /dev/null .mysql_history  //将MySQL日志文件指向空设备
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<ol>
+<li><strong>ln</strong>：这是一个符号链接（symbolic link，软链接）创建命令，它创建了一个指向另一个文件或设备的引用。</li>
+<li><strong>-s</strong>：这个选项表示创建的是符号链接，而不是硬链接（hard link）。</li>
+<li><strong>/dev/null</strong>：在Unix/Linux系统中，/dev/null 是一个特殊的设备文件，任何写入它的数据都会被丢弃，相当于一个黑洞，读取它则永远返回空。把文件链接到/dev/null，意味着任何试图写入这个链接的目标文件（.mysql_history）的数据都会被丢弃，因此MySQL客户端的历史命令记录不会被保存。</li>
+<li><strong>.mysql_history</strong>：这是MySQL客户端命令行工具在用户主目录下用于保存历史命令记录的文件。通常位于用户的家目录下，如<code>~/.mysql_history</code>。</li>
+</ol>
+</blockquote>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-db4e6e2968ae.webp">
+    <img src="/images/emergency/em-db4e6e2968ae.webp"
+         alt="MySQL 数据库安全加固实验：(1)禁用MySQL的命令历史 配图 18"
+         
+         loading="lazy" decoding="async" width="811" height="138"/>
+</a></p>
+<p>历史文件为空</p>
+<h4 id="2禁止操作系统的mysql账户拥有登录shell">(2)禁止操作系统的MySQL账户拥有登录shell</h4><p>加固要求：当前Linux系统的MySQL用户允许以交互方式登录，要求禁止其登录OS。
+加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">usermod -s /sbin/nologin mysql
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<ul>
+<li><code>usermod</code> 是一个用来修改已有用户账号属性的命令。</li>
+<li><code>-s</code> 参数后面跟的是该用户的登录shell。在这个命令中，指定的shell是 <code>/sbin/nologin</code>。</li>
+<li><code>mysql</code> 是要修改的用户名。</li>
+</ul>
+<p>通过设置用户的登录shell为 <code>/sbin/nologin</code>，系统将不允许该用户通过shell进行登录。</p>
+</blockquote>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-123c16ae6c05.webp">
+    <img src="/images/emergency/em-123c16ae6c05.webp"
+         alt="MySQL 数据库安全加固实验：(2)禁止操作系统的MySQL账户拥有登录shell 配图 19"
+         
+         loading="lazy" decoding="async" width="1064" height="619"/>
+</a></p>
+<p>mysql无登录权限</p>
+<h4 id="3禁止mysql访问本地文件">(3)禁止MySQL访问本地文件</h4><p>加固要求：当前MySQL允许通过LOAD DATA INFILE或SELECT local_file命令装载本地文件，要求禁用MySQL的此项功能。
+加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">vi /etc/my.cnf  //编辑配置文件
+</span></span><span class="line"><span class="cl">在[mysqld]部分加入：local-infile=0。
+</span></span><span class="line"><span class="cl">保存退出。
+</span></span><span class="line"><span class="cl">systemctl restart mariadb  //重启mariadb服务
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8dfc48eaad37.webp">
+    <img src="/images/emergency/em-8dfc48eaad37.webp"
+         alt="MySQL 数据库安全加固实验：(3)禁止MySQL访问本地文件 配图 20"
+         
+         loading="lazy" decoding="async" width="1097" height="282"/>
+</a></p>
+<p>local_infile关闭状态</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d14c985f006d.webp">
+    <img src="/images/emergency/em-d14c985f006d.webp"
+         alt="MySQL 数据库安全加固实验：(3)禁止MySQL访问本地文件 配图 21"
+         
+         loading="lazy" decoding="async" width="1101" height="516"/>
+</a></p>
+<h3 id="4防信息窃取">4.防信息窃取</h3><h4 id="1强化数据库文件权限">(1)强化数据库文件权限</h4><p>加固要求：当前MySQL数据文件的权限设置不够严格，要求为其设置严格的权限。
+加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">chmod</span> <span class="o">-</span><span class="n">R</span> <span class="mi">700</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">mysql</span><span class="o">/</span>
+</span></span><span class="line"><span class="cl"><span class="n">chown</span> <span class="o">-</span><span class="n">R</span> <span class="n">mysql</span><span class="p">:</span><span class="n">mysql</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">mysql</span><span class="o">/</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-35f3e2bf5168.webp">
+    <img src="/images/emergency/em-35f3e2bf5168.webp"
+         alt="MySQL 数据库安全加固实验：(1)强化数据库文件权限 配图 22"
+         
+         loading="lazy" decoding="async" width="1035" height="760"/>
+</a></p>
+<p>强化后数据库文件权限</p>
+<h4 id="2强化二进制日志的文件权限">(2)强化二进制日志的文件权限</h4><p>加固要求：当前MySQL二进制日志文件的权限设置不够严格，要求为其设置严格的权限。
+加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">chmod</span> <span class="mi">700</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">mysql</span><span class="o">/</span><span class="n">bin</span><span class="o">-</span><span class="nb">log</span><span class="o">*</span>
+</span></span><span class="line"><span class="cl"><span class="n">chown</span> <span class="n">mysql</span><span class="p">:</span><span class="n">mysql</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">mysql</span><span class="o">/</span><span class="n">bin</span><span class="o">-</span><span class="nb">log</span><span class="o">*</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5d0fe20f5f52.webp">
+    <img src="/images/emergency/em-5d0fe20f5f52.webp"
+         alt="MySQL 数据库安全加固实验：(2)强化二进制日志的文件权限 配图 23"
+         
+         loading="lazy" decoding="async" width="1069" height="429"/>
+</a></p>
+<p>强化后二进制文件权限</p>
+<h4 id="3强化错误日志的文件权限">(3)强化错误日志的文件权限</h4><p>加固要求：当前MySQL错误日志文件的权限设置不够严格，要求为其设置严格的权限。
+加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">chmod</span> <span class="mi">600</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="nb">log</span><span class="o">/</span><span class="n">mariadb</span><span class="o">/</span><span class="n">mariadb</span><span class="o">.</span><span class="n">log</span>
+</span></span><span class="line"><span class="cl"><span class="n">chown</span> <span class="n">mysql</span><span class="p">:</span><span class="n">mysql</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="nb">log</span><span class="o">/</span><span class="n">mariadb</span><span class="o">/</span><span class="n">mariadb</span><span class="o">.</span><span class="n">log</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2c01e0ffa1c9.webp">
+    <img src="/images/emergency/em-2c01e0ffa1c9.webp"
+         alt="MySQL 数据库安全加固实验：(3)强化错误日志的文件权限 配图 24"
+         
+         loading="lazy" decoding="async" width="982" height="150"/>
+</a></p>
+<p>更改后错误日志文件权限</p>
+<h3 id="5防拒绝服务">5.防拒绝服务</h3><h4 id="1删除测试数据库">(1)删除测试数据库</h4><p>加固要求：删除MySQL自带的test数据库。
+加固方法：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysql -uqax_gly -p
+</span></span><span class="line"><span class="cl">drop database test;
+</span></span><span class="line"><span class="cl">quit
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-dce34ea894f5.webp">
+    <img src="/images/emergency/em-dce34ea894f5.webp"
+         alt="MySQL 数据库安全加固实验：(1)删除测试数据库 配图 25"
+         
+         loading="lazy" decoding="async" width="1110" height="661"/>
+</a></p>
+<p>test数据库已删除</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>MySQL 安全加固</title>
+      <link>https://yuexuan521.github.io/zh/posts/mysql%E5%AE%89%E5%85%A8%E5%8A%A0%E5%9B%BA/</link>
+      <pubDate>Thu, 07 May 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/mysql%E5%AE%89%E5%85%A8%E5%8A%A0%E5%9B%BA/</guid>
+      <description>通过密码策略、账号权限、远程访问与日志审计，完成 MySQL 基础安全加固。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过本实验掌握并实现MySQL基础加固。</p>
+<h2 id="知识点">【知识点】</h2><h3 id="1-validate_password插件">1. validate_password插件</h3><p>（1）validate_password插件是mysql5.6以后可以引入的一个新密码校验插件,可通过配置对用户密码长度、强度进行管理。validate_password文件名后缀根据平台的不同而不同(例如：.so对于Unix和类Unix系统，.dll对于Windows)。
+密码策略可以通过以下命令查询(均可)。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">SHOW VARIABLES LIKE &#39;validate_password%&#39;;
+</span></span><span class="line"><span class="cl">SELECT @@validate_password_policy;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>（2）各字段描述参考下表属性信息与密码强度等级。</p>
+<ul>
+<li>属性信息</li>
+</ul>
+<table>
+  <thead>
+      <tr>
+          <th>属性</th>
+          <th>默认值</th>
+          <th>属性描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>validate_password_check_user_name</td>
+          <td>OFF</td>
+          <td>设置为ON的时候表示能将密码设置成当前用户名。</td>
+      </tr>
+      <tr>
+          <td>validate_password_dictionary_file</td>
+          <td></td>
+          <td>用于检查密码的字典文件的路径名，默认为空</td>
+      </tr>
+      <tr>
+          <td>validate_password_length</td>
+          <td>8</td>
+          <td>密码的最小长度，也就是说密码长度必须大于或等于8</td>
+      </tr>
+      <tr>
+          <td>validate_password_mixed_case_count</td>
+          <td>1</td>
+          <td>如果密码策略是中等或更强的，validate_password要求密码具有的小写和大写字符的最小数量。对于给定的这个值密码必须有那么多小写字符和那么多大写字符。</td>
+      </tr>
+      <tr>
+          <td>validate_password_number_count</td>
+          <td>1</td>
+          <td>密码必须包含的数字个数</td>
+      </tr>
+      <tr>
+          <td>validate_password_policy</td>
+          <td>MEDIUM</td>
+          <td>right-aligned 密码强度检验等级，可以使用数值0、1、2或相应的符号值LOW、MEDIUM、STRONG来指定。0/LOW：只检查长度。1/MEDIUM：检查长度、数字、大小写、特殊字符。2/STRONG：检查长度、数字、大小写、特殊字符、字典文件。</td>
+      </tr>
+      <tr>
+          <td>validate_password_special_char_count</td>
+          <td>1</td>
+          <td>密码必须包含的特殊字符个数</td>
+      </tr>
+  </tbody>
+</table>
+<ul>
+<li>密码强度等级</li>
+</ul>
+<table>
+  <thead>
+      <tr>
+          <th>密码规则</th>
+          <th>强度得分</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Length &lt; 4</td>
+          <td>0</td>
+      </tr>
+      <tr>
+          <td>Length ≥ 4 and &lt; validate_password_length</td>
+          <td>25</td>
+      </tr>
+      <tr>
+          <td>Satisfies policy 1 (LOW：只验证长度)</td>
+          <td>50</td>
+      </tr>
+      <tr>
+          <td>Satisfies policy 2 (MEDIUM：验证长度、数字、大小写、特殊字符)</td>
+          <td>75</td>
+      </tr>
+      <tr>
+          <td>Satisfies policy 3 (STRONG：验证长度、数字、大小写、特殊字符、字典文件)</td>
+          <td>100</td>
+      </tr>
+  </tbody>
+</table>
+<p>若想要自定义设置密码策略，可以通过<code> set global 字段名=自定义值</code>设置validate_password_policy属性或其它属性来实现。</p>
+<h3 id="2-mysql用户权限">2. MySQL用户权限</h3><ul>
+<li>数据库授权,一般用户权限有以下几种：
+alter: 修改已存在的数据表(例如增加/删除列)和索引
+create: 建立新的数据库或数据表
+delete: 删除表的记录
+drop: 删除数据表或数据库
+index: 建立或删除索引
+insert: 增加表的记录
+select: 显示/搜索表的记录
+update: 修改表中已存在的记录</li>
+<li>特别的权限
+ALL: 允许做任何事(和root一样)
+USAGE: 只允许登录–其它什么也不允许做</li>
+</ul>
+<h3 id="3-mysql授权命令">3. MySQL授权命令</h3><p>（1）授权命令格式：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"> grant privileges ON database.table TO &#39;username&#39;[@&#39;host&#39;] [with grant option]
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>privileges (权限列表)，可以是 all ，表示所有权限，也可以是 select、update 等权限，多个权限之间用逗号分开。
+ON 用来指定权限针对哪些库和表，格式为 数据库.表名 ，点号前面用来指定数据库名，点号后面用来指定表名， . 表示所有数据库所有表。
+TO 表示将权限赋予某个用户, 格式为 username@host ，@前面为用户名，@后面接限制的主机，可以是IP、IP段、域名以及%，%表示任何地方。
+WITH GRANT OPTION 这个选项表示该用户可以将自己拥有的权限授权给别人。</p>
+</blockquote>
+<p>（2）撤销用户权限：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"> revoke privileges ON database.table FORM &#39;用户名&#39;[@&#39;主机&#39;];
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>（3）授权原则说明：
+只授予能满足需要的最小权限，比如用户只是需要查询，那就只给select权限就可以了，不要给用户赋予update、insert或者delete权限。
+创建用户的时候限制用户的登录主机，一般是限制成指定IP或者内网IP段。
+初始化数据库的时候删除没有密码的用户，安装完数据库的时候会自动创建一些用户，这些用户默认没有密码。
+为每个用户设置满足密码复杂度的密码。
+定期清理不需要的用户，回收权限或者删除用户。</p>
+<h3 id="4-windows普通用户运行mysql服务">4. Windows普通用户运行MySQL服务</h3><p>在Windows系统中，若不进行特殊配置则服务默认以System最高权限运行，这在实际生产环境中是不允许的。需要创建普通用户，并通过服务修改运行用户，以普通用户进行运行。</p>
+<h3 id="5-数据库备份">5. 数据库备份</h3><p>mysqldump 是 MySQL 自带的逻辑备份工具。它的备份原理是通过协议连接到 MySQL 数据库，将需要备份的数据查询出来，将查询出的数据转换成对应的insert 语句，当需要还原这些数据时，只要执行这些 insert 语句，即可将对应的数据还原。
+（1）命令格式为：
+mysqldump [选项] 数据库名 [表名] &gt; 脚本名</p>
+<table>
+  <thead>
+      <tr>
+          <th>&ndash;host</th>
+          <th>-h</th>
+          <th>服务器IP地址</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>&ndash;port</td>
+          <td>-P</td>
+          <td>服务器端口号</td>
+      </tr>
+      <tr>
+          <td>&ndash;user</td>
+          <td>-u</td>
+          <td>MySQL用户名</td>
+      </tr>
+      <tr>
+          <td>&ndash;password</td>
+          <td>-p</td>
+          <td>MySQL密码</td>
+      </tr>
+      <tr>
+          <td>&ndash;databases</td>
+          <td></td>
+          <td>指定要备份的数据库</td>
+      </tr>
+      <tr>
+          <td>&ndash;all-databases</td>
+          <td></td>
+          <td>备份mysql服务器上的所有数据库</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="实验原理">【实验原理】</h2><p>分别从账号、口令安全、访问控制、安全审计、数据备份、补丁等角度对MySql数据库进行加固。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows server 2016一台；</li>
+<li>数据库：MySQL 5.7.34。</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><ol>
+<li>通过命令查找匿名账户并删除。</li>
+<li>通过密码插件，加固口令。</li>
+<li>通过审计插件记录数据库操作。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-登录mysql服务">1. 登录mysql服务。</h3><p>（1）登录实验拓扑中的Window2016设备，登录用户名/密码为Administrator/com.1234。
+（2）调用cmd，输入如下命令，回车键登录mysql,密码为123456。如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysql -uroot -p
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-3b0096464d89.webp">
+    <img src="/images/emergency/em-3b0096464d89.webp"
+         alt="MySQL 安全加固：1. 登录mysql服务。 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1095" height="442"/>
+</a></p>
+<h3 id="2-口令加固">2. 口令加固</h3><p>（1）validate_password 是 mysql5.6以后可以引入的一个新密码校验插件, 管理用户密码长度、强度等。validate_password文件名后缀根据平台的不同而不同（例如，.so对于Unix和类Unix系统，.dll对于Windows）。
+（2）安装插件：输入如下命令查看插件，通过查看当前插件信息，了解到当前环境并没有开启插件。如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"> show plugins;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a587c5502c51.webp">
+    <img src="/images/emergency/em-a587c5502c51.webp"
+         alt="MySQL 安全加固：2. 口令加固 配图 2"
+         
+         loading="lazy" decoding="async" width="1137" height="1029"/>
+</a></p>
+<p>（3）执行如下命令，安装插件。如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"> install plugin validate_password soname &#39;validate_password.dll&#39;;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ebc31ca50579.webp">
+    <img src="/images/emergency/em-ebc31ca50579.webp"
+         alt="MySQL 安全加固：2. 口令加固 配图 3"
+         
+         loading="lazy" decoding="async" width="985" height="57"/>
+</a></p>
+<p>（4）执行如下命令，查看当前密码规则强度。如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"> SELECT @@validate_password_policy;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d7e6a075b4a8.webp">
+    <img src="/images/emergency/em-d7e6a075b4a8.webp"
+         alt="MySQL 安全加固：2. 口令加固 配图 4"
+         
+         loading="lazy" decoding="async" width="610" height="208"/>
+</a></p>
+<p>（5）查看密码策略的具体信息。如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"> SHOW VARIABLES LIKE &#39;validate_password%&#39;;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8911ee3fa0d9.webp">
+    <img src="/images/emergency/em-8911ee3fa0d9.webp"
+         alt="MySQL 安全加固：2. 口令加固 配图 5"
+         
+         loading="lazy" decoding="async" width="786" height="376"/>
+</a></p>
+<blockquote>
+<p>validate_password_number_count ：密码中至少含有的数字个数，当密码策略是MEDIUM或以上时生效。
+validate_password_special_char_count ：密码中非英文数字等特殊字符的个数，当密码策略是MEDIUM或以上时生效。
+validate_password_mixed_case_count ：密码中英文字符大小写的个数，当密码策略是MEDIUM或以上时生效。
+validate_password_length ：密码的长度
+validate_password_dictionary_file ：指定密码验证的字典文件路径。
+validate_password_policy ：这个参数可以设为0、1、2，分别代表从低到高的密码强度，此参数的默认值为1，如果想将密码强度改弱，则更改此参数为0。</p>
+</blockquote>
+<p>所以，不仅可以通过设置validate_password_policy属性来修改密码强度，还可以通过修改其它属性。只是通过validate_password_policy比较方便。
+（6）当开启默认口令策略后，此时若新创建一个弱口令用户，会进行错误提醒。如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"> CREATE USER &#34;test1&#34;@&#34;localhost&#34; IDENTIFIED BY &#34;123456&#34;;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-22ee91a1bb08.webp">
+    <img src="/images/emergency/em-22ee91a1bb08.webp"
+         alt="MySQL 安全加固：2. 口令加固 配图 6"
+         
+         loading="lazy" decoding="async" width="1197" height="87"/>
+</a></p>
+<h3 id="3-账户配置">3. 账户配置</h3><p>（1）检查匿名账户：如果在安装MySQL的时候没有特殊措施，那么mysql会默认含有匿名用户，如下结果：输入exit退出root用户登录，直接执行mysql ，不指定用户信息便能够登录。如图所示，登录成功说明存在匿名账户。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-548974476f47.webp">
+    <img src="/images/emergency/em-548974476f47.webp"
+         alt="MySQL 安全加固：3. 账户配置 配图 7"
+         
+         loading="lazy" decoding="async" width="1096" height="402"/>
+</a></p>
+<p>（2）执行exit退出匿名账户登录，切换root账户，执行如下命令，查看匿名账户。如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"> SELECT user,authentication_string FROM mysql.user;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-86870ce8a664.webp">
+    <img src="/images/emergency/em-86870ce8a664.webp"
+         alt="MySQL 安全加固：3. 账户配置 配图 8"
+         
+         loading="lazy" decoding="async" width="1128" height="717"/>
+</a></p>
+<p>（3）执行如下命令删除匿名账户。如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"> DELETE FROM mysql.user WHERE user=&#34;&#34;;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-20b4000721f3.webp">
+    <img src="/images/emergency/em-20b4000721f3.webp"
+         alt="屏幕截图 2024-05-18 202735"
+         
+         loading="lazy" decoding="async" width="941" height="373"/>
+</a></p>
+<p>（4）删除无关账户：如果与业务和数据库无关的账号应删除。
+（5）修改默认root管理用户。如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">use mysql;（切换到mysql数据库）
+</span></span><span class="line"><span class="cl">UPDATE user SET user=&#34;newroot&#34; WHERE user=&#34;root&#34;;（更新root用户的用户名为newroot）
+</span></span><span class="line"><span class="cl">FLUSH PRIVILEGES;（刷新权限，将使更新后的用户名生效）
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5d9c7ae442d8.webp">
+    <img src="/images/emergency/em-5d9c7ae442d8.webp"
+         alt="MySQL 安全加固：3. 账户配置 配图 10"
+         
+         loading="lazy" decoding="async" width="810" height="241"/>
+</a></p>
+<h3 id="4-权限与访问控制">4. 权限与访问控制</h3><blockquote>
+<ul>
+<li>数据库授权，一般用户权限有以下几种：
+alter: 修改已存在的数据表(例如增加/删除列)和索引
+create: 建立新的数据库或数据表
+delete: 删除表的记录
+drop: 删除数据表或数据库
+index: 建立或删除索引
+insert: 增加表的记录
+select: 显示/搜索表的记录
+update: 修改表中已存在的记录</li>
+<li>特别的权限
+ALL: 允许做任何事(和root一样)
+USAGE: 只允许登录–其它什么也不允许做</li>
+</ul>
+</blockquote>
+<p>（1）查看用户权限：通过命令可以看出，tt用户仅有登录权限。如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">SELECT user,host FROM user;
+</span></span><span class="line"><span class="cl">SHOW GRANTS FOR tt@&#34;localhost&#34;;（用来显示指定用户在特定主机上的权限信息。其中，&#34;tt&#34; 是用户名，&#34;localhost&#34; 是主机名。该命令会显示用户 &#34;tt&#34; 在 &#34;localhost&#34; 上的授权情况，包括其具有的权限以及可以操作的数据库和表等信息。）
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1e667ef8452b.webp">
+    <img src="/images/emergency/em-1e667ef8452b.webp"
+         alt="MySQL 安全加固：4. 权限与访问控制 配图 11"
+         
+         loading="lazy" decoding="async" width="666" height="516"/>
+</a></p>
+<p>（2）通过 tt用户登录mysql，密码为123456，可以看到仅有一个系统库，但并不能进行任何操作。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1b4e8bbf1e1d.webp">
+    <img src="/images/emergency/em-1b4e8bbf1e1d.webp"
+         alt="MySQL 安全加固：4. 权限与访问控制 配图 12"
+         
+         loading="lazy" decoding="async" width="1104" height="603"/>
+</a></p>
+<p>（3）切换到root用户，通过命令赋予tt用户其它权限。如图所示。
+注：此时用newroot账户登录数据库。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">GRANT SELECT,INSERT,UPDATE,DELETE ON tt.* TO tt@’localhost’ IDENTIFIED BY ‘Asxz!@#9’;（该命令是在MySQL数据库中授予用户 tt 权限，允许该用户具有对 tt 数据库的 SELECT、INSERT、UPDATE 和 DELETE 操作权限。用户验证信息为用户名 tt 和密码 Asxz!@#9。用户只能在本地主机（localhost）上进行操作。）
+</span></span><span class="line"><span class="cl">FLUSH PRIVILEGES;(重新加载授权表以确保任何更改都被生效。)
+</span></span><span class="line"><span class="cl">SHOW GRANTS FOR tt@&#34;localhost&#34;;(显示在本地主机上访问tt数据库时授予tt用户的权限)
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-33b8f3a931dd.webp">
+    <img src="/images/emergency/em-33b8f3a931dd.webp"
+         alt="MySQL 安全加固：4. 权限与访问控制 配图 13"
+         
+         loading="lazy" decoding="async" width="1098" height="424"/>
+</a></p>
+<p>（4）赋予tt权限</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d40603712214.webp">
+    <img src="/images/emergency/em-d40603712214.webp"
+         alt="MySQL 安全加固：4. 权限与访问控制 配图 14"
+         
+         loading="lazy" decoding="async" width="1246" height="397"/>
+</a></p>
+<p>（5）切换到tt用户，登录密码为Asxz!@#9，可以看到对tt用户具有了查看权限，并且通过写入信息可以确定具有增加数据权限。如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">SHOW DATABASES;
+</span></span><span class="line"><span class="cl">USE tt;
+</span></span><span class="line"><span class="cl">INSERT INTO t （id，name,password） VALUES (1,’t1’,’123456’);
+</span></span><span class="line"><span class="cl">SELECT * FROM t;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b6e56473a853.webp">
+    <img src="/images/emergency/em-b6e56473a853.webp"
+         alt="MySQL 安全加固：4. 权限与访问控制 配图 15"
+         
+         loading="lazy" decoding="async" width="919" height="594"/>
+</a></p>
+<p>（6）运行账户：右击任务栏，选择启动任务管理器。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-baf5263d23d8.webp">
+    <img src="/images/emergency/em-baf5263d23d8.webp"
+         alt="MySQL 安全加固：4. 权限与访问控制 配图 16"
+         
+         loading="lazy" decoding="async" width="522" height="764"/>
+</a></p>
+<p>（7）在【详细信息】页面，可以看到mysql服务使以system 权限运行，即windows系统最高权限。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e88111b46949.webp">
+    <img src="/images/emergency/em-e88111b46949.webp"
+         alt="MySQL 安全加固：4. 权限与访问控制 配图 17"
+         
+         loading="lazy" decoding="async" width="1141" height="942"/>
+</a></p>
+<p>（8）需更改为普通用户运行mysql服务：首先添加mysql用户，如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">net user mysql Asxz123q /add
+</span></span><span class="line"><span class="cl">net localgroup users mysql /del
+</span></span><span class="line"><span class="cl">net user mysql
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ab532d267492.webp">
+    <img src="/images/emergency/em-ab532d267492.webp"
+         alt="MySQL 安全加固：4. 权限与访问控制 配图 18"
+         
+         loading="lazy" decoding="async" width="772" height="969"/>
+</a></p>
+<p>（9）设置目录权限，进入C盘，右击MYSQL安装目录MySQL【属性】选项。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5d70c24fd17d.webp">
+    <img src="/images/emergency/em-5d70c24fd17d.webp"
+         alt="MySQL 安全加固：4. 权限与访问控制 配图 19"
+         
+         loading="lazy" decoding="async" width="1299" height="945"/>
+</a></p>
+<p>（10）单击【安全】选项卡，然后单击【编辑】按钮，在弹出的对话框中，单击【添加】按钮，弹出【选择用户或组】对话框，在【输入对象名称来选择】配置模块中输入mysql，然后单击【检查名称】按钮，自动补全信息后，单击【确定】按钮，完成配置。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-6accb0385dd6.webp">
+    <img src="/images/emergency/em-6accb0385dd6.webp"
+         alt="MySQL 安全加固：4. 权限与访问控制 配图 20"
+         
+         loading="lazy" decoding="async" width="1440" height="1047"/>
+</a></p>
+<p>（11）权限保持默认，单击【应用】和【确定】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-bd37614b8c48.webp">
+    <img src="/images/emergency/em-bd37614b8c48.webp"
+         alt="MySQL 安全加固：4. 权限与访问控制 配图 21"
+         
+         loading="lazy" decoding="async" width="714" height="981"/>
+</a></p>
+<p>（12）进入 MYSQL目录同样的方式编辑DATA目录，选中 mysql用户后，单击【编辑】按钮，弹出【data的权限】对话框，修改该用户的权限，选中mysql用户后勾选修改与写入权限，单击【应用】和【确定】按钮。给mysql帐号读写权限。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1b62bfab7719.webp">
+    <img src="/images/emergency/em-1b62bfab7719.webp"
+         alt="MySQL 安全加固：4. 权限与访问控制 配图 22"
+         
+         loading="lazy" decoding="async" width="1440" height="1050"/>
+</a></p>
+<p>（13）services.msc 设置运行账户，单击【开始】→【Windows系统】→【运行】菜单，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9fc66e2c9d2c.webp">
+    <img src="/images/emergency/em-9fc66e2c9d2c.webp"
+         alt="MySQL 安全加固：4. 权限与访问控制 配图 23"
+         
+         loading="lazy" decoding="async" width="555" height="1167"/>
+</a></p>
+<p>（14）输入services.msc 并单击【确定】按钮，调出【服务】对话框。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2935f4c61aef.webp">
+    <img src="/images/emergency/em-2935f4c61aef.webp"
+         alt="MySQL 安全加固：4. 权限与访问控制 配图 24"
+         
+         loading="lazy" decoding="async" width="1440" height="1058"/>
+</a></p>
+<p>（15）找MySQL服务，并右击该服务，在弹出的菜单中单击【属性】选项。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9cc7f706dbc8.webp">
+    <img src="/images/emergency/em-9cc7f706dbc8.webp"
+         alt="MySQL 安全加固：4. 权限与访问控制 配图 25"
+         
+         loading="lazy" decoding="async" width="1391" height="1031"/>
+</a></p>
+<p>（16）在弹出的对话框中，单击【登录】选项卡，【此账户】输入mysql，并输入密码，密码为前边实验步骤中设置的密码Asxz123q，设置完成后，单击【确定】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9ca0552447f7.webp">
+    <img src="/images/emergency/em-9ca0552447f7.webp"
+         alt="MySQL 安全加固：4. 权限与访问控制 配图 26"
+         
+         loading="lazy" decoding="async" width="802" height="1024"/>
+</a></p>
+<p>（17）如有提示已授权弹窗直接点击【确定】按钮即可</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8ace9e5db489.webp">
+    <img src="/images/emergency/em-8ace9e5db489.webp"
+         alt="64a38859d2829"
+         
+         loading="lazy" decoding="async" width="661" height="324"/>
+</a></p>
+<p>（18）提示需要重新启动服务才可生效，点击确定。然后重启服务。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7ea425c4c40b.webp">
+    <img src="/images/emergency/em-7ea425c4c40b.webp"
+         alt="64a3886158720"
+         
+         loading="lazy" decoding="async" width="727" height="324"/>
+</a></p>
+<p>（19）右击MySQL服务，在弹出的菜单中点击【重新启动】选项。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-6cc24cf65d95.webp">
+    <img src="/images/emergency/em-6cc24cf65d95.webp"
+         alt="MySQL 安全加固：4. 权限与访问控制 配图 29"
+         
+         loading="lazy" decoding="async" width="1386" height="1013"/>
+</a></p>
+<p>（20）返回任务管理器，可以看到mysql服务已经更换为普通用户运行。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-62a78e30bcb4.webp">
+    <img src="/images/emergency/em-62a78e30bcb4.webp"
+         alt="MySQL 安全加固：4. 权限与访问控制 配图 30"
+         
+         loading="lazy" decoding="async" width="1138" height="1016"/>
+</a></p>
+<p>（21）可信任ip地址控制：只允许可信任的ip访问数据库，降低风险。在授权过程中，ip若是%代替，则表明任意主机均可登录。这里不再演示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"> select user,host from mysql.user；
+</span></span><span class="line"><span class="cl">用于从mysql.user表中选择用户和主机。
+</span></span><span class="line"><span class="cl">GRANT ALL PRIVILEGES ON *.* TO ‘可信任用户’@‘可信任ip’ IDENTIFIED BY ‘密码’ WITH GRANT OPTION；
+</span></span><span class="line"><span class="cl">该命令是授予一个受信任的用户在所有数据库和表上拥有所有权限的命令，该用户的IP地址也是受信任的，并且需要设置一个密码。其中，&#39;可信任用户&#39;是指该用户的用户名，&#39;可信任ip&#39;是指该用户的IP地址，&#39;密码&#39;是指该用户的密码。WITH GRANT OPTION选项允许该用户授予其他用户权限。
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>（22）连接数限制：通过命令可以查看当前连接数量最高为151。如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"> <span class="n">show</span> <span class="n">variables</span> <span class="n">like</span> <span class="err">‘</span><span class="n">max_connections</span><span class="err">’</span><span class="p">;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-fe2821c46100.webp">
+    <img src="/images/emergency/em-fe2821c46100.webp"
+         alt="MySQL 安全加固：4. 权限与访问控制 配图 31"
+         
+         loading="lazy" decoding="async" width="702" height="201"/>
+</a></p>
+<p>（23）修改C:\MySQL\MySQL Server 5.7\my.ini文件，重启服务。重新查询可以看到最大连接数已修改。如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"> # My.ini 修改下列信息
+</span></span><span class="line"><span class="cl">[mysqld]
+</span></span><span class="line"><span class="cl">Max_connections =30
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-02f287da07be.webp">
+    <img src="/images/emergency/em-02f287da07be.webp"
+         alt="MySQL 安全加固：4. 权限与访问控制 配图 32"
+         
+         loading="lazy" decoding="async" width="1410" height="1219"/>
+</a></p>
+<p>（24）重启服务</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"> # 重启mysql
+</span></span><span class="line"><span class="cl">net stop mysql57
+</span></span><span class="line"><span class="cl">net start mysql57
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4f59c363cbdb.webp">
+    <img src="/images/emergency/em-4f59c363cbdb.webp"
+         alt="MySQL 安全加固：4. 权限与访问控制 配图 33"
+         
+         loading="lazy" decoding="async" width="576" height="238"/>
+</a></p>
+<p>（25）修改并验证</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e2e3fcd0538e.webp">
+    <img src="/images/emergency/em-e2e3fcd0538e.webp"
+         alt="MySQL 安全加固：4. 权限与访问控制 配图 34"
+         
+         loading="lazy" decoding="async" width="1090" height="601"/>
+</a></p>
+<h3 id="5-日志审核">5. 日志审核</h3><p>（1）除了商业版的审计插件外，常见的还有三类审计插件Percona Audit Log Plugin、MariaDB Audit Plugin、McAfee MySQL Audit Plugin。这几个插件功能上大同小异，只是展示的内容和格式略有不同。
+（2）以MariaDB Audit Plugin为例，介绍如何采用插件的方式实现对Mysql数据的审计。
+（3）默认插件目录：如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"> <span class="n">show</span> <span class="n">variables</span> <span class="n">like</span> <span class="s1">&#39;plugin_dir&#39;</span><span class="p">;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f40f6271789a.webp">
+    <img src="/images/emergency/em-f40f6271789a.webp"
+         alt="MySQL 安全加固：5. 日志审核 配图 35"
+         
+         loading="lazy" decoding="async" width="831" height="202"/>
+</a></p>
+<p>（4）把C:\tools\文件夹下的server_audit.dll复制到对应的mysql插件库中C:\MySQL\MySQL Server 5.7\lib\plugin。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-6c4f2bcfe356.webp">
+    <img src="/images/emergency/em-6c4f2bcfe356.webp"
+         alt="MySQL 安全加固：5. 日志审核 配图 36"
+         
+         loading="lazy" decoding="async" width="1356" height="1222"/>
+</a></p>
+<p>（5）执行install安装命令。如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"> install plugin server_audit soname &#39;server_audit.dll&#39;;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7f35fcaa3dfc.webp">
+    <img src="/images/emergency/em-7f35fcaa3dfc.webp"
+         alt="MySQL 安全加固：5. 日志审核 配图 37"
+         
+         loading="lazy" decoding="async" width="835" height="73"/>
+</a></p>
+<p>（6）验证是否安装成功。如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"> <span class="n">show</span> <span class="n">variables</span> <span class="n">like</span> <span class="s1">&#39;%audit%&#39;</span><span class="p">;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f24864ea5724.webp">
+    <img src="/images/emergency/em-f24864ea5724.webp"
+         alt="MySQL 安全加固：5. 日志审核 配图 38"
+         
+         loading="lazy" decoding="async" width="861" height="622"/>
+</a></p>
+<blockquote>
+<p>server_audit_logging：启动或关闭审计；
+server_audit_events：指定记录事件的类型，可以用逗号分隔的多个值(connect,query,table) ，默认为空代表审计所有事件；
+server_audit_incl_users：指定哪些用户的活动将记录，默认审计所有用户，该变量比server_audit_excl_users优先级高；
+server_audit_excl_users：指定哪些用户行为不记录；
+server_audit_output_type：指定日志输出类型，可为SYSLOG或FILE，缺省输出至审计文件。</p>
+</blockquote>
+<p>（7）开启审计。如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"> set global server_audit_logging=on;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-aef65ab69068.webp">
+    <img src="/images/emergency/em-aef65ab69068.webp"
+         alt="MySQL 安全加固：5. 日志审核 配图 39"
+         
+         loading="lazy" decoding="async" width="654" height="69"/>
+</a></p>
+<p>（8）由于是验证测试，其余参数都按默认设置。
+（9）执行一些数据库操作：如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"> INSERT INTO tt.t (id,name,password) VALUES (2,’s2’,’12345600’);
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>!<a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5a5281153277.webp">
+    <img src="/images/emergency/em-5a5281153277.webp"
+         alt="MySQL 安全加固：5. 日志审核 配图 40"
+         
+         loading="lazy" decoding="async" width="978" height="75"/>
+</a></p>
+<p>（10）查看审计记录日志：日志文件server_audit.log默认在data目录下。可以看到刚执行的命令已经被记录。如图所示。（记录在一行，以时间记录分隔）</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7fea91f1e6f9.webp">
+    <img src="/images/emergency/em-7fea91f1e6f9.webp"
+         alt="MySQL 安全加固：5. 日志审核 配图 41"
+         
+         loading="lazy" decoding="async" width="1440" height="945"/>
+</a></p>
+<h3 id="6-备份">6. 备份</h3><p>（1）通过mysqldump进行数据库备份,若账户具有其他远程主机服务的权限，则可以将host参数更改为远程主机ip，进行远程备份。如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">Mysqldump --opt -–user=newroot --password=123456 --host=127.0.0.1 --events “tt” &gt; C:\tt.sql
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-88f6451fbe1f.webp">
+    <img src="/images/emergency/em-88f6451fbe1f.webp"
+         alt="MySQL 安全加固：6. 备份 配图 42"
+         
+         loading="lazy" decoding="async" width="1440" height="75"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-72adfac2ffa7.webp">
+    <img src="/images/emergency/em-72adfac2ffa7.webp"
+         alt="MySQL 安全加固：6. 备份 配图 43"
+         
+         loading="lazy" decoding="async" width="1311" height="955"/>
+</a></p>
+<p>（2）通过计划任务实现自动备份，创建脚本，其功能为备份tt数据库。如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"> rem ******Backup MySQL Start******
+</span></span><span class="line"><span class="cl">@echo off
+</span></span><span class="line"><span class="cl">::设置时间变量
+</span></span><span class="line"><span class="cl">set &#34;Ymd=%date:~0,4%%date:~5,2%%date:~8,2%&#34;
+</span></span><span class="line"><span class="cl">::创建存储的文件夹
+</span></span><span class="line"><span class="cl">if not exist &#34;C:\mysql_backup&#34; md &#34;C:\mysql_backup&#34;
+</span></span><span class="line"><span class="cl">::执行备份操作
+</span></span><span class="line"><span class="cl">mysqldump --opt --user=newroot --password=123456 --host=127.0.0.1  --default-character-set=utf8  --events &#34;tt&#34; &gt; C:\mysql_backup\backup_demo_%Ymd%.sql
+</span></span><span class="line"><span class="cl">::删除两周前的备份数据
+</span></span><span class="line"><span class="cl">forfiles /p &#34;C:\mysql_backup&#34; /m backup_*.sql -d -14 /c &#34;cmd /c del /f @path&#34;
+</span></span><span class="line"><span class="cl">@echo on
+</span></span><span class="line"><span class="cl">rem ******Backup MySQL End******
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-cb0284a5a53b.webp">
+    <img src="/images/emergency/em-cb0284a5a53b.webp"
+         alt="MySQL 安全加固：6. 备份 配图 44"
+         
+         loading="lazy" decoding="async" width="1440" height="405"/>
+</a></p>
+<p>（3）打开任务计划：单击【开始】→【Windows管理工具】→【任务计划程序】菜单，打开计划任务程序。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-84c9a33f011a.webp">
+    <img src="/images/emergency/em-84c9a33f011a.webp"
+         alt="MySQL 安全加固：6. 备份 配图 45"
+         
+         loading="lazy" decoding="async" width="511" height="1164"/>
+</a></p>
+<p>（4）单击【任务计划程序】右侧的【创建基本任务】链接。弹出【创建基本任务向导】对话框，首先进入【创建基本任务】步骤，【名称】输入mysql.backup，然后单击【下一步】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c175bfd6280a.webp">
+    <img src="/images/emergency/em-c175bfd6280a.webp"
+         alt="MySQL 安全加固：6. 备份 配图 46"
+         
+         loading="lazy" decoding="async" width="1440" height="1074"/>
+</a></p>
+<p>（5）进入【触发器】设置步骤，选择备份周期为【每周】。然后单击【下一步】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-974b939ab260.webp">
+    <img src="/images/emergency/em-974b939ab260.webp"
+         alt="MySQL 安全加固：6. 备份 配图 47"
+         
+         loading="lazy" decoding="async" width="1193" height="937"/>
+</a></p>
+<p>（6）因为本次仅做演示，所以默认下一步即可。在实际环境中，需根据需求进行调整，一般备份时间选择在深夜，因此时访问量人少。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-6901b3e79739.webp">
+    <img src="/images/emergency/em-6901b3e79739.webp"
+         alt="MySQL 安全加固：6. 备份 配图 48"
+         
+         loading="lazy" decoding="async" width="1202" height="949"/>
+</a></p>
+<p>（7）进入【操作】步骤，保持默认选择，单击【下一步】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-6523814e1826.webp">
+    <img src="/images/emergency/em-6523814e1826.webp"
+         alt="MySQL 安全加固：6. 备份 配图 49"
+         
+         loading="lazy" decoding="async" width="1200" height="945"/>
+</a></p>
+<p>（8）进入【启动程序】设置步骤，选择刚创建backup.bat 脚本文件，然后单击【下一步】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-91ec59bb781d.webp">
+    <img src="/images/emergency/em-91ec59bb781d.webp"
+         alt="MySQL 安全加固：6. 备份 配图 50"
+         
+         loading="lazy" decoding="async" width="1192" height="941"/>
+</a></p>
+<p>（9）进入【完成】步骤，确保配置无误后，单击【完成】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-967122c91f87.webp">
+    <img src="/images/emergency/em-967122c91f87.webp"
+         alt="MySQL 安全加固：6. 备份 配图 51"
+         
+         loading="lazy" decoding="async" width="1195" height="937"/>
+</a></p>
+<p>（10）在任务计划程序库中，可以看到刚创建的计划任务。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2740235cfd58.webp">
+    <img src="/images/emergency/em-2740235cfd58.webp"
+         alt="MySQL 安全加固：6. 备份 配图 52"
+         
+         loading="lazy" decoding="async" width="1440" height="442"/>
+</a></p>
+<p>（11）手动更改计算机当前时间或直接运行bat脚本。可以看到备份成功。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5d0ff03c9174.webp">
+    <img src="/images/emergency/em-5d0ff03c9174.webp"
+         alt="MySQL 安全加固：6. 备份 配图 53"
+         
+         loading="lazy" decoding="async" width="1440" height="530"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b548903aa9b8.webp">
+    <img src="/images/emergency/em-b548903aa9b8.webp"
+         alt="MySQL 安全加固：6. 备份 配图 54"
+         
+         loading="lazy" decoding="async" width="1329" height="733"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c74483fc5812.webp">
+    <img src="/images/emergency/em-c74483fc5812.webp"
+         alt="MySQL 安全加固：6. 备份 配图 55"
+         
+         loading="lazy" decoding="async" width="1164" height="849"/>
+</a></p>
+<h3 id="7-补丁">7. 补丁</h3><p>满足业务正常运行的前提下，安装新版本，修补漏洞。
+（1）修复mysql漏洞，一般升级对应的小版本官方发布最新的小版本即可。
+（2）注意查看对应数据库版本及操作平台信息及升级后可能触发的BUG信息。
+（3）确认当前业务使用，可能存在封装好无法改变的应用的脚本触发到BUG信息。</p>
+<h2 id="实验结果">【实验结果】</h2><ol>
+<li>mysql无匿名用户。</li>
+<li>无法创建弱口令用户。</li>
+<li>数据库操作被记录。</li>
+</ol>
+<h2 id="实验思考">【实验思考】</h2><p>如何通过审计插件记录数据库的操作？</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>MySQL 数据库备份与恢复</title>
+      <link>https://yuexuan521.github.io/zh/posts/mysql%E6%95%B0%E6%8D%AE%E5%BA%93%E5%A4%87%E4%BB%BD%E4%B8%8E%E6%81%A2%E5%A4%8D/</link>
+      <pubDate>Wed, 11 Feb 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/mysql%E6%95%B0%E6%8D%AE%E5%BA%93%E5%A4%87%E4%BB%BD%E4%B8%8E%E6%81%A2%E5%A4%8D/</guid>
+      <description>使用 mysqldump 与物理备份方式完成 MySQL 数据库备份，并验证不同场景下的恢复流程。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过本实验掌握并实现MySQL数据库备份。</p>
+<h2 id="知识点">【知识点】</h2><h3 id="1-数据库备份的概念">1. 数据库备份的概念</h3><h4 id="1数据库备份">（1）数据库备份</h4><p>数据库备份是指将数据库中的数据、表结构等信息保存到文件或者其他存储介质中，以便于日后恢复数据和表结构。</p>
+<h4 id="2数据库备份的意义和目的">（2）数据库备份的意义和目的</h4><ul>
+<li>数据丢失风险：避免由于硬件故障、软件问题、人为失误等情况导致数据丢失的风险。</li>
+<li>恢复旧数据：当数据被意外删除或损坏时，可以通过备份文件来恢复最近的可用数据。</li>
+<li>迁移和复制数据：备份是将一个数据库移到另一个服务器或在相同的服务器上创建一个新的副本的首要途径。</li>
+</ul>
+<h3 id="2-主流的备份技术">2. 主流的备份技术</h3><h4 id="1直接备份拷贝备份">（1）直接备份（拷贝备份）：</h4><p>即针对数据进行的备份，直接复制所要存储的数据，或者将数据转换为镜像保存在计算机中。诸如Ghost等备份软件，光盘刻录和移动盘存储均属此类。其采用的模式相对容易理解，分为归档与镜像两种。一是直接对文件进行复制，另一是把文件压成镜像存放。
+优点是方便易用，也是广大用户最为常用的。
+缺点是安全性较低，容易出错，其针对数据进行备份，如果文件本身出现错误或者损坏，那备份的数据同样出现问题,无法恢复。因此这种数据备份适用于常规数据备份或重要数据的初级备份。</p>
+<h4 id="2磁轨备份物理备份">（2）磁轨备份（物理备份）：</h4><p>这种备份技术的原理是直接对磁盘的磁轨进行扫描，并记录下磁轨的变化，所以这种数据备份技术也被称为物理级的数据备份。
+优点是非常精确，因为是直接记录磁轨的变化，所以出错率几乎为0，数据恢复也变得异常容易、可靠。这种数据技术通常应用在中高端的专业存储设备，部分中高端NAS（网络附加存储），这种数据备份技术在国外企业数据备份应用非常广泛。</p>
+<h3 id="3-数据备份的主要方式">3. 数据备份的主要方式</h3><p>如果一个对计算机备份程序不熟悉的人，可能会说备份不过是把计算机上的所有数据，拷贝一份而已。换句话说，如果在星期二晚上做备份，星期三没有更动计算机上的任何数据，那么星期三晚上做的备份，与前一天晚上做的，是完全一样的，这是备份的方式之一，但实在没有必要这样做，要了解备份，得先知道备份的种类。</p>
+<h4 id="1完全备份">（1）完全备份：</h4><p>完全备份（full backup），每个档案都会被写进备份档去。如上所述，如果两个时间点备份之间，数据没有任何更动，那么所有备份数据都是一样的。
+这问题出自备份系统不会检查自上次备份后，档案有没有被更动过；它只是机械性地将每个档案读出、写入，不管档案有没有被修改过。备份全部选中的文件及文件夹，并不依赖文件的存盘属性来确定备份哪些文件。
+这是不会一味采取完全备份的原因 — 每个档案都会被写到备份装置上。这表示即使所有档案都没有变动，还是会占据许多存储空间。如果每天变动的档案只有 10 MB，每晚却要花费 100 GB 的存储空间做备份，这绝对不是个好方法；这就是推出增量备份（incremental backups） 的主要原因。</p>
+<h4 id="2增量备份">（2）增量备份：</h4><p>跟完全备份不同，增量备份在做数据备份前会先判断，档案的最后修改时间是否比上次备份的时间晚。如果不是的话，那表示自上次备份后，这档案并没有被更动过，所以这次不需要备份。换句话说，如果修改日期比上次更动的日期晚，那么档案就被更动过，需要备份。
+增量备份常常跟完全备份合用（例如每个星期做完全备份，每天做增量备份）。
+使用增量备份最大的好处在于备份速度：它的速度比完整备份快上许多，同时由于增量备份在做备份前会自动判断备份时间点及文件是否已作改动，所以相对于完全备份其对于节省存储空间也大有益处。增量备份的不足之处在于数据还原的时间较长，效率相对较低，例如，如果要还原一个备份档案，必须把所有增量备份的磁盘都找一遍，直到找到为止，如果要复原整个档案系统，那就得先复原最近一次的完整备份，然后复原一个又一个的增量备份。
+要避免复原一个又一个的递增数据，提升数据的复原的效率，把做法稍微改变一下，就变成了差异备份（differential backup）。</p>
+<h4 id="3差异备份">（3）差异备份：</h4><p>差异备份与增量备份一样，都只备份更动过的数据。但前者的备份是【累积】（cumulative）—— 一个档案只要自上次完整备份后，曾被更新过，那么接下来每次做差异备份时，这个档案都会被备份（直到下一次完整备份为止）。
+这表示差异备份中的档案，都是自上次完全备份之后，曾被改变的档案。如果要复原整个系统，那么只要先复原完全备份，再复原最后一次的差异备份即可。
+跟增量备份所使用的策略一样，平时只要定期做一次完全备份，再定时做差异备份即可。
+所以，差异备份的大小，会随着时间过去而不断增加（假设在完全备份间，每天修改的档案都不一样）。以备份空间与速度来说，差异备份介于递增备份与完全备份之间；但不管是复原一个档案或是整个系统，速度通常比完全备份、增量备份快（因为要搜寻 / 复原的磁盘数目比较少）。
+基于这些特点，差异备份是值得考虑的方案，增量备份与差异备份技术在部分中高端的网络附加存储设备如IBM、HP等品牌的部分产品的附带软件中已内置。</p>
+<h3 id="4-mysqldump工具">4. mysqldump工具</h3><p>mysqldump 是 MySQL 自带的备份工具之一，可以将 MySQL 数据库中的数据和结构导出到一个 SQL 脚本文件。通常用于备份整个数据库或者备份单独的表。</p>
+<h4 id="1以下是-mysqldump-命令的基本语法">（1）以下是 mysqldump 命令的基本语法：</h4><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysqldump [OPTIONS] database [tables]
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>其中 OPTIONS 为选项；database 是要备份的数据库名字；tables 是可选的，表示只备份某些表，不指定则备份整个数据库。</p>
+</blockquote>
+<h4 id="2以下是-mysqldump-常用的参数解释">（2）以下是 mysqldump 常用的参数解释：</h4><table>
+  <thead>
+      <tr>
+          <th>参数</th>
+          <th>描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>-h</code>, <code>--host</code></td>
+          <td>数据库服务器IP地址或域名，默认为localhost</td>
+      </tr>
+      <tr>
+          <td><code>-P</code>, <code>--port</code></td>
+          <td>数据库服务端口，默认为3306</td>
+      </tr>
+      <tr>
+          <td><code>-u</code></td>
+          <td>连接MySQL服务器的用户名</td>
+      </tr>
+      <tr>
+          <td><code>-p</code></td>
+          <td>连接MySQL服务器的密码（实际使用时推荐在提示时输入或通过其他安全方式传递）</td>
+      </tr>
+      <tr>
+          <td><code>--databases</code></td>
+          <td>指定要备份的数据库列表</td>
+      </tr>
+      <tr>
+          <td><code>--all-databases</code></td>
+          <td>备份所有数据库</td>
+      </tr>
+      <tr>
+          <td><code>--tables</code></td>
+          <td>指定要备份的表列表（限于单个数据库）</td>
+      </tr>
+      <tr>
+          <td><code>--where</code></td>
+          <td>指定备份数据的筛选条件</td>
+      </tr>
+      <tr>
+          <td><code>--result-file</code></td>
+          <td>指定备份输出文件名</td>
+      </tr>
+      <tr>
+          <td><code>--compress</code></td>
+          <td>是否启用gzip压缩备份结果文件</td>
+      </tr>
+  </tbody>
+</table>
+<p>例如备份整个数据库 db_example 并保存到备份文件 db_example.sql 中，可以使用如下命令：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysqldump -u db_user -p --add-drop-table db_example &gt; db_example.sql
+</span></span><span class="line"><span class="cl">--add-drop-table: 这是一个命令行参数，表示在备份的SQL脚本中为每个表添加DROP TABLE语句。这样，在恢复数据库时，如果表已经存在，将会先被删除，然后再重新创建，保证备份数据能够完全覆盖旧的数据，避免潜在的冲突。
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>这会将 db_example 数据库中的数据和结构备份到 db_example.sql 文件中。当需要还原时，可以使用 MySQL 命令行或者其他 MySQL 后台管理工具执行该脚本来恢复数据表架构及其数据。</p>
+<h3 id="5windows批处理文件">5.Windows批处理文件</h3><p>在Windows系统中，批处理文件（也称为.bat文件）是一种可以由操作系统解释和执行的文本文件。它可以被用来实现自动化任务、编写系统脚本等。</p>
+<h4 id="1常用的批处理命令">（1）常用的批处理命令</h4><table>
+  <thead>
+      <tr>
+          <th>命令</th>
+          <th>描述</th>
+          <th>示例</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>echo</code></td>
+          <td>用于输出字符串或变量内容</td>
+          <td><code>Echo hello world</code></td>
+      </tr>
+      <tr>
+          <td><code>set</code></td>
+          <td>用于设置和显示批处理文件中的环境变量</td>
+          <td><code>Set a=1</code></td>
+      </tr>
+      <tr>
+          <td><code>if</code></td>
+          <td>用于条件判断</td>
+          <td><code>if %a%==1 echo the value of a is 1</code></td>
+      </tr>
+      <tr>
+          <td><code>for</code></td>
+          <td>用于针对一些文件或者文件夹进行批量操作</td>
+          <td><code>For /r &quot;c:\test&quot; %f in (*.txt) do echo %f</code></td>
+      </tr>
+      <tr>
+          <td><code>call</code></td>
+          <td>用于执行其他批处理文件</td>
+          <td><code>Call other_batch_file.bat</code></td>
+      </tr>
+      <tr>
+          <td><code>rem</code></td>
+          <td>注释命令，将后面的内容视为注释，不会被执行</td>
+          <td>`Rem ******Backup MySQL</td>
+      </tr>
+      <tr>
+          <td><code>forfiles</code></td>
+          <td>遍历指定目录及其子目录下的文件，并对符合条件的文件执行特定的操作</td>
+          <td><code>Forfiles /p &quot;C:\logs&quot; /s /m *.log /c &quot;cmd /c del @path&quot;</code></td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="2bat脚本示例">（2）Bat脚本示例</h4><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">@echo off 
+</span></span><span class="line"><span class="cl">rem 这是注释部分，不会被执行 
+</span></span><span class="line"><span class="cl">echo Hello World! 
+</span></span><span class="line"><span class="cl">pause exit
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>该脚本包含以下命令：
+@echo off：指定窗口不显示 CMD 命令的执行过程。
+rem：注释命令，将后面的内容视为注释，不会被执行。
+echo：输出命令，将指定的内容输出到控制台上。
+pause：暂停命令，使脚本在执行过程中暂停，等待用户按下任意键后继续执行。
+exit：结束命令，使脚本执行过程结束并退出 CMD 窗口。
+当双击该脚本文件时，CMD 窗口会打开并输出“Hello World!”，然后等待用户按下任意键后退出。</p>
+</blockquote>
+<h3 id="6mysql常见的命令">6.Mysql常见的命令</h3><table>
+  <thead>
+      <tr>
+          <th>命令</th>
+          <th>描述</th>
+          <th>示例</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>CREATE DATABASE db_name;</code></td>
+          <td>创建数据库命令</td>
+          <td><code>CREATE DATABASE test;</code></td>
+      </tr>
+      <tr>
+          <td><code>SHOW DATABASES;</code></td>
+          <td>显示当前所有数据库</td>
+          <td><code>SHOW DATABASES;</code></td>
+      </tr>
+      <tr>
+          <td><code>USE db_name;</code></td>
+          <td>进入某个数据库</td>
+          <td><code>USE test;</code></td>
+      </tr>
+      <tr>
+          <td><code>SHOW TABLES;</code></td>
+          <td>显示当前选中数据库中所有表</td>
+          <td><code>SHOW TABLES;</code></td>
+      </tr>
+      <tr>
+          <td><code>CREATE TABLE 表格名 (列1 数据类型, 列2 数据类型);</code></td>
+          <td>新建表格，定义列名和数据类型</td>
+          <td><code>CREATE TABLE user (name VARCHAR(20), age INT);</code></td>
+      </tr>
+      <tr>
+          <td><code>DESC table_name;</code></td>
+          <td>查看表结构</td>
+          <td><code>DESC user;</code></td>
+      </tr>
+      <tr>
+          <td><code>INSERT INTO table_name(column1, column2) VALUES (value1, value2);</code></td>
+          <td>插入数据到指定表的列中</td>
+          <td><code>INSERT INTO user(name, age) VALUES ('Bob', 26);</code></td>
+      </tr>
+      <tr>
+          <td><code>SELECT * FROM table_name WHERE condition;</code></td>
+          <td>根据条件查询数据</td>
+          <td><code>SELECT * FROM user WHERE name='bob';</code></td>
+      </tr>
+      <tr>
+          <td><code>UPDATE table_name SET column1 = value1, column2 = value2 WHERE condition;</code></td>
+          <td>根据条件更新表中的数据</td>
+          <td><code>UPDATE user SET name = 'admin' WHERE name = 'bob';</code></td>
+      </tr>
+      <tr>
+          <td><code>DELETE FROM table_name WHERE condition;</code></td>
+          <td>根据条件删除数据</td>
+          <td><code>DELETE FROM user WHERE name = 'admin';</code></td>
+      </tr>
+      <tr>
+          <td><code>DROP DATABASE db_name;</code></td>
+          <td>删除数据库</td>
+          <td><code>DROP DATABASE test;</code></td>
+      </tr>
+      <tr>
+          <td><code>SOURCE 文件路径;</code></td>
+          <td>执行外部SQL脚本文件</td>
+          <td><code>SOURCE /home/user/test.sql;</code></td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="7-windows计划任务">7. Windows计划任务</h3><p>Windows计划任务是Windows操作系统中的一项工具，可以用于自动化运行计算机上各种任务。它可以按预定时间、固定间隔或在计算机闲置期间执行程序，从而减轻用户的负担。
+通过Windows计划任务，用户可以方便地安排诸如备份、清理磁盘、更新软件、执行系统优化等任务，而这些任务通常需要人工干预才能完成。</p>
+<h2 id="实验原理">【实验原理】</h2><p>管理员使用mysqldump工具手动实施全部数据库备份和指定数据库备份；并结合.bat文件和制定Windows系统的计划任务，来实施数据库自动备份。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows server 2016一台；</li>
+<li>数据库：MySQL5.7.34；</li>
+<li>软件：mysqldump工具。</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><p>1.通过mysqldump工具对全部数据进行备份。
+2.通过mysqldump工具对指定数据库进行备份。
+3.通过编写bat脚本结合Windows计划任务实现自动备份数据库。</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1备份全部数据库">1.备份全部数据库</h3><p>（1）通过mysqldump进行全部数据库备份，若账户具有其他远程主机服务的权限，则可以将host参数更改为远程主机IP，进行远程备份。此处的密码为123456。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysqldump -u root -p --all-databases --host=127.0.0.1 &gt;c:\aa.sql
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ac74d9068798.webp">
+    <img src="/images/emergency/em-ac74d9068798.webp"
+         alt="MySQL 数据库备份与恢复：1.备份全部数据库 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1440" height="867"/>
+</a></p>
+<h3 id="2备份指定数据库">2.备份指定数据库</h3><p>（1）通过mysqldump进行指定数据库备份，若账户具有其他远程主机服务的权限，则可以将host参数更改为远程主机IP，进行远程备份。此处的密码为123456。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">mysqldump -u root -p tt --host=127.0.0.1 &gt;c:\tt.sql
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8a4b2974b4e8.webp">
+    <img src="/images/emergency/em-8a4b2974b4e8.webp"
+         alt="MySQL 数据库备份与恢复：2.备份指定数据库 配图 2"
+         
+         loading="lazy" decoding="async" width="1440" height="1019"/>
+</a></p>
+<h3 id="3通过创建脚本备份">3.通过创建脚本备份</h3><p>（1）通过计划任务实现自动备份，创建脚本，其功能为备份tt数据库。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">rem ******Backup MySQL Start******
+</span></span><span class="line"><span class="cl">@echo off
+</span></span><span class="line"><span class="cl">::设置时间变量
+</span></span><span class="line"><span class="cl">set &#34;Ymd=%date:~0,4%%date:~5,2%%date:~8,2%&#34;
+</span></span><span class="line"><span class="cl">::创建存储的文件夹
+</span></span><span class="line"><span class="cl">if not exist &#34;C:\mysql_backup&#34; md &#34;C:\mysql_backup&#34;
+</span></span><span class="line"><span class="cl">::执行备份操作
+</span></span><span class="line"><span class="cl">mysqldump --opt --user=root --password=123456 --host=127.0.0.1  --default-character-set=utf8  --events &#34;tt&#34; &gt; C:\mysql_backup\backup_demo_%Ymd%.sql
+</span></span><span class="line"><span class="cl">::删除两周前的备份数据
+</span></span><span class="line"><span class="cl">forfiles /p &#34;C:\mysql_backup&#34; /m backup_*.sql -d -14 /c &#34;cmd /c del /f @path&#34;
+</span></span><span class="line"><span class="cl">@echo on
+</span></span><span class="line"><span class="cl">rem ******Backup MySQL End******
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7701e7360616.webp">
+    <img src="/images/emergency/em-7701e7360616.webp"
+         alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 3"
+         
+         loading="lazy" decoding="async" width="1440" height="738"/>
+</a></p>
+<p>（2）打开任务计划：单击【开始】→【Windows管理工具】→【任务计划程序】。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c09a2a23a5f7.webp">
+    <img src="/images/emergency/em-c09a2a23a5f7.webp"
+         alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 4"
+         
+         loading="lazy" decoding="async" width="1102" height="1162"/>
+</a></p>
+<p>（3）单击创建基本任务，输入名称、描述后进行下一步。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-524c2c02895c.webp">
+    <img src="/images/emergency/em-524c2c02895c.webp"
+         alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 5"
+         
+         loading="lazy" decoding="async" width="1440" height="1055"/>
+</a></p>
+<p>（4）选择备份周期为每周。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d95b65b974c3.webp">
+    <img src="/images/emergency/em-d95b65b974c3.webp"
+         alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 6"
+         
+         loading="lazy" decoding="async" width="1194" height="942"/>
+</a></p>
+<p>（5）因为本次仅做演示，所以默认下一步即可。在实际环境中，需根据需求进行调整，一般备份时间选择在深夜，因此时访问量人少。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-72ec39b7df32.webp">
+    <img src="/images/emergency/em-72ec39b7df32.webp"
+         alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 7"
+         
+         loading="lazy" decoding="async" width="1200" height="943"/>
+</a></p>
+<p>（6）默认下一步。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f829f84232a5.webp">
+    <img src="/images/emergency/em-f829f84232a5.webp"
+         alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 8"
+         
+         loading="lazy" decoding="async" width="1196" height="942"/>
+</a></p>
+<p>（7）通过浏览，选择刚创建backup.bat脚本文件。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9514736b360b.webp">
+    <img src="/images/emergency/em-9514736b360b.webp"
+         alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 9"
+         
+         loading="lazy" decoding="async" width="1197" height="944"/>
+</a></p>
+<p>（8）确定任务内容无误后，单击完成。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9cf31e2e9d60.webp">
+    <img src="/images/emergency/em-9cf31e2e9d60.webp"
+         alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 10"
+         
+         loading="lazy" decoding="async" width="1193" height="944"/>
+</a></p>
+<p>（9）在任务计划程序库中，可以看到刚创建的计划任务。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b5aeb5b787de.webp">
+    <img src="/images/emergency/em-b5aeb5b787de.webp"
+         alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 11"
+         
+         loading="lazy" decoding="async" width="1440" height="503"/>
+</a></p>
+<p>（10）手动更改计算机当前时间或直接运行bat脚本，可以看到备份成功。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e00fc0a850b9.webp">
+    <img src="/images/emergency/em-e00fc0a850b9.webp"
+         alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 12"
+         
+         loading="lazy" decoding="async" width="1440" height="508"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b4400e66b977.webp">
+    <img src="/images/emergency/em-b4400e66b977.webp"
+         alt="MySQL 数据库备份与恢复：3.通过创建脚本备份 配图 13"
+         
+         loading="lazy" decoding="async" width="1440" height="771"/>
+</a></p>
+<h3 id="4对备份文件进行恢复">4.对备份文件进行恢复</h3><p>（1）进入MySQL数据库，删除tt数据库。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">drop database tt;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f3645ffa0add.webp">
+    <img src="/images/emergency/em-f3645ffa0add.webp"
+         alt="MySQL 数据库备份与恢复：4.对备份文件进行恢复 配图 14"
+         
+         loading="lazy" decoding="async" width="1096" height="511"/>
+</a></p>
+<p>（2）在恢复数据前，首先创建同名数据库，例如实验中要恢复的数据库名称为tt，首先创建一个名为tt的数据，并查看表信息。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">create database tt;  创建数据库tt
+</span></span><span class="line"><span class="cl">use tt;    进入数据tt
+</span></span><span class="line"><span class="cl">show tables;  查看tt数据库表信息
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f77dd59cce9a.webp">
+    <img src="/images/emergency/em-f77dd59cce9a.webp"
+         alt="MySQL 数据库备份与恢复：4.对备份文件进行恢复 配图 15"
+         
+         loading="lazy" decoding="async" width="553" height="274"/>
+</a></p>
+<p>（3）对空数据库进行数据恢复操作。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">source C:\mysql_backup\backup_demo_20230628.sql
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b083abc6a2e5.webp">
+    <img src="/images/emergency/em-b083abc6a2e5.webp"
+         alt="MySQL 数据库备份与恢复：4.对备份文件进行恢复 配图 16"
+         
+         loading="lazy" decoding="async" width="801" height="721"/>
+</a></p>
+<p>（4）查看source恢复的数据库</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-0bcc5816ccd6.webp">
+    <img src="/images/emergency/em-0bcc5816ccd6.webp"
+         alt="MySQL 数据库备份与恢复：4.对备份文件进行恢复 配图 17"
+         
+         loading="lazy" decoding="async" width="397" height="274"/>
+</a></p>
+<h2 id="实验结果">【实验结果】</h2><p>通过mysqldump工具对全部数据进行备份。
+通过mysqldump工具对指定数据库进行备份。
+通过编写bat脚本结合Windows计划任务实现自动备份数据库。</p>
+<h2 id="实验思考">【实验思考】</h2><p>数据备份后除了使用source恢复数据库外，还有执行什么命令可以恢复数据？</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

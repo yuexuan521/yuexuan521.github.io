@@ -1,0 +1,2707 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Windows on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/windows/</link>
+    <description>Recent content in Windows on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Tue, 13 Oct 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/windows/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>利用 PCHunter 分析恶意软件</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%88%A9%E7%94%A8pchunter%E5%88%86%E6%9E%90%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6/</link>
+      <pubDate>Tue, 13 Oct 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%88%A9%E7%94%A8pchunter%E5%88%86%E6%9E%90%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6/</guid>
+      <description>使用 PCHunter 查看进程、驱动、服务与网络连接，排查潜伏的病毒木马。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>利用PCHunter工具数字校验功能分析排查webshell。</p>
+<h2 id="知识点">【知识点】</h2><p>PCHunter工具
+PCHunter是一款功能强大的Windows系统信息查看软件，同时也是一款强大的手工杀毒软件，用它不但可以查看各类系统信息，也可以揪出电脑中的潜伏的病毒木马。</p>
+<h3 id="1-pchunter工具的功能和作用">1. PCHunter工具的功能和作用</h3><p>（1）PCHunter的功能</p>
+<ul>
+<li>进程、线程、进程模块、进程窗口、进程内存信息查看，杀进程、杀线程、卸载模块等功能；</li>
+<li>内核驱动模块查看，支持内核驱动模块的内存拷贝；</li>
+<li>SSDT、Shadow SSDT、FSD、KBD、TCPIP、Classpnp、Atapi、Acpi、SCSI、IDT、GDT信息查看，并能检测和恢复ssdt hook和inline hook；</li>
+<li>CreateProcess、CreateThread、LoadImage、CmpCallback、BugCheckCallback、Shutdown、Lego等Notify Routine信息查看，并支持对这些Notify Routine的删除；</li>
+<li>端口信息查看；</li>
+<li>查看消息钩子；</li>
+<li>内核模块的iat、eat、inline hook、patches检测和恢复；</li>
+<li>磁盘、卷、键盘、网络层等过滤驱动检测，并支持删除；</li>
+<li>注册表编辑；</li>
+<li>进程iat、eat、inline hook、patches检测和恢复；</li>
+<li>文件系统查看，支持基本的文件操作；</li>
+<li>查看（编辑）IE插件、SPI、启动项、服务、Host文件、映像劫持、文件关联、系统防火墙规则、IME；</li>
+<li>ObjectType Hook检测和恢复；</li>
+<li>DPC定时器检测和删除；</li>
+<li>MBR Rootkit检测和修复；</li>
+<li>内核对象劫持检测；</li>
+<li>WorkerThread枚举；</li>
+<li>Ndis中一些回调信息枚举；</li>
+<li>硬件调试寄存器、调试相关API检测；</li>
+<li>枚举SFilter/Fltmgr的回调；</li>
+<li>系统用户名检测。</li>
+</ul>
+<h4 id="2颜色代表信息">（2）颜色代表信息</h4><p>同时，为了方便大家使用，还用不同的颜色表示不同的信息，如：</p>
+<ul>
+<li>紫红色：没有数字签名的、可疑的、数字签名有问题的；</li>
+<li>蓝色：不是微软数字签名的；</li>
+<li>黑色：微软数字签名的。</li>
+</ul>
+<h2 id="实验原理">【实验原理】</h2><p>PCHunter是一款用于Windows系统的系统分析和反恶意软件工具，它的原理主要基于系统内核和进程监控。
+PCHunter通过加载一个内核驱动程序到系统中，获得了对系统内核的访问权限。这使得PCHunter能够监控和分析系统的各个方面，包括进程、线程、模块、窗口、网络连接等。
+本实验需要掌握PCHunter数字签名校验功能排查可疑进程及程序的方法和清除恶意远程控制软件。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows server 2016一台；</li>
+<li>软件：NjRat 0.7D.exe工具、PCHunter64.exe工具。</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><p>利用PCHunter工具数字校验功能查找恶意进程并清除恶意远程控制软件。</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-配置pchunter并开启后门">1. 配置PCHunter并开启后门</h3><p>（1） 打开Windows2016，在桌面双击【实验工具】文件夹，找到【njRAT】文件双击【njRAT v0.7d.exe】或双击桌面【njRAT v0.7d.exe】快捷图标，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5fdc53c991a5.webp">
+    <img src="/images/emergency/em-5fdc53c991a5.webp"
+         alt="利用 PCHunter 分析恶意软件：1. 配置PCHunter并开启后门 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1440" height="1173"/>
+</a></p>
+<p>（2） 监听端口设定为5552，单击【start】，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1824ba032c42.webp">
+    <img src="/images/emergency/em-1824ba032c42.webp"
+         alt="利用 PCHunter 分析恶意软件：1. 配置PCHunter并开启后门 配图 2"
+         
+         loading="lazy" decoding="async" width="1440" height="561"/>
+</a></p>
+<p>（3） 单击【Builder】，【Host】设定为环回地址10.0.0.50，【Port】与【njRAT v0.7d.exe】程序打开时设定的端口保持一致，为5552端口，勾选【Protect Process[BSOD]】开启进程保护功能。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-288588916867.webp">
+    <img src="/images/emergency/em-288588916867.webp"
+         alt="利用 PCHunter 分析恶意软件：1. 配置PCHunter并开启后门 配图 3"
+         
+         loading="lazy" decoding="async" width="1440" height="571"/>
+</a></p>
+<p>（4） 单击【Build】生成shell后门【Server.exe】。保存后门程序，默认位置在C盘根目录。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-6f069b60580b.webp">
+    <img src="/images/emergency/em-6f069b60580b.webp"
+         alt="利用 PCHunter 分析恶意软件：1. 配置PCHunter并开启后门 配图 4"
+         
+         loading="lazy" decoding="async" width="1153" height="810"/>
+</a></p>
+<p>（5） 单击【保存】提示保存成功，在C盘根目录下找到后门程序【Server.exe】，双击【Server.exe】程序后，查看【njRAT v0.7d.exe】程序，发现被监听主机已上线。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-47ceba8acfee.webp">
+    <img src="/images/emergency/em-47ceba8acfee.webp"
+         alt="利用 PCHunter 分析恶意软件：1. 配置PCHunter并开启后门 配图 5"
+         
+         loading="lazy" decoding="async" width="1440" height="564"/>
+</a></p>
+<p>（6） 打开PCHunter工具分析进程以及数字签名问题。桌面上双击【实验工具】文件夹内【PCHunter_free】文件夹，找到【PCHunter64.exe】程序或双击桌面PCHunter64.exe快捷方式，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9378c08ebe91.webp">
+    <img src="/images/emergency/em-9378c08ebe91.webp"
+         alt="利用 PCHunter 分析恶意软件：1. 配置PCHunter并开启后门 配图 6"
+         
+         loading="lazy" decoding="async" width="1440" height="606"/>
+</a></p>
+<p>（7） 双击【PCHunter64.exe】程序，打开程序主界面后单击【进程】模块，找到后门程序【Server.exe】，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-744cc66f4f5b.webp">
+    <img src="/images/emergency/em-744cc66f4f5b.webp"
+         alt="利用 PCHunter 分析恶意软件：1. 配置PCHunter并开启后门 配图 7"
+         
+         loading="lazy" decoding="async" width="1440" height="889"/>
+</a></p>
+<p>可以看到后门和后门程序在进程中显示为蓝色字体（PCHunter的功能中有一项为“不同颜色表示不同的信息”，其中“蓝色字体”代表不是微软数字签名），若蓝色字体不是微软数字签名，则证明程序是有问题的。
+（8） 随后打开所有数字签名进行验证，可以右键选择任意一个蓝色字体的进程，单击【校验所有数字签名】。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-73a6faafe603.webp">
+    <img src="/images/emergency/em-73a6faafe603.webp"
+         alt="利用 PCHunter 分析恶意软件：1. 配置PCHunter并开启后门 配图 8"
+         
+         loading="lazy" decoding="async" width="1440" height="927"/>
+</a></p>
+<p>（9） 单击【校验所有数字签名】后，需要等待一段时间检测数字签名。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-dce5d10a6bd5.webp">
+    <img src="/images/emergency/em-dce5d10a6bd5.webp"
+         alt="64a2a8a508ed1"
+         
+         loading="lazy" decoding="async" width="782" height="503"/>
+</a></p>
+<p>（10） 在PCHunter的功能中有一项为不同颜色表示不同的信息，其中“紫红色”表示没有数字签名的、可疑的、数字签名有问题的程序。检测完毕后，已检测到【NjRat 0.7D.exe】、【Server.exe】两个程序文件，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c74173a6cfd9.webp">
+    <img src="/images/emergency/em-c74173a6cfd9.webp"
+         alt="利用 PCHunter 分析恶意软件：1. 配置PCHunter并开启后门 配图 10"
+         
+         loading="lazy" decoding="async" width="1440" height="573"/>
+</a></p>
+<h3 id="2-利用pchunter分析恶意程序">2. 利用PCHunter分析恶意程序</h3><p>（1） 遇到很多可疑的程序，在此通过【PCHunter】分析查找shell后门程序【server.exe*32】，选中右键单击【定位到进程文件】，如图所示。注：此处可查看定位其他紫红色的可疑程序。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-af24f7b14f1e.webp">
+    <img src="/images/emergency/em-af24f7b14f1e.webp"
+         alt="利用 PCHunter 分析恶意软件：2. 利用PCHunter分析恶意程序 配图 11"
+         
+         loading="lazy" decoding="async" width="1440" height="1051"/>
+</a></p>
+<p>（2） 定位到【server.exe*32】文件存储在【C:\Users\Administrator\AppData\Local\Temp\1】目录下，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-356102a28fb1.webp">
+    <img src="/images/emergency/em-356102a28fb1.webp"
+         alt="利用 PCHunter 分析恶意软件：2. 利用PCHunter分析恶意程序 配图 12"
+         
+         loading="lazy" decoding="async" width="1378" height="541"/>
+</a></p>
+<p>（3） 在【PCHunter】中再右键【Server.exe*32】程序，单击【查看进程文件属性】，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-590f0b49ee59.webp">
+    <img src="/images/emergency/em-590f0b49ee59.webp"
+         alt="利用 PCHunter 分析恶意软件：2. 利用PCHunter分析恶意程序 配图 13"
+         
+         loading="lazy" decoding="async" width="1440" height="1040"/>
+</a></p>
+<p>（4） 查看到【Server.exe*32】程序属性如图所示。可以看到对程序的描述很详细并且可以排查到应用程序创建日期及文件大小来确定是否为后门文件，利用PCHunter能快速进行定位可疑进程或程序。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9949726c92cd.webp">
+    <img src="/images/emergency/em-9949726c92cd.webp"
+         alt="利用 PCHunter 分析恶意软件：2. 利用PCHunter分析恶意程序 配图 14"
+         
+         loading="lazy" decoding="async" width="718" height="1123"/>
+</a></p>
+<p>（5） 单击PCHunter【网络】按钮，可查看到此时计算机与外界通信连接信息。通过网络连接信息，可获知【server.exe】程序已与外部建立网络通信。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-cfa822efff4f.webp">
+    <img src="/images/emergency/em-cfa822efff4f.webp"
+         alt="利用 PCHunter 分析恶意软件：2. 利用PCHunter分析恶意程序 配图 15"
+         
+         loading="lazy" decoding="async" width="1440" height="537"/>
+</a></p>
+<p>根据以上通过PCHunter收集的信息，初步可判断【server.exe】正在运行的程序为可疑程序，原因如下：</p>
+<blockquote>
+<p>1、 程序运行的目录为用户的临时目录，一般正常程序不会安装在临时目录。
+2、 程序与外部通信的端口【49670】，非常用端口。
+3、 校验所有进程数字签名时进程被标识为紫红色。</p>
+</blockquote>
+<p>（6） 打开Windows系统自带任务管理器，找到server.exe32进程，由于前面的判断，该程序为可疑程序。首先，通过Windows任务管理对其结束进程，观察是否对系统有影响。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7b9bed07e226.webp">
+    <img src="/images/emergency/em-7b9bed07e226.webp"
+         alt="利用 PCHunter 分析恶意软件：2. 利用PCHunter分析恶意程序 配图 16"
+         
+         loading="lazy" decoding="async" width="1134" height="1024"/>
+</a></p>
+<p>（7） 对进程【server.exe】结束任务，系统会弹出警告对话框，说明结束此进程会导致系统不稳定，询问是否要继续结束。此时勾选【放弃未保存的数据并关闭】，单击【关闭】按钮。系统会崩溃蓝屏。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-dd5533602c67.webp">
+    <img src="/images/emergency/em-dd5533602c67.webp"
+         alt="利用 PCHunter 分析恶意软件：2. 利用PCHunter分析恶意程序 配图 17"
+         
+         loading="lazy" decoding="async" width="1143" height="1024"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b0ec21f8b304.webp">
+    <img src="/images/emergency/em-b0ec21f8b304.webp"
+         alt="利用 PCHunter 分析恶意软件：2. 利用PCHunter分析恶意程序 配图 18"
+         
+         loading="lazy" decoding="async" width="1440" height="1148"/>
+</a></p>
+<p>（8） 以上操作说明，通过Windows的任务管理器对恶意进程操作是无效的，【环境释放】，重新【环境申请】，重复操作，生成【server.exe】并运行。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b9832e0afef2.webp">
+    <img src="/images/emergency/em-b9832e0afef2.webp"
+         alt="利用 PCHunter 分析恶意软件：2. 利用PCHunter分析恶意程序 配图 19"
+         
+         loading="lazy" decoding="async" width="1440" height="924"/>
+</a></p>
+<p>（9） 打开PCHunter，【进程】选项，并执行【校验所有数字签名】，找到【server.exe】，选中程序，在右键菜单中选择【结束进程】。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-04500b884549.webp">
+    <img src="/images/emergency/em-04500b884549.webp"
+         alt="利用 PCHunter 分析恶意软件：2. 利用PCHunter分析恶意程序 配图 20"
+         
+         loading="lazy" decoding="async" width="1368" height="780"/>
+</a></p>
+<p>（10） 此时，发现【server.exe】程序被结束，系统并没有再次发生蓝屏。同时删除【C:\Users\Administrator\AppData\Local\Temp\1\server.exe】文件。此时恶意远程控制软件被删除。</p>
+<h2 id="实验结果">【实验结果】</h2><p>通过使用PCHunter查找恶意远程控制软件进程，对软件运行环境分析，然后结束软件进程并删除软件程序，成功清理恶意远程控制软件。</p>
+<h2 id="实验思考">【实验思考】</h2><p>PCHunter是否可以保证100%清理恶意软件？</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>使用 Log Parser Lizard 进行 Windows 日志分析</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8log-parser-lizard%E8%BF%9B%E8%A1%8Cwindows%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90/</link>
+      <pubDate>Tue, 07 Jul 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8log-parser-lizard%E8%BF%9B%E8%A1%8Cwindows%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90/</guid>
+      <description>使用 Log Parser Lizard 对 Windows 日志进行查询、统计与归档，快速定位攻击行为。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过借助Log Parser Lizard工具对Windows服务器产生的大量系统日志进行分析、事件统计及事件归档。</p>
+<h2 id="知识点">【知识点】</h2><h3 id="1-windows日志分析思路">1. Windows日志分析思路</h3><h4 id="1黑客攻击思路">（1）黑客攻击思路</h4><p>在应急响应过程中，需要熟悉攻击者的一些攻击行为，比如有的攻击者首先会在操作系统爆破系统账号密码，然后进行远程登录该服务并在系统上添加恶意用户，并远程安装一些木马远控。</p>
+<h4 id="2日志分析思路">（2）日志分析思路</h4><p>当服务出现异常或故障的时候，这就需要对系统进行排查，当对Windows日志进行排查时，首先查看是否在短时间内有大量的登录事件，若短时间出现大量的登录事件有可能该系统被爆破攻击了，然后根据日志事件ID查看是否创建了不明用户的事件并进一步查看该不明用户是否进行登录和注销过，并记录两者时间，在该时间内进行排查该不明用户的行为，最后清除恶意行为和不明用户。</p>
+<h3 id="2-log-parser-lizard工具">2. Log Parser Lizard工具。</h3><p>Log Parser Lizard是一款强大好用的GUI图形界面版的日志分析工具，除了能分析Windows事件日志外，也能分析IIS的W3C日志，同时也支撑TSV/CSV/TEXT文件、Active Directory、注册表、Google BigQuery、MySQL、SQL Server等。这是一款用VC++.net写的日志分析增强工具。主要有以下特点：</p>
+<ul>
+<li>（1）封装了Log Parser命令（是微软出品的命令行形式的日志分析工具），带图形界面，大大降低了Log Parser的使用难度。</li>
+<li>（2）集成了几个开源工具，如log4net等。</li>
+<li>（3）集成了Infragistics.UltraChart.Core.v4.3、Infragistics.Excel.v4.3.dll等，使查询结果可以方便的以图表或Excel格式展示。</li>
+<li>（4）集成了常见的查询命令。</li>
+<li>（5）可以将查询过的命令保存下来，方便再次使用。
+Log Parser Lizard目前共有三个版本：免费版、标准版和专业版。免费版不支持升级、报表导出（Excel、Html、PDF等）等功能。可以在30天内试用所有的高级功能。</li>
+</ul>
+<h3 id="3-log-parser组成">3. Log Parser组成</h3><p>Log Parser由三个组件组成：输入格式，类似SQL的核心查询引擎，输出格式。</p>
+<h4 id="1输入格式">（1）输入格式：</h4><p>是通用日志或记录提供者；日志等同于SQL表中的行，并且输入格式可以认为是包含要处理的数据的SQL表。
+Log Parser的内置输入格式文件可以从以下数据中检索或处理指定数据：</p>
+<ul>
+<li>IIS日志文件（W3C，IIS，NCSA，集中式二进制日志，HTTP错误日志，URLScan日志，ODBC日志）</li>
+<li>Windows事件日志</li>
+<li>通用XML，CSV，TSV和W3C格式的文本文件（例如，Exchange跟踪日志文件，个人防火墙日志文件，WindowsMedia Services日志文件，FTP日志文件，SMTP日志文件等）</li>
+<li>Windows注册表</li>
+<li>活动目录对象</li>
+<li>文件和目录信息</li>
+<li>NetMon .cap捕获文件</li>
+<li>扩展/合并的NCSA日志文件</li>
+<li>ETW痕迹</li>
+<li>自定义插件（通过公共COM界面）</li>
+</ul>
+<h4 id="2常用输入格式">（2）常用输入格式</h4><ul>
+<li>Windows事件日志</li>
+<li>IIS日志文件</li>
+<li>Windows注册表</li>
+<li>XML，CSV等数据文件格式</li>
+<li>Windows事件日志EVT 文件格式生成的输入记录包含以下15列：</li>
+</ul>
+<table>
+  <thead>
+      <tr>
+          <th>序号</th>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>1</td>
+          <td>EventLog</td>
+          <td>STRING</td>
+          <td>Name of the Event Log or Event Log backup file containing this event</td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>RecordNumber</td>
+          <td>INTEGER</td>
+          <td>Index of this event in the Event Log or Event Log backup file containing this event</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>TimeGenerated</td>
+          <td>TIMESTAMP</td>
+          <td>The date and time at which the event was generated (local time) （日志产生事件）</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>TimeWritten</td>
+          <td>TIMESTAMP</td>
+          <td>The date and time at which the event was logged (local time)（日志记录事件）</td>
+      </tr>
+      <tr>
+          <td>5</td>
+          <td>EventID</td>
+          <td>INTEGER</td>
+          <td>The ID of the event（事件ID）</td>
+      </tr>
+      <tr>
+          <td>6</td>
+          <td>EventType</td>
+          <td>INTEGER</td>
+          <td>The numeric type of the event（事件类型号）</td>
+      </tr>
+      <tr>
+          <td>7</td>
+          <td>EventTypeName</td>
+          <td>STRING</td>
+          <td>The descriptive type of the event（事件类型名）</td>
+      </tr>
+      <tr>
+          <td>8</td>
+          <td>EventCategory</td>
+          <td>INTEGER</td>
+          <td>The numeric category of the event</td>
+      </tr>
+      <tr>
+          <td>9</td>
+          <td>EventCategoryName</td>
+          <td>STRING</td>
+          <td>The descriptive category of the event</td>
+      </tr>
+      <tr>
+          <td>10</td>
+          <td>SourceName</td>
+          <td>STRING</td>
+          <td>The source that generated the event（源名称）</td>
+      </tr>
+      <tr>
+          <td>11</td>
+          <td>Strings</td>
+          <td>STRING</td>
+          <td>The textual data associated with the event（文本数据集）</td>
+      </tr>
+      <tr>
+          <td>12</td>
+          <td>ComputerName</td>
+          <td>STRING</td>
+          <td>The name of the computer on which the event was generated（生成日志的计算机名称）</td>
+      </tr>
+      <tr>
+          <td>13</td>
+          <td>SID</td>
+          <td>STRING</td>
+          <td>The Security Identifier associated with the eventSID(安全ID)</td>
+      </tr>
+      <tr>
+          <td>14</td>
+          <td>Message</td>
+          <td>STRING</td>
+          <td>The full event message（全文消息）</td>
+      </tr>
+      <tr>
+          <td>15</td>
+          <td>Data</td>
+          <td>STRING</td>
+          <td>The binary data associated with the event</td>
+      </tr>
+  </tbody>
+</table>
+<ul>
+<li>IIS生成的日志文件记录包含以下列：</li>
+</ul>
+<table>
+  <thead>
+      <tr>
+          <th>序号</th>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>1</td>
+          <td>LogFilename</td>
+          <td>STRING</td>
+          <td>Full path of the log file containing this entry</td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>LogRow</td>
+          <td>INTEGER</td>
+          <td>Line in the log file containing this entry</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>UserIP</td>
+          <td>STRING</td>
+          <td>The IP address of the client that made the request</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>UserName</td>
+          <td>STRING</td>
+          <td>The name of the authenticated user that made the request, or NULL if the request was from an anonymous user</td>
+      </tr>
+      <tr>
+          <td>5</td>
+          <td>Date</td>
+          <td>TIMESTAMP</td>
+          <td>The date on which the request was served (local time)</td>
+      </tr>
+      <tr>
+          <td>6</td>
+          <td>Time</td>
+          <td>TIMESTAMP</td>
+          <td>The time at which the request was served (local time)</td>
+      </tr>
+      <tr>
+          <td>7</td>
+          <td>ServiceInstance</td>
+          <td>STRING</td>
+          <td>The IIS service name and site instance number that served the request</td>
+      </tr>
+      <tr>
+          <td>8</td>
+          <td>HostName</td>
+          <td>STRING</td>
+          <td>The name of the server that served the request</td>
+      </tr>
+      <tr>
+          <td>9</td>
+          <td>ServerIP</td>
+          <td>STRING</td>
+          <td>The IP address of the server that served the request</td>
+      </tr>
+      <tr>
+          <td>10</td>
+          <td>TimeTaken</td>
+          <td>INTEGER</td>
+          <td>The number of milliseconds elapsed since the moment the server received the request to the moment the server sent the last response chunk to the client</td>
+      </tr>
+      <tr>
+          <td>11</td>
+          <td>BytesSent</td>
+          <td>INTEGER</td>
+          <td>The number of bytes in the request sent by the client</td>
+      </tr>
+      <tr>
+          <td>12</td>
+          <td>BytesReceived</td>
+          <td>INTEGER</td>
+          <td>The number of bytes in the response sent by the server</td>
+      </tr>
+      <tr>
+          <td>13</td>
+          <td>StatusCode</td>
+          <td>INTEGER</td>
+          <td>The response HTTP or FTP status code</td>
+      </tr>
+      <tr>
+          <td>14</td>
+          <td>Win32StatusCode</td>
+          <td>INTEGER</td>
+          <td>The Windows status code associated with the response HTTP or FTP status code</td>
+      </tr>
+      <tr>
+          <td>15</td>
+          <td>RequestType</td>
+          <td>STRING</td>
+          <td>The HTTP request verb or FTP operation</td>
+      </tr>
+      <tr>
+          <td>16</td>
+          <td>Target</td>
+          <td>STRING</td>
+          <td>The HTTP request uri-stem or FTP operation target</td>
+      </tr>
+      <tr>
+          <td>17</td>
+          <td>Parameters</td>
+          <td>STRING</td>
+          <td>The HTTP request uri-query, or NULL if the requested URI did not include a uri-query</td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="3类似sql的核心引擎">（3）类似SQL的核心引擎：</h4><p>使用包含通用SQL语句（SELECT，WHERE，GROUP BY，HAVING，ORDER BY），聚合函数（SUM，COUNT，AVG， MAX，MIN）和丰富的功能集（例如SUBSTR，CASE，COALESCE，REVERSEDNS等）</p>
+<h4 id="4输出格式">（4）输出格式：</h4><p>它们可以被视为接收数据处理结果的SQL表。
+Log Parser的内置输出格式可以：
+将数据以不同格式（CSV，TSV，XML，W3C，用户定义的等）写入文本文件
+将数据显示到控制台或屏幕
+创建图表并将其保存为GIF或JPG图像文件
+将数据发送到SYSLOG服务器
+将数据发送到SQL数据库</p>
+<h3 id="4-evt-日志格式中重要的列strings文本数据集">4. EVT 日志格式中重要的列Strings文本数据集</h3><table>
+  <thead>
+      <tr>
+          <th>字段号</th>
+          <th>字段名称</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>0</td>
+          <td>安全IP（SID）</td>
+      </tr>
+      <tr>
+          <td>1</td>
+          <td>账号名称</td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>账户域</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>登录ID</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>安全ID</td>
+      </tr>
+      <tr>
+          <td>5</td>
+          <td>账户名</td>
+      </tr>
+      <tr>
+          <td>6</td>
+          <td>账户域</td>
+      </tr>
+      <tr>
+          <td>7</td>
+          <td>登录ID</td>
+      </tr>
+      <tr>
+          <td>8</td>
+          <td>登录类型</td>
+      </tr>
+      <tr>
+          <td>9</td>
+          <td>登录进程</td>
+      </tr>
+      <tr>
+          <td>10</td>
+          <td>身份验证数据包</td>
+      </tr>
+      <tr>
+          <td>11</td>
+          <td>网络账户名称</td>
+      </tr>
+      <tr>
+          <td>12</td>
+          <td>账号GUID</td>
+      </tr>
+      <tr>
+          <td>13</td>
+          <td>网络账户域</td>
+      </tr>
+      <tr>
+          <td>14</td>
+          <td>数据包名</td>
+      </tr>
+      <tr>
+          <td>15</td>
+          <td>密钥长度</td>
+      </tr>
+      <tr>
+          <td>16</td>
+          <td>进程ID</td>
+      </tr>
+      <tr>
+          <td>17</td>
+          <td>进程路径</td>
+      </tr>
+      <tr>
+          <td>18</td>
+          <td>源网络地址</td>
+      </tr>
+      <tr>
+          <td>19</td>
+          <td>源端口</td>
+      </tr>
+      <tr>
+          <td>20</td>
+          <td>模拟级别</td>
+      </tr>
+      <tr>
+          <td>21</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>22</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>23</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>24</td>
+          <td>虚拟账户</td>
+      </tr>
+      <tr>
+          <td>25</td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>26</td>
+          <td>提升的令牌</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="5-log-parser-中常用的sql查询命令和关键字">5. Log parser 中常用的SQL查询命令和关键字</h3><table>
+  <thead>
+      <tr>
+          <th>Sql关键字</th>
+          <th>功能</th>
+          <th>语句</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>SELECT</td>
+          <td>查询表中指定列的数据。</td>
+          <td>SELECT column1, column2, … FROM table_name;</td>
+      </tr>
+      <tr>
+          <td>AS</td>
+          <td>用于为查询、子查询和表达式创建别名</td>
+          <td>SELECT column1 AS ‘Alias1’, column2 AS ‘Alias2’ FROM table_name;</td>
+      </tr>
+      <tr>
+          <td>WHERE</td>
+          <td>从表中选择满足特定条件的行</td>
+          <td>SELECT column1, column2, … FROM table_name WHERE condition;</td>
+      </tr>
+      <tr>
+          <td>ORDER BY</td>
+          <td>按照指定列对结果进行排序</td>
+          <td>SELECT column1, column2, … FROM table_name ORDER BY column_name [ASC|DESC];</td>
+      </tr>
+      <tr>
+          <td>GROUP BY</td>
+          <td>将结果按照指定列进行分组，通常与聚合函数（AGGREGATE（））一起使用。</td>
+          <td>SELECT column1, AGGREGATE(column2) FROM table_name GROUP BY column1;</td>
+      </tr>
+      <tr>
+          <td>JOIN</td>
+          <td>用于从两个或多个表中获取数据并根据关系联接它们</td>
+          <td>SELECT table1.column1, table2.column2 FROM table1 JOIN table2 ON join_condition;</td>
+      </tr>
+      <tr>
+          <td>LIKE</td>
+          <td>查询符合给定模式的数据。</td>
+          <td>SELECT column1, column2, … FROM table_name WHERE column_name LIKE pattern;</td>
+      </tr>
+      <tr>
+          <td>IN</td>
+          <td>查询列中有指定值的所有行</td>
+          <td>SELECT column1, column2, … FROM table_name WHERE column_name IN (value1, value2, …);</td>
+      </tr>
+      <tr>
+          <td>NOT IN</td>
+          <td>查询列中没有指定值的所有行</td>
+          <td>SELECT column1, column2, … FROM table_name WHERE column_name NOT IN (value1, value2, …);</td>
+      </tr>
+      <tr>
+          <td>BETWEEN</td>
+          <td>查询在指定范围内的数据。</td>
+          <td>SELECT column1, column2, … FROM table_name WHERE column_name BETWEEN value1 AND value2;</td>
+      </tr>
+      <tr>
+          <td>EXISTS</td>
+          <td>测试子查询是否返回任何结果集</td>
+          <td>SELECT column1, column2, … FROM table_name WHERE EXISTS (SELECT * FROM table_name WHERE condition);</td>
+      </tr>
+      <tr>
+          <td>DISTINCT</td>
+          <td>查询表中唯一不同的值</td>
+          <td>SELECT DISTINCT column1, column2, … FROM table_name;</td>
+      </tr>
+      <tr>
+          <td>COUNT</td>
+          <td>用于计算表中行数或指定列非空值的数量。</td>
+          <td>SELECT COUNT(column_name) FROM table_name;</td>
+      </tr>
+      <tr>
+          <td>SUM</td>
+          <td>用于计算指定列的数值之和</td>
+          <td>SELECT SUM(column_name) FROM table_name;</td>
+      </tr>
+      <tr>
+          <td>AVG</td>
+          <td>用于计算指定列的平均值</td>
+          <td>SELECT AVG(column_name) FROM table_name;</td>
+      </tr>
+      <tr>
+          <td>MAX</td>
+          <td>用于获取指定列的最大值</td>
+          <td>SELECT MAX(column_name) FROM table_name;</td>
+      </tr>
+      <tr>
+          <td>MIN</td>
+          <td>用于获取指定列的最小值</td>
+          <td>SELECT MIN(column_name) FROM table_name;</td>
+      </tr>
+      <tr>
+          <td>AND</td>
+          <td>表示与运算，多个条件之间都必须满足才能返回结果。</td>
+          <td>SELECT * FROM mytable WHERE column1=‘value1’ AND column2=‘value2’;</td>
+      </tr>
+      <tr>
+          <td>OR</td>
+          <td>表示或运算，只要满足其中一个条件即可返回结果</td>
+          <td>SELECT * FROM mytable WHERE column1=‘value1’ OR column2=‘value2’;</td>
+      </tr>
+      <tr>
+          <td>NOT</td>
+          <td>表示非运算，用于取反，对一个条件取反后返回不符合该条件的所有结果。</td>
+          <td>SELECT * FROM mytable WHERE NOT column1=‘value1’;</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="6-log-parser的常用函数">6. Log Parser的常用函数</h3><table>
+  <thead>
+      <tr>
+          <th>函数</th>
+          <th>功能</th>
+          <th>示例</th>
+          <th>结果</th>
+          <th>解释</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>EXTRACT_TOKEN</td>
+          <td>从字符串中提取指定位置的标记（token）。</td>
+          <td>SELECT EXTRACT_TOKEN(‘Hello,World,OpenAI’, ‘,’, 2)</td>
+          <td>World</td>
+          <td>从字符串’Hello,World,OpenAI’中使用逗号作为分隔符提取第2个标记。</td>
+      </tr>
+      <tr>
+          <td>SUBSTR</td>
+          <td>返回字符串的子串</td>
+          <td>SELECT SUBSTR(‘Log Parser Lizard’, 5, 5)</td>
+          <td>Parser</td>
+          <td>从字符串’Log Parser Lizard’中提取从第5个字符开始长度为5的子串。</td>
+      </tr>
+      <tr>
+          <td>TO_UPPER</td>
+          <td>将字符串转换为大写</td>
+          <td>SELECT TO_UPPER(‘hello world’)</td>
+          <td>HELLO WORLD</td>
+          <td>将字符串’hello world’转换为大写形式。</td>
+      </tr>
+      <tr>
+          <td>TO_LOWER</td>
+          <td>将字符串转换为小写</td>
+          <td>SELECT TO_LOWER(‘HELLO WORLD’)</td>
+          <td>hello world</td>
+          <td>将字符串’HELLO WORLD’转换为小写形式。</td>
+      </tr>
+      <tr>
+          <td>CONCAT</td>
+          <td>将多个字符串连接成一个字符串</td>
+          <td>SELECT CONCAT(‘Hello’, ’ &lsquo;, ‘World’)</td>
+          <td>Hello World</td>
+          <td>将字符串’Hello’、空格字符和字符串’World’连接成一个字符串。</td>
+      </tr>
+      <tr>
+          <td>CAST</td>
+          <td>将字段转换为指定的数据类型</td>
+          <td>SELECT CAST(‘123’ AS INT)</td>
+          <td>123</td>
+          <td>将字符串’123’转换为整数类型。</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="实验原理">【实验原理】</h2><p>Log Parser Lizard是一款用于Windows服务器系统日志分析的工具，它能帮助管理员更好地了解系统运行状态、快速定位故障并进行性能优化。它支持多种数据源，包括文件、数据库、事件记录和IIS日志等，并提供丰富的分析和查询功能。
+Log Parser Lizard使用SQL语言作为查询语言，管理员利用Log Parser Lizard工具使用SQL语言对Windows服务器中产生的大量系统日志进行分析、事件统计及事件归档，最终判断出Windows服务器是否被攻击并排查分析出攻击者的行为，来进一步对系统事件及故障事件展开处理。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：windows server 2016一台；</li>
+<li>软件：Log Parser Lizard v7.8.0版本工具。</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><p>通过对Windows服务器日志的事件进行分析，掌握异常登录事件、系统事件及故障事件处理方法。</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1使用log-parser-lizard工具分析登录事件">1.使用Log Parser Lizard工具分析登录事件</h3><blockquote>
+<p>以下查询出来的日志条数以实际为准</p>
+</blockquote>
+<p>（1）打开Windows2016，用户名administrator，密码为com.1234登录到系统，桌面双击【Log Parser Lizard】程序，打开日志分析工具，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9d2d04844ae1.webp">
+    <img src="/images/emergency/em-9d2d04844ae1.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1440" height="900"/>
+</a></p>
+<p>（2）在【Home】菜单栏下单击【New Query】创建新的查询，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-fbb29c73d7f1.webp">
+    <img src="/images/emergency/em-fbb29c73d7f1.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 2"
+         
+         loading="lazy" decoding="async" width="1440" height="495"/>
+</a></p>
+<p>（3）输入select top 100 * from system语句，表示从系统日志中列出前100条日志信息，然后单击<a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-12165ef79c27.webp">
+    <img src="/images/emergency/em-12165ef79c27.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 3"
+         
+         loading="lazy" decoding="async" width="42" height="51"/>
+</a>按钮或单击F5按钮进行查询，然后就得到系统top 100日志信息，如图所示。</p>
+<blockquote>
+<p>在 SELECT 语句中，星号 * 表示选择所有列，而不需要将每个列名写出来</p>
+</blockquote>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-bd47de708374.webp">
+    <img src="/images/emergency/em-bd47de708374.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 4"
+         
+         loading="lazy" decoding="async" width="1440" height="989"/>
+</a></p>
+<p>（4）输入select * from security语句，按F5查询所有安全日志，共查询出1017条记录，耗时11s，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8a662eaaab8f.webp">
+    <img src="/images/emergency/em-8a662eaaab8f.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 5"
+         
+         loading="lazy" decoding="async" width="1392" height="834"/>
+</a></p>
+<p>（5）使用sql字段where过滤出事件ID为4624的事件来查询安全事件中的所有登录成功的事件，命令为：select * from security where eventid = 4624语句，然后单击<a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-12165ef79c27.webp">
+    <img src="/images/emergency/em-12165ef79c27.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 6"
+         
+         loading="lazy" decoding="async" width="42" height="51"/>
+</a> 按钮或单击F5按钮进行查询登录成功事件，共查询出136条登录成功事件，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c022bc7b3042.webp">
+    <img src="/images/emergency/em-c022bc7b3042.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 7"
+         
+         loading="lazy" decoding="async" width="1387" height="820"/>
+</a></p>
+<p>（6）输入select * from security where eventid = 4672语句，然后单击<a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-12165ef79c27.webp">
+    <img src="/images/emergency/em-12165ef79c27.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 8"
+         
+         loading="lazy" decoding="async" width="42" height="51"/>
+</a> 按钮或单击F5按钮进行查询使用超级管理员进行操作的记录，共查询出120条记录事件，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f8713d7ba70a.webp">
+    <img src="/images/emergency/em-f8713d7ba70a.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 9"
+         
+         loading="lazy" decoding="async" width="1390" height="822"/>
+</a></p>
+<p>（7）输入select * from security where eventid = 4720语句，然后单击<a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-12165ef79c27.webp">
+    <img src="/images/emergency/em-12165ef79c27.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 10"
+         
+         loading="lazy" decoding="async" width="42" height="51"/>
+</a>按钮或单击F5按钮进行查询是否有创建用户事件，如图所示，筛查出一个创建用户的事件。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-946697643867.webp">
+    <img src="/images/emergency/em-946697643867.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：1.使用Log Parser Lizard工具分析登录事件 配图 11"
+         
+         loading="lazy" decoding="async" width="1387" height="817"/>
+</a></p>
+<h3 id="2-分析用户行为">2. 分析用户行为</h3><p>（1）在上步骤中发现有一个创建用户的事件，接下来分析创建用户事件，在筛选出的事件中发现系统创建了administrator$账号，创建时间为2023-06-01 10:45:00，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-0eece876ff5b.webp">
+    <img src="/images/emergency/em-0eece876ff5b.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：2. 分析用户行为 配图 12"
+         
+         loading="lazy" decoding="async" width="1384" height="822"/>
+</a></p>
+<p>（2）接下来需要查询在创建时间之后是否有该用户登录的操作，输入以下查询语句：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">select extract_token(Strings,5,&#39;|&#39;) AS username,EXTRACT_TOKEN(Strings,18,&#39;|&#39;) AS IP,timegenerated FROM security WHERE TimeGenerated &gt; &#39;2023-06-01 00:00:01&#39; and TimeGenerated &lt; &#39;2023-06-01 23:59:59&#39; and EventID=4624
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>TimeGenerated字段的值大于 ‘2023-06-01 00:00:01’，且小于 ‘2023-06-01 23:59:59’
+EventID字段的值等于 4624
+并且该查询语句会对每个查询结果进行如下操作：
+使用EXTRACT_TOKEN(Strings,5,’|’)函数从Strings字段中提取第5个以管道符号分隔的字段，并将其命名为username
+使用EXTRACT_TOKEN(Strings,18,’|’)函数从Strings字段中提取第18个以管道符号分隔的字段，并将其命名为IP
+该查询语句的目的是获取 2023 年 6 月 01 日在计算机上成功登录的用户的用户名、IP 地址和事件生成时间等信息。其中，EXTRACT_TOKEN() 函数用于处理 Strings 字段中以管道符号分隔的字段，以提取出所需信息。</p>
+</blockquote>
+<p>（3）查询结果，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5322d2d3d0b0.webp">
+    <img src="/images/emergency/em-5322d2d3d0b0.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：2. 分析用户行为 配图 13"
+         
+         loading="lazy" decoding="async" width="1402" height="822"/>
+</a></p>
+<p>（4）通过分析发现administrator$账户分别在2023-06-01 11:12:28和2023-06-01 11:11:27进行了登录操作，然后继续查询账户是否进行了注销操作，输入select extract_token(Strings,1,’|’) AS username ,timegenerated FROM security WHERE TimeGenerated &gt; ‘2023-06-01 00:00:01’ and TimeGenerated &lt; ‘2023-06-01 23:59:59’ and EventID=4634查询注销事件，发现分别在2023-06-01 11:12:29和2023-06-01 11:11:28进行了注销，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8df9da2d047c.webp">
+    <img src="/images/emergency/em-8df9da2d047c.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：2. 分析用户行为 配图 14"
+         
+         loading="lazy" decoding="async" width="1375" height="823"/>
+</a></p>
+<p>（5）这时就需要对系统进行全面分析，查看该用户在登录时间内，进行的操作，输入select * from application where timegenerated &gt; ‘2023-06-01 00:00:01’ and timegenerated &lt; ‘2023-06-01 23:59:59’查询语句，通过分析，发现在登录时间内有142条记录，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-bd1ed14f744d.webp">
+    <img src="/images/emergency/em-bd1ed14f744d.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：2. 分析用户行为 配图 15"
+         
+         loading="lazy" decoding="async" width="1386" height="819"/>
+</a></p>
+<p>（6）输入select * from application where eventid = 1033 and timegenerated &gt; ‘2023-06-01 00:00:01’ and timegenerated &lt; ‘2023-06-01 23:59:59’语句，查询登录时间内的程序安装成功事件，分析出在登录期间，安装了LogParserLizard7.8.0和LogParser2.2两个程序；未发现黑客工具，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8645a5df49f8.webp">
+    <img src="/images/emergency/em-8645a5df49f8.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：2. 分析用户行为 配图 16"
+         
+         loading="lazy" decoding="async" width="1368" height="757"/>
+</a></p>
+<h3 id="3-处理恶意账户">3. 处理恶意账户</h3><p>（1）依次单击【开始菜单】→【Windows管理工具】找到【计算机管理】并单击，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-98a98cd4acba.webp">
+    <img src="/images/emergency/em-98a98cd4acba.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：3. 处理恶意账户 配图 17"
+         
+         loading="lazy" decoding="async" width="1078" height="1141"/>
+</a></p>
+<p>（2）在【计算机管理】界面中找到【系统工具】→【本地用户和组】→【用户】查看是否存在administrator$账户，发现该用户存在，鼠标右键单击【删除】用户，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c606db8f675d.webp">
+    <img src="/images/emergency/em-c606db8f675d.webp"
+         alt="使用 Log Parser Lizard 进行 Windows 日志分析：3. 处理恶意账户 配图 18"
+         
+         loading="lazy" decoding="async" width="1440" height="570"/>
+</a></p>
+<h2 id="实验结果">【实验结果】</h2><p>通过借助Log Parser Lizard工具对Windows服务器产生的大量系统日志进行分析、事件统计及事件归档。</p>
+<h2 id="实验思考">【实验思考】</h2><p>如何利用 Log Parser Lizard 分析一段时间内某个用户的登录历史？</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>使用 Windows 事件查看器进行日志分析</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8windows%E4%BA%8B%E4%BB%B6%E6%9F%A5%E7%9C%8B%E5%99%A8%E8%BF%9B%E8%A1%8C%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90/</link>
+      <pubDate>Thu, 25 Jun 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E4%BD%BF%E7%94%A8windows%E4%BA%8B%E4%BB%B6%E6%9F%A5%E7%9C%8B%E5%99%A8%E8%BF%9B%E8%A1%8C%E6%97%A5%E5%BF%97%E5%88%86%E6%9E%90/</guid>
+      <description>通过 Windows 事件查看器分析登录、账户管理与系统日志，掌握常见事件 ID 的含义。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>掌握能够利用Windows事件查看器进行安全日志分析，掌握Windows 服务器事件ID含义，熟练运用常见的DOS命令，掌握隐藏账户的查找与删除。</p>
+<h2 id="知识点">【知识点】</h2><h3 id="1-windows事件日志">1. Windows事件日志</h3><p>Windows日志是记录系统事件和操作的工具，可以帮助用户了解操作系统、应用程序和设备的运行情况，提供安全问题排查、错误调试和性能分析的依据。</p>
+<h4 id="1-windows事件级别">（1） windows事件级别</h4><p>Windows事件日志共有五种事件级别，所有的事件必须只能拥有其中的一种事件级别。</p>
+<table>
+  <thead>
+      <tr>
+          <th>事件级别</th>
+          <th>级别代码</th>
+          <th>描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Error（错误事件）</td>
+          <td>1</td>
+          <td>错误事件指用户应该知道的重要的问题。错误事件通常指功能和数据的丢失。例如，如果一个服务不能作为系统引导被加载，那么它会产生一个错误事件。</td>
+      </tr>
+      <tr>
+          <td>Warning（警告事件）</td>
+          <td>2</td>
+          <td>警告事件指不是直接的、主要的，但是会导致将来问题的发生。例如，当磁盘空间不足或末找到打印机时，都会记录一个“警告”事件。</td>
+      </tr>
+      <tr>
+          <td>Information（信息事件）</td>
+          <td>4</td>
+          <td>信息事件指应用程序、驱动程序或服务的成功操作的事件。</td>
+      </tr>
+      <tr>
+          <td>SuccessAudit（成功审核事件）</td>
+          <td>8</td>
+          <td>成功的审核安全访问尝试，主要是指安全性日志，这里记录着用户登录/注销、对象访问、特权使用、账户管理、策略更改、详细跟踪、目录服务访问、账户登录等事件，例如所有的成功登录系统都会被记录为“成功审核”事件。</td>
+      </tr>
+      <tr>
+          <td>FailureAudit（失败审核事件）</td>
+          <td>16</td>
+          <td>失败的审核安全登录尝试，例如用户试图访问网络驱动器失败，则该尝试会被作为失败审核事件记录下来。</td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="2-windows日志的作用">（2） Windows日志的作用</h4><ul>
+<li>提高效率
+经过分析Windows日志，管理员可以确定哪些服务和进程正在消耗计算机处理器时间、内存和网络带宽，并优化计算机的性能。</li>
+<li>安全审计
+可以记录所有敏感操作事件，如登录、关机、打开文件等，以便审计员分析和调查安全事件，并重新构建原始状态。</li>
+<li>监测健康状态。
+可以监控固定时间段内的系统资源利用率、应用程序性能状况等指标，评估系统的稳定性和健康状态。</li>
+<li>跟踪活动
+可记录用户访问文件、修改配置设置和安装更新等事件信息，追踪用户活动和计算机使用情况。</li>
+<li>诊断问题
+可收集各种警告或错误消息，如程序崩溃、无法启动等，帮助用户确定和修复问题。</li>
+</ul>
+<h4 id="3-windows日志的分类">（3） Windows日志的分类</h4><p>Windows主要有以下三类日志记录系统事件：应用程序日志、系统日志和安全日志。</p>
+<ul>
+<li>应用程序日志：记录与在 Windows 操作系统上运行、安装或系统默认的应用程序相关的信息。比如主机安装的站点服务，mysql 、PHP、IIS 等相关的应用程序的事件记录；</li>
+<li>系统日志：一般记录系统异常引起的事件。比如系统更新，内存资源不足等，在系统日志中都可以查看到。带有 “！“ 标示的是警告，一般不会严重影响使用，但比如”内存资源不足“ 等事件，多次警告，可能会导致主机卡慢或假死的现象；</li>
+<li>安全日志：一般记录服务器的登录信息，或一些策略的审核事件；比如远程登录，如果是正常的登录，会显示审核成功，如果是异常的，比如密码错误等，就会提示”审核失败“ ；</li>
+</ul>
+<h4 id="4-windows日志位置">（4） windows日志位置</h4><p>在Windows NT/win2000/XP/Server2003中，日志文件的扩展名一直是evt，存储位置为“% systemroot% \System32 config”。从Windows Vista和 Server2008开始，日志文件的文件名、结构和存储位置发生了巨大改变，文件扩展名改为evx(XML格式)，存储位置改为“% systemroot% \System32\ WinEvt\logs”。
+应用程序日志、安全日志、系统日志默认位置：%SystemRoot%\System32\Winevt\Logs</p>
+<ul>
+<li>安全日志文件：%SystemRoot%\System32\Winevt\Logs\Security.evtx；</li>
+<li>系统日志文件：%SystemRoot%\System32\Winevt\Logs\System.evtx；</li>
+<li>应用程序日志文件：%SystemRoot%\System32\Winevt\Logs\Application.evtx；</li>
+</ul>
+<p>在事件查看器中右键日志类型，查看属性可以得到日志存放文件的路径，并可修改日志文件的大小，清除日志。</p>
+<h3 id="2-事件查看器">2. 事件查看器</h3><p>事件查看器是一种系统工具，用于跟踪、监测和记录操作系统中发生的各种事件和错误。使用此工具可以了解系统的运行状况，定位和解决故障问题。
+要打开事件查看器，依次单击【开始】【windows 管理工具】【事件查看器】或运行cmd，执行eventvwr.msc命令打开【事件查看器】。
+在事件查看器中，可以查看系统日志、应用程序日志、安全性日志、设置自定义记录等。</p>
+<h3 id="3-事件日志分析">3. 事件日志分析</h3><h4 id="1-事件id">（1） 事件ID</h4><table>
+  <thead>
+      <tr>
+          <th>事件ID</th>
+          <th>说明</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>4624</td>
+          <td>登录成功</td>
+      </tr>
+      <tr>
+          <td>4625</td>
+          <td>登录失败</td>
+      </tr>
+      <tr>
+          <td>4634</td>
+          <td>注销成功</td>
+      </tr>
+      <tr>
+          <td>4647</td>
+          <td>用户启动的注销</td>
+      </tr>
+      <tr>
+          <td>4672</td>
+          <td>使用超级用户（如管理员）进行登录</td>
+      </tr>
+      <tr>
+          <td>4720</td>
+          <td>创建用户</td>
+      </tr>
+      <tr>
+          <td>4726</td>
+          <td>删除用户</td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="2-登录类型id">（2） 登录类型ID</h4><table>
+  <thead>
+      <tr>
+          <th>登录类型</th>
+          <th>描述</th>
+          <th>说明</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>2</td>
+          <td>交互式登录（Interactive）</td>
+          <td>用户在本地进行登录</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>网络（Network）</td>
+          <td>最常见的情况就是连接到共享文件夹或共享打印机时</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>批处理（Batch）</td>
+          <td>通常表明某计划任务启动</td>
+      </tr>
+      <tr>
+          <td>5</td>
+          <td>服务（Service）</td>
+          <td>每种服务都被配置在某个特定的用户账号下运行</td>
+      </tr>
+      <tr>
+          <td>7</td>
+          <td>解锁（Unlock）</td>
+          <td>屏保解锁</td>
+      </tr>
+      <tr>
+          <td>8</td>
+          <td>网络明文（Network Cleartext）</td>
+          <td>登录的密码在网络上是通过明文传输的，如FTP</td>
+      </tr>
+      <tr>
+          <td>9</td>
+          <td>新凭证（New Credentials）</td>
+          <td>使用带/Netonly参数的RUNAS命令运行一个程序</td>
+      </tr>
+      <tr>
+          <td>10</td>
+          <td>远程交互（Remote Interactive）</td>
+          <td>通过终端服务、远程桌面或远程协助访问计算机</td>
+      </tr>
+      <tr>
+          <td>11</td>
+          <td>缓存交互（Cached Interactive）</td>
+          <td>以一个域用户登录而又没有域控制器可用</td>
+      </tr>
+  </tbody>
+</table>
+<h4 id="3-日志筛选器">（3） 日志筛选器</h4><p>日志筛选器可以用于在事件日志中查找或过滤特定记录或事件。它允许根据规则来筛选和搜索大量的日志数据，并只显示与设置规则相匹配的数据。
+如果想要查看账户登录事件，在右边点击筛选当前日志，根据事件ID在弹窗中填入4624和4625，4624 登录成功，4625 登录失败。</p>
+<h3 id="4-windows常用dos命令">4. Windows常用DOS命令</h3><ul>
+<li>cls命令：可以清除屏幕上的所有文本；</li>
+<li>notepad命令：可以在命令行界面中打开记事本程序，编辑文本文件；</li>
+<li>calc命令：可以在命令行界面中打开计算器程序，进行各种数学运算；</li>
+<li>mstsc命令：可以在命令行界面中打开远程桌面连接程序，连接到其他计算机的桌面；</li>
+<li>regedit命令：可以在命令行界面中打开注册表编辑器程序，查看和修改Windows系统的注册表；</li>
+<li>control命令：可以在命令行界面中打开控制面板程序，管理和调整Windows系统的各种设置；</li>
+<li>ncpa.cpl命令：可以在命令行界面中打开网络连接窗口，查看和管理网上邻居；</li>
+<li>appwiz.cpl：添加和删除程序</li>
+<li>firewall.cpl：快速开启防火墙</li>
+<li>compmgmt.msc：计算机管理</li>
+<li>gpedit.msc：组策略</li>
+<li>taskmgr：任务管理器</li>
+<li>mspaint：画图板</li>
+<li>write：写字板</li>
+<li>net user命令：是Windows操作系统提供的一个命令行工具，用于创建、修改和删除本地用户账户，并显示有关用户账户的信息。该命令也可以写为 net users。</li>
+</ul>
+<blockquote>
+<p>创建新用户：
+net user &lt;用户名&gt; &lt;密码&gt; /add
+创建隐藏用户：
+net user &lt;用户名$&gt; &lt;密码&gt; /add
+显示所有用户列表：
+net user
+修改现有用户的密码：
+net user &lt;用户名&gt; &lt;新密码&gt;
+禁用用户：
+net user &lt;用户名&gt; /active:no （禁用用户）
+显示指定用户的详细信息：
+net user &lt;用户名&gt;
+启用用户：
+net user &lt;用户名&gt; /active:yes （启用用户）
+删除用户：
+net user &lt;用户名&gt; /delete</p>
+</blockquote>
+<h3 id="5-九头蛇hydra">5. 九头蛇（Hydra）</h3><p>九头蛇（Hydra）是一个密码破解工具，可以用于暴力破解各种网络服务和应用程序的登录密码，例如FTP、SSH、SMTP、POP3等。它是一款支持多协议、多平台的开源软件，可在Linux、Windows和macOS等系统上使用。
+当使用九头蛇（Hydra）进行密码破解时，通过命令行来指定目标、协议、端口和字典文件等参数。以下是一个使用九头蛇进行SSH密码破解的示例命令：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">hydra -l username -P path_to_dictionary file -t &lt;number_of_threads&gt; &lt;target_IP&gt; -s &lt;port_number&gt; ssh
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>解释每个参数的含义：
+-l username: 指定要破解的目标的用户名。替换 username 为目标系统上的用户名。
+-P path_to_dictionary file: 指定字典文件的路径。 path_to_dictionary file 为字典文件的实际路径。
+-t &lt;number_of_threads&gt;: 指定使用的线程数。替换 &lt;number_of_threads&gt; 为一个整数，表示同时运行的破解尝试的数量。
+&lt;target_IP&gt;: 指定目标系统的 IP 地址或主机名。
+-s &lt;port_number&gt;: 指定目标系统的端口号。 &lt;port_number&gt; 为实际的端口号。
+ssh: 指定使用 SSH 协议进行破解。</p>
+</blockquote>
+<p>使用九头蛇进行密码破解的命令会尝试使用指定的字典文件中的每一个密码进行身份验证，直到找到正确的密码或遍历完整个字典文件。成功找到密码后，九头蛇将输出认证成功的信息。</p>
+<h2 id="实验原理">【实验原理】</h2><p>九头蛇（Hydra）是一个密码破解工具，可以用于暴力破解各种网络服务和应用程序的登录密码，例如FTP、SSH、SMTP、POP3等。它是一款支持多协议、多平台的开源软件，可在Linux、Windows和macOS等系统上使用。
+事件查看器是一种系统工具，用于跟踪、监测和记录操作系统中发生的各种事件和错误。使用此工具可以了解系统的运行状况，定位和解决故障问题。在事件查看器中，可以查看系统日志、应用程序日志、安全性日志、设置自定义记录等。
+攻击者在利用九头蛇（Hydra）进行爆破服务的账号密码时，系统会把该事件记录到日志中，运维人员可以使用事件查看器，对Windows日志进行分析，并利用事件查看器中的筛选器筛选查看登录成功和登录失败的事件ID是否有异常，比如是否有被暴力破解攻击的异常，以及是否有创建账户和删除账户的事件日志，并筛查出恶意账户名进行删除。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows server 2016一台、kali2020一台。</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><p>掌握对Windows系统日志分析的方法和事件ID含义，以及隐藏账户的查找与删除。</p>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9f4980c49059.webp">
+    <img src="/images/emergency/em-9f4980c49059.webp"
+         alt="64ba55eea1072"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="865" height="279"/>
+</a></p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1使用九头蛇hydra进行爆破服务的账号密码">1.使用九头蛇（Hydra）进行爆破服务的账号密码。</h3><p>（1）打开攻击机，在kali里面打开终端仿真器，并输入命令hydra -L user.txt -P passwd.txt -V -t 1 -e ns rdp://192.168.1.25，如图所示。</p>
+<blockquote>
+<p>这条命令是使用Hydra工具进行暴力破解的命令.
+-L参数指定用户名字典文件为user.txt;
+-P参数指定密码字典文件为passwd.txt;
+-t参数指定线程数为1;
+-V参数启用详细输出;
+-e参数指定使用“ns”模式进行破解;
+rdp://192.168.1.25表示要破解的目标是一台使用RDP协议的IP地址为192.168.1.25的远程服务器。</p>
+</blockquote>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2882a4373f4d.webp">
+    <img src="/images/emergency/em-2882a4373f4d.webp"
+         alt="使用 Windows 事件查看器进行日志分析：1.使用九头蛇（Hydra）进行爆破服务的账号密码。 配图 2"
+         
+         loading="lazy" decoding="async" width="1380" height="790"/>
+</a></p>
+<p>（2）命令执行之后，该服务的账户密码会被爆破出来，如图所示。爆破的账号为：administrator，密码为：com.1234。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-754138d8c274.webp">
+    <img src="/images/emergency/em-754138d8c274.webp"
+         alt="使用 Windows 事件查看器进行日志分析：1.使用九头蛇（Hydra）进行爆破服务的账号密码。 配图 3"
+         
+         loading="lazy" decoding="async" width="1395" height="532"/>
+</a></p>
+<p>（3）Windows 远程桌面的账号密码被破解之后，接下来攻击者便可以远程控制该服务器。在kali命令行输入rdesktop 192.168.1.25，如图所示。</p>
+<blockquote>
+<p>rdesktop命令用于在Linux机器上通过RDP (Remote Desktop Protocol)协议远程连接和访问Windows桌面或服务器。</p>
+</blockquote>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7193f3c29109.webp">
+    <img src="/images/emergency/em-7193f3c29109.webp"
+         alt="使用 Windows 事件查看器进行日志分析：1.使用九头蛇（Hydra）进行爆破服务的账号密码。 配图 4"
+         
+         loading="lazy" decoding="async" width="1440" height="820"/>
+</a></p>
+<p>（4）如果该服务器受到了该爆破攻击，那么作为运维人员，该如何进行排查呢。</p>
+<h3 id="2-使用事件查看器查看日志">2. 使用事件查看器查看日志</h3><p>（1） 打开Windows2016。依次单击【开始】→【windows 管理工具】→【事件查看器】或运行cmd，执行eventvwr.msc命令打开【事件查看器】，如图所示。</p>
+<blockquote>
+<p>“eventvwr.msc” 是 Windows 操作系统中的一个可执行文件，用于打开事件查看器。</p>
+</blockquote>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7be0f86d127b.webp">
+    <img src="/images/emergency/em-7be0f86d127b.webp"
+         alt="使用 Windows 事件查看器进行日志分析：2. 使用事件查看器查看日志 配图 5"
+         
+         loading="lazy" decoding="async" width="1087" height="1057"/>
+</a></p>
+<p>（2） 在【事件查看器】中左侧导航栏中找到【windows日志】→【安全】日志并单击，发现系统已记录安全事件数为1269条（事件数以实际查看为准），如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1d24ef18ef63.webp">
+    <img src="/images/emergency/em-1d24ef18ef63.webp"
+         alt="使用 Windows 事件查看器进行日志分析：2. 使用事件查看器查看日志 配图 6"
+         
+         loading="lazy" decoding="async" width="1440" height="729"/>
+</a></p>
+<h3 id="3-搜索事件id">3. 搜索事件ID</h3><p>（1） 在进行日志分析过程中，需要对每一个事件进行分析，随着Windows系统不间断的运行，日志数量也在不断地增加，所以会对日志分析工作造成阻碍；如果能够根据windows事件查看器中的筛选器，再结合操作系统的事件ID就可以快速的定位出是否有新的入侵行为。</p>
+<blockquote>
+<table>
+  <thead>
+      <tr>
+          <th>事件ID</th>
+          <th>说明</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>4624</td>
+          <td>登录成功</td>
+      </tr>
+      <tr>
+          <td>4625</td>
+          <td>登录失败</td>
+      </tr>
+      <tr>
+          <td>4634</td>
+          <td>注销成功</td>
+      </tr>
+      <tr>
+          <td>4647</td>
+          <td>用户启动的注销</td>
+      </tr>
+      <tr>
+          <td>4672</td>
+          <td>使用超级用户（如管理员）进行登录</td>
+      </tr>
+      <tr>
+          <td>4720</td>
+          <td>创建用户</td>
+      </tr>
+      <tr>
+          <td>4726</td>
+          <td>删除用户</td>
+      </tr>
+  </tbody>
+</table>
+</blockquote>
+<p>（2） 首先查看登录成功事件（事件ID 4624），单击【筛选当前日志…】输入事件ID4624，检查是否有不明用户进行登录，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5c1795ec06e0.webp">
+    <img src="/images/emergency/em-5c1795ec06e0.webp"
+         alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 7"
+         
+         loading="lazy" decoding="async" width="1440" height="986"/>
+</a></p>
+<p>（3） 单击【确定】可以筛选出当前记录中所有的登录成功事件，发现在登录成功事件中有一个不明用户名为administrator$登录过，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b6954b9502ed.webp">
+    <img src="/images/emergency/em-b6954b9502ed.webp"
+         alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 8"
+         
+         loading="lazy" decoding="async" width="1105" height="1087"/>
+</a></p>
+<p>（4） 接下来进一步分析，当入侵者通过网络扫描识别出目标主机之后，入侵者通常会尝试采用暴力破解方法登录，即一个接一个地尝试一组用户名和密码组合，会导致短时间内大量的登录失败事件的产生，所以需要查看登录失败事件（登录失败事件ID：4625），单击【筛选当前日志…】输入事件ID4625，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b2704346483a.webp">
+    <img src="/images/emergency/em-b2704346483a.webp"
+         alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 9"
+         
+         loading="lazy" decoding="async" width="1440" height="993"/>
+</a></p>
+<p>（5） 单击【确定】可以筛选出当前记录中所有的登录失败事件，发现日志中在短时间内出现大量的登录失败的事件，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4a15d7fd7abb.webp">
+    <img src="/images/emergency/em-4a15d7fd7abb.webp"
+         alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 10"
+         
+         loading="lazy" decoding="async" width="1087" height="1081"/>
+</a></p>
+<p>（6） 通过事件得知登录错误事件的类型为3，且在网络信息中的工作站点和地址与本机不符，可以判断出在工作站点在进行尝试远程连接登录且大量输错账号密码导致的登录失败，系统受到暴破攻击。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a17e12023ed8.webp">
+    <img src="/images/emergency/em-a17e12023ed8.webp"
+         alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 11"
+         
+         loading="lazy" decoding="async" width="1080" height="729"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7b7adc7ba862.webp">
+    <img src="/images/emergency/em-7b7adc7ba862.webp"
+         alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 12"
+         
+         loading="lazy" decoding="async" width="1057" height="454"/>
+</a></p>
+<blockquote>
+<p>登录类型ID说明</p>
+<table>
+  <thead>
+      <tr>
+          <th>登录类型</th>
+          <th>描述</th>
+          <th>说明</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>2</td>
+          <td>交互式登录（Interactive）</td>
+          <td>用户在本地进行登录</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>网络（Network）</td>
+          <td>最常见的情况就是连接到共享文件夹或共享打印机时</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>批处理（Batch）</td>
+          <td>通常表明某计划任务启动</td>
+      </tr>
+      <tr>
+          <td>5</td>
+          <td>服务（Service）</td>
+          <td>每种服务都被配置在某个特定的用户账号下运行</td>
+      </tr>
+      <tr>
+          <td>7</td>
+          <td>解锁（Unlock）</td>
+          <td>屏保解锁</td>
+      </tr>
+      <tr>
+          <td>8</td>
+          <td>网络明文（Network Cleartext）</td>
+          <td>登录的密码在网络上是通过明文传输的，如FTP</td>
+      </tr>
+      <tr>
+          <td>9</td>
+          <td>新凭证（New Credentials）</td>
+          <td>使用带/Netonly参数的RUNAS命令运行一个程序</td>
+      </tr>
+      <tr>
+          <td>10</td>
+          <td>远程交互（Remote Interactive）</td>
+          <td>通过终端服务、远程桌面或远程协助访问计算机</td>
+      </tr>
+      <tr>
+          <td>11</td>
+          <td>缓存交互（Cached Interactive）</td>
+          <td>以一个域用户登录而又没有域控制器可用</td>
+      </tr>
+  </tbody>
+</table>
+</blockquote>
+<p>（7） 当攻击者爆破获取远程登录密码后，攻击者可能会进行远程登录操作，所以再次筛选登录成功事件ID:4624，并查找是否有登录类型为3的事件，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1d78f2daf257.webp">
+    <img src="/images/emergency/em-1d78f2daf257.webp"
+         alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 13"
+         
+         loading="lazy" decoding="async" width="1384" height="699"/>
+</a></p>
+<p>（8） 发现登录类型为3，且在下方的网络信息工作站中，发现工作站和工作地址并非是本地服务，更加证明本事件是由于远程登录成功所导致的事件。所以该服务被远程登录过。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-bce18e5d2fed.webp">
+    <img src="/images/emergency/em-bce18e5d2fed.webp"
+         alt="使用 Windows 事件查看器进行日志分析：3. 搜索事件ID 配图 14"
+         
+         loading="lazy" decoding="async" width="1093" height="1041"/>
+</a></p>
+<h3 id="4-判断用户行为">4. 判断用户行为</h3><p>（1） 由于该服务被爆破攻击后进行了远程登录，需要分析用户的特殊行为，单击【筛选当前日志…】输入事件ID：4720来查看创建用户事件，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-169993a11426.webp">
+    <img src="/images/emergency/em-169993a11426.webp"
+         alt="使用 Windows 事件查看器进行日志分析：4. 判断用户行为 配图 15"
+         
+         loading="lazy" decoding="async" width="1440" height="1012"/>
+</a></p>
+<p>（2） 单击【确定】可以筛选出当前记录中所有创建用户事件，在查看创建用户事件时，查询出一条创建用户的操作，其中不明用户的用户名为administrator$，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-832f7e7c89d8.webp">
+    <img src="/images/emergency/em-832f7e7c89d8.webp"
+         alt="使用 Windows 事件查看器进行日志分析：4. 判断用户行为 配图 16"
+         
+         loading="lazy" decoding="async" width="1075" height="1051"/>
+</a></p>
+<h3 id="5-查找恶意用户">5. 查找恶意用户</h3><p>（1） 在上述步骤中已经查看出该被创建的恶意用户（administrator$）已经被登录成功过，为了服务器不被进一步攻击，所以需要删除该恶意用户。首先使用net user查看账户是否存在。
+单击【开始】搜索【cmd】打开命令提示符如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ed73477b3c73.webp">
+    <img src="/images/emergency/em-ed73477b3c73.webp"
+         alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 17"
+         
+         loading="lazy" decoding="async" width="639" height="1041"/>
+</a></p>
+<p>（2） 使用net user命令查看是否存在恶意账户，发现在命令行看到账户不存在，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-57dbf5f5e35a.webp">
+    <img src="/images/emergency/em-57dbf5f5e35a.webp"
+         alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 18"
+         
+         loading="lazy" decoding="async" width="1123" height="238"/>
+</a></p>
+<p>（3） 但在通过上述步骤中可知账户administrator$已经登录过。通过事件查看器查看是否有删除账户的操作，单击【筛选当前日志…】，输入事件ID：4726，然后单击【确定】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ee102b5eb785.webp">
+    <img src="/images/emergency/em-ee102b5eb785.webp"
+         alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 19"
+         
+         loading="lazy" decoding="async" width="1440" height="968"/>
+</a></p>
+<p>（4） 单击【确定】按钮后，发现没有看到账户被删除的操作。如图所示</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8d3ddfa94a77.webp">
+    <img src="/images/emergency/em-8d3ddfa94a77.webp"
+         alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 20"
+         
+         loading="lazy" decoding="async" width="1081" height="550"/>
+</a></p>
+<p>（5） 说明账户在创建时加$被隐藏了，需要找到该账户并删除，依次单击【开始】→【windows 管理工具】→【计算机管理】，再一次单击【本地用户和组】→【用户】中查看是否存在administrator$账户，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8b1c0d053d11.webp">
+    <img src="/images/emergency/em-8b1c0d053d11.webp"
+         alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 21"
+         
+         loading="lazy" decoding="async" width="1366" height="648"/>
+</a></p>
+<p>（6） 发现在用户中存在administrator$检测出恶意账户administrator$之后，在所选账户上右键单击【删除】，在弹出的界面中单击【确定】删除即可，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c47d8b802614.webp">
+    <img src="/images/emergency/em-c47d8b802614.webp"
+         alt="使用 Windows 事件查看器进行日志分析：5. 查找恶意用户 配图 22"
+         
+         loading="lazy" decoding="async" width="1285" height="504"/>
+</a></p>
+<h2 id="实验结果">【实验结果】</h2><p>根据入侵者的常规思路结合对日志事件ID的分析，筛选出系统中存在的恶意账户并进行删除。</p>
+<h2 id="实验思考">【实验思考】</h2><p>对安全事件进行分析并筛选出系统中存在的恶意账户然后进行删除后，如何避免重新创建恶意账户？</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Windows 安全加固</title>
+      <link>https://yuexuan521.github.io/zh/posts/windows%E5%AE%89%E5%85%A8%E5%8A%A0%E5%9B%BA/</link>
+      <pubDate>Wed, 01 Apr 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/windows%E5%AE%89%E5%85%A8%E5%8A%A0%E5%9B%BA/</guid>
+      <description>以 Windows Server 2016 为例，完成账号策略、远程访问、服务与审核策略的安全加固。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过本实验学生可掌握Windows Server2016的加固方法。</p>
+<h2 id="知识点">【知识点】</h2><h3 id="1-windows-server2016">1. Windows server2016</h3><p>Windows Server 2016是微软发布的服务器操作系统。它是Windows Server家族中的一员，它于2016年9月首次发布，是Windows Server 2012 R2的后续版本。
+Windows Server 2016基于Long-Term Servicing Branch 1607内核开发，引入了许多新功能和改进，旨在提供更高效、安全和可靠的服务器环境。其中一些主要特性包括：
+Nano Server：一种最小化安装配置的操作系统，适用于云环境和容器化应用。
+Hyper-V增强：提供了更好的虚拟化性能和扩展性，并引入了新的虚拟机格式和功能。
+Windows容器：支持使用Docker技术进行容器化应用程序的部署和管理。
+活动目录增强：包括更快速的域控制器部署、更好的安全性和多租户支持等功能。
+密码保护凭据：提供了更强大的凭据保护功能，包括使用虚拟化技术隔离敏感信息。
+Shielded VMs：提供对虚拟机的加密和保护，以防止未经授权的访问。
+Windows Server 2016还具有许多其他功能和改进，如存储空间直通、网络控制器、远程桌面服务等。它被广泛用于企业级应用、云计算环境和虚拟化平台中，为用户提供强大的服务器操作系统。</p>
+<h3 id="2-安全加固">2. 安全加固</h3><p>安全加固是对信息系统中的主机系统(包括主机所运行的应用系统)与网络设备、安全设备的脆弱性进行分析并修补。另外，安全加固也包括了对主机系统的身份鉴别与认证、访问控制和审计跟踪策略的增强。
+安全加固是配置软件系统的过程，针对服务器操作系统、数据库及应用中间件等软件系统，堵塞漏洞“后门”，合理进行安全性加强，提高其健壮性和安全性，增加攻击者入侵的难度，系统安全防范水平得到大幅提升。</p>
+<h2 id="实验原理">【实验原理】</h2><p>Windows Server 2016操作系统，具有高性能、高可靠性和高安全性等特点。 Windows Server 2016在默认安装的时候，基于安全的考虑已经实施了很多安全策略，但由于服务器操作系统的特殊性，在默认安装完成后还需要对其进行安全加固，进一步提升服务器操作系统的安全性，保证应用系统以及数据库系统的安全。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows server 2016一台。</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><p>完成window server 2016安全加固</p>
+<h2 id="实验步骤">【实验步骤】</h2><p>启动实验环境，登录虚拟机。设备登录账号密码为Administrator/com.1234。</p>
+<h3 id="1-设置密码安全策略">1. 设置密码安全策略</h3><p>（1）单击【开始】→【windows管理工具】→【本地安全策略】菜单，弹出【本地安全策略】对话框。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-efc906c50d12.webp">
+    <img src="/images/emergency/em-efc906c50d12.webp"
+         alt="Windows 安全加固：1. 设置密码安全策略 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1104" height="1151"/>
+</a></p>
+<p>（2）单击【帐户策略】→【密码策略】菜单。进入【密码策略】配置页面，双击【密码必须符合复杂性要求】选项。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-57b634470f51.webp">
+    <img src="/images/emergency/em-57b634470f51.webp"
+         alt="Windows 安全加固：1. 设置密码安全策略 配图 2"
+         
+         loading="lazy" decoding="async" width="1354" height="604"/>
+</a></p>
+<p>（3）在弹出的【密码必须符合发杂性要求 属性】对话框中，选择【已启用】选项，单击【确定】按钮，开启密码必须符合复杂度要求。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1191453e16e6.webp">
+    <img src="/images/emergency/em-1191453e16e6.webp"
+         alt="Windows 安全加固：1. 设置密码安全策略 配图 3"
+         
+         loading="lazy" decoding="async" width="828" height="484"/>
+</a></p>
+<p>（4）单击【密码长度最小值】选项，在弹出的【密码长度最小值 属性】对话框中，设置【密码必须最小是】8字符（也可更长，可根据实际需求设置），设置完成后，单击【确定】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7da6751a030f.webp">
+    <img src="/images/emergency/em-7da6751a030f.webp"
+         alt="Windows 安全加固：1. 设置密码安全策略 配图 4"
+         
+         loading="lazy" decoding="async" width="1312" height="883"/>
+</a></p>
+<p>（5）单击【密码最短使用期限】选项，在弹出的【密码最短使用期限 属性】对话框中，设置密码最短使用期限为2天，设置完成后，单击【确定】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d8754cf9b480.webp">
+    <img src="/images/emergency/em-d8754cf9b480.webp"
+         alt="Windows 安全加固：1. 设置密码安全策略 配图 5"
+         
+         loading="lazy" decoding="async" width="1278" height="898"/>
+</a></p>
+<p>（6）单击【密码最长使用期限】选项，在弹出的【密码最长用期限 属性】对话框中，设置密码最长使用期限为30天，设置完成后，单击【确定】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e179f1e23cce.webp">
+    <img src="/images/emergency/em-e179f1e23cce.webp"
+         alt="Windows 安全加固：1. 设置密码安全策略 配图 6"
+         
+         loading="lazy" decoding="async" width="1311" height="891"/>
+</a></p>
+<p>（7）单击【强制密码历史】选项，在弹出的【强制密码历史 属性】对话框中，设置【保留密码历史】为5个记住的密码，设置完成后，单击【确定】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-653386c6b595.webp">
+    <img src="/images/emergency/em-653386c6b595.webp"
+         alt="Windows 安全加固：1. 设置密码安全策略 配图 7"
+         
+         loading="lazy" decoding="async" width="1237" height="883"/>
+</a></p>
+<p>（8）单击【用可还原的加密来存储密码】选项，在弹出的【用可还原的加密存储密码 属性】对话框中，勾选【已禁用】选项，设置完成后，单击【确定】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-82aefcba219a.webp">
+    <img src="/images/emergency/em-82aefcba219a.webp"
+         alt="Windows 安全加固：1. 设置密码安全策略 配图 8"
+         
+         loading="lazy" decoding="async" width="1288" height="832"/>
+</a></p>
+<p>（9）设置完成后，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b8197eec44e5.webp">
+    <img src="/images/emergency/em-b8197eec44e5.webp"
+         alt="Windows 安全加固：1. 设置密码安全策略 配图 9"
+         
+         loading="lazy" decoding="async" width="1302" height="595"/>
+</a></p>
+<h3 id="2-设置账户锁定策略">2. 设置账户锁定策略</h3><p>（1）单击【帐户策略】→【账户锁定策略】菜单，进入【账户锁定策略】配置页面。单击【账户锁定阈值】选项。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c079a8e1a24f.webp">
+    <img src="/images/emergency/em-c079a8e1a24f.webp"
+         alt="Windows 安全加固：2. 设置账户锁定策略 配图 10"
+         
+         loading="lazy" decoding="async" width="1327" height="577"/>
+</a></p>
+<p>（2）在弹出的【账户锁定阈值 属性】对话框中，修改【账户锁定阈值】为10次登陆无效锁定用户，设置完成后，单击【确定】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-83df52e14acc.webp">
+    <img src="/images/emergency/em-83df52e14acc.webp"
+         alt="Windows 安全加固：2. 设置账户锁定策略 配图 11"
+         
+         loading="lazy" decoding="async" width="1336" height="742"/>
+</a></p>
+<p>（3）单击【账户锁定时间】选项，在弹出的【账户锁定时间 属性】对话框中，设置【账户锁定时间】为10分钟，设置完成后，单击【确定】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-693b95828aac.webp">
+    <img src="/images/emergency/em-693b95828aac.webp"
+         alt="Windows 安全加固：2. 设置账户锁定策略 配图 12"
+         
+         loading="lazy" decoding="async" width="1327" height="777"/>
+</a></p>
+<p>（4）点击确定</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-22c5fd0a6673.webp">
+    <img src="/images/emergency/em-22c5fd0a6673.webp"
+         alt="Windows 安全加固：2. 设置账户锁定策略 配图 13"
+         
+         loading="lazy" decoding="async" width="867" height="441"/>
+</a></p>
+<p>（5）【重复账户锁定计数器】保持默认，设置为10分钟。账户锁定策设置完成后，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4443f5ece173.webp">
+    <img src="/images/emergency/em-4443f5ece173.webp"
+         alt="Windows 安全加固：2. 设置账户锁定策略 配图 14"
+         
+         loading="lazy" decoding="async" width="789" height="184"/>
+</a></p>
+<h3 id="3-安全远程管理方式设置">3. 安全远程管理方式设置</h3><p>（1）单击【开始】→【Windows系统】→【运行】如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-112f0fa29ea1.webp">
+    <img src="/images/emergency/em-112f0fa29ea1.webp"
+         alt="Windows 安全加固：3. 安全远程管理方式设置 配图 15"
+         
+         loading="lazy" decoding="async" width="1097" height="1174"/>
+</a></p>
+<p>（2）远程桌面会话主机配置：打开运行文本框后输入【gpedit.msc】命令符，然后单击【确定】按钮，打开组策略编辑器，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ef7903fc360f.webp">
+    <img src="/images/emergency/em-ef7903fc360f.webp"
+         alt="Windows 安全加固：3. 安全远程管理方式设置 配图 16"
+         
+         loading="lazy" decoding="async" width="709" height="433"/>
+</a></p>
+<p>（3）在【本地组策略编辑器】中，依次单击【管理模板】-【Windows 组件】-【远程桌面服务】-【远程桌面会话主机】-【安全】找到【远程（RDP）要求使用指定的安全层】，并双击打开。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c0167d0ce7f9.webp">
+    <img src="/images/emergency/em-c0167d0ce7f9.webp"
+         alt="Windows 安全加固：3. 安全远程管理方式设置 配图 17"
+         
+         loading="lazy" decoding="async" width="1440" height="964"/>
+</a></p>
+<p>（4）勾选【已启用】，将安全层修改为【SSL】防止远程管理过程中，密码等敏感信息被窃听，然后点击【确定】，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b44878bb32e9.webp">
+    <img src="/images/emergency/em-b44878bb32e9.webp"
+         alt="Windows 安全加固：3. 安全远程管理方式设置 配图 18"
+         
+         loading="lazy" decoding="async" width="1195" height="1107"/>
+</a></p>
+<h3 id="4-修改3389端口">4. 修改3389端口</h3><p>（1）单击【控制面板】进入【Windows防火墙】配置页面，单击【高级设置】菜单，进入【高级安全 Windows防火墙】配置页面。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c61876c5e57d.webp">
+    <img src="/images/emergency/em-c61876c5e57d.webp"
+         alt="Windows 安全加固：4. 修改3389端口 配图 19"
+         
+         loading="lazy" decoding="async" width="1440" height="1068"/>
+</a></p>
+<p>（2）右击【入站规则】菜单，在弹出的菜单中单击【新建规则】选项，进入【新建入站规则向导】配置页面，选择【端口】选项，单击【下一步】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-029545d44135.webp">
+    <img src="/images/emergency/em-029545d44135.webp"
+         alt="Windows 安全加固：4. 修改3389端口 配图 20"
+         
+         loading="lazy" decoding="async" width="1440" height="949"/>
+</a></p>
+<p>（3）进入【协议和端口】配置页面，选择TCP协议，选择【特定本地端口】，并将其设置为18888。配置完成后，单击【下一步】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7ed1c07b17ed.webp">
+    <img src="/images/emergency/em-7ed1c07b17ed.webp"
+         alt="Windows 安全加固：4. 修改3389端口 配图 21"
+         
+         loading="lazy" decoding="async" width="1192" height="922"/>
+</a></p>
+<p>（4）进入【操作】配置页面，保持默认配置，单击【下一步】按钮，进入【配置文件】配置页面，继续保持默认配置，单击【下一步】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-3b34f90867bd.webp">
+    <img src="/images/emergency/em-3b34f90867bd.webp"
+         alt="Windows 安全加固：4. 修改3389端口 配图 22"
+         
+         loading="lazy" decoding="async" width="1221" height="922"/>
+</a></p>
+<p>（5）配置文件</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-0251a2607fe1.webp">
+    <img src="/images/emergency/em-0251a2607fe1.webp"
+         alt="Windows 安全加固：4. 修改3389端口 配图 23"
+         
+         loading="lazy" decoding="async" width="1224" height="931"/>
+</a></p>
+<p>（6）进入【名称】配置页面，设置【名称】为localhost，配置完成后，单击【完成】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8f340b1f0c59.webp">
+    <img src="/images/emergency/em-8f340b1f0c59.webp"
+         alt="Windows 安全加固：4. 修改3389端口 配图 24"
+         
+         loading="lazy" decoding="async" width="1225" height="922"/>
+</a></p>
+<p>（7）右击新创建的入站规则localhost，在弹出的菜单中单击【属性】选项，进入【localhost属性】配置页面，单击【作用域】选项卡，勾选【远程IP地址】配置模块下的【下列IP地址】选项，单击【添加】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c7a943f4558d.webp">
+    <img src="/images/emergency/em-c7a943f4558d.webp"
+         alt="Windows 安全加固：4. 修改3389端口 配图 25"
+         
+         loading="lazy" decoding="async" width="1440" height="1069"/>
+</a></p>
+<p>（8）在弹出的【IP的地址】对话框中，指定要匹配的IP地址，此处设置【此IP地址或子网】为172.16.116.0/24。配置完成后，单击【确定】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d4db65412940.webp">
+    <img src="/images/emergency/em-d4db65412940.webp"
+         alt="Windows 安全加固：4. 修改3389端口 配图 26"
+         
+         loading="lazy" decoding="async" width="580" height="592"/>
+</a></p>
+<p>（9）返回至【localhost属性】对话框，单击【确定】按钮，完成属性设置。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-43d5778d65e2.webp">
+    <img src="/images/emergency/em-43d5778d65e2.webp"
+         alt="Windows 安全加固：4. 修改3389端口 配图 27"
+         
+         loading="lazy" decoding="async" width="750" height="967"/>
+</a></p>
+<p>（10）按照上述步骤打开运行文本框，输入【regedit】打开注册表编辑器。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-31573ea02bf3.webp">
+    <img src="/images/emergency/em-31573ea02bf3.webp"
+         alt="Windows 安全加固：4. 修改3389端口 配图 28"
+         
+         loading="lazy" decoding="async" width="706" height="432"/>
+</a></p>
+<p>（11）打开注册表
+分别进入目录【HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Terminal Server\Wds \rdpwd\Tds \tcp】和目录【HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\TerminalServer\WinStations\RDP-TCP】下找到portnumber，并将其修改为前边设置的端口即可，修改为十进制的18888。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-6a2257483f82.webp">
+    <img src="/images/emergency/em-6a2257483f82.webp"
+         alt="Windows 安全加固：4. 修改3389端口 配图 29"
+         
+         loading="lazy" decoding="async" width="1440" height="982"/>
+</a></p>
+<p>（12）修改RDP-Tcp的PortNumber</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-091e0d3d07e7.webp">
+    <img src="/images/emergency/em-091e0d3d07e7.webp"
+         alt="Windows 安全加固：4. 修改3389端口 配图 30"
+         
+         loading="lazy" decoding="async" width="1440" height="1224"/>
+</a></p>
+<p>（13）配置完成后，重新启动电脑，以后远程登录的时候使用端口18888就可以了。（远程登陆ip:18888）</p>
+<h3 id="5禁用ping关闭icmp">5.禁用ping：关闭ICMP</h3><p>（1）单击【控制面板】进入【Windows防火墙】配置页面，单击【高级设置】菜单，进入【高级安全 Windows防火墙】配置页面。单击【入站规则】菜单，找到【文件和打印机共享（回显请求 - ICMPv4-In）】文件，双击该文件，弹出该文件的属性配置对话框 ，启用此规则即是开启ping，禁用此规则IP将禁止其他客户端ping通，但不影响TCP、UDP等连接。此处去掉【已启用】左侧的√，禁用ping ，配置完成后，单击【确定】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2aacea5d7611.webp">
+    <img src="/images/emergency/em-2aacea5d7611.webp"
+         alt="Windows 安全加固：5.禁用ping：关闭ICMP 配图 31"
+         
+         loading="lazy" decoding="async" width="1440" height="978"/>
+</a></p>
+<h3 id="6-查看当前开放端口">6. 查看当前开放端口</h3><p>（1）首先，来查看下系统当前都开放了什么端口，调出cmd命令行程序，输入命令netstat -na，可以看到。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-3ae3b10f8c6c.webp">
+    <img src="/images/emergency/em-3ae3b10f8c6c.webp"
+         alt="Windows 安全加固：6. 查看当前开放端口 配图 32"
+         
+         loading="lazy" decoding="async" width="964" height="1186"/>
+</a></p>
+<h3 id="7-关闭139端口">7. 关闭139端口</h3><p>（1）找到桌面上的【网络】图标鼠标右键单击【属性】打开【网络和共享中心】配置页面，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-811996169f96.webp">
+    <img src="/images/emergency/em-811996169f96.webp"
+         alt="Windows 安全加固：7. 关闭139端口 配图 33"
+         
+         loading="lazy" decoding="async" width="1440" height="914"/>
+</a></p>
+<p>（2）单击【更改适配器设置】，在弹出的【网络连接】对话框中鼠标右键【以太网2】单击【属性】，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-03428a81817f.webp">
+    <img src="/images/emergency/em-03428a81817f.webp"
+         alt="Windows 安全加固：7. 关闭139端口 配图 34"
+         
+         loading="lazy" decoding="async" width="1376" height="1019"/>
+</a></p>
+<p>（3）在弹出的【以太网2属性】对话框中找到【Internet协议版本 4（TCP/IPv4）】→【属性】→【高级】→【WINS】菜单，选择【禁用TCP/IP上的NetBIOS(s)】选项，单击【确定】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-642b0616af44.webp">
+    <img src="/images/emergency/em-642b0616af44.webp"
+         alt="Windows 安全加固：7. 关闭139端口 配图 35"
+         
+         loading="lazy" decoding="async" width="1440" height="772"/>
+</a></p>
+<p>（4）139 NetBIOS File and Print Sharing 通过这个端口进入的连接试图获得NetBIOS/SMB服务。这个协议被用于Windows“文件和打印机共享”和SAMBA。在Internet上共享自己的硬盘可能是最常见的问题。139属于TCP协议。
+说明：关闭此功能，服务器上所有共享服务功能都将关闭，别人在资源管理器中将看不到该服务器共享资源。这样也防止了信息的泄露</p>
+<h3 id="8-关闭5355端口">8. 关闭5355端口</h3><p>（1）5355端口的服务是LLMNR。本地链路多播名称解析，也叫多播DNS，用于解析本地网段上的名称，基本没什么作用但还占用5355端口。
+使用组策略关闭，打开【运行】菜单，输入gpedit.msc，打开【本地组策略编辑器】对话框。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-382d4f25d63a.webp">
+    <img src="/images/emergency/em-382d4f25d63a.webp"
+         alt="Windows 安全加固：8. 关闭5355端口 配图 36"
+         
+         loading="lazy" decoding="async" width="708" height="427"/>
+</a></p>
+<p>（2）双击【计算机配置】→【管理模板】→【网络】→【DNS客户端】菜单下的【关闭多播名称解析】，在弹出的对话框中选择【已启用】选项。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d9e9668a0150.webp">
+    <img src="/images/emergency/em-d9e9668a0150.webp"
+         alt="Windows 安全加固：8. 关闭5355端口 配图 37"
+         
+         loading="lazy" decoding="async" width="1440" height="1059"/>
+</a></p>
+<h3 id="9-通过注册表关闭端口">9. 通过注册表关闭端口</h3><p>（1）以445端口为例，445端口是netbios用来在局域网内解析机器名的服务端口，一般服务器不需要对LAN开放共享，所以可以关闭。
+（2）打开【运行】窗口，输入regedit命令打开注册表
+（3）修改注册表：进入注册表如下目录，HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\NetBT\Parameters，右击空白处，在弹出的菜单中选择【新建】→【QWORD】菜单，并将其重命名为SMBDeviceEnabled。如图所示。
+注：32位操作系统需选择Dword选项。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-779ab94b792d.webp">
+    <img src="/images/emergency/em-779ab94b792d.webp"
+         alt="Windows 安全加固：9. 通过注册表关闭端口 配图 38"
+         
+         loading="lazy" decoding="async" width="1440" height="894"/>
+</a></p>
+<h3 id="10-通过组策略禁用端口">10. 通过组策略禁用端口</h3><p>（1）打开【运行】窗口，输入gpedit.msc后回车，打开【本地组策略编辑器】对话框。单击【Windows设置】→【安全设置】→【IP安全策略，在本地计算机】菜单，右击空白处，在弹出的菜单中选择【创建IP安全策略】选项。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-dd86f61af21e.webp">
+    <img src="/images/emergency/em-dd86f61af21e.webp"
+         alt="Windows 安全加固：10. 通过组策略禁用端口 配图 39"
+         
+         loading="lazy" decoding="async" width="1385" height="967"/>
+</a></p>
+<p>（2）弹出【IP 安全策略向导】对话框，单击【下一步】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-425789c78eb1.webp">
+    <img src="/images/emergency/em-425789c78eb1.webp"
+         alt="Windows 安全加固：10. 通过组策略禁用端口 配图 40"
+         
+         loading="lazy" decoding="async" width="997" height="886"/>
+</a></p>
+<p>（3）【名称】可以根据自己的需要修改，此处保持默认，单击【下一步】按钮，直至进入【新IP安全策略属性】配置页面。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2cbcdaf1612b.webp">
+    <img src="/images/emergency/em-2cbcdaf1612b.webp"
+         alt="Windows 安全加固：10. 通过组策略禁用端口 配图 41"
+         
+         loading="lazy" decoding="async" width="1000" height="886"/>
+</a></p>
+<p>（4）取消【使用“添加向导”】，单击【添加】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-df01e1e29998.webp">
+    <img src="/images/emergency/em-df01e1e29998.webp"
+         alt="Windows 安全加固：10. 通过组策略禁用端口 配图 42"
+         
+         loading="lazy" decoding="async" width="797" height="1003"/>
+</a></p>
+<p>（5）进入【新规则属性】配置页面，单击【添加】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-0ff7df01b58b.webp">
+    <img src="/images/emergency/em-0ff7df01b58b.webp"
+         alt="Windows 安全加固：10. 通过组策略禁用端口 配图 43"
+         
+         loading="lazy" decoding="async" width="804" height="1003"/>
+</a></p>
+<p>（6）【名称】输入fengduankou，取消【使用“添加向导”】，单击【添加】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-0252acbd7641.webp">
+    <img src="/images/emergency/em-0252acbd7641.webp"
+         alt="Windows 安全加固：10. 通过组策略禁用端口 配图 44"
+         
+         loading="lazy" decoding="async" width="956" height="859"/>
+</a></p>
+<p>（7）【目标地址】选择【我的IP地址】选项。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9d964525faeb.webp">
+    <img src="/images/emergency/em-9d964525faeb.webp"
+         alt="Windows 安全加固：10. 通过组策略禁用端口 配图 45"
+         
+         loading="lazy" decoding="async" width="791" height="994"/>
+</a></p>
+<p>（8）单击【协议】选项卡，【选择协议类型】为TCP协议，选择【到此端口】，输入要封禁的端口为135，单击【确定】按钮。如图所示，然后单击【确定】按钮。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5e4b0d77fd23.webp">
+    <img src="/images/emergency/em-5e4b0d77fd23.webp"
+         alt="Windows 安全加固：10. 通过组策略禁用端口 配图 46"
+         
+         loading="lazy" decoding="async" width="798" height="994"/>
+</a></p>
+<p>（9）IP筛选器属性配置。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-19486db473f0.webp">
+    <img src="/images/emergency/em-19486db473f0.webp"
+         alt="Windows 安全加固：10. 通过组策略禁用端口 配图 47"
+         
+         loading="lazy" decoding="async" width="961" height="864"/>
+</a></p>
+<p>（10）返回至【新规则属性】对话框，选中【IP筛选器列表】选项卡中的【fengduankou】IP筛选器列表，然后单击【筛选器操作】选项卡，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e6e3ce9e7dac.webp">
+    <img src="/images/emergency/em-e6e3ce9e7dac.webp"
+         alt="Windows 安全加固：10. 通过组策略禁用端口 配图 48"
+         
+         loading="lazy" decoding="async" width="801" height="1000"/>
+</a></p>
+<p>（11）取消【使用“添加向导”】，单击【添加】按钮，【安全方法】选择【阻止】选项，单击【确定】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-516fca9d046b.webp">
+    <img src="/images/emergency/em-516fca9d046b.webp"
+         alt="Windows 安全加固：10. 通过组策略禁用端口 配图 49"
+         
+         loading="lazy" decoding="async" width="1440" height="930"/>
+</a></p>
+<p>（12）然后选中新增的【筛选器操作】，单击【应用】按钮，然后单击【确定】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1e09aa4f9148.webp">
+    <img src="/images/emergency/em-1e09aa4f9148.webp"
+         alt="Windows 安全加固：10. 通过组策略禁用端口 配图 50"
+         
+         loading="lazy" decoding="async" width="792" height="1003"/>
+</a></p>
+<p>（13）配置完成后，单击【新IP安全策略属性】窗口中的【确定】按钮, 如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-98dfa59e571e.webp">
+    <img src="/images/emergency/em-98dfa59e571e.webp"
+         alt="Windows 安全加固：10. 通过组策略禁用端口 配图 51"
+         
+         loading="lazy" decoding="async" width="796" height="994"/>
+</a></p>
+<p>（14）在新建的ip安全策略右击分配即可。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-46dbadd55877.webp">
+    <img src="/images/emergency/em-46dbadd55877.webp"
+         alt="Windows 安全加固：10. 通过组策略禁用端口 配图 52"
+         
+         loading="lazy" decoding="async" width="1290" height="903"/>
+</a></p>
+<h3 id="11-关闭默认共享">11. 关闭默认共享</h3><p>（1）单击【开始】→【Windows管理工具】→【计算机管理】菜单，在【计算机管理】配置页面中进入【系统工具】→【共享文件夹】→【共享】菜单，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9abb9a1ad262.webp">
+    <img src="/images/emergency/em-9abb9a1ad262.webp"
+         alt="Windows 安全加固：11. 关闭默认共享 配图 53"
+         
+         loading="lazy" decoding="async" width="1440" height="876"/>
+</a></p>
+<p>（2）发现有三个共享文件，然后分别右击ADMIN$ 和C$选项，在弹出的菜单中选择【停止共享】选项。如图所示。也可以通过执行如下命令：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">net share /delete ADMIN$
+</span></span><span class="line"><span class="cl">net share /delete C$
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4a93e6b6fabc.webp">
+    <img src="/images/emergency/em-4a93e6b6fabc.webp"
+         alt="Windows 安全加固：11. 关闭默认共享 配图 54"
+         
+         loading="lazy" decoding="async" width="1279" height="667"/>
+</a></p>
+<p>（3）若出现如下弹窗点击【是】。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-0f74ef6d9341.webp">
+    <img src="/images/emergency/em-0f74ef6d9341.webp"
+         alt="Windows 安全加固：11. 关闭默认共享 配图 55"
+         
+         loading="lazy" decoding="async" width="867" height="354"/>
+</a></p>
+<p>（4）选择【是】确定停止共享。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b07b11953e0d.webp">
+    <img src="/images/emergency/em-b07b11953e0d.webp"
+         alt="Windows 安全加固：11. 关闭默认共享 配图 56"
+         
+         loading="lazy" decoding="async" width="438" height="302"/>
+</a></p>
+<p>（5）停止共享C$（步骤同上）。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-df74aff1cd40.webp">
+    <img src="/images/emergency/em-df74aff1cd40.webp"
+         alt="Windows 安全加固：11. 关闭默认共享 配图 57"
+         
+         loading="lazy" decoding="async" width="866" height="339"/>
+</a></p>
+<p>（6）查看共享和存储</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e2a112abfc6e.webp">
+    <img src="/images/emergency/em-e2a112abfc6e.webp"
+         alt="Windows 安全加固：11. 关闭默认共享 配图 58"
+         
+         loading="lazy" decoding="async" width="1126" height="679"/>
+</a></p>
+<h3 id="12-用户权限分配">12. 用户权限分配</h3><p>（1）打开【本地安全策略】配置页面，单击【本地策略】→【用户权限分配】菜单，双击【关闭系统】选项，删除除Administrators组以外的所有组。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5c262a60caae.webp">
+    <img src="/images/emergency/em-5c262a60caae.webp"
+         alt="Windows 安全加固：12. 用户权限分配 配图 59"
+         
+         loading="lazy" decoding="async" width="1440" height="888"/>
+</a></p>
+<p>（2）双击【从远程系统强制关机】选项，并设置仅允许administrator用户有该权限。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-3721c5cc341b.webp">
+    <img src="/images/emergency/em-3721c5cc341b.webp"
+         alt="Windows 安全加固：12. 用户权限分配 配图 60"
+         
+         loading="lazy" decoding="async" width="1368" height="963"/>
+</a></p>
+<p>（3）双击【取得文件或其他对象所有权】选项，并设置为仅允许administrator用户有该权限。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9a6c0d8d5dae.webp">
+    <img src="/images/emergency/em-9a6c0d8d5dae.webp"
+         alt="Windows 安全加固：12. 用户权限分配 配图 61"
+         
+         loading="lazy" decoding="async" width="1356" height="958"/>
+</a></p>
+<h3 id="13-禁止未登录前关机">13. 禁止未登录前关机</h3><p>（1）单击【本地安全策略】配置页面下的【安全设置】→【本地策略】→【安全选项】菜单，双击【关机：允许系统在未登录的情况下关闭】选项，在弹出的对话框中选择【已禁用】选项，单击【确定】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b18aa8bb5cf1.webp">
+    <img src="/images/emergency/em-b18aa8bb5cf1.webp"
+         alt="Windows 安全加固：13. 禁止未登录前关机 配图 62"
+         
+         loading="lazy" decoding="async" width="1346" height="969"/>
+</a></p>
+<h3 id="14-禁用guest账号">14. 禁用Guest账号：</h3><p>（1）单击【开始】→【Windows管理工具】→【计算机管理】菜单，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-98baafb15f56.webp">
+    <img src="/images/emergency/em-98baafb15f56.webp"
+         alt="Windows 安全加固：14. 禁用Guest账号： 配图 63"
+         
+         loading="lazy" decoding="async" width="1101" height="1086"/>
+</a></p>
+<p>（2）单击【计算机管理】→【系统工具】→【本地用户和组】→【用户】菜单，双击【Guest】用户，在弹出的对话框中勾选【账户已禁用】选项，单击【确定】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-61730c853902.webp">
+    <img src="/images/emergency/em-61730c853902.webp"
+         alt="Windows 安全加固：14. 禁用Guest账号： 配图 64"
+         
+         loading="lazy" decoding="async" width="1440" height="674"/>
+</a></p>
+<h3 id="15-重命名默认账号">15. 重命名默认账号</h3><p>（1）在【计算机管理】的【用户】菜单下，右击Administrator账户，在弹出的菜单中单击【重命名】选项，将Administrator账户重命名为Admini002，使用相同的方式将Guest账户重命名为Guest002。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-898cc7a2020d.webp">
+    <img src="/images/emergency/em-898cc7a2020d.webp"
+         alt="Windows 安全加固：15. 重命名默认账号 配图 65"
+         
+         loading="lazy" decoding="async" width="1201" height="672"/>
+</a></p>
+<p>（2）重命名完成账户名称</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7de7c95ec7ec.webp">
+    <img src="/images/emergency/em-7de7c95ec7ec.webp"
+         alt="Windows 安全加固：15. 重命名默认账号 配图 66"
+         
+         loading="lazy" decoding="async" width="1301" height="635"/>
+</a></p>
+<p>（3）鼠标右键点击开始菜单，注销当前用户，使重命名用户生效，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c70f48c11675.webp">
+    <img src="/images/emergency/em-c70f48c11675.webp"
+         alt="Windows 安全加固：15. 重命名默认账号 配图 67"
+         
+         loading="lazy" decoding="async" width="805" height="471"/>
+</a></p>
+<h3 id="16-删除多余账号">16. 删除多余账号</h3><p>（1）应及时删除多余的、过期的帐户，避免共享帐户的存在。
+可使用net user 用户名 命令查看该用户的详细信息，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-03d7b2470eb3.webp">
+    <img src="/images/emergency/em-03d7b2470eb3.webp"
+         alt="Windows 安全加固：16. 删除多余账号 配图 68"
+         
+         loading="lazy" decoding="async" width="708" height="882"/>
+</a></p>
+<p>（2）依旧在【计算机管理】的【用户】配置页面下，询问管理员每个帐号的用途，确认多余的帐号，然后右击【删除】或【禁用】。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-493fedb5eb8f.webp">
+    <img src="/images/emergency/em-493fedb5eb8f.webp"
+         alt="Windows 安全加固：16. 删除多余账号 配图 69"
+         
+         loading="lazy" decoding="async" width="1234" height="652"/>
+</a></p>
+<h3 id="17-磁盘权限">17. 磁盘权限</h3><p>（1）NTFS权限是基于文件的,既可以在文件夹上设置也可以在文件上设置，NTFS权限必须是NTFS文件系统，否则不起作用。具体加固方式：C盘只给administrators 和system权限，其他的权限不给，其他的盘也可以这样设置（web目录权限依具体情况而定）这里给的system权限也不一定需要给，只是由于某些第三方应用程序是以服务形式启动的，需要加上这个用户，否则造成服务启动不了。
+右击【C盘】→【属性】→【安全】→【高级】，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-25468a8b1427.webp">
+    <img src="/images/emergency/em-25468a8b1427.webp"
+         alt="Windows 安全加固：17. 磁盘权限 配图 70"
+         
+         loading="lazy" decoding="async" width="1440" height="1051"/>
+</a></p>
+<p>（2）在高级安全设置对话框中依次选中不需要的组，单击【删除】按钮，完成之后单击【确定】按钮（若有按钮依次点击确定）。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-db839e54f5b5.webp">
+    <img src="/images/emergency/em-db839e54f5b5.webp"
+         alt="Windows 安全加固：17. 磁盘权限 配图 71"
+         
+         loading="lazy" decoding="async" width="1440" height="1074"/>
+</a></p>
+<p>（3）Windows目录要加上给users的默认权限，否则ASP和ASPX等应用程序就无法运行（如果使用IIS的话，要引用windows下的dll文件）。
+c:/user/ 只给administrators 和system权限。</p>
+<h3 id="18-审核策略设置">18. 审核策略设置</h3><p>（1）打开【本地安全策略】配置页面，单击【本地策略】→【审核策略】菜单。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-512a021bd297.webp">
+    <img src="/images/emergency/em-512a021bd297.webp"
+         alt="Windows 安全加固：18. 审核策略设置 配图 72"
+         
+         loading="lazy" decoding="async" width="1344" height="607"/>
+</a></p>
+<p>（2）双击每一个策略按照下图所示进行修改。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4ba93a29ad6a.webp">
+    <img src="/images/emergency/em-4ba93a29ad6a.webp"
+         alt="Windows 安全加固：18. 审核策略设置 配图 73"
+         
+         loading="lazy" decoding="async" width="1177" height="593"/>
+</a></p>
+<p>（3）在cmd命令行界面中输入gpupdate /force命令，使设置立即生效，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-71dd494ab04d.webp">
+    <img src="/images/emergency/em-71dd494ab04d.webp"
+         alt="Windows 安全加固：18. 审核策略设置 配图 74"
+         
+         loading="lazy" decoding="async" width="670" height="433"/>
+</a></p>
+<h3 id="19-安全日志属性设置防止日志信息被覆盖">19. 安全日志属性设置，防止日志信息被覆盖：</h3><p>（1）单击【开始】→【Windows管理工具】→【事件查看器】，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-68c5fa624532.webp">
+    <img src="/images/emergency/em-68c5fa624532.webp"
+         alt="Windows 安全加固：19. 安全日志属性设置，防止日志信息被覆盖： 配图 75"
+         
+         loading="lazy" decoding="async" width="527" height="1168"/>
+</a></p>
+<p>（2）分别右击【Windows日志】菜单下的【应用程序】、【系统】、【安全】选项，在弹出的菜单中单击【属性】选项。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5cbd8a0e8fb6.webp">
+    <img src="/images/emergency/em-5cbd8a0e8fb6.webp"
+         alt="Windows 安全加固：19. 安全日志属性设置，防止日志信息被覆盖： 配图 76"
+         
+         loading="lazy" decoding="async" width="912" height="907"/>
+</a></p>
+<p>（3）进入【日志属性】配置页面，可对日志大小日志存储路径等信息配置，此处设置【日志最大大小】为20480，配置完成后单击【确定】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-fd48e9377b57.webp">
+    <img src="/images/emergency/em-fd48e9377b57.webp"
+         alt="Windows 安全加固：19. 安全日志属性设置，防止日志信息被覆盖： 配图 77"
+         
+         loading="lazy" decoding="async" width="1087" height="980"/>
+</a></p>
+<h3 id="20-清理内存信息">20. 清理内存信息</h3><p>（1）及时清理存放在系统中的用户鉴别信息，防止信息外泄，被黑客利用：进入【本地安全策略】配置页面，单击【本地策略】→【安全选项】菜单，双击【关机：清除虚拟内存页面文件】选项，在弹出的对话框中选择【已启用】选项。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c05351c479d6.webp">
+    <img src="/images/emergency/em-c05351c479d6.webp"
+         alt="Windows 安全加固：20. 清理内存信息 配图 78"
+         
+         loading="lazy" decoding="async" width="1440" height="884"/>
+</a></p>
+<h3 id="21-关闭调试信息">21. 关闭调试信息</h3><p>（1）系统启动失败时，为了分析启动失败的原因，内存信息会自动转储到硬盘中。其中数据对普通用户无用，应及时清理这些信息或禁止出错转储，防止外泄被黑客利用。
+右击【此电脑】图标，在弹出的菜单中选择【属性】，进入【系统和安全】→【系统】配置页面，单击【高级系统设置】。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-bee8199fb52c.webp">
+    <img src="/images/emergency/em-bee8199fb52c.webp"
+         alt="Windows 安全加固：21. 关闭调试信息 配图 79"
+         
+         loading="lazy" decoding="async" width="1440" height="845"/>
+</a></p>
+<p>（2）弹出【系统属性】对话框，单击【高级】选项卡，单击【启动和故障恢复】配置模块下的【设置】按钮，弹出【启动和故障恢复】对话框，设置【写入调试信息】为【无】，配置完成后，单击【确定】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5213b960322e.webp">
+    <img src="/images/emergency/em-5213b960322e.webp"
+         alt="Windows 安全加固：21. 关闭调试信息 配图 80"
+         
+         loading="lazy" decoding="async" width="1440" height="996"/>
+</a></p>
+<h3 id="22-卸载wscriptshell和shellapplication组件">22. 卸载WScript.Shell和Shell.application组件</h3><p>（1）卸载WScript.Shell（这个对象可以执行操作系统外壳常用的操作，比如运行程序、读写注册表、环境变量等。）, Shell.application（方法被提供于控制外壳和执行外壳内的命令，也有一些方法获得其他外壳相关的对象）这两个组件，防止黑客通过脚本来提权。
+（2）打开cmd命令窗口，输入如下命令，卸载WScript.Shell。如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">regsvr32 /u wshom.Ocx
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8d77d78cb48f.webp">
+    <img src="/images/emergency/em-8d77d78cb48f.webp"
+         alt="Windows 安全加固：22. 卸载WScript.Shell和Shell.application组件 配图 81"
+         
+         loading="lazy" decoding="async" width="1420" height="571"/>
+</a></p>
+<p>（3）接着输入如下命令，卸载Shell.application。如图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">regsvr32 /u shell32.dll
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-aad50b7c6c3d.webp">
+    <img src="/images/emergency/em-aad50b7c6c3d.webp"
+         alt="Windows 安全加固：22. 卸载WScript.Shell和Shell.application组件 配图 82"
+         
+         loading="lazy" decoding="async" width="1402" height="508"/>
+</a></p>
+<h3 id="23-关闭不必要服务">23. 关闭不必要服务</h3><p>（1）单击【开始】→【Windows管理工具】→【服务】菜单，可禁用如下服务其中以禁用IP Helper服务为例，右击服务名称选中并单击【属性】，在弹出的对话框中，设置【启动类型】为【手动】，【服务状态】为【停止】，设置完成后，单击【确定】按钮。使用相同的方法设置如下表中的其他服务。如图所示。
+服务及描述</p>
+<table>
+  <thead>
+      <tr>
+          <th>服务名称</th>
+          <th>描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>IP Helper</td>
+          <td>Ipv6技术 启动类型：禁用 服务状态：停止。 使用ipv6转换技术和IP-https提供隧道连接</td>
+      </tr>
+      <tr>
+          <td>Remote Registry</td>
+          <td>Ipv6技术 启动类型：禁用 服务状态：停止。 使远程用户能修改此计算机上的注册表设置，如果服务终止则只有此计算机上的用户可以修改注册表。</td>
+      </tr>
+      <tr>
+          <td>Themes</td>
+          <td>主题管理 启动类型：禁用 服务状态：停止。</td>
+      </tr>
+  </tbody>
+</table>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ee7cc6d1d9f2.webp">
+    <img src="/images/emergency/em-ee7cc6d1d9f2.webp"
+         alt="Windows 安全加固：23. 关闭不必要服务 配图 83"
+         
+         loading="lazy" decoding="async" width="1440" height="847"/>
+</a></p>
+<h2 id="实验结果">【实验结果】</h2><p>windows server 2016加固完成。</p>
+<h2 id="实验思考">【实验思考】</h2><p>如何通过配置服务器相关网站的证书信息，相关安全策略，以此提升相关的服务器安全性。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>Windows 系统备份</title>
+      <link>https://yuexuan521.github.io/zh/posts/windows%E7%B3%BB%E7%BB%9F%E5%A4%87%E4%BB%BD/</link>
+      <pubDate>Thu, 29 Jan 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/windows%E7%B3%BB%E7%BB%9F%E5%A4%87%E4%BB%BD/</guid>
+      <description>通过 Windows 自带备份功能完成系统镜像、文件备份与恢复，理解全量备份与增量备份的差异。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过学习本实验，可以掌握Windows备份功能的安装与使用；熟练对操作系统进行备份与恢复操作。</p>
+<h2 id="知识点">【知识点】</h2><h3 id="1-全量备份">1. 全量备份：</h3><p>全量备份就是指对某一个时间点上的所有数据或应用进行一个完全拷贝。实际应用中就是用存储介质（如磁盘或其他方式）对整个系统进行全量备份，包括其中的系统和所有数据。
+这种备份方式最大的好处就是只要将存储介质保存好，就可以恢复丢失的数据。因此大大加快了系统或数据的恢复时间。然而它的不足之处在于，各个全备份磁带中的备份数据存在大量的重复信息；另外，由于每次需要备份的数据量相当大，因此备份所需时间较长。</p>
+<h3 id="2-增量备份">2. 增量备份：</h3><p>增量备份是指在一次全备份或上一次增量备份后，以后每次的备份只需备份与前一次相比增加或者修改的文件。
+这就意味着，第一次增量备份的对象是进行全备后所产生的增加和修改的文件；第二次增量备份的对象是进行第一次增量备份后所产生的增加和修改的文件，以此类推。
+这种备份方式最显著的优点就是：没有重复的备份数据，因此备份的数据量不大，备份所需的时间很短。但增量备份的数据恢复是比较麻烦的。必须具有上一次全备份和所有增量备份数据（一旦丢失或损坏其中的一部分数据，就会造成失败，无法恢复），并且它们必须沿着从全备份到依次增量备份的时间顺序逐个反推恢复，因此这就延长了恢复时间。
+举例来说：
+如果系统在星期四的早晨发生故障，丢失大批数据，那么现在就需要将系统恢复到星期三晚上的状态：
+这时管理员需要首先找出星期一的完全备份磁带进行系统恢复，
+然后再找出星期二的磁带来恢复星期二的数据，
+然后再找出星期三的磁带来恢复星期三的数据。
+很明显这比第一种策略要麻烦得多。另外这种备份可靠性也差。在这种备份下，各磁带间的关系就像链子一样，一环套一环，其中任何一盘磁带出了问题都会导致整条链子脱节。</p>
+<h3 id="3-差异备份">3. 差异备份：</h3><p>差异备份是指在一次全备份后到进行差异备份的这段时间内，对那些增加或者修改文件的备份。
+在进行恢复时，我们只需对第一次全量备份和最后一次差异备份进行恢复。差异备份在避免了另外两种备份策略缺陷的同时，又具备了它们各自的优点。
+首先，它具有增量备份需要时间短、节省磁盘空间的优势；其次，它又具备全备份恢复所需磁带少、恢复时间短的特点。
+系统管理员只需要两盘磁带，即全备份磁带与灾难发生前一天的差异备份磁带，就可以将系统恢复。
+举例来说：
+在星期一，网络管理员按惯例进行系统全量备份；
+在星期二，假设系统内只多了一个资产清单，于是管理员只需将这份资产清单一并备份下来即可；
+在星期三，系统内又多了一份产品目录，于是管理员不仅要将这份目录备份，还要连同星期二的那份资产清单一并备份下来。
+如果在星期四系统内又多了一张工资表，那么星期四需要备份的内容就是：工资表+产品目录+资产清单。</p>
+<h3 id="4-完整备份">4. 完整备份：</h3><p>备份所有卷内的数据，即所有磁盘内的所有文件，包含应用程序和系统状态。可以使用此备份来将整台计算机还原。</p>
+<h3 id="5-自定义备份">5. 自定义备份：</h3><p>可以选择备份系统保留卷和一般卷（例如C：、D：和E：），也可以选择备份磁盘分区内指定的文件和备份系统状态等。</p>
+<h3 id="6-计划备份">6. 计划备份：</h3><p>可以制订计划，以便在指定的日期和时间自动执行备份工作，备份数据可以存储在本地磁盘、USB或外接式磁盘和网络共享文件夹等。</p>
+<h3 id="7-一次性备份">7. 一次性备份：</h3><p>手动立即执行单次备份工作，备份数据可以存储在本地磁盘、USB或外接式磁盘和网络共享文件夹中，如果计算机安装了DVD刻录机，还可以备份到DVD光盘内。</p>
+<h2 id="实验原理">【实验原理】</h2><p>首先安装备份程序，然后根据一次性备份向导执行一次备份，接着创建备份计划，备份计划中包括配置的类型、要备份的项目、备份时间以及指定目标类型，创建好备份计划之后就可以开始恢复备份，恢复之前，先删除一个文件，然后根据恢复向导依次设置备份日期、恢复类型、恢复项目以及恢复选项，这些都设置好之后就可以开始恢复了。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows server 2016一台；</li>
+<li>软件：Windows Server Backup。</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><ol>
+<li>安装备份服务</li>
+<li>执行一次备份</li>
+<li>创建备份计划</li>
+<li>恢复备份</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-安装备份服务">1. 安装备份服务</h3><p>（1） 单击【开始】菜单，选择【服务器管理】，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a59136b1ec43.webp">
+    <img src="/images/emergency/em-a59136b1ec43.webp"
+         alt="Windows 系统备份：1. 安装备份服务 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1094" height="1157"/>
+</a></p>
+<p>（2） 在弹出的页面中，单击【管理】→【添加角色和功能】菜单，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d9f5a7e25afd.webp">
+    <img src="/images/emergency/em-d9f5a7e25afd.webp"
+         alt="Windows 系统备份：1. 安装备份服务 配图 2"
+         
+         loading="lazy" decoding="async" width="1440" height="410"/>
+</a></p>
+<p>（3） 在【添加角色和功能向导】对话框中，单击【下一步】按钮。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-0fddef302c13.webp">
+    <img src="/images/emergency/em-0fddef302c13.webp"
+         alt="Windows 系统备份：1. 安装备份服务 配图 3"
+         
+         loading="lazy" decoding="async" width="1345" height="958"/>
+</a></p>
+<p>（4）选择【基于角色或基于功能的安装】，单击【下一步】。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-fd35b04f7632.webp">
+    <img src="/images/emergency/em-fd35b04f7632.webp"
+         alt="Windows 系统备份：1. 安装备份服务 配图 4"
+         
+         loading="lazy" decoding="async" width="1350" height="959"/>
+</a></p>
+<p>（5） 在【服务器选择】配置页面中，选择【从服务器池中选择服务器】，然后单击【下一步】，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-be857865da0f.webp">
+    <img src="/images/emergency/em-be857865da0f.webp"
+         alt="Windows 系统备份：1. 安装备份服务 配图 5"
+         
+         loading="lazy" decoding="async" width="1342" height="953"/>
+</a></p>
+<p>（6） 进入【服务器角色】选择界面，此处可以安装多种角色，在第一页中没有想要安装角色，单击【下一步】。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7eca5e860382.webp">
+    <img src="/images/emergency/em-7eca5e860382.webp"
+         alt="Windows 系统备份：1. 安装备份服务 配图 6"
+         
+         loading="lazy" decoding="async" width="1348" height="955"/>
+</a></p>
+<p>（7） 进入【功能】选择界面，此处要安装的功能是【Windows Server Backup】勾选，然后单击【下一步】。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f7f431a663e5.webp">
+    <img src="/images/emergency/em-f7f431a663e5.webp"
+         alt="Windows 系统备份：1. 安装备份服务 配图 7"
+         
+         loading="lazy" decoding="async" width="1345" height="955"/>
+</a></p>
+<p>（8） 进入【确认】安装界面，单击【安装】按钮。开始安装Windows server backup功能。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-51c21ec3eb1b.webp">
+    <img src="/images/emergency/em-51c21ec3eb1b.webp"
+         alt="Windows 系统备份：1. 安装备份服务 配图 8"
+         
+         loading="lazy" decoding="async" width="1345" height="958"/>
+</a></p>
+<p>（9） 安装需要2分钟左右，安装成功后，提示【安装成功】，然后，单击【关闭】按钮。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e1bb2b9f40e3.webp">
+    <img src="/images/emergency/em-e1bb2b9f40e3.webp"
+         alt="Windows 系统备份：1. 安装备份服务 配图 9"
+         
+         loading="lazy" decoding="async" width="1345" height="954"/>
+</a></p>
+<h3 id="2-执行一次备份">2. 执行一次备份</h3><p>（1） 单击【开始】→【Windows 附件】→【Windows Server Backup】菜单，进入Windows Server Backup配置页面。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9a5f8bf94fa6.webp">
+    <img src="/images/emergency/em-9a5f8bf94fa6.webp"
+         alt="Windows 系统备份：2. 执行一次备份 配图 10"
+         
+         loading="lazy" decoding="async" width="1101" height="1156"/>
+</a></p>
+<p>（2） 在【Windows Server Backup】配置页面中，单击【操作】配置模块中的【一次性备份】选项，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-900d06bb26f5.webp">
+    <img src="/images/emergency/em-900d06bb26f5.webp"
+         alt="Windows 系统备份：2. 执行一次备份 配图 11"
+         
+         loading="lazy" decoding="async" width="1440" height="1051"/>
+</a></p>
+<p>（3） 在【一次性备份向导】对话框中，【备份选项】步骤中选择【其他选项】，单击【下一步】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7af3c17b8a9c.webp">
+    <img src="/images/emergency/em-7af3c17b8a9c.webp"
+         alt="Windows 系统备份：2. 执行一次备份 配图 12"
+         
+         loading="lazy" decoding="async" width="1154" height="1075"/>
+</a></p>
+<p>（4） 在【选择备份配置】步骤中选择【自定义】选项，单击【下一步】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8f8b7c3f9444.webp">
+    <img src="/images/emergency/em-8f8b7c3f9444.webp"
+         alt="Windows 系统备份：2. 执行一次备份 配图 13"
+         
+         loading="lazy" decoding="async" width="1155" height="1077"/>
+</a></p>
+<p>（5） 在【选择要备份的项】步骤中单击【添加项目】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b0e86274c0da.webp">
+    <img src="/images/emergency/em-b0e86274c0da.webp"
+         alt="Windows 系统备份：2. 执行一次备份 配图 14"
+         
+         loading="lazy" decoding="async" width="1154" height="1079"/>
+</a></p>
+<p>（6） 在【选择项】对话框中勾选【本地磁盘（C：）】，然后单击【确定】按钮，进入下一步，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f56a35df6a32.webp">
+    <img src="/images/emergency/em-f56a35df6a32.webp"
+         alt="Windows 系统备份：2. 执行一次备份 配图 15"
+         
+         loading="lazy" decoding="async" width="945" height="659"/>
+</a></p>
+<p>（7） 在【选择要备份的项】步骤中，配置完成之后，单击【下一步】按钮。如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a68b092fff4a.webp">
+    <img src="/images/emergency/em-a68b092fff4a.webp"
+         alt="Windows 系统备份：2. 执行一次备份 配图 16"
+         
+         loading="lazy" decoding="async" width="1155" height="1072"/>
+</a></p>
+<p>（8） 在【指定目标类型】步骤中选择【本地驱动器】选项，单击【下一步】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-026a9cea00dd.webp">
+    <img src="/images/emergency/em-026a9cea00dd.webp"
+         alt="Windows 系统备份：2. 执行一次备份 配图 17"
+         
+         loading="lazy" decoding="async" width="1157" height="1082"/>
+</a></p>
+<p>（9） 在【选择备份目标】步骤中，将【备份目标】设置为【新加卷F】选项，单击【下一步】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4986e516f680.webp">
+    <img src="/images/emergency/em-4986e516f680.webp"
+         alt="Windows 系统备份：2. 执行一次备份 配图 18"
+         
+         loading="lazy" decoding="async" width="1153" height="1079"/>
+</a></p>
+<p>（10） 在【确认】所有配置信息无误后，单击【备份】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-36aaf36dfedb.webp">
+    <img src="/images/emergency/em-36aaf36dfedb.webp"
+         alt="Windows 系统备份：2. 执行一次备份 配图 19"
+         
+         loading="lazy" decoding="async" width="1153" height="1084"/>
+</a></p>
+<p>（11）开始备份</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-cb6524539331.webp">
+    <img src="/images/emergency/em-cb6524539331.webp"
+         alt="Windows 系统备份：2. 执行一次备份 配图 20"
+         
+         loading="lazy" decoding="async" width="1149" height="1072"/>
+</a></p>
+<p>（12） 可以在【备份进度】选项卡中观看实时备份进度，如图所示，也可以单击【关闭】按钮，备份操作会继续在后台进行。如图所示。</p>
+<p>（13） 在【备份进度】选项卡中看到状态为【已完成】时，说明备份已完成，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8d1204d897ab.webp">
+    <img src="/images/emergency/em-8d1204d897ab.webp"
+         alt="Windows 系统备份：2. 执行一次备份 配图 21"
+         
+         loading="lazy" decoding="async" width="1149" height="1074"/>
+</a></p>
+<h3 id="3-创建备份计划">3. 创建备份计划</h3><p>（1） 创建备份计划，每天00:30备份C盘；在【Windows Server Backup】配置页面中单击右侧【操作】配置模块下的【备份计划…】选项，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-941e9aa46126.webp">
+    <img src="/images/emergency/em-941e9aa46126.webp"
+         alt="Windows 系统备份：3. 创建备份计划 配图 22"
+         
+         loading="lazy" decoding="async" width="1440" height="1054"/>
+</a></p>
+<p>（2） 在【备份计划向导】对话框的【开始】步骤中阅读介绍后，单击【下一步】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ea59ab2339b7.webp">
+    <img src="/images/emergency/em-ea59ab2339b7.webp"
+         alt="Windows 系统备份：3. 创建备份计划 配图 23"
+         
+         loading="lazy" decoding="async" width="1150" height="1122"/>
+</a></p>
+<p>（3） 在【选择备份配置】步骤中分为整个服务器备份和自定义备份，这里选择【自定义】选项，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-909fe3dc8639.webp">
+    <img src="/images/emergency/em-909fe3dc8639.webp"
+         alt="Windows 系统备份：3. 创建备份计划 配图 24"
+         
+         loading="lazy" decoding="async" width="1149" height="1123"/>
+</a></p>
+<p>（4） 在【选择要备份的项】配置步骤中单击【添加项目】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b0e86274c0da.webp">
+    <img src="/images/emergency/em-b0e86274c0da.webp"
+         alt="Windows 系统备份：3. 创建备份计划 配图 25"
+         
+         loading="lazy" decoding="async" width="1154" height="1079"/>
+</a></p>
+<p>（5） 在【选择项】对话框中选择【本地磁盘（C：）】，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f56a35df6a32.webp">
+    <img src="/images/emergency/em-f56a35df6a32.webp"
+         alt="Windows 系统备份：3. 创建备份计划 配图 26"
+         
+         loading="lazy" decoding="async" width="945" height="659"/>
+</a></p>
+<p>（6） 在【选择要备份的项】中，添加完成需要备份的磁盘之后，单击【下一步】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a68b092fff4a.webp">
+    <img src="/images/emergency/em-a68b092fff4a.webp"
+         alt="Windows 系统备份：3. 创建备份计划 配图 27"
+         
+         loading="lazy" decoding="async" width="1155" height="1072"/>
+</a></p>
+<p>（7） 在【指定备份时间】步骤中，将频率设置为每天0:30进行备份，然后单击【下一步】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7a58f00b1c07.webp">
+    <img src="/images/emergency/em-7a58f00b1c07.webp"
+         alt="Windows 系统备份：3. 创建备份计划 配图 28"
+         
+         loading="lazy" decoding="async" width="1151" height="1121"/>
+</a></p>
+<p>（8） 在【指定目标类型】步骤中选择【备份到卷】，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-549580cab06c.webp">
+    <img src="/images/emergency/em-549580cab06c.webp"
+         alt="Windows 系统备份：3. 创建备份计划 配图 29"
+         
+         loading="lazy" decoding="async" width="1147" height="1116"/>
+</a></p>
+<p>（9） 在【选择目标卷】步骤中单击【添加】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-24894c66687c.webp">
+    <img src="/images/emergency/em-24894c66687c.webp"
+         alt="Windows 系统备份：3. 创建备份计划 配图 30"
+         
+         loading="lazy" decoding="async" width="1151" height="1114"/>
+</a></p>
+<p>（10） 在【添加卷】中选择【新加卷F】后，单击【确定】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-0e42e5d9c50b.webp">
+    <img src="/images/emergency/em-0e42e5d9c50b.webp"
+         alt="Windows 系统备份：3. 创建备份计划 配图 31"
+         
+         loading="lazy" decoding="async" width="808" height="454"/>
+</a></p>
+<p>（11） 在【选择目标卷】步骤中单击【下一步】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7ac966d28c04.webp">
+    <img src="/images/emergency/em-7ac966d28c04.webp"
+         alt="Windows 系统备份：3. 创建备份计划 配图 32"
+         
+         loading="lazy" decoding="async" width="1150" height="1120"/>
+</a></p>
+<p>（12） 在【备份计划向导】步骤中确认配置项，单击【完成】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-16c083eefd5b.webp">
+    <img src="/images/emergency/em-16c083eefd5b.webp"
+         alt="Windows 系统备份：3. 创建备份计划 配图 33"
+         
+         loading="lazy" decoding="async" width="1144" height="1114"/>
+</a></p>
+<p>（13）摘要界面</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a88e3c6768c7.webp">
+    <img src="/images/emergency/em-a88e3c6768c7.webp"
+         alt="Windows 系统备份：3. 创建备份计划 配图 34"
+         
+         loading="lazy" decoding="async" width="1158" height="1117"/>
+</a></p>
+<p>（14）完成备份计划配置</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-99a2214ae355.webp">
+    <img src="/images/emergency/em-99a2214ae355.webp"
+         alt="Windows 系统备份：3. 创建备份计划 配图 35"
+         
+         loading="lazy" decoding="async" width="1153" height="1120"/>
+</a></p>
+<p>（15） 在【Windows Server Backup】的【状态】配置模块中可以看到下次执行备份的时间，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-06f9d259d689.webp">
+    <img src="/images/emergency/em-06f9d259d689.webp"
+         alt="Windows 系统备份：3. 创建备份计划 配图 36"
+         
+         loading="lazy" decoding="async" width="1440" height="911"/>
+</a></p>
+<h3 id="4-恢复备份">4. 恢复备份</h3><p>（1） 先删除C盘的一个文件，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-18027acbc1ed.webp">
+    <img src="/images/emergency/em-18027acbc1ed.webp"
+         alt="Windows 系统备份：4. 恢复备份 配图 37"
+         
+         loading="lazy" decoding="async" width="1399" height="745"/>
+</a></p>
+<p>（2）删除成功</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ad87644f3915.webp">
+    <img src="/images/emergency/em-ad87644f3915.webp"
+         alt="Windows 系统备份：4. 恢复备份 配图 38"
+         
+         loading="lazy" decoding="async" width="1330" height="541"/>
+</a></p>
+<p>（3） 在【Windows Server Backup】配置页中单击右侧【操作】配置模块中的【恢复】选项，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c24f9b3574f4.webp">
+    <img src="/images/emergency/em-c24f9b3574f4.webp"
+         alt="Windows 系统备份：4. 恢复备份 配图 39"
+         
+         loading="lazy" decoding="async" width="1440" height="573"/>
+</a></p>
+<p>（4） 在【恢复向导】对话框中单击【下一步】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-0a1ae41d9b4e.webp">
+    <img src="/images/emergency/em-0a1ae41d9b4e.webp"
+         alt="Windows 系统备份：4. 恢复备份 配图 40"
+         
+         loading="lazy" decoding="async" width="1277" height="1123"/>
+</a></p>
+<p>（5） 在【选择备份日期】步骤中可以根据备份时间进行选择，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-197c018e7fa3.webp">
+    <img src="/images/emergency/em-197c018e7fa3.webp"
+         alt="Windows 系统备份：4. 恢复备份 配图 41"
+         
+         loading="lazy" decoding="async" width="1272" height="1122"/>
+</a></p>
+<p>（6） 在【选择恢复类型】步骤中选择需要恢复的内容，可以选择【文件和文件夹】和【卷】两个恢复方式，本次选择【文件和文件夹】方式，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-160466cc5f5a.webp">
+    <img src="/images/emergency/em-160466cc5f5a.webp"
+         alt="Windows 系统备份：4. 恢复备份 配图 42"
+         
+         loading="lazy" decoding="async" width="1271" height="1118"/>
+</a></p>
+<p>（7） 根据需要恢复的信息，在【选择要恢复的项目】步骤中进行配置，此处只选择到【本地磁盘（C：）】如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-28d5f2ba49a7.webp">
+    <img src="/images/emergency/em-28d5f2ba49a7.webp"
+         alt="Windows 系统备份：4. 恢复备份 配图 43"
+         
+         loading="lazy" decoding="async" width="1273" height="1114"/>
+</a></p>
+<p>（8） 在【指定恢复选项】步骤中选择【不恢复已存在于恢复目标上的项目】如图所示配置。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c4d13cb875ea.webp">
+    <img src="/images/emergency/em-c4d13cb875ea.webp"
+         alt="Windows 系统备份：4. 恢复备份 配图 44"
+         
+         loading="lazy" decoding="async" width="1284" height="1120"/>
+</a></p>
+<p>（9） 在【确认】步骤中单击【恢复】按钮进行恢复操作，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-113cd902bb7c.webp">
+    <img src="/images/emergency/em-113cd902bb7c.webp"
+         alt="Windows 系统备份：4. 恢复备份 配图 45"
+         
+         loading="lazy" decoding="async" width="1271" height="1132"/>
+</a></p>
+<p>（10）初始化进度</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1aba395a75e9.webp">
+    <img src="/images/emergency/em-1aba395a75e9.webp"
+         alt="Windows 系统备份：4. 恢复备份 配图 46"
+         
+         loading="lazy" decoding="async" width="1275" height="1114"/>
+</a></p>
+<p>（11） 在【恢复进度】中查看文件恢复进度，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-6dce098177f5.webp">
+    <img src="/images/emergency/em-6dce098177f5.webp"
+         alt="Windows 系统备份：4. 恢复备份 配图 47"
+         
+         loading="lazy" decoding="async" width="1271" height="1112"/>
+</a></p>
+<p>（12） 回到删除文件的位置，查看文件是否恢复，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d3408c9c6095.webp">
+    <img src="/images/emergency/em-d3408c9c6095.webp"
+         alt="Windows 系统备份：4. 恢复备份 配图 48"
+         
+         loading="lazy" decoding="async" width="1324" height="512"/>
+</a></p>
+<p>本次任务主要完成在本地存储备份的相关操作，但是为了能更好的利用备份功能，往往需要使用专门的备份设备，然后进行多种备份方式。
+全量备份、差异备份和增量备份按照备份的数据量进行比较可以总结出，全量备份大于差异备份，差异备份大于增量备份；按照数据恢复速度进行比较可以总结出全量备份恢复速度大于差异备份恢复速度，差异备份恢复速度大于增量备份恢复速度。
+不同备份类型组合起来使用的效率也不一样，将全量备份和增量备份相结。以每周数据备份为例，在星期一进行全量备份，在星期二至星期五进行增量备份。如果在星期五数据被破坏了，则你需要还原星期一的完全备份和从星期二至星期五的所有增量备份。
+这种策略备份数据需要较少的时间，但还原数据使用较多的时间。
+还原数据的步骤为：先还原周一的完全备份，然后依次还原周二至周四的增量备份。总共4次还原过程。
+当全量备份和差异备份相结合时，以每周数据备份计划为例，在星期一进行全量备份，在星期二至星期五进行差异备份。如果在星期五数据被破坏了，则你只需要还原星期一完全的备份和星期四的差异备份。
+这种策略备份数据需要较多的时间，但还原数据使用较少的时间。
+还原的步骤：先还原周一的完全备份，然后直接用周四的差异备份导入。共2次还原步骤。</p>
+<h2 id="实验结果">【实验结果】</h2><ol>
+<li>完成安装备份服务</li>
+<li>完成执行一次备份</li>
+<li>完成创建备份计划</li>
+<li>完成恢复备份</li>
+</ol>
+<h2 id="实验思考">【实验思考】</h2><p>假设公司有一个文件共享系统，请为这个系统设计一套合理的备份方案。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>第一章：入侵排查篇</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E7%AC%AC%E4%B8%80%E7%AB%A0%E5%85%A5%E4%BE%B5%E6%8E%92%E6%9F%A5%E7%AF%87/</link>
+      <pubDate>Mon, 05 Jan 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E7%AC%AC%E4%B8%80%E7%AB%A0%E5%85%A5%E4%BE%B5%E6%8E%92%E6%9F%A5%E7%AF%87/</guid>
+      <description>从账号、进程、网络连接与日志入手，梳理 Windows / Linux 主机被入侵后的排查思路与处置步骤。</description>
+      <content:encoded><![CDATA[<blockquote>
+<p>注：本文部分配图在原始文档或实验环境中已不可用，仅保留可用的本地配图与文字。</p>
+</blockquote>
+<h2 id="第1篇window入侵排查">第1篇：window入侵排查</h2><h3 id="0x00-前言">0x00 前言</h3><p>当企业发生黑客入侵、系统崩溃或其它影响业务正常运行的安全事件时，急需第一时间进行处理，使企业的网络信息系统在最短时间内恢复正常工作，进一步查找入侵来源，还原入侵事故过程，同时给出解决方案与防范措施，为企业挽回或减少经济损失。</p>
+<p>常见的应急响应事件分类：</p>
+<p>web入侵：网页挂马、主页篡改、Webshell</p>
+<p>系统入侵：病毒木马、勒索软件、远控后门</p>
+<p>网络攻击：DDOS攻击、DNS劫持、ARP欺骗</p>
+<p>针对常见的攻击事件，结合工作中应急响应事件分析和解决的方法，总结了一些Window服务器入侵排查的思路。</p>
+<h3 id="0x01-入侵排查思路">0x01 入侵排查思路</h3><h4 id="11-检查系统账号安全">1.1 检查系统账号安全</h4><p>1、查看服务器是否有弱口令，远程管理端口是否对公网开放。检查方法：据实际情况咨询相关服务器管理员。</p>
+<p>2、查看服务器是否存在可疑账号、新增账号。</p>
+<p>检查方法：打开 cmd 窗口，输入 <code>lusrmgr.msc</code> 命令，查看是否有新增/可疑的账号（该命令不适用于Windows 11)，如有管理员群组的</p>
+<p>（Administrators）里的新增账户，如有，请立即禁用或删除掉。</p>
+<p>3、查看服务器是否存在隐藏账号、克隆账号。检查方法：</p>
+<p>a、打开注册表 ，查看管理员对应键值。</p>
+<table>
+  <thead>
+      <tr>
+          <th></th>
+          <th></th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td></td>
+          <td></td>
+      </tr>
+  </tbody>
+</table>
+<p>b、使用D盾_web查杀工具，集成了对克隆账号检测的功能。</p>
+<p>4、结合日志，查看管理员登录时间、用户名是否存在异常。检查方法：</p>
+<p>a、Win+R打开运行，输入“eventvwr.msc”，回车运行，打开“事件查看器”。</p>
+<p>b、导出Windows日志&ndash;安全，利用Log Parser进行分析。</p>
+<h4 id="12-检查异常端口进程">1.2 检查异常端口、进程</h4><p>1、检查端口连接情况，是否有远程连接、可疑连接。检查方法：</p>
+<p>a、netstat -ano 查看目前的网络连接，定位可疑的ESTABLISHED</p>
+<table>
+  <thead>
+      <tr>
+          <th></th>
+          <th></th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td></td>
+          <td></td>
+      </tr>
+  </tbody>
+</table>
+<p>b、根据netstat 定位出的pid，再通过tasklist命令进行进程定位 tasklist | ﬁndstr “PID”</p>
+<p>2、进程</p>
+<p>检查方法：</p>
+<p>a、开始&ndash;运行&ndash;输入msinfo32，依次点击“软件环境→正在运行任务”就可以查看到进程的详细信息，比如进程路径、进程ID、文件创建日期、启动时间等。</p>
+<p>b、打开D盾_web查杀工具，进程查看，关注没有签名信息的进程。</p>
+<p>c、通过微软官方提供的 Process Explorer 等工具进行排查 。</p>
+<p>d、查看可疑的进程及其子进程。可以通过观察以下内容：</p>
+<table>
+  <thead>
+      <tr>
+          <th></th>
+          <th></th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td></td>
+          <td></td>
+      </tr>
+  </tbody>
+</table>
+<p>3、小技巧：</p>
+<p>a、查看端口对应的PID： netstat -ano | ﬁndstr “port”</p>
+<p>b、查看进程对应的PID：任务管理器&ndash;查看&ndash;选择列&ndash;PID 或者 tasklist | ﬁndstr “PID”</p>
+<p>c、查看进程对应的程序位置：</p>
+<p>任务管理器&ndash;选择对应进程&ndash;右键打开文件位置运行输入 wmic，cmd界面 输入 process</p>
+<p>d、tasklist /svc 进程&ndash;PID&ndash;服务</p>
+<p>e、查看Windows服务所对应的端口： %system%/system32/drivers/etc/services（一般%system%就是C:\Windows）</p>
+<h4 id="13-检查启动项计划任务服务">1.3 检查启动项、计划任务、服务</h4><p>1、检查服务器是否有异常的启动项。检查方法：</p>
+<p>a、登录服务器，单击【开始】&gt;【所有程序】&gt;【启动】，默认情况下此目录在是一个空目录，确认是否有非业务</p>
+<p>程序在该目录下。 b、单击开始菜单 &gt;【运行】，输入 msconﬁg，查看是否存在命名异常的启动项目，是则取消勾选命名异常的启动项目，并到命令中显示的路径删除文件。 c、单击【开始】&gt;【运行】，输入 regedit，打开注册 表 ， 查 看 开 机 启 动 项 是 否 正 常 ， 特 别 注 意 如 下 三 个 注 册 表 项 ： HKEY_CURRENT_USER\software\micorsoft\windows\currentversion\run</p>
+<p>HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run</p>
+<p>HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Runonce 检查右侧是否有启动异常的项目，如有请删除，并建议安装杀毒软件进行病毒查杀，清除残留病毒或木马。</p>
+<p>d、利用安全软件查看启动项、开机时间管理等。</p>
+<p>e、组策略，运行gpedit.msc。</p>
+<p>2、检查计划任务</p>
+<p>检查方法：</p>
+<p>a、单击【开始】&gt;【设置】&gt;【控制面板】&gt;【任务计划】，查看计划任务属性，便可以发现木马文件的路径。</p>
+<p>b、单击【开始】&gt;【运行】；输入 cmd，然后输入at，检查计算机与网络上的其它计算机之间的会话或计划任务，如有，则确认是否为正常连接。</p>
+<p>3、服务自启动</p>
+<p>检查方法：单击【开始】&gt;【运行】，输入services.msc，注意服务状态和启动类型，检查是否有异常服务。</p>
+<h4 id="14-检查系统相关信息">1.4 检查系统相关信息</h4><p>1、查看系统版本以及补丁信息</p>
+<p>检查方法：单击【开始】&gt;【运行】，输入systeminfo，查看系统信息</p>
+<p>2、查找可疑目录及文件检查方法：</p>
+<p>a、 查看用户目录，新建账号会在这个目录生成一个用户目录，查看是否有新建用户目录。</p>
+<p>Window 2003 C:\Documents and Settings Window 2008R2 C:\Users\</p>
+<p>b、单击【开始】&gt;【运行】，输入%UserProﬁle%\Recent，分析最近打开分析可疑文件。</p>
+<p>c、在服务器各个目录，可根据文件夹内文件列表时间进行排序，查找可疑文件。</p>
+<p>d、回收站、浏览器下载目录、浏览器历史记录</p>
+<p>e、修改时间在创建时间之前的为可疑文件                              3、得到发现WEBSHELL、远控木马的创建时间，如何找出同一时间范围内创建的文件？</p>
+<p>a、利用 Registry Workshop 注册表编辑器的搜索功能，可以找到最后写入时间区间的文件。</p>
+<p>b、利用计算机自带文件搜索功能，指定修改时间进行搜索。</p>
+<h4 id="15-自动化查杀">1.5 自动化查杀</h4><p>病毒查杀</p>
+<p>检查方法：下载安全软件，更新最新病毒库，进行全盘扫描。</p>
+<p>webshell查杀</p>
+<p>检查方法：选择具体站点路径进行webshell查杀，建议使用两款webshell查杀工具同时查杀，可相互补充规则库的不足。</p>
+<h4 id="16-日志分析">1.6 日志分析</h4><p>系统日志</p>
+<p>分析方法：</p>
+<p>a、前提：开启审核策略，若日后系统出现故障、安全事故则可以查看系统的日志文件，排除故障，追查入侵者的信息等。</p>
+<p>b、Win+R打开运行，输入“eventvwr.msc”，回车运行，打开“事件查看器”。C、导出应用程序日志、安全日志、系统日志，利用Log Parser进行分析。</p>
+<p>WEB访问日志</p>
+<p>分析方法：</p>
+<p>a、找到中间件的web日志，打包到本地方便进行分析。                            b、推荐工具：Window下，推荐用 EmEditor 进行日志分析，支持大文本，搜索效率还不错。</p>
+<p>Linux下，使用Shell命令组合查询分析</p>
+<h3 id="0x02-工具篇">0x02 工具篇</h3><p><strong>2.1</strong> <strong>病毒分析</strong>PCHunter：<a href="http://www.xuetr.com/"target="_blank" rel="noopener noreferrer">http://www.xuetr.com </a>火绒剑：<a href="https://www.huorong.cn/"target="_blank" rel="noopener noreferrer">https://www.huorong.cn</a></p>
+<p>Process Explorer：https://docs.microsoft.com/zh-cn/sysinternals/downloads/process-explorer processhacker：https://processhacker.sourceforge.io/downloads.php autoruns：https://docs.microsoft.com/en-us/sysinternals/downloads/autoruns OTL：https://www.bleepingcomputer.com/download/otl/ SysInspector：http://download.eset.com.cn/download/detail/?product=sysinspector</p>
+<h4 id="22-病毒查杀">2.2 病毒查杀</h4><p>卡巴斯基：<a href="http://devbuilds.kaspersky-labs.com/devbuilds/KVRT/latest/full/KVRT.exe"target="_blank" rel="noopener noreferrer">http://devbuilds.kaspersky-labs.com/devbuilds/KVRT/latest/full/KVRT.exe </a>（推荐理由：绿色版、最新病毒库）</p>
+<p>大蜘蛛：<a href="http://free.drweb.ru/download%2Bcureit%2Bfree"target="_blank" rel="noopener noreferrer">http://free.drweb.ru/download+cureit+free</a>（推荐理由：扫描快、一次下载只能用1周，更新病毒库） 火绒安全软件：<a href="https://www.huorong.cn/"target="_blank" rel="noopener noreferrer">https://www.huorong.cn</a>                                                          360杀毒：http://sd.360.cn/download_center.html</p>
+<h4 id="23-病毒动态">2.3 病毒动态</h4><p>CVERC-国家计算机病毒应急处理中心：<a href="http://www.cverc.org.cn/"target="_blank" rel="noopener noreferrer">http://www.cverc.org.cn</a></p>
+<p>微步在线威胁情报社区：<a href="https://x.threatbook.cn/"target="_blank" rel="noopener noreferrer">https://x.threatbook.cn</a></p>
+<p>火绒安全论坛：<a href="http://bbs.huorong.cn/forum-59-1.html"target="_blank" rel="noopener noreferrer">http://bbs.huorong.cn/forum-59-1.html </a>爱毒霸社区：<a href="http://bbs.duba.net/"target="_blank" rel="noopener noreferrer">http://bbs.duba.net</a></p>
+<p>腾讯电脑管家：http://bbs.guanjia.qq.com/forum-2-1.html</p>
+<h4 id="24-在线病毒扫描网站">2.4 在线病毒扫描网站</h4><p><a href="http://www.virscan.org/"target="_blank" rel="noopener noreferrer">http://www.virscan.org </a>//多引擎在线病毒扫描网 v1.02，当前支持 41 款杀毒引擎</p>
+<p><a href="https://habo.qq.com/"target="_blank" rel="noopener noreferrer">https://habo.qq.com </a>//腾讯哈勃分析系统<a href="https://virusscan.jotti.org/"target="_blank" rel="noopener noreferrer">https://virusscan.jotti.org </a>//Jotti恶意软件扫描系统</p>
+<p><a href="http://www.scanvir.com/"target="_blank" rel="noopener noreferrer">http://www.scanvir.com </a>//针对计算机病毒、手机病毒、可疑文件等进行检测分析</p>
+<h4 id="25-webshell查杀">2.5 webshell查杀</h4><p>D盾_Web查杀：http://www.d99net.net/index.asp</p>
+<p>河马webshell查杀：<a href="http://www.shellpub.com/"target="_blank" rel="noopener noreferrer">http://www.shellpub.com</a></p>
+<p>深信服Webshell网站后门检测工具：http://edr.sangfor.com.cn/backdoor_detection.html Safe3：http://www.uusec.com/webshell.zip</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>BUUCTF [MRCTF2020]CyberPunk 1</title>
+      <link>https://yuexuan521.github.io/zh/posts/buuctf-mrctf2020cyberpunk-1/</link>
+      <pubDate>Mon, 23 Dec 2024 07:00:00 +0000</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/buuctf-mrctf2020cyberpunk-1/</guid>
+      <description>BUUCTF [MRCTF2020]CyberPunk 1 Writeup：一开始我以为是逆向的题目，直接打开IDA了，没什么成果才返回。实际上，运行程序，根据提示修改电脑的时间就可以得到flag。</description>
+      <content:encoded><![CDATA[<p><span class="post-figure-credited"><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a><span class="image-credit">
+    © YueXuan ·
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license noreferrer" target="_blank">CC BY-NC-SA 4.0</a> ·
+    <a href="/zh/posts/buuctf-mrctf2020cyberpunk-1/">原文</a>
+</span>
+</span></p>
+<p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
+<hr>
+<p>相关阅读</p>
+<ul>
+<li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
+</ul>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-c989baecb5b0.webp">
+    <img src="/images/blog/blog-c989baecb5b0.webp"
+         alt="题目页「［MRCTF2020］CyberPunk 1」，附件 attachment.zip"
+         
+         loading="lazy" decoding="async" width="741" height="592"/>
+</a></p>
+<h2 id="题目描述">题目描述：</h2><p>得到的 flag 请包上 flag{} 提交。
+感谢天璇战队供题。</p>
+<h2 id="密文">密文：</h2><p>下载附件解压，得到cyberpunk! .exe文件</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-682735b3a05c.webp">
+    <img src="/images/blog/blog-682735b3a05c.webp"
+         alt="解压出 attachment (1).zip 与 cyberpunk!.exe"
+         
+         loading="lazy" decoding="async" width="247" height="76"/>
+</a></p>
+<hr>
+<h2 id="解题思路">解题思路：</h2><p>1、一开始我以为是逆向的题目，直接打开IDA了，没什么成果才返回。实际上，运行程序，根据提示修改电脑的时间就可以得到flag。</p>
+<p>开始运行程序，提示时间必须在2020年9月17日才可以。</p>
+<blockquote>
+<p><strong>《赛博朋克2077》宣布跳票！延期至9月17日</strong>
+我们今天有关于《赛博朋克2077》发行日期的重要消息想与大家分享。《赛博朋克2077》将不会在4月发布，我们将发布日期推迟到 <strong>2020年9月17日</strong> 。</p>
+<p>《赛博朋克2077》目前处于游戏已完成并且可玩的阶段，但仍有工作要做。夜之城规模庞大，这里充满了故事、内容和值得挖掘的地方。正由于它的庞大规模和复杂性，我们需要更多的时间来完成游戏测试、修复和完善。我们希望《赛博朋克2077》能够成为我们的最高成就，而延迟发行将会带来几个月的宝贵时间，让我们去完善游戏。</p>
+<p>我们真得很期待在夜之城与您相遇，感谢您一直以来的支持！</p>
+<p>创始人：Marcin lwinski</p>
+<p>工作室负责人：Adam Badowski</p>
+</blockquote>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-7492b31fd735.webp">
+    <img src="/images/blog/blog-7492b31fd735.webp"
+         alt="程序提示要等到 2020.9.17，当前时间显示月 9、日 27"
+         
+         loading="lazy" decoding="async" width="697" height="217"/>
+</a></p>
+<p>修改完成后，需要重新启动程序，这时就会出现flag</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-3371cab8d9e9.webp">
+    <img src="/images/blog/blog-3371cab8d9e9.webp"
+         alt="Windows 日期和时间设置，红框标出 2020年9月17日 与「更改」按钮"
+         
+         loading="lazy" decoding="async" width="1597" height="787"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-5fcc5e48bd63.webp">
+    <img src="/images/blog/blog-5fcc5e48bd63.webp"
+         alt="改完日期再运行，输出 MRCTF{We1c0m3_70_cyber_security}"
+         
+         loading="lazy" decoding="async" width="799" height="244"/>
+</a></p>
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">MRCTF<span class="o">{</span>We1cOm3_70_cyber_security<span class="o">}</span>
+</span></span><span class="line"><span class="cl">flag<span class="o">{</span>We1cOm3_70_cyber_security<span class="o">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div>]]></content:encoded>
+    </item>
+  </channel>
+</rss>

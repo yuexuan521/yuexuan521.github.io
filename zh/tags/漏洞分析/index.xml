@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>漏洞分析 on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90/</link>
+    <description>Recent content in 漏洞分析 on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Sat, 12 Sep 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>利用漏洞库检索信息结合手工方式对目标网站进行漏洞分析</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E5%88%A9%E7%94%A8%E6%BC%8F%E6%B4%9E%E5%BA%93%E6%A3%80%E7%B4%A2%E4%BF%A1%E6%81%AF%E7%BB%93%E5%90%88%E6%89%8B%E5%B7%A5%E6%96%B9%E5%BC%8F%E5%AF%B9%E7%9B%AE%E6%A0%87%E7%BD%91%E7%AB%99%E8%BF%9B%E8%A1%8C%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90/</link>
+      <pubDate>Sat, 12 Sep 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E5%88%A9%E7%94%A8%E6%BC%8F%E6%B4%9E%E5%BA%93%E6%A3%80%E7%B4%A2%E4%BF%A1%E6%81%AF%E7%BB%93%E5%90%88%E6%89%8B%E5%B7%A5%E6%96%B9%E5%BC%8F%E5%AF%B9%E7%9B%AE%E6%A0%87%E7%BD%91%E7%AB%99%E8%BF%9B%E8%A1%8C%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90/</guid>
+      <description>理解并掌握如何通过在线漏洞库查询并结合手工测试的方式对目标网站进行漏洞分析。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>理解并掌握如何通过在线漏洞库查询并结合手工测试的方式对目标网站进行漏洞分析。</p>
+<h2 id="知识点">【知识点】</h2><p>CVE、CNVD、CNNVD、Exploit-DB、BurpSuite。</p>
+<h2 id="实验原理">【实验原理】</h2><p>漏洞库是一个收集和维护各种软件、系统和服务中已知安全漏洞的数据库，其中包含有关已知漏洞的详细信息，这些信息通常包括漏洞描述、受影响的版本、漏洞的危害级别、修复建议等。漏洞库的主要目的是帮助渗透测试人员、安全研究人员、系统管理员和开发人员识别和解决系统中的安全问题。通过漏洞库，渗透测试人员可以了解各种安全漏洞的细节以及如何处理这些漏洞，判断甲方公司目标系统存在的已知漏洞，进一步规划渗透攻击路线,常见的漏洞库包括CVE、CNVD、CNNVD、Exploit-DB等。</p>
+<blockquote>
+<p>注：以下操作在下线完成。</p>
+</blockquote>
+<p>1.在浏览器中输入：<code>https://cve.mitre.org </code>访问CVE官网，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-611b05e3f28b.webp">
+    <img src="/images/security/sec-611b05e3f28b.webp"
+         alt="利用漏洞库检索信息结合手工方式对目标网站进行漏洞分析：【实验原理】 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="1440" height="790"/>
+</a></p>
+<p>在CVE漏洞库中检索DedeCMS v5.7信息，获取该版本的CMS存在CVE-2018-10375、CVE-2020-16632、CVE-2021-32073等多个漏洞，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-b1424003da4c.webp">
+    <img src="/images/security/sec-b1424003da4c.webp"
+         alt="利用漏洞库检索信息结合手工方式对目标网站进行漏洞分析：【实验原理】 配图 2"
+         
+         loading="lazy" decoding="async" width="1440" height="189"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-6714fc20816c.webp">
+    <img src="/images/security/sec-6714fc20816c.webp"
+         alt="利用漏洞库检索信息结合手工方式对目标网站进行漏洞分析：【实验原理】 配图 3"
+         
+         loading="lazy" decoding="async" width="1440" height="147"/>
+</a></p>
+<p>在CVE漏洞库中检索Drupal 7.1信息，可以获取当前版本CMS存在CVE-2023-38697、CVE-2023-33939、CVE-2023-33937等多个漏洞，如下图示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-8928abbff5f5.webp">
+    <img src="/images/security/sec-8928abbff5f5.webp"
+         alt="利用漏洞库检索信息结合手工方式对目标网站进行漏洞分析：【实验原理】 配图 4"
+         
+         loading="lazy" decoding="async" width="1440" height="331"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-24c3d025e7d8.webp">
+    <img src="/images/security/sec-24c3d025e7d8.webp"
+         alt="利用漏洞库检索信息结合手工方式对目标网站进行漏洞分析：【实验原理】 配图 5"
+         
+         loading="lazy" decoding="async" width="1440" height="229"/>
+</a></p>
+<h3 id="2使用在线漏洞库cnvd和cnnvd进行检索漏洞此步骤需联网进行操作">2.使用在线漏洞库CNVD和CNNVD进行检索漏洞（此步骤需联网进行操作）</h3><p>新建浏览器页面在浏览器中输入：<code>http://www.cnnvd.org.cn </code>访问CNNVD官网，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-fbd013e40c4b.webp">
+    <img src="/images/security/sec-fbd013e40c4b.webp"
+         alt="利用漏洞库检索信息结合手工方式对目标网站进行漏洞分析：2.使用在线漏洞库CNVD和CNNVD进行检索漏洞（此步骤需联网…"
+         
+         loading="lazy" decoding="async" width="1440" height="1129"/>
+</a></p>
+<p>CNVD、CNNVD和CVE使用方法类似，主要漏洞检索。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-40ab3e144215.webp">
+    <img src="/images/security/sec-40ab3e144215.webp"
+         alt="利用漏洞库检索信息结合手工方式对目标网站进行漏洞分析：2.使用在线漏洞库CNVD和CNNVD进行检索漏洞（此步骤需联网…"
+         
+         loading="lazy" decoding="async" width="1440" height="1074"/>
+</a></p>
+<h3 id="3-使用在线漏洞库exploit-database进行检索漏洞此步骤需联网进行操作">3. 使用在线漏洞库Exploit Database进行检索漏洞（此步骤需联网进行操作）</h3><p>新建浏览器页面在浏览器中输入：<code>https://www.exploit-db.com/</code>访问Exploit Database官网，在Exploit-DB检索IIS7关键字，通过检索结果判断目标服务器是否包含相关漏洞，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-f9db79d77893.webp">
+    <img src="/images/security/sec-f9db79d77893.webp"
+         alt="利用漏洞库检索信息结合手工方式对目标网站进行漏洞分析：3. 使用在线漏洞库Exploit Database进行检索漏洞…"
+         
+         loading="lazy" decoding="async" width="1440" height="799"/>
+</a></p>
+<p>当IIS 6.0/7.5搭配PHP使用时，可能会存在相关漏洞，结合搜索引擎收集相关漏洞利用信息加以分析，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-def27e34d5d5.webp">
+    <img src="/images/security/sec-def27e34d5d5.webp"
+         alt="利用漏洞库检索信息结合手工方式对目标网站进行漏洞分析：3. 使用在线漏洞库Exploit Database进行检索漏洞…"
+         
+         loading="lazy" decoding="async" width="1440" height="803"/>
+</a></p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>服务器：Windows Server 2008 1台；防火墙 1台；Windows10 1台；</li>
+<li>交换机/路由器：路由器1台；</li>
+<li>软件：BurpSuite。</li>
+</ul>
+<h2 id="实验拓扑">【实验拓扑】</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-0a563b43a306.webp">
+    <img src="/images/security/sec-0a563b43a306.webp"
+         alt="利用漏洞库检索信息结合手工方式对目标网站进行漏洞分析：【实验拓扑】 配图 10"
+         
+         loading="lazy" decoding="async" width="1051" height="712"/>
+</a></p>
+<h2 id="实验预期">【实验预期】</h2><p>使用在线漏洞库检索目标网站漏洞，并验证漏洞。</p>
+<h2 id="实验步骤">【实验步骤】</h2><p>登录拓扑图坐下方的【攻击机2-Windows】，打开虚拟机桌面的火狐浏览器，在攻击机2-Windows浏览器中输入URL地址：<code>http://202.1.10.34:8080</code>访问目标系统，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-d546af931860.webp">
+    <img src="/images/security/sec-d546af931860.webp"
+         alt="利用漏洞库检索信息结合手工方式对目标网站进行漏洞分析：【实验步骤】 配图 11"
+         
+         loading="lazy" decoding="async" width="1440" height="854"/>
+</a></p>
+<p>在登录页面的输入用户名admin，密码随便输入即可，在浏览器的右上角三条横线处依次点击【选项】-【常规】-【网络设置】-【手动代理配置】，点击【确定】按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-665b90676f6c.webp">
+    <img src="/images/security/sec-665b90676f6c.webp"
+         alt="利用漏洞库检索信息结合手工方式对目标网站进行漏洞分析：【实验步骤】 配图 12"
+         
+         loading="lazy" decoding="async" width="1440" height="1104"/>
+</a></p>
+<p>双击桌面上的【BurpSuiteCommunity.exe】图标，打开BurpSuite工具，弹出窗口依次单击【Delete】→【Next】→【Start Burp】，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-2d0a21da81ed.webp">
+    <img src="/images/security/sec-2d0a21da81ed.webp"
+         alt="利用漏洞库检索信息结合手工方式对目标网站进行漏洞分析：【实验步骤】 配图 13"
+         
+         loading="lazy" decoding="async" width="1438" height="959"/>
+</a>
+<a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-25ac395e0ab9.webp">
+    <img src="/images/security/sec-25ac395e0ab9.webp"
+         alt="利用漏洞库检索信息结合手工方式对目标网站进行漏洞分析：【实验步骤】 配图 14"
+         
+         loading="lazy" decoding="async" width="1440" height="955"/>
+</a></p>
+<p>弹出BurpSuite工具窗口后，单击【Proxy】选项卡，并单击【Options】选项卡，查看BurpSuite工具代理配置是否与火狐浏览器代理服务配置一致，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-50201b9312ee.webp">
+    <img src="/images/security/sec-50201b9312ee.webp"
+         alt="利用漏洞库检索信息结合手工方式对目标网站进行漏洞分析：【实验步骤】 配图 15"
+         
+         loading="lazy" decoding="async" width="1046" height="430"/>
+</a></p>
+<p>单击【Intercept】选项卡，并单击【Intercept is off】按钮，直至【Interccept is off】按钮变【Interccept is on】按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-1fd32bc4ab22.webp">
+    <img src="/images/security/sec-1fd32bc4ab22.webp"
+         alt="利用漏洞库检索信息结合手工方式对目标网站进行漏洞分析：【实验步骤】 配图 16"
+         
+         loading="lazy" decoding="async" width="988" height="288"/>
+</a></p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-46db4bb93d65.webp">
+    <img src="/images/security/sec-46db4bb93d65.webp"
+         alt="利用漏洞库检索信息结合手工方式对目标网站进行漏洞分析：【实验步骤】 配图 17"
+         
+         loading="lazy" decoding="async" width="997" height="268"/>
+</a></p>
+<p>配置好浏览器代理和打开Burpsuite工具后返回浏览器，点击浏览器的登录按钮，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-4ca5faf00c3e.webp">
+    <img src="/images/security/sec-4ca5faf00c3e.webp"
+         alt="利用漏洞库检索信息结合手工方式对目标网站进行漏洞分析：【实验步骤】 配图 18"
+         
+         loading="lazy" decoding="async" width="809" height="894"/>
+</a></p>
+<p>在Burpsuite中抓到登录页面的请求包，并在请求包中右键选择【send to repeater】中，将请求包发到【repeater】模块中，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-d2c1606695c9.webp">
+    <img src="/images/security/sec-d2c1606695c9.webp"
+         alt="利用漏洞库检索信息结合手工方式对目标网站进行漏洞分析：【实验步骤】 配图 19"
+         
+         loading="lazy" decoding="async" width="1440" height="720"/>
+</a></p>
+<p>在Repeater模块中的请求包中pass字段后面替换poc，并单击【Send】按钮，在右侧【Response】的找到第73行代码，可看到数据库用户为【root@localhost】可看到如下图所示。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">lol&amp;form_build_id=&amp;form_id=user_login_block&amp;op=Log+in&amp;name[0 or updatexml(0,concat(0xa,user()),0)%23]=bob&amp;name[0]=a
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-46ac767b99f3.webp">
+    <img src="/images/security/sec-46ac767b99f3.webp"
+         alt="利用漏洞库检索信息结合手工方式对目标网站进行漏洞分析：【实验步骤】 配图 20"
+         
+         loading="lazy" decoding="async" width="1440" height="800"/>
+</a></p>
+<p>在右侧【Response】的【Render】，如下图所示。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-3c303cb87ae8.webp">
+    <img src="/images/security/sec-3c303cb87ae8.webp"
+         alt="利用漏洞库检索信息结合手工方式对目标网站进行漏洞分析：【实验步骤】 配图 21"
+         
+         loading="lazy" decoding="async" width="1440" height="788"/>
+</a></p>
+<h2 id="实验结论">【实验结论】</h2><p>通过上述实验操作，可以通过在线漏洞库查询信息，并结合本地手工测试的方法对目标网站漏洞信息进行分析，满足实验预期。</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>通过 Google Hacking 漏洞分析实验</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E9%80%9A%E8%BF%87google-hacking%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90%E5%AE%9E%E9%AA%8C/</link>
+      <pubDate>Fri, 17 Apr 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E9%80%9A%E8%BF%87google-hacking%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90%E5%AE%9E%E9%AA%8C/</guid>
+      <description>了解Google搜索语法，通过google hacking特定语法掌握黑客攻击时所运用的手段，和网站中可能存在的漏洞，进而能合理的对web网站进行有效的防护。</description>
+      <content:encoded><![CDATA[<blockquote>
+<p>注：本文部分配图在原始文档或实验环境中已不可用，仅保留可用的本地配图与文字。</p>
+</blockquote>
+<h2 id="实验目的">【实验目的】</h2><p>了解Google搜索语法，通过google hacking特定语法掌握黑客攻击时所运用的手段，和网站中可能存在的漏洞，进而能合理的对web网站进行有效的防护。</p>
+<h2 id="知识点">【知识点】</h2><p>google hacking特定语法使用。</p>
+<h2 id="实验原理">【实验原理】</h2><p>搜索资源时应该使用搜索引擎，对于不了解的漏洞可以直接通过搜索引擎进行搜索，也可以通过特定的语法直接验证和发现漏洞。
+了解互联网搜索引擎搜索语法，利用google hacking进行精准搜索。</p>
+<blockquote>
+<p>注：由于本实验环境无法连接外部互联网，因此此实验文档只作学员参考使用，如果本地电脑可连接互联网，可使用本地电脑进行操作。</p>
+</blockquote>
+<h2 id="实验设备">【实验设备】</h2><ul>
+<li>主机终端：Windows2008主机*1台。</li>
+</ul>
+<h2 id="实验思路">【实验思路】</h2><ol>
+<li>环境启动及常用命令。</li>
+<li>搜索管理后台。</li>
+<li>搜索错误的配置。</li>
+<li>搜索敏感文件。</li>
+</ol>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1-环境启动及常用命令">1. 环境启动及常用命令</h3><h4 id="1-登录主机用户名密码administratorcom1234双击桌面左侧的google-chrome图标打开浏览器如图所示">（1） 登录主机，用户名/密码：administrator/com.1234。双击桌面左侧的Google Chrome图标，打开浏览器，如图所示。</h4><h4 id="2-由于国内通过安全措施限制了对google的访问可以在浏览器网址栏中输入httpswwwbaiducom以保证通过浏览器可以正常访问互联网如图所示">（2） 由于国内通过安全措施限制了对google的访问，可以在浏览器网址栏中输入https://www.baidu.com，以保证通过浏览器可以正常访问互联网，如图所示。</h4><h4 id="3-google-hacking语法进行搜索及使用如图所示">（3） google hacking语法进行搜索及使用。如图所示。</h4><h3 id="2-搜索管理后台">2. 搜索管理后台</h3><h4 id="1-在谷歌浏览器鉴于上网环境使用的访问线路有所不同网上对google-hacking的搜索可能会与下图中搜索结果不一致在此以实际搜索结果为准如下图仅供参考">（1） 在谷歌浏览器鉴于上网环境使用的访问线路有所不同，网上对google hacking的搜索可能会与下图中搜索结果不一致，在此，以实际搜索结果为准(如下图仅供参考)。</h4><p>管理后台的url一般会包含admin、login、admin_login、manage、system或console等关键字符串，可通过inurl搜索包含这些关键字符串的url来定位管理后台，利用百度搜索inurl:admin_login查看管理后台地址是admin_login的网站，如图所示。</p>
+<h3 id="3-搜索错误的配置">3. 搜索错误的配置</h3><p>由于Web站点的错误配置而导致被黑客攻击的事件时有发生，因此，应快速定位web站点中存在的错误配置。目录浏览漏洞便是由于网站配置错误或存在缺陷而导致网站被黑，网站的标题中通常会包含index of关键字，因此可以使用intitle搜索网站标题包含index of关键字的网站来搜索存在目录浏览漏洞的站点，利用百度搜索intitle:&ldquo;index of&quot;存在目录浏览漏洞的网站，如图所示。</p>
+<h3 id="4-搜索敏感文件">4. 搜索敏感文件</h3><p>利用google hacking语法搜索敏感文件，robots.txt是存放在网站根目录下的一个TXT文本文档，这个文本文件承载着robots协议，robots.txt的作用是告诉搜索引擎爬虫，网站的哪些目录/文件可以抓取，哪些目录/文件不能抓取，从而确保web网站的隐私内容不会被索引。任何人都可以直接输入路径打开并查看里面的内容，robots.txt文件有时太过详细，会泄露网站的敏感目录或者文件，比如网站后台路径，从而得知其使用的系统类型，从而有针对性地进行利用。利用百度搜索inurl:robots.txt，查看敏感文件，如图所示。</p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

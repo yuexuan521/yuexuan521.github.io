@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>浏览器取证 on 知识带给我们自由</title>
+    <link>https://yuexuan521.github.io/zh/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8F%96%E8%AF%81/</link>
+    <description>Recent content in 浏览器取证 on 知识带给我们自由</description>
+    <image>
+      <title>知识带给我们自由</title>
+      <url>https://yuexuan521.github.io/og-default.png</url>
+      <link>https://yuexuan521.github.io/og-default.png</link>
+    </image>
+    <generator>Hugo -- 0.160.1</generator>
+    <language>zh-cn</language>
+    <copyright>See this site&amp;rsquo;s source code here, licensed under GPLv3 ·</copyright>
+    <lastBuildDate>Fri, 01 May 2026 09:00:00 +0800</lastBuildDate>
+    <atom:link href="https://yuexuan521.github.io/zh/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8F%96%E8%AF%81/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>浏览器取证</title>
+      <link>https://yuexuan521.github.io/zh/posts/%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8F%96%E8%AF%81/</link>
+      <pubDate>Fri, 01 May 2026 09:00:00 +0800</pubDate>
+      <guid>https://yuexuan521.github.io/zh/posts/%E6%B5%8F%E8%A7%88%E5%99%A8%E5%8F%96%E8%AF%81/</guid>
+      <description>了解传统IE浏览器（IE5.0~9.0版本）的取证内容及方式，了解火狐浏览器的取证内容及方式。</description>
+      <content:encoded><![CDATA[<h2 id="实验目的">【实验目的】</h2><p>了解传统IE浏览器（IE5.0~9.0版本）的取证内容及方式，了解火狐浏览器的取证内容及方式。</p>
+<h2 id="知识点">【知识点】</h2><p>浏览器取证</p>
+<h2 id="实验原理">【实验原理】</h2><p>网页浏览活动经常需要调查的内容主要有：上网访问历史记录（访问过的站点地址列表、次数、最后访问时间等）、缓存（Cache）、Cookies、收藏夹（Favorites）。不同的IE浏览器版本存在一些细微的差异，IE浏览器从版本IE5~IE9采用了相同的工作机制及数据存储方式，IE10以上版本则采用了全新的存储机制。</p>
+<p>Firefox浏览器的数据存储采用的是SQLite数据库，因此可用SQLite数据库查看工具打开该文件进行SQL语句查询查看数据库中的数据</p>
+<h2 id="软件工具">【软件工具】</h2><ul>
+<li>操作系统：Windows7</li>
+<li>其他：Firefox，SQLiteStudio</li>
+</ul>
+<h2 id="实验目标">【实验目标】</h2><p>1.IE浏览器取证</p>
+<p>2.火狐浏览器取证</p>
+<h2 id="实验步骤">【实验步骤】</h2><h3 id="1ie浏览器取证">1.IE浏览器取证</h3><p>IE浏览器会将所有访问过的站点各个页面的URL地址记录到用户配置文件夹下History文件夹中，以浏览时间为序列列出最近浏览过的浏览点，所有的URL地址链接和各种访问的详细信息都存储在名为Index.dat的索引文件中。</p>
+<p>通常情况下，对历史记录的取证应通过静态离线取证的方式进行，这样看到的文件目录结构往往与操作系统正在运行的情况下看到的有所差异。Windows操作系统正在运行的情况下，对数据的读取访问做了特殊处理，因此看到的信息都是经过处理后的内容。在本实验环境中，History文件夹位置为C:\Users\Administrator\AppData\Local\Microsoft\Windows\History（History文件夹是不可见的，需要自行输入路径）。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-1b203eebc597.webp">
+    <img src="/images/security/sec-1b203eebc597.webp"
+         alt="浏览器取证：1.IE浏览器取证 配图 1"
+         
+         loading="eager" decoding="async" fetchpriority="high" width="607" height="249"/>
+</a></p>
+<p>IE浏览器为提升打开网页的速度，默认会将最近浏览过的内容保存到本地缓存中，当用户下一次打开同一个网站时，就不需要全部重新从远程的网站服务器上下载文件，而是直接从本地缓存中读取，当然IE浏览器也有相应的机制，可以设置是否更新过时的内容，打开【IE浏览器】→【工具】→【Internet选项】，点击【浏览历史记录】中的【设置】按钮打开【Internet临时文件和历史记录设置】对话框。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-2ed0c5699a3a.webp">
+    <img src="/images/security/sec-2ed0c5699a3a.webp"
+         alt="浏览器取证：1.IE浏览器取证 配图 2"
+         
+         loading="lazy" decoding="async" width="983" height="617"/>
+</a></p>
+<p>IE浏览器的缓存数据通常存储在用户配置文件夹下，本例中位置为C:\Users\Administrator\AppData\Local\Microsoft\Windows\TemporaryInternetFiles。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-4f4fc4e6b4f9.webp">
+    <img src="/images/security/sec-4f4fc4e6b4f9.webp"
+         alt="浏览器取证：1.IE浏览器取证 配图 3"
+         
+         loading="lazy" decoding="async" width="1096" height="504"/>
+</a></p>
+<p>3Cookies通常存储在用户配置文件夹下的Cookies文件夹，该文件夹下保存了一个索引文件Index.dat和大量的Cookies文本文件。Index.dat记录了用户访问的所有站点地址信息，Cookies文本文件则单独记录了各个站点的相关信息。如果同一个网站的多个页面启用了Cookies来存储相关数据，那么用户在访问后，就会有多个Cookies文件，通常在Windows系统下Cookies文件的命名规则是：用户名@站点相关的名称[序号].txt。本例中，打开C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Cookies查看Cookies。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-37cfaa1cf4c8.webp">
+    <img src="/images/security/sec-37cfaa1cf4c8.webp"
+         alt="浏览器取证：1.IE浏览器取证 配图 4"
+         
+         loading="lazy" decoding="async" width="1028" height="263"/>
+</a></p>
+<p>浏览器的收藏夹通常保存了用户感兴趣的网站URL链接，这些链接在一定程度上可以体现用户的倾向性和意图。通常收藏夹默认存储于用户配置文件夹下的Favorites文件夹，本例中位置为C:\Users\Administrator\Favorites。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-b7ddda8864c8.webp">
+    <img src="/images/security/sec-b7ddda8864c8.webp"
+         alt="浏览器取证：1.IE浏览器取证 配图 5"
+         
+         loading="lazy" decoding="async" width="837" height="315"/>
+</a></p>
+<h3 id="2火狐浏览器取证">2.火狐浏览器取证</h3><p>本例中，火狐浏览器的数据库文件存储位置为C:\Users\Administrator\AppData\Roaming\Mozilla\Firefox\Profiles\umlo4tmu.default-release。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-59588d2eeb8b.webp">
+    <img src="/images/security/sec-59588d2eeb8b.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 6"
+         
+         loading="lazy" decoding="async" width="793" height="542"/>
+</a></p>
+<p>上网历史记录、书签及下载文件列表数据库名为places.sqlite。打开桌面的SQLiteStudio软件，点击菜单栏中的【数据库】按钮，选择【添加数据库】选项。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-49627c6299af.webp">
+    <img src="/images/security/sec-49627c6299af.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 7"
+         
+         loading="lazy" decoding="async" width="624" height="363"/>
+</a></p>
+<p>在弹出的数据库对话框中，选择文件选择框的【+】号按钮。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-54971d449033.webp">
+    <img src="/images/security/sec-54971d449033.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 8"
+         
+         loading="lazy" decoding="async" width="486" height="388"/>
+</a></p>
+<p>在数据库文件存储文件夹中选择C:/Users/Administrator/AppData/Roaming/Mozilla/Firefox/Profiles/umlo4tmu.default-release下的places.sqlite并点击【确定】。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-1f953b0a674d.webp">
+    <img src="/images/security/sec-1f953b0a674d.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 9"
+         
+         loading="lazy" decoding="async" width="482" height="392"/>
+</a></p>
+<p>点击【OK】按钮完成添加数据库操作，选择数据库列表中的places数据库并点击【连接数据库】按钮，或者直接双击数据places名称也可以。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-fc02487d958b.webp">
+    <img src="/images/security/sec-fc02487d958b.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 10"
+         
+         loading="lazy" decoding="async" width="387" height="202"/>
+</a></p>
+<p>选择moz_places表，右键单击，在快捷菜单中选择【Generatequeryfortable】→【SELECT】。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-2522d0fb3fc0.webp">
+    <img src="/images/security/sec-2522d0fb3fc0.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 11"
+         
+         loading="lazy" decoding="async" width="604" height="600"/>
+</a></p>
+<p>点击【蓝色三角】按钮进行查询得到结果，该表中保存了上网历史记录。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-ab5c26b71403.webp">
+    <img src="/images/security/sec-ab5c26b71403.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 12"
+         
+         loading="lazy" decoding="async" width="1072" height="637"/>
+</a></p>
+<p>以同样的方式查询书签数据存放的表moz_bookmarks。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-208684f8d018.webp">
+    <img src="/images/security/sec-208684f8d018.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 13"
+         
+         loading="lazy" decoding="async" width="1073" height="674"/>
+</a></p>
+<p>下载文件列表moz_annos。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-571aac6efac9.webp">
+    <img src="/images/security/sec-571aac6efac9.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 14"
+         
+         loading="lazy" decoding="async" width="1061" height="616"/>
+</a></p>
+<p>添加数据库文件cookies.sqlite，连接数据库并查看moz_cookies表内容。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-a7150dcf0e80.webp">
+    <img src="/images/security/sec-a7150dcf0e80.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 15"
+         
+         loading="lazy" decoding="async" width="1066" height="666"/>
+</a></p>
+<p>打开火狐浏览器，在地址栏中输入about:cache查看缓存文件存储位置。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-ee6a052c7b9b.webp">
+    <img src="/images/security/sec-ee6a052c7b9b.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 16"
+         
+         loading="lazy" decoding="async" width="937" height="726"/>
+</a></p>
+<p>点击链接【ListCacheEntries】查看缓存。</p>
+<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-f22e5a9d0e06.webp">
+    <img src="/images/security/sec-f22e5a9d0e06.webp"
+         alt="浏览器取证：2.火狐浏览器取证 配图 17"
+         
+         loading="lazy" decoding="async" width="970" height="858"/>
+</a></p>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>
