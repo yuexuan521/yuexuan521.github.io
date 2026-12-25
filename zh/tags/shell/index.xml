@@ -3,7 +3,7 @@
   <channel>
     <title>Shell on 知识带给我们自由</title>
     <link>https://yuexuan521.github.io/zh/tags/shell/</link>
-    <description>Recent content in Shell on 知识带给我们自由</description>
+    <description>Shell · 记录网络安全、CTF Writeup、渗透测试、网络攻防、应急响应、数字取证与入侵检测的技术笔记。</description>
     <image>
       <title>知识带给我们自由</title>
       <url>https://yuexuan521.github.io/og-default.png</url>
@@ -137,15 +137,15 @@ history | grep “keyword”：搜索包含指定关键词的历史命令，例�
 </ul>
 <h2 id="实验目标">【实验目标】</h2><p>掌握查找linux服务器中非法创建的账户的方法</p>
 <h2 id="实验步骤">【实验步骤】</h2><h3 id="1-对系统日志进行分析">1. 对系统日志进行分析</h3><p>（1）打开centos7，找到桌面的终端并点击打开，如图所示。</p>
-<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4fc1217f85d9.webp">
-    <img src="/images/emergency/em-4fc1217f85d9.webp"
+<p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/emergency/em-4fc1217f85d9.webp">
+    <img src="https://yuexuan521.github.io/images/emergency/em-4fc1217f85d9.webp"
          alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 1"
          
          loading="eager" decoding="async" fetchpriority="high" width="1440" height="1046"/>
 </a></p>
 <p>（2）由于/var/log/secure文件中能够记录用户登录行为和身份验证过程，以及所有远程SSH连接过该服务器的用户IP地址和时间，所以首先在终端中执行cat /var/log/secure命令查看该日志文件，判断是否有用户登录行为和身份验证。发现在短时间内出现大量的主机：192.168.1.54进行了远程ssh登录失败事件，说明有人破解账户密码，如图所示。</p>
-<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c373a802d494.webp">
-    <img src="/images/emergency/em-c373a802d494.webp"
+<p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/emergency/em-c373a802d494.webp">
+    <img src="https://yuexuan521.github.io/images/emergency/em-c373a802d494.webp"
          alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 2"
          
          loading="lazy" decoding="async" width="1440" height="774"/>
@@ -155,8 +155,8 @@ history | grep “keyword”：搜索包含指定关键词的历史命令，例�
 <p>su是“切换用户”的缩写，是Linux系统中的一个非常重要和常用的命令。其主要作用是让当前用户在不注销当前会话的情况下切换到另一个用户，并继承该用户的环境变量和权限。
 在使用su命令时，需要将目标用户的用户名作为su命令的参数执行，例如 su hacker。通过正确输入目标用户的密码或者已获取管理员（root）用户权限后，当前用户就可以切换到目标用户，获得该用户的访问权限并使用其资源。</p>
 </blockquote>
-<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-5b5080a18da3.webp">
-    <img src="/images/emergency/em-5b5080a18da3.webp"
+<p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/emergency/em-5b5080a18da3.webp">
+    <img src="https://yuexuan521.github.io/images/emergency/em-5b5080a18da3.webp"
          alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 3"
          
          loading="lazy" decoding="async" width="1440" height="469"/>
@@ -167,8 +167,8 @@ history | grep “keyword”：搜索包含指定关键词的历史命令，例�
 grep ‘(/’：这部分命令用于过滤日志内容。这里使用 grep 来过滤出包含 ‘(’ 和 ‘/’ 字符的行。这些字符通常表示这一行是一个计划任务，比如：/path/to/script.sh。
 |more：这部分命令会逐页显示</p>
 </blockquote>
-<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-97bc8845caa5.webp">
-    <img src="/images/emergency/em-97bc8845caa5.webp"
+<p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/emergency/em-97bc8845caa5.webp">
+    <img src="https://yuexuan521.github.io/images/emergency/em-97bc8845caa5.webp"
          alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 4"
          
          loading="lazy" decoding="async" width="1440" height="1118"/>
@@ -177,8 +177,8 @@ grep ‘(/’：这部分命令用于过滤日志内容。这里使用 grep 来�
 <blockquote>
 <p>执行lastb命令可以列出系统上的所有失败的登录尝试记录，包括时间戳、IP地址、用户名和终端等信息。</p>
 </blockquote>
-<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-6724180a95b6.webp">
-    <img src="/images/emergency/em-6724180a95b6.webp"
+<p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/emergency/em-6724180a95b6.webp">
+    <img src="https://yuexuan521.github.io/images/emergency/em-6724180a95b6.webp"
          alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 5"
          
          loading="lazy" decoding="async" width="1368" height="1252"/>
@@ -191,8 +191,8 @@ grep ‘(/’：这部分命令用于过滤日志内容。这里使用 grep 来�
 使用uniq -c命令统计每个用户名出现的次数；
 使用sort -nr命令按照出现次数倒序排列并输出结果。</p>
 </blockquote>
-<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-e699b979dbbf.webp">
-    <img src="/images/emergency/em-e699b979dbbf.webp"
+<p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/emergency/em-e699b979dbbf.webp">
+    <img src="https://yuexuan521.github.io/images/emergency/em-e699b979dbbf.webp"
          alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 6"
          
          loading="lazy" decoding="async" width="1363" height="501"/>
@@ -200,8 +200,8 @@ grep ‘(/’：这部分命令用于过滤日志内容。这里使用 grep 来�
 <blockquote>
 <p>使用lastlog命令查看记录系统中所有用户最后一次登录时间的日志（/var/log/lastlog），这个文件是二进制文件，不能直接vi查看，而要使用lastlog命令查看。</p>
 </blockquote>
-<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-c5be3fa9bd0f.webp">
-    <img src="/images/emergency/em-c5be3fa9bd0f.webp"
+<p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/emergency/em-c5be3fa9bd0f.webp">
+    <img src="https://yuexuan521.github.io/images/emergency/em-c5be3fa9bd0f.webp"
          alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 7"
          
          loading="lazy" decoding="async" width="1386" height="1071"/>
@@ -213,36 +213,36 @@ grep ‘(/’：这部分命令用于过滤日志内容。这里使用 grep 来�
 在sort命令中，将输入的记录行按照字典顺序排序。由于IP地址相同的行往往会被认为是同一个来源，因此最后再通过管道将所有重复的行合并成一行，并在前面加上该行出现的次数。
 最后，使用sort命令的-nr参数按行出现次数倒序排列整个输出结果。</p>
 </blockquote>
-<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-603e6c269029.webp">
-    <img src="/images/emergency/em-603e6c269029.webp"
+<p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/emergency/em-603e6c269029.webp">
+    <img src="https://yuexuan521.github.io/images/emergency/em-603e6c269029.webp"
          alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 8"
          
          loading="lazy" decoding="async" width="1440" height="251"/>
 </a></p>
 <p>（9）可以看出多个IP地址对root，test账户进行了登录，说明密码已经不安全，因此需要修改账户密码。执行passwd root 命令修改密码，如图所示。</p>
-<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-eaad7d4c2c92.webp">
-    <img src="/images/emergency/em-eaad7d4c2c92.webp"
+<p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/emergency/em-eaad7d4c2c92.webp">
+    <img src="https://yuexuan521.github.io/images/emergency/em-eaad7d4c2c92.webp"
          alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 9"
          
          loading="lazy" decoding="async" width="1440" height="168"/>
 </a></p>
 <p>（10）执行grep “Failed password for invalid” /var/log/secure | awk ‘{print $13}’ | sort | uniq -c | sort –nr命令检查登录错误的用户记录，如图所示。可以看到192.168.1.222有1357次登录错误记录，192.168.1.54有2008次，192.168.1.19有834次，这时可以确定确认该服务被暴力破解了。</p>
-<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-2d74d14ac742.webp">
-    <img src="/images/emergency/em-2d74d14ac742.webp"
+<p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/emergency/em-2d74d14ac742.webp">
+    <img src="https://yuexuan521.github.io/images/emergency/em-2d74d14ac742.webp"
          alt="使用 Shell 命令进行 Linux 日志分析：1. 对系统日志进行分析 配图 10"
          
          loading="lazy" decoding="async" width="1440" height="97"/>
 </a></p>
 <h3 id="2-查找账户并删除">2. 查找账户并删除</h3><p>（1）执行grep “useradd” /var/log/secure命令过滤出来/var/log/secure中的含有“useradd”操作的事件，可以发现新增了一个账户hacker，如图所示。</p>
-<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-4db840792f80.webp">
-    <img src="/images/emergency/em-4db840792f80.webp"
+<p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/emergency/em-4db840792f80.webp">
+    <img src="https://yuexuan521.github.io/images/emergency/em-4db840792f80.webp"
          alt="使用 Shell 命令进行 Linux 日志分析：2. 查找账户并删除 配图 11"
          
          loading="lazy" decoding="async" width="1440" height="79"/>
 </a></p>
 <p>（2）执行cat /etc/passwd | grep hacker命令查看passwd文件中hacker账户，并执行userdel -r hacker命令删除该账户，如图所示。</p>
-<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-09fad4e9ee65.webp">
-    <img src="/images/emergency/em-09fad4e9ee65.webp"
+<p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/emergency/em-09fad4e9ee65.webp">
+    <img src="https://yuexuan521.github.io/images/emergency/em-09fad4e9ee65.webp"
          alt="使用 Shell 命令进行 Linux 日志分析：2. 查找账户并删除 配图 12"
          
          loading="lazy" decoding="async" width="970" height="193"/>
@@ -254,8 +254,8 @@ grep ‘(/’：这部分命令用于过滤日志内容。这里使用 grep 来�
 “|”表示管道，允许将一个命令的输出作为另一个命令的输入。
 “grep”用于在输入中搜索指定模式的文本，并把符合条件的行打印出来。</p>
 </blockquote>
-<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-06a7b1230020.webp">
-    <img src="/images/emergency/em-06a7b1230020.webp"
+<p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/emergency/em-06a7b1230020.webp">
+    <img src="https://yuexuan521.github.io/images/emergency/em-06a7b1230020.webp"
          alt="使用 Shell 命令进行 Linux 日志分析：3. 对系统进行排查 配图 13"
          
          loading="lazy" decoding="async" width="999" height="445"/>
@@ -267,8 +267,8 @@ grep ‘(/’：这部分命令用于过滤日志内容。这里使用 grep 来�
 命令“more”用于按页查看长篇文本，并可以使用空格键向下翻页、使用“q”键退出。
 将历史记录通过管道传递给more命令，以方便地查看所有之前输入的命令。当历史记录过长时，可以使用这个命令逐页查看，避免信息过载和滚动屏幕不方便的问题。</p>
 </blockquote>
-<p><a class="post-img-view" data-fancybox="gallery" href="/images/emergency/em-560490345c5d.webp">
-    <img src="/images/emergency/em-560490345c5d.webp"
+<p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/emergency/em-560490345c5d.webp">
+    <img src="https://yuexuan521.github.io/images/emergency/em-560490345c5d.webp"
          alt="使用 Shell 命令进行 Linux 日志分析：3. 对系统进行排查 配图 14"
          
          loading="lazy" decoding="async" width="1113" height="1173"/>

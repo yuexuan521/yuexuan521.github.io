@@ -3,7 +3,7 @@
   <channel>
     <title>端口扫描 on 知识带给我们自由</title>
     <link>https://yuexuan521.github.io/zh/tags/%E7%AB%AF%E5%8F%A3%E6%89%AB%E6%8F%8F/</link>
-    <description>Recent content in 端口扫描 on 知识带给我们自由</description>
+    <description>端口扫描 · 记录网络安全、CTF Writeup、渗透测试、网络攻防、应急响应、数字取证与入侵检测的技术笔记。</description>
     <image>
       <title>知识带给我们自由</title>
       <url>https://yuexuan521.github.io/og-default.png</url>
@@ -28,8 +28,8 @@
 <li>交换机/路由：交换机 2台；路由器 1台；</li>
 <li>软件：NMap；Metasploit。</li>
 </ul>
-<h2 id="实验拓扑">【实验拓扑】</h2><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-3ff85116ea72.webp">
-    <img src="/images/security/sec-3ff85116ea72.webp"
+<h2 id="实验拓扑">【实验拓扑】</h2><p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/security/sec-3ff85116ea72.webp">
+    <img src="https://yuexuan521.github.io/images/security/sec-3ff85116ea72.webp"
          alt="使用不同工具对目标服务器端口扫描和服务探测：【实验拓扑】 配图 1"
          
          loading="eager" decoding="async" fetchpriority="high" width="1052" height="712"/>
@@ -38,8 +38,8 @@
 <h2 id="实验思路">【实验思路】</h2><p>1.使用Nmap工具对目标服务器进行端口扫描和服务探测；</p>
 <p>2.使用Metasoloit工具对目标服务器端口扫描和服务探测。</p>
 <h2 id="实验步骤">【实验步骤】</h2><h3 id="1使用nmap工具对目标服务器进行端口扫描和服务探测">1.使用Nmap工具对目标服务器进行端口扫描和服务探测</h3><h4 id="1使用nmap工具对目标服务器进行端口扫描">（1）使用Nmap工具对目标服务器进行端口扫描</h4><p>登录拓扑左上角的【攻击机1-kali Linux】，用户名/密码：root/com.1234。右键单击虚拟机桌面空白处，选择【Open Terminal Here】选项，在【攻击机1-kali Linux】中打开终端窗口，如下图所示。</p>
-<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-6beac2af503f.webp">
-    <img src="/images/security/sec-6beac2af503f.webp"
+<p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/security/sec-6beac2af503f.webp">
+    <img src="https://yuexuan521.github.io/images/security/sec-6beac2af503f.webp"
          alt="使用不同工具对目标服务器端口扫描和服务探测：（1）使用Nmap工具对目标服务器进行端口扫描 配图 2"
          
          loading="lazy" decoding="async" width="326" height="584"/>
@@ -59,8 +59,8 @@
 </span></span><span class="line"><span class="cl">–T 20: 这个选项指定了扫描的时序（Timing）模板。–T后面跟的数字决定了扫描的速度，范围是从0（最慢但最隐蔽）到5（最快但最可能被防火墙或IDS/IPS检测）。在这里，20实际上不是一个标准的Nmap速度级别，可能是输入错误或理解上的误会。标准的Nmap速度模板值是0至5，其中2是默认的平衡模式，既不太慢也不太快，适用于大多数网络扫描。如果意图是设置为最慢速，应使用–T 0。
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-a2834795653f.webp">
-    <img src="/images/security/sec-a2834795653f.webp"
+</div><p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/security/sec-a2834795653f.webp">
+    <img src="https://yuexuan521.github.io/images/security/sec-a2834795653f.webp"
          alt="使用不同工具对目标服务器端口扫描和服务探测：（1）使用Nmap工具对目标服务器进行端口扫描 配图 3"
          
          loading="lazy" decoding="async" width="991" height="628"/>
@@ -74,8 +74,8 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">nmap –sV –T 20 202.1.10.34
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-b693be03ffb8.webp">
-    <img src="/images/security/sec-b693be03ffb8.webp"
+</div><p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/security/sec-b693be03ffb8.webp">
+    <img src="https://yuexuan521.github.io/images/security/sec-b693be03ffb8.webp"
          alt="使用不同工具对目标服务器端口扫描和服务探测：（2）使用Nmap工具对目标服务器进行端口扫描和服务探测 配图 4"
          
          loading="lazy" decoding="async" width="1384" height="695"/>
@@ -94,22 +94,22 @@
 </span></span><span class="line"><span class="cl">–O: 代表操作系统检测（Operating System Detection）。它使Nmap尝试确定目标主机的操作系统类型及版本。Nmap通过分析TCP/IP堆栈指纹、TCP/IP协议行为以及其他特征来猜测目标系统的操作系统。
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-b2493a3f79e1.webp">
-    <img src="/images/security/sec-b2493a3f79e1.webp"
+</div><p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/security/sec-b2493a3f79e1.webp">
+    <img src="https://yuexuan521.github.io/images/security/sec-b2493a3f79e1.webp"
          alt="使用不同工具对目标服务器端口扫描和服务探测：（3）使用Nmap工具对目标服务器进行操作系统类型探测 配图 5"
          
          loading="lazy" decoding="async" width="1440" height="993"/>
 </a></p>
 <h3 id="2使用metasoloit工具对目标服务器端口扫描和服务探测">2.使用Metasoloit工具对目标服务器端口扫描和服务探测</h3><p>在攻击机1-kali Linux终端中输入<code>msfconsole</code>命令并按下回车键，进入Metasploit控制台界面，如下图所示。</p>
-<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-bb57276c05eb.webp">
-    <img src="/images/security/sec-bb57276c05eb.webp"
+<p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/security/sec-bb57276c05eb.webp">
+    <img src="https://yuexuan521.github.io/images/security/sec-bb57276c05eb.webp"
          alt="使用不同工具对目标服务器端口扫描和服务探测：2.使用Metasoloit工具对目标服务器端口扫描和服务探测 配图 6"
          
          loading="lazy" decoding="async" width="1191" height="832"/>
 </a></p>
 <h4 id="1搜索portscan模块">（1）搜索portscan模块</h4><p>使用<code>search portscan</code>命令检索所支持的端口扫描器，如下图所示。</p>
-<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-f573aa319b4d.webp">
-    <img src="/images/security/sec-f573aa319b4d.webp"
+<p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/security/sec-f573aa319b4d.webp">
+    <img src="https://yuexuan521.github.io/images/security/sec-f573aa319b4d.webp"
          alt="使用不同工具对目标服务器端口扫描和服务探测：（1）搜索portscan模块 配图 7"
          
          loading="lazy" decoding="async" width="1440" height="496"/>
@@ -123,15 +123,15 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">use auxiliary/scanner/portscan/tcp
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-eede86c375bf.webp">
-    <img src="/images/security/sec-eede86c375bf.webp"
+</div><p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/security/sec-eede86c375bf.webp">
+    <img src="https://yuexuan521.github.io/images/security/sec-eede86c375bf.webp"
          alt="使用不同工具对目标服务器端口扫描和服务探测：（2）使用portscan的syn端口扫描模块 配图 8"
          
          loading="lazy" decoding="async" width="640" height="70"/>
 </a></p>
 <p>输入【show options】命令并按下回车显示需填写的参数选项，显示出需填写的参数，在【Required】列表示为必填项，而在本模块中必填项为【RHOSTS】，如下图所示。</p>
-<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-0e34dbf0763e.webp">
-    <img src="/images/security/sec-0e34dbf0763e.webp"
+<p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/security/sec-0e34dbf0763e.webp">
+    <img src="https://yuexuan521.github.io/images/security/sec-0e34dbf0763e.webp"
          alt="使用不同工具对目标服务器端口扫描和服务探测：（2）使用portscan的syn端口扫描模块 配图 9"
          
          loading="lazy" decoding="async" width="1440" height="351"/>
@@ -148,8 +148,8 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">set rhosts 202.1.10.34
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-1475de9cabd1.webp">
-    <img src="/images/security/sec-1475de9cabd1.webp"
+</div><p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/security/sec-1475de9cabd1.webp">
+    <img src="https://yuexuan521.github.io/images/security/sec-1475de9cabd1.webp"
          alt="使用不同工具对目标服务器端口扫描和服务探测：（2）使用portscan的syn端口扫描模块 配图 10"
          
          loading="lazy" decoding="async" width="913" height="69"/>
@@ -163,8 +163,8 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">set threads 20
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-dcc1b620a374.webp">
-    <img src="/images/security/sec-dcc1b620a374.webp"
+</div><p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/security/sec-dcc1b620a374.webp">
+    <img src="https://yuexuan521.github.io/images/security/sec-dcc1b620a374.webp"
          alt="使用不同工具对目标服务器端口扫描和服务探测：（2）使用portscan的syn端口扫描模块 配图 11"
          
          loading="lazy" decoding="async" width="801" height="55"/>
@@ -173,15 +173,15 @@
 <p>注：线程数越高，扫描速率越快，系统资源消耗占比越高。</p>
 </blockquote>
 <p>填写完成后，再次【show option】命令检查参数是否填写正确，可以看到在【Current Setting】选项列中，【RHOSTS】已设置需要扫描的目标主机IP<code>202.1.10.34</code>和【THREADS】线程数为20，如下图所示。</p>
-<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-a295da04e322.webp">
-    <img src="/images/security/sec-a295da04e322.webp"
+<p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/security/sec-a295da04e322.webp">
+    <img src="https://yuexuan521.github.io/images/security/sec-a295da04e322.webp"
          alt="使用不同工具对目标服务器端口扫描和服务探测：（2）使用portscan的syn端口扫描模块 配图 12"
          
          loading="lazy" decoding="async" width="1440" height="317"/>
 </a></p>
 <p>执行run命令，利用portscan的tcp端口扫描模块开始对目标服务器开放端口进行扫描。等待扫描结束后，结果可看到目标服务器开启了80、135、3306、3389、8080等端口，如下图所示。</p>
-<p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-97ac0b185d01.webp">
-    <img src="/images/security/sec-97ac0b185d01.webp"
+<p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/security/sec-97ac0b185d01.webp">
+    <img src="https://yuexuan521.github.io/images/security/sec-97ac0b185d01.webp"
          alt="使用不同工具对目标服务器端口扫描和服务探测：（2）使用portscan的syn端口扫描模块 配图 13"
          
          loading="lazy" decoding="async" width="928" height="340"/>
@@ -195,8 +195,8 @@
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">nmap –sS  202.1.10.34
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><a class="post-img-view" data-fancybox="gallery" href="/images/security/sec-215837475957.webp">
-    <img src="/images/security/sec-215837475957.webp"
+</div><p><a class="post-img-view" data-fancybox="gallery" href="https://yuexuan521.github.io/images/security/sec-215837475957.webp">
+    <img src="https://yuexuan521.github.io/images/security/sec-215837475957.webp"
          alt="使用不同工具对目标服务器端口扫描和服务探测：（3）Metasploit中调用Nmap工具进行端口扫描 配图 14"
          
          loading="lazy" decoding="async" width="916" height="667"/>
