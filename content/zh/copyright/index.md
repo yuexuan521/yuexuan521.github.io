@@ -7,6 +7,8 @@ ShowBreadCrumbs: true
 ShowReadingTime: false
 ShowShareButtons: false
 ShowWordCount: false
+hiddenInHomeList: true
+searchHidden: true
 ---
 
 本站采用分层授权：**原创文字与原创图片**使用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)，第三方内容、代码和站点源代码分别适用各自的许可。

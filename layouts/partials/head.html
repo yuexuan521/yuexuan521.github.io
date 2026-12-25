@@ -3,6 +3,15 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 {{- $is404 := or (eq .Kind "404") (eq .Layout "404") -}}
+{{- $homePage := 1 -}}
+{{- if .IsHome -}}
+  {{- /* 首页分页必须在 head 里用过滤后的文章列表初始化一次；.Paginator 默认会包含版权/关于/归档/搜索等页面 */ -}}
+  {{- $mainSections := site.Params.mainSections | default (slice "post") -}}
+  {{- $homePages := where site.RegularPages "Type" "in" $mainSections -}}
+  {{- $homePages = where $homePages "Params.hiddenInHomeList" "!=" "true" -}}
+  {{- $homePaginator := .Paginate $homePages -}}
+  {{- $homePage = $homePaginator.PageNumber -}}
+{{- end -}}
 {{- if and (or hugo.IsProduction (eq site.Params.env "production")) (ne .Params.robotsNoIndex true) (not $is404) }}
 <meta name="robots" content="index, follow">
 {{- else }}
@@ -10,7 +19,7 @@
 {{- end }}
 
 {{- /* Title */}}
-<title>{{ if eq .Kind "404" }}页面不存在 | {{ site.Title }}{{ else }}{{ if .IsHome }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ end }}{{ site.Title }}{{ end }}</title>
+<title>{{ if eq .Kind "404" }}页面不存在 | {{ site.Title }}{{ else if .IsHome }}{{ if gt $homePage 1 }}最近文章（第 {{ $homePage }} 页） | {{ site.Title }}{{ else }}{{ site.Title }}{{ end }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ site.Title }}{{ end }}</title>
 
 {{- /* Meta */}}
 {{- if .IsHome }}
@@ -20,9 +29,17 @@
     {{- range $i, $e := .Params.keywords }}{{ if $i }}, {{ end }}{{ $e }}{{ end }} {{- else }}
     {{- range $i, $e := .Params.tags }}{{ if $i }}, {{ end }}{{ $e }}{{ end }} {{- end -}}">
 {{- end }}
-<meta name="description" content="{{- with .Description }}{{ . }}{{- else }}{{- if or .IsPage .IsSection}}
-    {{- .Summary | default (printf "%s - %s" .Title  site.Title) }}{{- else }}
-    {{- with site.Params.description }}{{ . }}{{- end }}{{- end }}{{- end -}}">
+{{- $metaDescription := "" -}}
+{{- if and .IsHome (gt $homePage 1) -}}
+  {{- $metaDescription = printf "%s（第 %d 页）" (site.Params.description | default site.Title) $homePage -}}
+{{- else if .Description -}}
+  {{- $metaDescription = .Description -}}
+{{- else if or .IsPage .IsSection -}}
+  {{- $metaDescription = .Summary | default (printf "%s - %s" .Title site.Title) -}}
+{{- else -}}
+  {{- $metaDescription = site.Params.description | default "" -}}
+{{- end -}}
+<meta name="description" content="{{ $metaDescription }}">
 <meta name="author" content="{{ (partial "author.html" . ) }}">
 {{- $canonical := .Permalink -}}
 {{- if and .IsNode (or .IsHome (eq .Kind "section") (eq .Kind "term")) -}}

@@ -39,18 +39,22 @@
 {{- end }}
 
 {{- $pages := union .RegularPages .Sections }}
-
+{{- $paginator := false }}
 {{- if .IsHome }}
-{{- $pages = where site.RegularPages "Type" "in" site.Params.mainSections }}
-{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true"  }}
+{{- /* head.html 已用过滤后的文章列表初始化首页分页器；这里直接复用，避免未过滤的列表先被分页 */}}
+{{- $paginator = .Paginator }}
+{{- else }}
+{{- $paginator = .Paginate $pages }}
 {{- end }}
-
-{{- $paginator := .Paginate $pages }}
 
 {{- if and .IsHome site.Params.homeInfoParams (eq $paginator.PageNumber 1) }}
 {{- partial "home_info.html" . }}
 {{- /* 首屏加一个分节标题，让卡片流与 hero 之间有语义台阶 */ -}}
 <h2 class="home-section-title">最近文章</h2>
+{{- else if and .IsHome (gt $paginator.PageNumber 1) }}
+<header class="page-header">
+  <h1>最近文章（第 {{ $paginator.PageNumber }} 页）</h1>
+</header>
 {{- end }}
 
 {{- $term := .Data.Term }}

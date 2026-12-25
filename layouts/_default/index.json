@@ -1,5 +1,6 @@
 {{- $index := slice -}}
-{{- range site.RegularPages -}}
+{{- $mainSections := site.Params.mainSections | default (slice "post") -}}
+{{- range where site.RegularPages "Type" "in" $mainSections -}}
     {{- if and (not .Params.searchHidden) (ne .Layout `archives`) (ne .Layout `search`) -}}
         {{- $tags := .Params.tags | default (slice) -}}
         {{- $categories := .Params.categories | default (slice) -}}

@@ -4,6 +4,8 @@ date = 2025-11-29
 lastmod = 2025-11-29
 draft = false
 toc = true
+hiddenInHomeList = true
+searchHidden = true
 
 +++
 

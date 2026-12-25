@@ -8,4 +8,6 @@ summary: "search"
 placeholder: "输入关键词，搜索文章…"
 hideMeta: true
 robotsNoIndex: true
+hiddenInHomeList: true
+searchHidden: true
 ---
