@@ -1,5 +1,4 @@
 ---
 title: "文章"
-description: "全部技术笔记与实战记录。"
-robotsNoIndex: true
+description: "按发布时间浏览全部技术笔记与实战记录，覆盖网络安全、CTF Writeup、渗透测试、应急响应、数字取证与入侵检测。"
 ---

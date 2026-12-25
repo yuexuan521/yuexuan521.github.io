@@ -98,9 +98,12 @@ def main():
                         if not os.path.isfile(target):
                             errors.append(f"{rel}: missing og:image file {path}")
 
-            if rel in ("zh/post/index.html", "zh/404.html", "zh/search/index.html"):
+            if rel in ("zh/404.html", "zh/search/index.html"):
                 if not re.search(r'name=robots\s+content="[^"]*noindex', html, re.I):
                     errors.append(f"{rel}: expected noindex")
+            if rel == "zh/post/index.html":
+                if re.search(r'name=robots\s+content="[^"]*noindex', html, re.I):
+                    errors.append(f"{rel}: expected indexable (matches sitemap and breadcrumb)")
 
             page_match = re.search(r'/page/(\d+)/index\.html$', rel)
             if page_match and int(page_match.group(1)) > 1:
@@ -115,6 +118,23 @@ def main():
 
     if not os.path.isfile(os.path.join(root, "zh/copyright/index.html")):
         errors.append("missing zh/copyright/index.html")
+
+    sitemap_path = os.path.join(root, "zh/sitemap.xml")
+    if not os.path.isfile(sitemap_path):
+        errors.append("missing zh/sitemap.xml")
+    else:
+        sitemap = open(sitemap_path, encoding="utf-8", errors="replace").read()
+        if "/zh/search/</loc>" in sitemap:
+            errors.append("zh/sitemap.xml: noindex search page is listed")
+        for loc in re.findall(r"<loc>([^<]+)</loc>", sitemap):
+            path = urllib.parse.urlparse(loc).path
+            if not path.startswith("/zh/"):
+                continue
+            target = os.path.join(root, path.lstrip("/"), "index.html")
+            if os.path.isfile(target):
+                target_html = open(target, encoding="utf-8", errors="replace").read()
+                if re.search(r'name=robots\s+content="[^"]*noindex', target_html, re.I):
+                    errors.append(f"zh/sitemap.xml: lists noindex page {path}")
 
     print(f"checked {pages} HTML pages, {images} local image references")
     if errors:

@@ -1,5 +1,6 @@
 +++
 title = "关于我"
+description = "关于 YueXuan：信息安全专业在读，记录网络安全、CTF Writeup、渗透测试与数字取证的个人技术博客。"
 date = 2025-11-29
 lastmod = 2025-11-29
 draft = false

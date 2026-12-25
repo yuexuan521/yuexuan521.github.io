@@ -1,5 +1,6 @@
 ---
 title: "Packet Tracer - Configure Cisco Routers for Syslog, NTP, and SSH Operations（配置Cisco路由器以实现Syslog、NTP）"
+seoTitle: "Packet Tracer：Cisco 路由器 Syslog、NTP 与 SSH 配置"
 description: "NTP服务器是本次活动中主NTP服务器。您需要在NTP服务器和路由器上配置身份验证，并设置路由器允许软件时钟通过NTP与时间服务器同步。"
 date: 2025-01-23 12:48:36
 category: "CCNA思科实验"

@@ -2,15 +2,28 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+{{- /* GitHub Pages 无法自定义响应头，用 meta 提供 CSP 与 Referrer-Policy 兜底 */ -}}
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://www.google-analytics.com https://giscus.app https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://giscus.app https://cdn.jsdelivr.net; img-src 'self' data: https:; font-src 'self' data: https://cdn.jsdelivr.net; connect-src 'self' https://*.google-analytics.com https://*.googletagmanager.com https://giscus.app; frame-src 'self' https://giscus.app https://live.csdn.net; manifest-src 'self'; worker-src 'self'">
 {{- $is404 := or (eq .Kind "404") (eq .Layout "404") -}}
-{{- $homePage := 1 -}}
+{{- $listPage := 1 -}}
+{{- $listTotal := 0 -}}
+{{- $listTotalPages := 1 -}}
 {{- if .IsHome -}}
   {{- /* 首页分页必须在 head 里用过滤后的文章列表初始化一次；.Paginator 默认会包含版权/关于/归档/搜索等页面 */ -}}
   {{- $mainSections := site.Params.mainSections | default (slice "post") -}}
   {{- $homePages := where site.RegularPages "Type" "in" $mainSections -}}
   {{- $homePages = where $homePages "Params.hiddenInHomeList" "!=" "true" -}}
   {{- $homePaginator := .Paginate $homePages -}}
-  {{- $homePage = $homePaginator.PageNumber -}}
+  {{- $listPage = $homePaginator.PageNumber -}}
+  {{- $listTotal = $homePaginator.TotalNumberOfElements -}}
+  {{- $listTotalPages = $homePaginator.TotalPages -}}
+{{- else if or (eq .Kind "section") (eq .Kind "term") -}}
+  {{- with .Paginator -}}
+    {{- $listPage = .PageNumber -}}
+    {{- $listTotal = .TotalNumberOfElements -}}
+    {{- $listTotalPages = .TotalPages -}}
+  {{- end -}}
 {{- end -}}
 {{- if and (or hugo.IsProduction (eq site.Params.env "production")) (ne .Params.robotsNoIndex true) (not $is404) }}
 <meta name="robots" content="index, follow">
@@ -18,8 +31,17 @@
 <meta name="robots" content="noindex, nofollow">
 {{- end }}
 
-{{- /* Title */}}
-<title>{{ if eq .Kind "404" }}页面不存在 | {{ site.Title }}{{ else if .IsHome }}{{ if gt $homePage 1 }}最近文章（第 {{ $homePage }} 页） | {{ site.Title }}{{ else }}{{ site.Title }}{{ end }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ site.Title }}{{ end }}</title>
+{{- /* Title：支持页面级 seoTitle，并为首页/栏目/标签分类的分页补页号 */ -}}
+{{- $docTitle := .Title -}}
+{{- with .Params.seoTitle -}}{{- $docTitle = . -}}{{- end -}}
+{{- if and (gt $listPage 1) (or .IsHome (eq .Kind "section") (eq .Kind "term")) -}}
+  {{- if .IsHome -}}
+    {{- $docTitle = printf "最近文章（第 %d 页）" $listPage -}}
+  {{- else -}}
+    {{- $docTitle = printf "%s（第 %d 页）" $docTitle $listPage -}}
+  {{- end -}}
+{{- end -}}
+<title>{{ if eq .Kind "404" }}页面不存在 | {{ site.Title }}{{ else if and .IsHome (eq $listPage 1) }}{{ site.Title }}{{ else }}{{ $docTitle }} | {{ site.Title }}{{ end }}</title>
 
 {{- /* Meta */}}
 {{- if .IsHome }}
@@ -30,8 +52,31 @@
     {{- range $i, $e := .Params.tags }}{{ if $i }}, {{ end }}{{ $e }}{{ end }} {{- end -}}">
 {{- end }}
 {{- $metaDescription := "" -}}
-{{- if and .IsHome (gt $homePage 1) -}}
-  {{- $metaDescription = printf "%s（第 %d 页）" (site.Params.description | default site.Title) $homePage -}}
+{{- if .IsHome -}}
+  {{- $metaDescription = site.Params.description | default site.Title -}}
+  {{- if gt $listPage 1 -}}
+    {{- $metaDescription = printf "%s（第 %d 页）" $metaDescription $listPage -}}
+  {{- end -}}
+{{- else if eq .Kind "term" -}}
+  {{- $kindLabel := cond (eq .Data.Singular "category") "分类" "标签" -}}
+  {{- if gt $listTotalPages 1 -}}
+    {{- $metaDescription = printf "「%s」%s下共 %d 篇文章（第 %d/%d 页）：浏览网络安全、CTF、渗透测试与应急响应等主题的笔记和 Writeup。" .Title $kindLabel $listTotal $listPage $listTotalPages -}}
+  {{- else -}}
+    {{- $metaDescription = printf "「%s」%s下共 %d 篇文章：浏览网络安全、CTF、渗透测试与应急响应等主题的笔记和 Writeup。" .Title $kindLabel $listTotal -}}
+  {{- end -}}
+{{- else if eq .Kind "section" -}}
+  {{- $baseDesc := .Description | default (site.Params.description | default site.Title) -}}
+  {{- $metaDescription = $baseDesc -}}
+  {{- if gt $listPage 1 -}}
+    {{- $metaDescription = printf "%s（第 %d 页）" $baseDesc $listPage -}}
+  {{- end -}}
+{{- else if eq .Kind "taxonomy" -}}
+  {{- $termCount := len .Data.Terms.Alphabetical -}}
+  {{- if eq .Data.Plural "tags" -}}
+    {{- $metaDescription = printf "按标签浏览全部文章：共 %d 个标签，涵盖网络安全、CTF、渗透测试与应急响应等主题的笔记和 Writeup。" $termCount -}}
+  {{- else -}}
+    {{- $metaDescription = printf "按系列浏览全部文章：共 %d 个分类，涵盖网络安全、CTF、渗透测试与应急响应等主题的笔记和 Writeup。" $termCount -}}
+  {{- end -}}
 {{- else if .Description -}}
   {{- $metaDescription = .Description -}}
 {{- else if or .IsPage .IsSection -}}

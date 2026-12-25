@@ -48,7 +48,7 @@
   <channel>
     <title>{{ if eq .Title site.Title }}{{ site.Title }}{{ else }}{{ with .Title }}{{ . }} on {{ end }}{{ site.Title }}{{ end }}</title>
     <link>{{ .Permalink }}</link>
-    <description>Recent content {{ if ne .Title site.Title }}{{ with .Title }}in {{ . }} {{ end }}{{ end }}on {{ site.Title }}</description>
+    <description>{{ if .IsHome }}{{ site.Params.description | default site.Title }}{{ else }}{{ .Title }} · {{ site.Params.description | default site.Title }}{{ end }}</description>
     {{- with site.Params.images }}
     <image>
       <title>{{ site.Title }}</title>
@@ -75,7 +75,13 @@
       <guid>{{ .Permalink }}</guid>
       <description>{{ with .Description | html }}{{ . }}{{ else }}{{ .Summary | html }}{{ end -}}</description>
       {{- if and site.Params.ShowFullTextinRSS .Content }}
-      <content:encoded>{{ (printf "<![CDATA[%s]]>" .Content) | safeHTML }}</content:encoded>
+      {{- $base := strings.TrimSuffix "/" site.BaseURL }}
+      {{- $content := .Content }}
+      {{- $content = replaceRE `(href|src)="/([^"]*)"` (printf `$1="%s/$2"` $base) $content }}
+      {{- $content = replaceRE `(href|src)='/([^']*)'` (printf `$1='%s/$2'` $base) $content }}
+      {{- $content = replaceRE `href="#([^"]*)"` (printf `href="%s#$1"` .Permalink) $content }}
+      {{- $content = replaceRE `href='#([^']*)'` (printf `href='%s#$1'` .Permalink) $content }}
+      <content:encoded>{{ (printf "<![CDATA[%s]]>" $content) | safeHTML }}</content:encoded>
       {{- end }}
     </item>
     {{- end }}
