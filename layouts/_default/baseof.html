@@ -15,12 +15,11 @@
 <head>
     {{- partial "head.html" . }}
 </head>
-
-{{- if (or (ne .Kind `page` ) (eq .Layout `archives`) (eq .Layout `search`)) }}
-<body class="list" id="top">
-{{- else }}
-<body id="top">
-{{- end }}
+{{- $isList := or (ne .Kind "page") (eq .Layout "archives") (eq .Layout "search") -}}
+{{- $codeCopy := and (eq .Kind "page") (ne .Layout "archives") (ne .Layout "search") (.Param "ShowCodeCopyButtons") -}}
+<body{{ if $isList }} class="list"{{ end }} id="top"
+    data-copy-label="{{ i18n "code_copy" | default "copy" }}"
+    data-copied-label="{{ i18n "code_copied" | default "copied!" }}"{{ if $codeCopy }} data-code-copy="true"{{ end }}>
     <a class="skip-link" href="#main">跳到正文</a>
     {{ partialCached "header.html" . .Page -}}
     <main class="main" id="main" tabindex="-1">

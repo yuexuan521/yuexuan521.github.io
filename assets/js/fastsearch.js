@@ -1,9 +1,12 @@
 import * as params from '@params';
 
 let fuse; // holds our search engine
-let resList = document.getElementById('searchResults');
-let sInput = document.getElementById('searchInput');
-let first, last, current_elem = null
+const resList = document.getElementById('searchResults');
+const sInput = document.getElementById('searchInput');
+const statusEl = document.getElementById('searchStatus');
+const metaEl = document.getElementById('searchMeta');
+
+let first = null, last = null, current_elem = null;
 let resultsAvailable = false;
 
 const defaultKeys = [
@@ -40,16 +43,48 @@ function cjkTokenize(text) {
     return tokens;
 }
 
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, function (char) {
-        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char];
-    });
-}
-
 let loading = false;
+let showTimer = null;
+let slowTimer = null;
 
 function notify(name) {
     document.dispatchEvent(new CustomEvent(name));
+}
+
+function setMeta(text) {
+    if (metaEl) metaEl.textContent = text || '';
+}
+
+function showLoadingSoon() {
+    if (!statusEl) return;
+    statusEl.textContent = '正在载入检索索引（约 2 MB），首次搜索请稍候…';
+    statusEl.classList.remove('is-visible');
+    clearTimeout(showTimer);
+    clearTimeout(slowTimer);
+    showTimer = setTimeout(function () {
+        if (loading) statusEl.classList.add('is-visible');
+    }, 600);
+    slowTimer = setTimeout(function () {
+        if (loading) statusEl.textContent = '索引仍在载入，网络较慢时可以稍等片刻…';
+    }, 12000);
+}
+
+function finishLoading() {
+    if (!statusEl) return;
+    clearTimeout(showTimer);
+    clearTimeout(slowTimer);
+    statusEl.classList.remove('is-visible');
+    setTimeout(function () {
+        if (!loading && statusEl) statusEl.textContent = '';
+    }, 250);
+}
+
+function failLoading() {
+    if (!statusEl) return;
+    clearTimeout(showTimer);
+    clearTimeout(slowTimer);
+    statusEl.textContent = '检索索引加载失败，请检查网络后重试。';
+    statusEl.classList.add('is-visible');
 }
 
 // Load the index only when the visitor shows intent to search (focus/typing).
@@ -57,6 +92,8 @@ function loadIndex() {
     if (fuse || loading) return;
     loading = true;
     notify('search-index-loading');
+    showLoadingSoon();
+
     const xhr = new XMLHttpRequest();
     xhr.open('GET', '../index.json');
     xhr.onload = function () {
@@ -90,109 +127,167 @@ function loadIndex() {
                         };
                     }
                     fuse = new Fuse(data, options);
+                    finishLoading();
                     notify('search-index-loaded');
-                    if (sInput.value.trim()) runSearch();
+                    if (sInput && sInput.value.trim()) runSearch();
                     return;
                 }
-            } catch (err) { /* fall through to the error event */ }
+            } catch (err) { /* fall through to the error state */ }
         }
+        failLoading();
         notify('search-index-error');
     };
     xhr.onerror = function () {
         loading = false;
+        failLoading();
         notify('search-index-error');
     };
     xhr.send();
 }
 
-function activeToggle(ae) {
+function focusResult(el) {
     document.querySelectorAll('.focus').forEach(function (element) {
         element.classList.remove('focus');
     });
-    if (ae) {
-        ae.focus();
-        document.activeElement = current_elem = ae;
-        ae.parentElement.classList.add('focus');
-    } else {
-        document.activeElement.parentElement.classList.add('focus');
+    if (!el) return;
+    el.focus();
+    current_elem = el;
+    if (el !== sInput && el.parentElement) {
+        el.parentElement.classList.add('focus');
     }
 }
 
 function reset() {
     resultsAvailable = false;
-    resList.innerHTML = sInput.value = '';
-    sInput.focus();
+    first = last = current_elem = null;
+    if (resList) resList.replaceChildren();
+    if (sInput) {
+        sInput.value = '';
+        sInput.focus();
+    }
+    setMeta('');
+}
+
+function buildResultItem(item) {
+    const li = document.createElement('li');
+    li.className = 'post-entry';
+
+    const header = document.createElement('header');
+    header.className = 'entry-header';
+    header.textContent = (item.title || '') + '\u00a0\u00bb';
+
+    const link = document.createElement('a');
+    link.href = item.permalink;
+    link.setAttribute('aria-label', item.title || '');
+
+    li.appendChild(header);
+    li.appendChild(link);
+    return li;
 }
 
 function runSearch() {
-    if (!fuse) return;
+    if (!fuse || !resList) return;
     const query = sInput.value.trim();
     if (!query) {
         resultsAvailable = false;
-        resList.innerHTML = '';
+        first = last = null;
+        resList.replaceChildren();
+        setMeta('');
         return;
     }
+
     const limit = params.fuseOpts && params.fuseOpts.limit;
-    const results = fuse.search(query, limit ? { limit: limit } : undefined);
-    if (results.length !== 0) {
-        let resultSet = '';
-        for (let item in results) {
-            const title = escapeHTML(results[item].item.title);
-            resultSet += `<li class="post-entry"><header class="entry-header">${title}&nbsp;»</header>` +
-                `<a href="${escapeHTML(results[item].item.permalink)}" aria-label="${title}"></a></li>`;
-        }
-        resList.innerHTML = resultSet;
-        resultsAvailable = true;
-        first = resList.firstChild;
-        last = resList.lastChild;
-    } else {
+    const allResults = fuse.search(query);
+    const total = allResults.length;
+    const shown = limit ? allResults.slice(0, limit) : allResults;
+
+    resList.replaceChildren.apply(resList, shown.map(function (result) {
+        return buildResultItem(result.item);
+    }));
+
+    if (total === 0) {
         resultsAvailable = false;
-        resList.innerHTML = '';
+        first = last = null;
+        setMeta('未找到与「' + query + '」相关的文章。试试更短的关键词，或检查输入是否正确。');
+        return;
     }
+
+    resultsAvailable = true;
+    first = resList.firstElementChild;
+    last = resList.lastElementChild;
+
+    let message = '共找到 ' + total + ' 篇相关文章';
+    if (shown.length < total) {
+        message += '，显示前 ' + shown.length + ' 篇（可输入更精确的关键词缩小范围）';
+    }
+    setMeta(message + '。');
 }
 
-// `input` also fires after IME composition, unlike a plain keyup handler.
-sInput.addEventListener('focus', loadIndex);
-sInput.addEventListener('input', function () {
-    loadIndex();
-    runSearch();
-});
+if (resList && sInput) {
+    // `input` also fires after IME composition, unlike a plain keyup handler.
+    sInput.addEventListener('focus', loadIndex);
+    sInput.addEventListener('input', function () {
+        loadIndex();
+        runSearch();
+    });
 
-sInput.addEventListener('search', function () {
-    if (!this.value) reset();
-});
+    sInput.addEventListener('search', function () {
+        if (!this.value) reset();
+    });
 
-document.onkeydown = function (e) {
-    let key = e.key;
-    let ae = document.activeElement;
-    let inbox = document.getElementById('searchbox').contains(ae);
+    document.addEventListener('keydown', function (e) {
+        if (e.isComposing) return;
+        const key = e.key;
+        let ae = document.activeElement;
+        const box = document.getElementById('searchbox');
+        const inbox = box ? box.contains(ae) : false;
 
-    if (ae === sInput) {
-        let elements = document.getElementsByClassName('focus');
-        while (elements.length > 0) {
-            elements[0].classList.remove('focus');
+        if (ae === sInput) {
+            document.querySelectorAll('.focus').forEach(function (el) {
+                el.classList.remove('focus');
+            });
+        } else if (current_elem) {
+            ae = current_elem;
         }
-    } else if (current_elem) ae = current_elem;
 
-    if (key === 'Escape') {
-        reset();
-    } else if (!resultsAvailable || !inbox) {
-        return;
-    } else if (key === 'ArrowDown') {
-        e.preventDefault();
-        if (ae == sInput) {
-            activeToggle(resList.firstChild.lastChild);
-        } else if (ae.parentElement != last) {
-            activeToggle(ae.parentElement.nextSibling.lastChild);
+        if (key === 'Escape') {
+            reset();
+            return;
         }
-    } else if (key === 'ArrowUp') {
-        e.preventDefault();
-        if (ae.parentElement == first) {
-            activeToggle(sInput);
-        } else if (ae != sInput) {
-            activeToggle(ae.parentElement.previousSibling.lastChild);
+        if (!resultsAvailable || !inbox) return;
+
+        if (key === 'Enter' && ae === sInput) {
+            const firstLink = resList.querySelector('a');
+            if (firstLink) {
+                e.preventDefault();
+                window.location.href = firstLink.href;
+            }
+            return;
         }
-    } else if (key === 'ArrowRight') {
-        ae.click();
-    }
-};
+
+        const currentLink = ae && ae.closest ? ae.closest('a') : null;
+
+        if (key === 'ArrowDown') {
+            e.preventDefault();
+            if (ae === sInput) {
+                focusResult(resList.querySelector('a'));
+            } else if (currentLink) {
+                const li = currentLink.closest('li');
+                const next = li && li.nextElementSibling;
+                if (next) focusResult(next.querySelector('a'));
+            }
+        } else if (key === 'ArrowUp') {
+            e.preventDefault();
+            if (currentLink) {
+                const li = currentLink.closest('li');
+                if (li && li === first) {
+                    focusResult(sInput);
+                } else if (li && li.previousElementSibling) {
+                    focusResult(li.previousElementSibling.querySelector('a'));
+                }
+            }
+        } else if (key === 'ArrowRight' && currentLink) {
+            currentLink.click();
+        }
+    });
+}

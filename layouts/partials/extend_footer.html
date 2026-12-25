@@ -1,39 +1,23 @@
-{{- /* 尝试获取本地的 pangu.js */ -}}
-{{- $pangu := resources.Get "js/pangu.min.js" -}}
+{{- /* 公共交互（主题、菜单、锚点、复制、TOC、评论懒加载）合并为单个外部脚本；
+       pangu 一并合入，避免每页重复输出多段内联脚本。 */ -}}
+{{- $siteScript := resources.Get "js/site.js" | resources.Minify -}}
+{{- $panguScript := resources.Get "js/pangu.min.js" -}}
+{{- if $panguScript -}}
+  {{- $siteScript = slice $panguScript $siteScript | resources.Concat "js/site.bundle.js" | fingerprint -}}
+{{- else -}}
+  {{- $siteScript = $siteScript | fingerprint -}}
+{{- end }}
+<script defer src="{{ $siteScript.RelPermalink }}" integrity="{{ $siteScript.Data.Integrity }}" crossorigin="anonymous"></script>
 
-{{- /* 如果找到了文件，就加载它 */ -}}
-{{- if $pangu -}}
-    {{- /* 对 JS 进行指纹处理，防止缓存问题 */ -}}
-    {{- $pangu := $pangu | resources.Fingerprint -}}
-    <script>
-      (function (u, c) {
-        var d = document,
-          t = "script",
-          o = d.createElement(t),
-          s = d.getElementsByTagName(t)[0];
-        o.src = u;
-        if (c) {
-          o.addEventListener("load", function (e) {
-            c(e);
-          });
-        }
-        s.parentNode.insertBefore(o, s);
-      })("{{ $pangu.RelPermalink }}", function () {
-        // 当 pangu.js 加载完成后执行：
-        pangu.spacingPage();
-      });
-    </script>
-{{- end -}}
+{{- if eq .Layout "archives" }}
+{{- $archiveScript := resources.Get "js/archives.js" | resources.Minify | fingerprint }}
+<script defer src="{{ $archiveScript.RelPermalink }}" integrity="{{ $archiveScript.Data.Integrity }}" crossorigin="anonymous"></script>
+{{- end }}
 
-
-{{- /* 
-============================================================
-   Part 1: HTML 源码里的 Flag (CTF 风格)
-============================================================
-*/ -}}
-
-<!-- 这是一个伪装成脚本的文本块，Hugo 不会删除脚本内容 -->
-<script id="ctf-flag" type="text/plain" style="display: none;">
+{{- /* ============================================================
+   HTML 源码里的 Flag (CTF 风格，保留彩蛋但不再自动刷控制台)
+   ============================================================ */ -}}
+<template id="ctf-flag" hidden>
    _    _      _ _       _   _ _     _     _              
   | |  | |    | | |     | | | (_)   | |   | |             
   | |__| | ___| | | ___ | |_| |_ ___| |__ | | ___   __ _  
@@ -48,196 +32,5 @@
   Here is your flag: 
   FLAG{Welcome_to_Yuexuans_Cyber_Space_0x1}
   
-  (Check the Console F12 for more fun)
-</script>
-{{- /* 
-============================================================
-   Part 2: 开发者工具控制台 (Console) 彩蛋
-============================================================
-*/ -}}
-<script>
-    // 使用立即执行函数，避免污染全局变量
-    (function() {
-        var styleTitle = "font-size: 20px; font-weight: bold; color: #00ff41; text-shadow: 0 0 5px rgba(0,255,65,0.5); font-family: monospace;";
-        var styleContent = "color: #bc13fe; font-size: 14px; font-family: monospace;";
-        var styleLink = "color: #00bfff; font-size: 12px; text-decoration: underline;";
-
-        var title = "🔒 SYSTEM TERMINAL ACCESS GRANTED";
-        var message = "\n正在建立安全连接...\n连接成功。\n\n欢迎来到 YueXuan521 的数字领地。\n如果你发现了漏洞，请务必手下留情并邮件告知。\n\nEmail: yuexuan521@gmail.com";
-        
-        // 打印字符画 (ASCII Art)
-        console.log(`%c
-    /\\_/\\  
-   ( o.o ) 
-    > ^ <
-   Security
-        `, "color: #f1fa8c; font-weight: bold;");
-
-        // 打印带颜色的文字
-        console.log("%c" + title, styleTitle);
-        console.log("%c" + message, styleContent);
-    })();
-</script>
-{{- /* ============================================================
-   导航交互：触屏下拉 + 桌面目录自动展开
-   ============================================================ */ -}}
-<script>
-(function () {
-  "use strict";
-
-  /* 系列下拉：触屏点击展开，Esc 或点击外部关闭 */
-  var dd = document.querySelector(".dropdown");
-  if (dd) {
-    var trigger = dd.querySelector(".dropdown-toggle");
-    var panel = dd.querySelector(".dropdown-content");
-    if (trigger && panel) {
-      var setOpen = function (open) {
-        dd.classList.toggle("is-open", open);
-        trigger.setAttribute("aria-expanded", open ? "true" : "false");
-      };
-
-      trigger.addEventListener("click", function (e) {
-        var hoverable = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-        if (hoverable) return; // 桌面：悬停展开，点击照常跳转到分类总览
-        if (!dd.classList.contains("is-open")) {
-          e.preventDefault();
-          setOpen(true);
-        }
-      });
-
-      panel.addEventListener("click", function (e) {
-        if (e.target.closest("a")) setOpen(false);
-      });
-
-      document.addEventListener("click", function (e) {
-        if (!dd.contains(e.target)) setOpen(false);
-      });
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && dd.classList.contains("is-open")) {
-          setOpen(false);
-          trigger.focus();
-        }
-      });
-    }
-  }
-
-  /* 桌面端展开目录，移动端保持收起（config 里 tocopen=false） */
-  var tocDetails = document.querySelector(".toc details");
-  if (tocDetails && window.matchMedia("(min-width: 1240px)").matches) {
-    tocDetails.open = true;
-  }
-
-  /* 跳到正文：部分浏览器不会把焦点移到 tabindex=-1 的目标，这里补一次 */
-  var skip = document.querySelector(".skip-link");
-  var mainEl = document.getElementById("main");
-  if (skip && mainEl) {
-    skip.addEventListener("click", function () {
-      mainEl.focus();
-    });
-  }
-})();
-</script>
-
-{{- /* 搜索页：索引体积约 2 MB，首次搜索给一个进度提示 */ -}}
-<script>
-(function () {
-  "use strict";
-  var box = document.getElementById("searchbox");
-  var list = document.getElementById("searchResults");
-  if (!box || !list) return;
-
-  var hint = document.createElement("p");
-  hint.className = "search-status";
-  hint.setAttribute("role", "status");
-  hint.setAttribute("aria-live", "polite");
-  hint.textContent = "正在载入检索索引（约 2 MB），首次搜索请稍候…";
-  box.insertBefore(hint, list);
-
-  var done = false;
-  var showTimer = null;
-  var slowTimer = null;
-
-  var finish = function () {
-    if (done) return;
-    done = true;
-    clearTimeout(showTimer);
-    clearTimeout(slowTimer);
-    hint.classList.remove("is-visible");
-    setTimeout(function () { hint.remove(); }, 250);
-  };
-
-  var startLoading = function () {
-    clearTimeout(showTimer);
-    clearTimeout(slowTimer);
-    hint.textContent = "正在载入检索索引（约 2 MB），首次搜索请稍候…";
-    hint.classList.remove("is-visible");
-    showTimer = setTimeout(function () {
-      if (!done) hint.classList.add("is-visible");
-    }, 600);
-    slowTimer = setTimeout(function () {
-      if (!done) hint.textContent = "索引仍在载入，网络较慢时可以稍等片刻…";
-    }, 12000);
-  };
-
-  var failLoading = function () {
-    clearTimeout(showTimer);
-    clearTimeout(slowTimer);
-    done = false;
-    hint.textContent = "检索索引加载失败，请检查网络后重试。";
-    hint.classList.add("is-visible");
-  };
-
-  document.addEventListener("search-index-loading", startLoading);
-  document.addEventListener("search-index-loaded", finish);
-  document.addEventListener("search-index-error", failLoading);
-
-  /* 有结果渲染出来也说明索引可用 */
-  new MutationObserver(function () {
-    if (list.children.length) finish();
-  }).observe(list, { childList: true });
-})();
-</script>
-
-<script>
-  /* 移动端汉堡菜单：展开/收起、点外部关闭、Esc 关闭 */
-  (function () {
-    var nav = document.querySelector('.nav');
-    var btn = document.querySelector('.menu-toggle');
-    if (!nav || !btn) return;
-
-    function setOpen(open) {
-      nav.classList.toggle('menu-open', open);
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
-    }
-
-    btn.addEventListener('click', function (e) {
-      e.preventDefault();
-      setOpen(!nav.classList.contains('menu-open'));
-    });
-
-    nav.querySelectorAll('#menu a:not(.dropdown-toggle)').forEach(function (a) {
-      a.addEventListener('click', function () { setOpen(false); });
-    });
-
-    document.addEventListener('click', function (e) {
-      if (nav.classList.contains('menu-open') && !nav.contains(e.target)) {
-        setOpen(false);
-      }
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nav.classList.contains('menu-open')) {
-        setOpen(false);
-        btn.focus();
-      }
-    });
-
-    window.addEventListener('resize', function () {
-      if (window.innerWidth > 680 && nav.classList.contains('menu-open')) {
-        setOpen(false);
-      }
-    });
-  })();
-</script>
+  (View page source for more fun)
+</template>

@@ -62,8 +62,54 @@
 </div>
 {{- end }}
 
-{{/* 年份索引：点击后滚动到对应年份并展开 */}}
+{{/* 年份分组：按年份折叠，仅最新年份首屏服务端渲染，其余年份由 archives.js 按需渲染 */}}
 {{- $yearGroups := $pages.GroupByPublishDate "2006" }}
+{{- $openYear := "" }}
+{{- range $yearGroups }}
+  {{- if and (ne .Key "0001") (eq $openYear "") }}
+    {{- $openYear = .Key }}
+  {{- end }}
+{{- end }}
+
+{{- /* 所有文章的统一数据源：归档懒渲染与热力图共用一份 JSON，避免重复内联脚本 */ -}}
+{{- $allPosts := slice }}
+{{- range $yearGroups }}
+  {{- if ne .Key "0001" }}
+    {{- $year := .Key }}
+    {{- range .Pages.GroupByDate "January" }}
+      {{- $month := .Key }}
+      {{- range .Pages }}
+        {{- if eq .Kind "page" }}
+          {{- $tags := .Params.tags | default slice }}
+          {{- $tagItems := slice }}
+          {{- range first 2 $tags }}
+            {{- $tagItems = $tagItems | append (dict "name" . "url" (printf "%s%s" ("/tags/" | relLangURL) (. | urlize))) }}
+          {{- end }}
+          {{- $more := 0 }}
+          {{- if gt (len $tags) 2 }}
+            {{- $more = sub (len $tags) 2 }}
+          {{- end }}
+          {{- $allPosts = $allPosts | append (dict
+            "year" $year
+            "month" $month
+            "date" (.Date.Format "2006-01-02")
+            "title" (.Title | markdownify | plainify)
+            "link" .RelPermalink
+            "wordCount" .WordCount
+            "dateDisplay" (.Date | time.Format (default ":date_long" site.Params.DateFormat))
+            "dateTitle" (printf "%s" .Date)
+            "readingTime" (cond (.Param "ShowReadingTime") (i18n "read_time" .ReadingTime | default (printf "%d min" .ReadingTime)) "")
+            "words" (cond (.Param "ShowWordCount") (i18n "words" .WordCount | default (printf "%d words" .WordCount)) "")
+            "tags" $tagItems
+            "more" $more
+          ) }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+
+{{/* 年份索引：点击后滚动到对应年份并展开 */}}
 <nav class="archive-years" aria-label="年份索引">
   {{- range $yearGroups }}
   {{- if ne .Key "0001" }}
@@ -72,15 +118,15 @@
   {{- end }}
 </nav>
 
-{{/* 按年份折叠：仅当前年默认展开 */}}
 {{- range $yearGroups }}
 {{- if ne .Key "0001" }}
 {{- $year := .Key }}
-<details class="archive-year" id="y{{ $year }}"{{ if eq $year (now.Format "2006") }} open{{ end }}>
+<details class="archive-year" id="y{{ $year }}" data-year="{{ $year }}"{{ if eq $year $openYear }} open{{ end }}>
   <summary class="archive-year-header">
     <span class="archive-year-label">{{ $year }}</span>
     <sup class="archive-count">{{ len .Pages }}</sup>
   </summary>
+  {{- if eq $year $openYear }}
   {{- range .Pages.GroupByDate "January" }}
   <div class="archive-month">
     <h2 class="archive-month-header">
@@ -112,23 +158,16 @@
     </div>
   </div>
   {{- end }}
+  {{- else }}
+  <div class="archive-year-body" data-archive-year="{{ $year }}"></div>
+  {{- end }}
 </details>
 {{- end }}
 {{- end }}
 
-<script>
-  /* 点击年份索引时展开对应年份，并处理直接带锚点访问 */
-  (function () {
-    function openTarget(hash) {
-      if (!hash) return;
-      var el = document.querySelector(hash);
-      if (el && el.tagName === "DETAILS") el.open = true;
-    }
-    document.querySelectorAll(".archive-years a").forEach(function (a) {
-      a.addEventListener("click", function () { openTarget(a.getAttribute("href")); });
-    });
-    window.addEventListener("hashchange", function () { openTarget(location.hash); });
-    openTarget(location.hash);
-  })();
-</script>
+<noscript>
+  <p class="archive-noscript">当前仅展开最新年份；启用 JavaScript 可按年份展开全部归档，或前往 <a href="{{ "/post/" | relLangURL }}">文章列表</a> 浏览全部内容。</p>
+</noscript>
+
+<script type="application/json" id="archive-data">{{ $allPosts | jsonify | safeJS }}</script>
 {{- end }}{{/* end main */}}

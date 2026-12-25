@@ -39,6 +39,11 @@
     border: 1px solid var(--border);
 }
 
+/* 深色模式标签背景为 --code-bg，需更高文字亮度才能达到 4.5:1 */
+[data-theme="dark"] .archive-tag {
+    color: #c2c3c6;
+}
+
 .archive-tag:hover {
     background-color: var(--tertiary);
     color: var(--primary);
@@ -586,6 +591,21 @@ details.archive-year > summary:hover::before {
 
 .search-status.is-visible {
     opacity: 1;
+}
+
+/* 搜索结果计数 / 空状态提示 */
+.search-meta {
+    margin: 10px 0 0;
+    min-height: 1.6em;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:focus-within {
+        scroll-behavior: auto;
+    }
 }
 
 /* 文章版权与许可声明 */

@@ -1,73 +1,14 @@
 {{- if .Site.Params.giscus.repo }}
-<section class="comments-section" aria-labelledby="comments-title">
+<section class="comments-section" aria-labelledby="comments-title"
+  data-giscus-repo="{{ .Site.Params.giscus.repo }}"
+  data-giscus-repo-id="{{ .Site.Params.giscus.repoId }}"
+  data-giscus-category="{{ .Site.Params.giscus.category }}"
+  data-giscus-category-id="{{ .Site.Params.giscus.categoryId }}"
+  data-lang="{{ .Lang }}">
   <h2 id="comments-title">评论</h2>
   <div id="comments-giscus" class="comments-box">
     <p class="comments-note">评论由 GitHub Discussions（Giscus）提供，点击加载后才会连接 giscus.app。</p>
     <button type="button" class="comments-load" id="comments-load" aria-controls="comments-giscus">加载评论</button>
   </div>
 </section>
-
-<script>
-  (function () {
-    "use strict";
-    var container = document.getElementById("comments-giscus");
-    var button = document.getElementById("comments-load");
-    if (!container || !button) return;
-
-    var loaded = false;
-    var isChinese = "{{ .Lang }}" === "zh";
-
-    function currentTheme() {
-      var attr = document.documentElement.getAttribute("data-theme");
-      return attr === "dark" ? "dark" : "light";
-    }
-
-    function updateGiscusTheme() {
-      var iframe = container.querySelector("iframe.giscus-frame");
-      if (!iframe || !iframe.contentWindow) return;
-      iframe.contentWindow.postMessage({
-        giscus: { setConfig: { theme: currentTheme() } }
-      }, "https://giscus.app");
-    }
-
-    function loadComments() {
-      if (loaded) return;
-      loaded = true;
-      button.remove();
-      var note = container.querySelector(".comments-note");
-      if (note) note.remove();
-
-      var script = document.createElement("script");
-      script.src = "https://giscus.app/client.js";
-      script.setAttribute("data-repo", "{{ .Site.Params.giscus.repo }}");
-      script.setAttribute("data-repo-id", "{{ .Site.Params.giscus.repoId }}");
-      script.setAttribute("data-category", "{{ .Site.Params.giscus.category }}");
-      script.setAttribute("data-category-id", "{{ .Site.Params.giscus.categoryId }}");
-      script.setAttribute("data-mapping", "pathname");
-      script.setAttribute("data-strict", "0");
-      script.setAttribute("data-reactions-enabled", "1");
-      script.setAttribute("data-emit-metadata", "0");
-      script.setAttribute("data-input-position", "bottom");
-      script.setAttribute("data-theme", currentTheme());
-      script.setAttribute("data-lang", isChinese ? "zh-CN" : "en");
-      script.setAttribute("crossorigin", "anonymous");
-      script.setAttribute("async", "true");
-      container.setAttribute("data-giscus-loaded", "true");
-      container.appendChild(script);
-
-      var toggle = document.getElementById("theme-toggle");
-      if (toggle) {
-        toggle.addEventListener("click", function () {
-          setTimeout(updateGiscusTheme, 200);
-        });
-      }
-      new MutationObserver(updateGiscusTheme).observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ["data-theme"]
-      });
-    }
-
-    button.addEventListener("click", loadComments);
-  })();
-</script>
 {{- end }}
