@@ -155,37 +155,47 @@
   box.insertBefore(hint, list);
 
   var done = false;
+  var showTimer = null;
+  var slowTimer = null;
+
   var finish = function () {
     if (done) return;
     done = true;
+    clearTimeout(showTimer);
+    clearTimeout(slowTimer);
     hint.classList.remove("is-visible");
     setTimeout(function () { hint.remove(); }, 250);
   };
 
-  /* 索引下载完成（含缓存命中）即收起 */
-  if (window.PerformanceObserver) {
-    try {
-      new PerformanceObserver(function (entries) {
-        entries.getEntries().forEach(function (e) {
-          if (e.name.indexOf("index.json") !== -1) finish();
-        });
-      }).observe({ type: "resource", buffered: true });
-    } catch (err) { /* 老浏览器忽略 */ }
-  }
+  var startLoading = function () {
+    clearTimeout(showTimer);
+    clearTimeout(slowTimer);
+    hint.textContent = "正在载入检索索引（约 2 MB），首次搜索请稍候…";
+    hint.classList.remove("is-visible");
+    showTimer = setTimeout(function () {
+      if (!done) hint.classList.add("is-visible");
+    }, 600);
+    slowTimer = setTimeout(function () {
+      if (!done) hint.textContent = "索引仍在载入，网络较慢时可以稍等片刻…";
+    }, 12000);
+  };
+
+  var failLoading = function () {
+    clearTimeout(showTimer);
+    clearTimeout(slowTimer);
+    done = false;
+    hint.textContent = "检索索引加载失败，请检查网络后重试。";
+    hint.classList.add("is-visible");
+  };
+
+  document.addEventListener("search-index-loading", startLoading);
+  document.addEventListener("search-index-loaded", finish);
+  document.addEventListener("search-index-error", failLoading);
 
   /* 有结果渲染出来也说明索引可用 */
   new MutationObserver(function () {
     if (list.children.length) finish();
   }).observe(list, { childList: true });
-
-  /* 慢于 800ms 才显示，避免一闪而过 */
-  setTimeout(function () {
-    if (!done) hint.classList.add("is-visible");
-  }, 800);
-
-  setTimeout(function () {
-    if (!done) hint.textContent = "索引仍在载入，网络较慢时可以稍等片刻…";
-  }, 12000);
 })();
 </script>
 

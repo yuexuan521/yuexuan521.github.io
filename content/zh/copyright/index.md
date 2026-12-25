@@ -7,6 +7,7 @@ ShowBreadCrumbs: true
 ShowReadingTime: false
 ShowShareButtons: false
 ShowWordCount: false
+comments: false
 hiddenInHomeList: true
 searchHidden: true
 ---

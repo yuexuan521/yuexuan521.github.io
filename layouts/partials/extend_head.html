@@ -4,7 +4,10 @@
 {{ partial "math.html" . }}
 {{ end }}
 
-<!-- Fancybox CSS & JS（已本地化到 static/vendor，不再依赖 jsdelivr） -->
-<script defer src="/vendor/jquery/jquery.min.js"></script>
+<!-- Fancybox CSS & JS（已本地化到 static/vendor，不再依赖 jsdelivr）
+     仅文章正文含 data-fancybox 图片时加载，避免首页/归档/搜索等页面白付约 169 KB。 -->
+{{- if and .IsPage (in .Content "data-fancybox") }}
 <link rel="stylesheet" href="/vendor/fancybox/jquery.fancybox.min.css" />
+<script defer src="/vendor/jquery/jquery.min.js"></script>
 <script defer src="/vendor/fancybox/jquery.fancybox.min.js"></script>
+{{- end }}

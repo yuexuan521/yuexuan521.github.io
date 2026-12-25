@@ -7,10 +7,53 @@
     <div id="heatmap"></div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/echarts@5.3.0/dist/echarts.min.js"></script>
 <script>
     (function () {
         var myChart;
+        var root = document.querySelector(".heatmap-container");
+        var booted = false;
+        var requested = false;
+
+        function bootOnce() {
+            if (booted) return;
+            booted = true;
+            try {
+                boot();
+            } catch (err) {
+                if (root) root.style.display = "none";
+            }
+        }
+
+        function loadECharts() {
+            if (requested) return;
+            requested = true;
+            if (window.echarts) { bootOnce(); return; }
+            var s = document.createElement("script");
+            s.src = "https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js";
+            s.integrity = "sha384-pPi0zxBAoDu6+JXW/C68UZLvBUUtU+7zonhif43rqj7pxsGyqyqzcian2Rj37Rss";
+            s.crossOrigin = "anonymous";
+            s.async = true;
+            s.onload = function () {
+                if (window.echarts) { bootOnce(); }
+                else { requested = false; if (root) root.style.display = "none"; }
+            };
+            s.onerror = function () { requested = false; if (root) root.style.display = "none"; };
+            document.head.appendChild(s);
+        }
+
+        function schedule() {
+            if (requested || booted || !root) return;
+            if (window.requestIdleCallback) {
+                window.requestIdleCallback(loadECharts, { timeout: 1500 });
+            } else {
+                setTimeout(loadECharts, 0);
+            }
+        }
+
+        function start() {
+            if (document.readyState === "complete") { schedule(); }
+            else { window.addEventListener("load", schedule, { once: true }); }
+        }
 
         function getCurrentTheme() {
             var attr = document.documentElement.getAttribute("data-theme");
@@ -165,10 +208,12 @@
             window.addEventListener("resize", function () { if (myChart) myChart.resize(); });
         }
 
-        if (document.readyState === "loading") {
-            document.addEventListener("DOMContentLoaded", boot);
-        } else {
-            boot();
+        /* 热力图在 <=1024px 已被 CSS 隐藏：小屏完全不下载 ECharts */
+        var mq = window.matchMedia("(min-width: 1025px)");
+        if (mq.matches) {
+            start();
+        } else if (mq.addEventListener) {
+            mq.addEventListener("change", function (e) { if (e.matches) { start(); } }, { once: true });
         }
     })();
 </script>

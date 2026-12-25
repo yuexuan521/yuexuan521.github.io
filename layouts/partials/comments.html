@@ -1,46 +1,43 @@
-<section>
-  <h2>评论</h2>
-  <div id="comments-giscus"></div>
+{{- if .Site.Params.giscus.repo }}
+<section class="comments-section" aria-labelledby="comments-title">
+  <h2 id="comments-title">评论</h2>
+  <div id="comments-giscus" class="comments-box">
+    <p class="comments-note">评论由 GitHub Discussions（Giscus）提供，点击加载后才会连接 giscus.app。</p>
+    <button type="button" class="comments-load" id="comments-load" aria-controls="comments-giscus">加载评论</button>
+  </div>
 </section>
 
 <script>
-  // 1. 简化的获取主题函数 (只针对 PaperMod)
-  function getPaperModTheme() {
-      // PaperMod 这里的逻辑很简单：body 有 dark 类就是深色，没有就是浅色
-      return document.body.classList.contains('dark') ? 'dark' : 'light';
-  }
+  (function () {
+    "use strict";
+    var container = document.getElementById("comments-giscus");
+    var button = document.getElementById("comments-load");
+    if (!container || !button) return;
 
-  // 2. 发送指令给 Giscus (无刷新切换)
-  function updateGiscusTheme() {
-      const iframe = document.querySelector('iframe.giscus-frame');
-      const theme = getPaperModTheme();
-      
-      if (!iframe) {
-          console.warn('[Giscus] 未找到 iframe，跳过主题切换');
-          return;
-      }
+    var loaded = false;
+    var isChinese = "{{ .Lang }}" === "zh";
 
-      console.log(`[Giscus] 正在切换主题为: ${theme}`);
-      
-      // 发送 postMessage
+    function currentTheme() {
+      var attr = document.documentElement.getAttribute("data-theme");
+      return attr === "dark" ? "dark" : "light";
+    }
+
+    function updateGiscusTheme() {
+      var iframe = container.querySelector("iframe.giscus-frame");
+      if (!iframe || !iframe.contentWindow) return;
       iframe.contentWindow.postMessage({
-          giscus: {
-              setConfig: {
-                  theme: theme
-              }
-          }
-      }, 'https://giscus.app');
-  }
+        giscus: { setConfig: { theme: currentTheme() } }
+      }, "https://giscus.app");
+    }
 
-  // 3. 加载 Giscus 脚本
-  function loadGiscus() {
-      const container = document.getElementById("comments-giscus");
-      if (!container || container.hasAttribute('data-giscus-loaded')) return;
+    function loadComments() {
+      if (loaded) return;
+      loaded = true;
+      button.remove();
+      var note = container.querySelector(".comments-note");
+      if (note) note.remove();
 
-      const isChinese = "{{.Lang}}" == "zh";
-      const currentTheme = getPaperModTheme();
-
-      const script = document.createElement("script");
+      var script = document.createElement("script");
       script.src = "https://giscus.app/client.js";
       script.setAttribute("data-repo", "{{ .Site.Params.giscus.repo }}");
       script.setAttribute("data-repo-id", "{{ .Site.Params.giscus.repoId }}");
@@ -51,41 +48,26 @@
       script.setAttribute("data-reactions-enabled", "1");
       script.setAttribute("data-emit-metadata", "0");
       script.setAttribute("data-input-position", "bottom");
-      script.setAttribute("data-theme", currentTheme); // 初始主题
+      script.setAttribute("data-theme", currentTheme());
       script.setAttribute("data-lang", isChinese ? "zh-CN" : "en");
       script.setAttribute("crossorigin", "anonymous");
       script.setAttribute("async", "true");
-      
+      container.setAttribute("data-giscus-loaded", "true");
       container.appendChild(script);
-      container.setAttribute('data-giscus-loaded', 'true');
-  }
 
-  // 4. 执行初始化
-  loadGiscus();
-
-  // 5. 双重保险监听机制
-
-  // 保险一：直接监听右上角的切换按钮点击事件
-  const toggleBtn = document.querySelector("#theme-toggle");
-  if (toggleBtn) {
-      toggleBtn.addEventListener("click", () => {
-          // 延迟 200ms，等待 PaperMod 完成样式切换后再通知 Giscus
+      var toggle = document.getElementById("theme-toggle");
+      if (toggle) {
+        toggle.addEventListener("click", function () {
           setTimeout(updateGiscusTheme, 200);
+        });
+      }
+      new MutationObserver(updateGiscusTheme).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"]
       });
-  }
+    }
 
-  // 保险二：MutationObserver 监听 body class 变化
-  const observer = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-          if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-              updateGiscusTheme();
-          }
-      });
-  });
-  
-  observer.observe(document.body, { 
-      attributes: true, 
-      attributeFilter: ['class'] 
-  });
-
+    button.addEventListener("click", loadComments);
+  })();
 </script>
+{{- end }}

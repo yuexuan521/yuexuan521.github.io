@@ -46,12 +46,24 @@ function escapeHTML(value) {
     });
 }
 
-window.addEventListener('load', function () {
-    let xhr = new XMLHttpRequest();
-    xhr.onreadystatechange = function () {
-        if (xhr.readyState === 4) {
-            if (xhr.status === 200) {
-                let data = JSON.parse(xhr.responseText);
+let loading = false;
+
+function notify(name) {
+    document.dispatchEvent(new CustomEvent(name));
+}
+
+// Load the index only when the visitor shows intent to search (focus/typing).
+function loadIndex() {
+    if (fuse || loading) return;
+    loading = true;
+    notify('search-index-loading');
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', '../index.json');
+    xhr.onload = function () {
+        loading = false;
+        if (xhr.status === 200) {
+            try {
+                const data = JSON.parse(xhr.responseText);
                 if (data) {
                     let options = {
                         distance: 1000,
@@ -78,15 +90,20 @@ window.addEventListener('load', function () {
                         };
                     }
                     fuse = new Fuse(data, options);
+                    notify('search-index-loaded');
+                    if (sInput.value.trim()) runSearch();
+                    return;
                 }
-            } else {
-                console.log(xhr.responseText);
-            }
+            } catch (err) { /* fall through to the error event */ }
         }
+        notify('search-index-error');
     };
-    xhr.open('GET', '../index.json');
+    xhr.onerror = function () {
+        loading = false;
+        notify('search-index-error');
+    };
     xhr.send();
-});
+}
 
 function activeToggle(ae) {
     document.querySelectorAll('.focus').forEach(function (element) {
@@ -135,7 +152,11 @@ function runSearch() {
 }
 
 // `input` also fires after IME composition, unlike a plain keyup handler.
-sInput.addEventListener('input', runSearch);
+sInput.addEventListener('focus', loadIndex);
+sInput.addEventListener('input', function () {
+    loadIndex();
+    runSearch();
+});
 
 sInput.addEventListener('search', function () {
     if (!this.value) reset();

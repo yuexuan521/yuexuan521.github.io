@@ -21,6 +21,9 @@
 }
 .archive-tags {
     margin-top: 0.2rem;
+    /* 标签必须位于整卡 .entry-link 之上，避免点标签上沿跳到文章 */
+    position: relative;
+    z-index: 2;
 }
 
 .archive-tag {
@@ -636,5 +639,49 @@ details.archive-year > summary:hover::before {
     display: block;
 }
 .image-credit {
+    display: block;
+}
+
+
+/* 评论：按需加载按钮 */
+.comments-section {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+.comments-note {
+    margin: 0 0 0.7rem;
+    color: var(--secondary);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+.comments-load {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--primary);
+    color: var(--theme);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    cursor: pointer;
+}
+.comments-load:hover {
+    opacity: 0.85;
+}
+.comments-load:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* 代码块复制按钮：触屏设备常显；键盘聚焦代码块时也显示 */
+@media (hover: none), (pointer: coarse) {
+    div.highlight .copy-code,
+    pre .copy-code {
+        display: block;
+    }
+}
+div.highlight:focus-within .copy-code,
+pre:focus-within .copy-code {
     display: block;
 }
