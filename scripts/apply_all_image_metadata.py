@@ -24,7 +24,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIRS = ["blog", "ctf-writeups", "emergency", "ids", "security"]
 EXTS = {".webp", ".png", ".jpg", ".jpeg", ".gif", ".bmp"}
 LICENSE = "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+SITE = "https://yuexuan.cv/"
 WEBSTATEMENT = "https://yuexuan.cv/zh/copyright/"
+OLD_HOST = b"yuexuan521.github.io"
 RIGHTS = "© 2026 YueXuan · CC BY-NC-SA 4.0"
 EXIFTOOL_CANDIDATES = [
     os.environ.get("EXIFTOOL", ""),
@@ -55,7 +57,12 @@ def has_license(path):
         raw = im.info.get("xmp") or im.info.get("XML:com.adobe.xmp") or b""
         if isinstance(raw, str):
             raw = raw.encode("utf-8", "replace")
-        return LICENSE.encode("ascii") in raw
+        return (
+            LICENSE.encode("ascii") in raw
+            and WEBSTATEMENT.encode("ascii") in raw
+            and SITE.encode("ascii") in raw
+            and OLD_HOST not in raw
+        )
     except Exception:
         return False
 
@@ -73,7 +80,7 @@ def main():
     if args.limit:
         files = files[:args.limit]
     missing = [f for f in files if not has_license(f)]
-    print(f"images={len(files)} with_license={len(files)-len(missing)} missing={len(missing)}")
+    print(f"images={len(files)} up_to_date={len(files)-len(missing)} needs_update={len(missing)}")
     if args.check:
         for f in missing[:20]:
             print("MISSING", os.path.relpath(f, ROOT).replace(os.sep, "/"))
@@ -95,7 +102,8 @@ def main():
         fh.write(f"-XMP-cc:License={LICENSE}\n")
         fh.write(f"-XMP-xmpRights:WebStatement={WEBSTATEMENT}\n")
         fh.write("-XMP-xmpRights:Marked=True\n")
-        fh.write("-XMP-dc:Source=https://yuexuan.cv/\n")
+        fh.write(f"-XMP-dc:Source={SITE}\n")
+        fh.write("-XMP-photoshop:Source=\n")  # 旧版本曾写入 photoshop:Source，迁移时删除
         for f in missing:
             fh.write(f + "\n")
     try:
