@@ -48,15 +48,23 @@
         }
         if (!target) return;
         e.preventDefault();
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          target.scrollIntoView();
-        } else {
-          target.scrollIntoView({ behavior: "smooth" });
-        }
         if (id === "top") {
           history.replaceState(null, null, " ");
         } else {
           history.pushState(null, null, "#" + id);
+        }
+        var scrollToTarget = function () {
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            target.scrollIntoView();
+          } else {
+            target.scrollIntoView({ behavior: "smooth" });
+          }
+        };
+        // 等同一 click 事件里的归档年份展开/懒渲染更新完 DOM 再滚动，避免按旧高度定位
+        if (window.requestAnimationFrame) {
+          window.requestAnimationFrame(scrollToTarget);
+        } else {
+          setTimeout(scrollToTarget, 0);
         }
       });
     });
