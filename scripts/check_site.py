@@ -182,6 +182,14 @@ def main():
     if not os.path.isfile(os.path.join(root, "zh/copyright/index.html")):
         errors.append("missing zh/copyright/index.html")
 
+    cname_path = os.path.join(root, "CNAME")
+    if not os.path.isfile(cname_path):
+        errors.append("missing CNAME for custom domain yuexuan.cv")
+    else:
+        cname = open(cname_path, encoding="utf-8", errors="replace").read().strip()
+        if cname != "yuexuan.cv":
+            errors.append(f"CNAME mismatch: expected yuexuan.cv, got {cname!r}")
+
     sitemap_path = os.path.join(root, "zh/sitemap.xml")
     if not os.path.isfile(sitemap_path):
         errors.append("missing zh/sitemap.xml")

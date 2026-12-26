@@ -13,7 +13,7 @@ import urllib.parse
 from html.parser import HTMLParser
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "public")
-BASE_HOST = "yuexuan521.github.io"
+BASE_HOST = "yuexuan.cv"
 IGNORE_PREFIXES = ("/honeypot-blocklist/",)
 
 

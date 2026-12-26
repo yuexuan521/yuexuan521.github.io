@@ -22,7 +22,8 @@ from collections import Counter, defaultdict
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE_HOST = "yuexuan521.github.io"
+BASE_HOST = "yuexuan.cv"
+LEGACY_HOSTS = {"yuexuan521.github.io", "www.yuexuan521.github.io"}
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
 
 
@@ -75,7 +76,7 @@ def main():
                 if not h or h.startswith(("#", "mailto:", "tel:", "javascript:", "data:")):
                     continue
                 u = urllib.parse.urlparse(urllib.parse.urljoin("https://" + BASE_HOST + "/" + rel, h))
-                if u.scheme not in ("http", "https") or u.netloc in (BASE_HOST, "www." + BASE_HOST):
+                if u.scheme not in ("http", "https") or u.netloc in (BASE_HOST, "www." + BASE_HOST) or u.netloc in LEGACY_HOSTS:
                     continue
                 host = u.netloc.lower()
                 if any(host == d or host.endswith("." + d) for d in allow):

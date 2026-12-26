@@ -24,8 +24,8 @@ MANIFEST = os.path.join(ROOT, "data/image_rights.json")
 MOON = os.path.join(ROOT, "scripts/assets/watermark-moon.png")
 BACKUP_DIR = r"D:/Hexo/image-backups"
 LICENSE_URL = "https://creativecommons.org/licenses/by-nc-sa/4.0/"
-WEBSTATEMENT = "https://yuexuan521.github.io/zh/copyright/"
-SITE = "https://yuexuan521.github.io/"
+WEBSTATEMENT = "https://yuexuan.cv/zh/copyright/"
+SITE = "https://yuexuan.cv/"
 
 
 def build_xmp(author, license_name, source=SITE):

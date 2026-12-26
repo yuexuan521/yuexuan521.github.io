@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIRS = ["blog", "ctf-writeups", "emergency", "ids", "security"]
 EXTS = {".webp", ".png", ".jpg", ".jpeg", ".gif", ".bmp"}
 LICENSE = "https://creativecommons.org/licenses/by-nc-sa/4.0/"
-WEBSTATEMENT = "https://yuexuan521.github.io/zh/copyright/"
+WEBSTATEMENT = "https://yuexuan.cv/zh/copyright/"
 RIGHTS = "© 2026 YueXuan · CC BY-NC-SA 4.0"
 EXIFTOOL_CANDIDATES = [
     os.environ.get("EXIFTOOL", ""),
@@ -95,7 +95,7 @@ def main():
         fh.write(f"-XMP-cc:License={LICENSE}\n")
         fh.write(f"-XMP-xmpRights:WebStatement={WEBSTATEMENT}\n")
         fh.write("-XMP-xmpRights:Marked=True\n")
-        fh.write("-XMP-dc:Source=https://yuexuan521.github.io/\n")
+        fh.write("-XMP-dc:Source=https://yuexuan.cv/\n")
         for f in missing:
             fh.write(f + "\n")
     try:

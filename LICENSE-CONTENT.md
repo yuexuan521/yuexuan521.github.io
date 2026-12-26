@@ -1,6 +1,6 @@
 # 内容许可 / Content License
 
-Copyright © 2026 YueXuan · <https://yuexuan521.github.io/>
+Copyright © 2026 YueXuan · <https://yuexuan.cv/>
 
 除特别注明外，本站的**原创文字与原创图片**采用
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)
@@ -25,4 +25,4 @@ Copyright © 2026 YueXuan · <https://yuexuan521.github.io/>
 商业使用或无法满足上述条件时，请联系 <yuexuan521@gmail.com> 获取单独授权。
 
 This content license does not apply to third-party images, quotations, or
-source code. See <https://yuexuan521.github.io/zh/copyright/> for details.
+source code. See <https://yuexuan.cv/zh/copyright/> for details.
