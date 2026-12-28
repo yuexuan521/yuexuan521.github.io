@@ -6,6 +6,7 @@ lastmod = 2025-11-29
 draft = false
 toc = true
 ShowShareButtons = false
+hideDescription = true
 comments = false
 hiddenInHomeList = true
 searchHidden = true
