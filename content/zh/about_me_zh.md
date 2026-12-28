@@ -7,7 +7,7 @@ draft = false
 toc = true
 ShowShareButtons = false
 hideDescription = true
-comments = false
+comments = true
 hiddenInHomeList = true
 searchHidden = true
 
